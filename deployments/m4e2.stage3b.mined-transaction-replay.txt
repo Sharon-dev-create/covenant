@@ -1,0 +1,53 @@
+2026-11-28T16:43:26.875614Z  WARN foundry_fork_db::cache: Failed to read cache file err=Os { code: 2, kind: NotFound, message: "No such file or directory" } path="/home/topg/.foundry/cache/rpc/base-sepolia/64809956"
+2026-11-28T16:43:41.705390Z  WARN evm::traces::external: etherscan config not found
+Traces:
+  [5358795] → new <unknown>@0x7636Ef980CAcf50A85FD0544294A25c9E022a1f6
+    ├─ [5251912] → new <unknown>@0x525d7D8a4856008dbc7C56C2380F5D9cBC3B1bC2
+    │   ├─ [3648948] → new <unknown>@0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81
+    │   │   ├─ [292] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::decimals() [staticcall]
+    │   │   │   └─ ← [Return] 6
+    │   │   └─ ← [Return] 18185 bytes of code
+    │   ├─ [1427965] → new <unknown>@0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865
+    │   │   └─ ← [Return] 7127 bytes of code
+    │   ├─ [347] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::vault() [staticcall]
+    │   │   └─ ← [Return] 0x00000000000000000000000087b3e5ca30c3ccdd6182539ffff004dba47f3865
+    │   ├─ [371] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::asset() [staticcall]
+    │   │   └─ ← [Return] 0x000000000000000000000000c8013185d548990956b9b0cf4bee55c3be3df3e9
+    │   ├─ [348] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::localCollateralVerifier() [staticcall]
+    │   │   └─ ← [Return] 0x00000000000000000000000062932522ad51c7674efdc6eeed9ff34d2cc9c8bb
+    │   ├─ [327] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::localOracle() [staticcall]
+    │   │   └─ ← [Return] 0x000000000000000000000000ebc6b76b9ca1da2934d89e43bd72ef0ba9258680
+    │   ├─ [305] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::localAdapter() [staticcall]
+    │   │   └─ ← [Return] 0x0000000000000000000000004505adc907a4706b46502f2a2120320eea45d214
+    │   ├─ [238] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::manager() [staticcall]
+    │   │   └─ ← [Return] 0x000000000000000000000000f3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81
+    │   ├─ [282] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::consumer() [staticcall]
+    │   │   └─ ← [Return] 0x000000000000000000000000f3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81
+    │   ├─ [305] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::asset() [staticcall]
+    │   │   └─ ← [Return] 0x000000000000000000000000c8013185d548990956b9b0cf4bee55c3be3df3e9
+    │   └─ ← [Return] 465 bytes of code
+    ├─ [215] 0x4505Adc907a4706B46502f2a2120320eeA45D214::asset() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000c8013185d548990956b9b0cf4bee55c3be3df3e9
+    ├─ [203] 0x525d7D8a4856008dbc7C56C2380F5D9cBC3B1bC2::manager() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000f3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81
+    ├─ [237] 0x4505Adc907a4706B46502f2a2120320eeA45D214::manager() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000f3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81
+    ├─ [259] 0x4505Adc907a4706B46502f2a2120320eeA45D214::market() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000002e1df1c633972b4c8e2d9148484f592a5b48e244
+    ├─ [259] 0x4505Adc907a4706B46502f2a2120320eeA45D214::market() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000002e1df1c633972b4c8e2d9148484f592a5b48e244
+    ├─ [238] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::asset() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000c8013185d548990956b9b0cf4bee55c3be3df3e9
+    ├─ [203] 0x525d7D8a4856008dbc7C56C2380F5D9cBC3B1bC2::manager() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000f3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81
+    ├─ [238] 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb::manager() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000f3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81
+    ├─ [203] 0x525d7D8a4856008dbc7C56C2380F5D9cBC3B1bC2::manager() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000f3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81
+    ├─ [225] 0x525d7D8a4856008dbc7C56C2380F5D9cBC3B1bC2::vault() [staticcall]
+    │   └─ ← [Return] 0x00000000000000000000000087b3e5ca30c3ccdd6182539ffff004dba47f3865
+    └─ ← [Return] 258 bytes of code
+
+
+Transaction successfully executed.
+Gas used: 5910339

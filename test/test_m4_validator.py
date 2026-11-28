@@ -77,6 +77,7 @@ class Stage3BValidationTests(unittest.TestCase):
     """Synthetic copies and mutations; approval is controlled independently of the operational manifest."""
     def setUp(self):
         self.m=read('deployments/m4e2.stage3b.pending.json')
+        self.m['status']='stage3b-preparation-pending-authorization'
         self.m['authorization']={'approved':False,'consumed':False,'evidence':None,'approvedAggregateWei':None,'approvedPerTransactionWei':None}
         self.m['broadcastAuthorized']=False;self.m['ceilingApproved']=False
         self.o=read('deployments/m4.financial-readiness.proposed.json')
@@ -125,3 +126,35 @@ class Stage3BValidationTests(unittest.TestCase):
     def test_changed_attestor(self): self.o['roles']['attestors'][0]='0x'+'12'*20;self.rejected()
 
 if __name__ == '__main__': unittest.main()
+
+
+class Stage4ValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.m=read('deployments/m4e2.stage4.pending.json');self.prior=read('deployments/m4e2.stage3b.verified.json')
+        self.art={n:read(f'out/{n}.sol/{n}.json') for n in v.STAGE4_HASHES}
+        self.trace=(ROOT/'deployments/m4e2.stage4.base-fork-trace.txt').read_text()
+    def validate(self,broadcast=False): v.validate_stage4(self.m,self.prior,self.art,self.trace,broadcast)
+    def rejected(self,broadcast=False):
+        with self.assertRaises((ValueError,KeyError,TypeError)): self.validate(broadcast)
+    def approve_synthetic(self):
+        b=self.m['base'];l=self.m['lasna'];self.m['authorization']={'approved':True,'consumed':False,'evidence':'SYNTHETIC TEST ONLY','baseAggregateWei':b['ceilingWei'],'basePerTransactionWei':b['perTransactionWei'][:],'lasnaAggregateWei':l['ceilingWei']}
+    def test_preparation(self): self.validate()
+    def test_no_authorization(self): self.rejected(True)
+    def test_synthetic_authorization(self): self.approve_synthetic();self.validate(True)
+    def test_wrong_order(self): self.m['scope'].reverse();self.rejected()
+    def test_nonce(self): self.m['base']['nonce']=20;self.rejected()
+    def test_pending_nonce(self): self.m['lasna']['pendingNonce']=8;self.rejected()
+    def test_wrong_manager(self): self.m['dependencies']['manager']='0x'+'11'*20;self.rejected()
+    def test_wrong_receiver(self): self.m['base']['receiver']='0x'+'12'*20;self.rejected()
+    def test_unexpected_funding(self): self.m['scope'].append('fund');self.rejected()
+    def test_missing_trace(self): self.trace='';self.rejected()
+    def test_missing_prerequisite(self): self.prior['status']='pending';self.rejected()
+    def test_low_base_cap(self): self.m['base']['perTransactionWei'][0]=1;self.rejected()
+    def test_low_lasna_cap(self): self.m['lasna']['ceilingWei']=1;self.rejected()
+    def test_modified_artifact(self): self.art['FinancialReactive']['bytecode']['object']='0x6000';self.rejected()
+    def test_reused_authorization(self): self.approve_synthetic();self.m['authorization']['consumed']=True;self.rejected(True)
+    def test_approval_mismatch(self): self.approve_synthetic();self.m['authorization']['baseAggregateWei']=1;self.rejected(True)
+
+    def test_unrelated_top_level_action(self): self.m['providerReserveWei']=1;self.rejected()
+    def test_unrelated_chain_action(self): self.m['base']['tokenMint']=True;self.rejected()
+    def test_understated_gas(self): self.m['base']['receiverGasAssumption']=1;self.rejected()

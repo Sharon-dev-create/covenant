@@ -24,3 +24,18 @@ const bindings = await Promise.all(Object.entries(selection).map(async ([name, m
 const target = new URL('../lib/abis/', import.meta.url);
 await mkdir(target, { recursive: true });
 await writeFile(new URL('reads.json', target), JSON.stringify(Object.fromEntries(bindings), null, 2) + '\n');
+
+const liveSelection = {
+  DemoToken: ['balanceOf', 'allowance', 'decimals'],
+  CreditLiquidityVault: ['totalFree', 'totalReserved', 'free', 'reserved', 'LiquidityDeposited', 'LiquidityWithdrawn'],
+  CollateralVault: ['totalLocked', 'positionId', 'positions', 'borrowers', 'lockAmounts', 'lock', 'CollateralLocked'],
+  TestnetCreditManager: ['agreement', 'debtPreview', 'agreementId', 'digest', 'usedBorrowerNonce', 'usedLenderNonce', 'register', 'repay', 'AgreementRegistered', 'AgreementActivated', 'DrawExecuted', 'DebtRepaid'],
+};
+const live = await Promise.all(Object.entries(liveSelection).map(async ([name, members]) => {
+  const artifact = new URL(`../../out/${name}.sol/${name}.json`, import.meta.url);
+  const { abi } = JSON.parse(await readFile(artifact, 'utf8'));
+  const subset = abi.filter(item => members.includes(item.name));
+  if (subset.length !== members.length) throw new Error(`Unexpected live ABI in ${name}`);
+  return `export const ${name} = ${JSON.stringify(subset, null, 2)} as const;`;
+}));
+await writeFile(new URL('live.ts', target), '// Generated from Foundry artifacts by pnpm generate:abis.\n' + live.join('\n\n') + '\n');

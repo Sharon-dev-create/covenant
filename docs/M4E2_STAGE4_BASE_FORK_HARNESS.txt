@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.29;
+import {RiskSignalRegistry} from '../src/reactive/financial/RiskSignalRegistry.sol';
+import {FinancialCallbackReceiver} from '../src/reactive/financial/FinancialCallbackReceiver.sol';
+interface Vm4 { function startPrank(address,address) external; function stopPrank() external; function getNonce(address) external view returns(uint64); }
+contract SequenceStage4Test {
+ Vm4 constant vm=Vm4(address(uint160(uint256(keccak256('hevm cheat code')))));
+ address constant D=0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F;
+ address constant M=0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81;
+ address constant P=0x2e1DF1C633972B4C8e2d9148484f592A5b48e244;
+ address constant R=0x50F06f109762F5100678F3Ee48b01bd08fCef167;
+ function testSequenceStage4Base() public {
+  require(block.chainid==84532 && vm.getNonce(D)==19,'nonce');
+  vm.startPrank(D,D); RiskSignalRegistry g=new RiskSignalRegistry(M,P); FinancialCallbackReceiver r=new FinancialCallbackReceiver(R,M,address(g)); vm.stopPrank();
+  require(address(g)==0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8 && address(r)==0x857B0Cc84742B24458FA7632FC70AF7C478e54AE,'create');
+  require(address(g.manager())==M && g.market()==P && address(r.manager())==M && address(r.registry())==address(g) && r.reactive()==R,'bindings');
+ }
+}

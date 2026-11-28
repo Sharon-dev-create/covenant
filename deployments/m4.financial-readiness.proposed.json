@@ -17,18 +17,21 @@
       "demoAsset": "0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9",
       "oracle": "0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680",
       "market": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
-      "adapter": null,
-      "attestationVerifier": null,
-      "demoFactory": null,
-      "nestedFactory": null,
-      "manager": null,
-      "liquidityVault": null,
+      "adapter": "0x4505Adc907a4706B46502f2a2120320eeA45D214",
+      "attestationVerifier": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+      "demoFactory": "0x7636Ef980CAcf50A85FD0544294A25c9E022a1f6",
+      "nestedFactory": "0x525d7D8a4856008dbc7C56C2380F5D9cBC3B1bC2",
+      "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "liquidityVault": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
       "signalRegistry": null,
       "financialReceiver": null,
       "deploymentReceipts": {
         "demoAsset": "0x645fa98bbd596b914bae5c9004c9463a589b3f77659ed6527257d304db06b996",
         "oracle": "0x46ee624c1dcde7e5706d4db8a98e9d1c98f45a8368f4dd0bafef2c599fdec189",
-        "market": "0x377359c66bdac5c651c7423a203fd22bc0700e44b48f0efd9d568fece65b3eb2"
+        "market": "0x377359c66bdac5c651c7423a203fd22bc0700e44b48f0efd9d568fece65b3eb2",
+        "attestationVerifier": "0xffcf6af7011da85b2913074bcbde40fc7464589898bd6e3f638625c029227c5e",
+        "adapter": "0xc56fbebcb7b2d771679d50d38387073ff62f88dc7b781b86bfd54a34dd729000",
+        "demoFactory": "0x2353170d451d0e127fc923389cbb34e26a34786ab1183480de792c2c1eaec3e2"
       }
     },
     "lasna": {
@@ -264,9 +267,11 @@
     "approvalEvidence": "User explicitly approved verified Stage 3A closure; unused allowance cannot carry forward"
   },
   "stage3BProposal": {
-    "status": "preparation-validated-authorization-pending",
-    "evidence": "deployments/m4e2.stage3b.pending.json",
+    "status": "verified-authorization-closed",
+    "evidence": "deployments/m4e2.stage3b.verified.json",
     "proposedCeilingWei": "1000000000000000",
-    "broadcastAuthorized": false
+    "broadcastAuthorized": false,
+    "actualExpenditureWei": "77662380412247",
+    "unusedAllowanceCarriedForward": false
   }
 }

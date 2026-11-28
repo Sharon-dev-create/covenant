@@ -233,14 +233,58 @@ def run_stage3b(m, broadcast):
     trace=(ROOT / "deployments/m4e2.stage3b.fork-trace.txt").read_text(encoding="utf-8")
     validate_stage3b(m,load_public(ROOT / "deployments/m4.financial-readiness.proposed.json"),load_public(ROOT / "deployments/m4e2.stage1.verified.json"),load_public(ROOT / "deployments/m4e2.stage2.verified.json"),load_public(ROOT / "deployments/m4e2.stage3a.verified.json"),artifacts,trace,broadcast)
 
+STAGE4_HASHES = {
+    'RiskSignalRegistry':'0xa78b90f6d6f8cc00536df086123e093e988b10091df75b5985c7dba232a57523',
+    'FinancialReactive':'0x5c92ff868339c6907ec8a743935dcc7a64b9b050e35909f79572667b989f1959',
+    'FinancialCallbackReceiver':'0xda3d7f5bd0ee71f7f17fa0aa64b70382fe262cea4cda23e9a4ecf2b6f2f8a914',
+}
+
+def validate_stage4(m, prior, artifacts, trace, broadcast=False):
+    """Offline fixed deployment scope; live state and approval authenticity are external gates."""
+    if m.get('stageId') != 'stage4' or m.get('status') != 'stage4-preparation': fail('stage4: wrong or closed stage')
+    if set(m) != {'stageId','status','signer','prerequisite','base','lasna','scope','artifactHashes','dependencies','predictedCodeEmpty','evidence','authorization'}: fail('stage4: unrecognized action or configuration')
+    if set(m['base']) != {'chainId','nonce','pendingNonce','balanceWei','registry','receiver','registryGas','receiverGasAssumption','gasPriceCapWei','registryL1Wei','receiverL1Wei','registryOperatorWei','receiverOperatorWei','perTransactionWei','ceilingWei'} or set(m['lasna']) != {'chainId','nonce','pendingNonce','balanceWei','reactive','gasLimit','gasPriceCapWei','ceilingWei'}: fail('stage4: unrecognized chain configuration')
+    if address(m.get('signer'),'signer') != SIGNER or m.get('prerequisite') != 'deployments/m4e2.stage3b.verified.json': fail('stage4: signer or prerequisite mismatch')
+    if prior.get('status') != 'stage3b-verified-authorization-closed' or prior.get('authorization',{}).get('consumed') is not True or prior.get('factoryDeployment',{}).get('transactionHash') != '0x2353170d451d0e127fc923389cbb34e26a34786ab1183480de792c2c1eaec3e2': fail('stage4: verified prerequisite missing')
+    if m.get('scope') != ['deployRegistry','deployReactive','deployReceiver'] or m.get('predictedCodeEmpty') is not True: fail('stage4: scope or predicted code mismatch')
+    dep=m['dependencies']; manager='0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81'
+    if set(dep) != {'manager','market'} or address(dep['manager'],'manager')!=manager or address(dep['market'],'market')!=MARKET or address(prior['conditionalAddresses']['manager'],'prior manager')!=manager: fail('stage4: dependency mismatch')
+    b=m['base']; l=m['lasna']
+    if b['chainId']!=84532 or l['chainId']!=5318007 or b['nonce']!=19 or b['pendingNonce']!=19 or l['nonce']!=7 or l['pendingNonce']!=7: fail('stage4: chain or nonce mismatch')
+    for value,nonce in ((b['registry'],19),(b['receiver'],20),(l['reactive'],7)):
+        if address(value,'prediction')!=address(cast('compute-address',SIGNER,'--nonce',str(nonce)),'calculated'): fail('stage4: incorrect CREATE prediction')
+    if m.get('artifactHashes')!=STAGE4_HASHES or set(artifacts)!=set(STAGE4_HASHES): fail('stage4: artifact inventory mismatch')
+    for name,want in STAGE4_HASHES.items():
+        if cast('keccak',artifacts[name]['bytecode']['object']).lower()!=want: fail('stage4: creation bytecode mismatch')
+    e=m['evidence']
+    if e != {'baseFork':'deployments/m4e2.stage4.base-fork-trace.txt','baseForkTest':'testSequenceStage4Base','registryLiveSimulation':True,'reactiveLiveSimulation':True,'receiverLiveSimulation':False}: fail('stage4: simulation evidence mismatch')
+    if '[PASS] testSequenceStage4Base()' not in trace or ('new RiskSignalRegistry@'+b['registry']).lower() not in trace.lower() or ('new FinancialCallbackReceiver@'+b['receiver']).lower() not in trace.lower(): fail('stage4: base fork trace mismatch')
+    if b['gasPriceCapWei']!=15000000 or l['gasPriceCapWei']!=200000000001: fail('stage4: fee assumptions changed')
+    if type(b['registryGas']) is not int or b['registryGas'] < 850808 or type(b['receiverGasAssumption']) is not int or b['receiverGasAssumption'] < 1135346 or type(l['gasLimit']) is not int or l['gasLimit'] < 1609520: fail('stage4: gas evidence understated')
+    for field in ('registryL1Wei','receiverL1Wei','registryOperatorWei','receiverOperatorWei'):
+        if not isinstance(b[field],str) or not b[field].isdigit(): fail('stage4: invalid fee evidence')
+    gas=[uint(b['registryGas'],'registry gas'),uint(b['receiverGasAssumption'],'receiver gas')]; caps=b['perTransactionWei']
+    if len(caps)!=2 or any(uint(x,'cap')==0 for x in caps) or sum(caps)>uint(b['ceilingWei'],'base ceiling') or int(b['balanceWei'])<b['ceilingWei'] or int(l['balanceWei'])<uint(l['ceilingWei'],'lasna ceiling'): fail('stage4: unfunded envelope')
+    if any(gas[i]*b['gasPriceCapWei']+int(b[('registryL1Wei','receiverL1Wei')[i]])+int(b[('registryOperatorWei','receiverOperatorWei')[i]])>caps[i] for i in range(2)) or uint(l['gasLimit'],'lasna gas')*l['gasPriceCapWei']>l['ceilingWei']: fail('stage4: estimate exceeds ceiling')
+    a=m['authorization']
+    if set(a)!={'approved','consumed','evidence','baseAggregateWei','basePerTransactionWei','lasnaAggregateWei'} or type(a['approved']) is not bool or a['consumed'] is not False: fail('stage4: invalid or consumed authorization')
+    if broadcast and (a['approved'] is not True or not isinstance(a['evidence'],str) or not a['evidence'].strip() or a['baseAggregateWei']!=b['ceilingWei'] or a['basePerTransactionWei']!=caps or a['lasnaAggregateWei']!=l['ceilingWei']): fail('stage4: scoped authorization and limits required')
+    print('Stage 4 offline '+('authorization recorded' if broadcast else 'preparation only; no authorization')+'; actual-state receiver simulation, callback configuration and full financial readiness remain separate gates.')
+
+
 def main():
-    if len(sys.argv) != 3 or sys.argv[2] not in ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast"):
-        fail("usage: check_m4_manifest.py MANIFEST plan|wired|stage3a|stage3b-plan|stage3b-broadcast")
+    if len(sys.argv) != 3 or sys.argv[2] not in ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast", "stage4-plan", "stage4-broadcast"):
+        fail("usage: check_m4_manifest.py MANIFEST plan|wired|stage3a|stage3b-plan|stage3b-broadcast|stage4-plan|stage4-broadcast")
     with open(sys.argv[1], encoding="utf-8") as stream:
         m = json.load(stream)
     scan(m)
     if sys.argv[2] == "stage3a":
         run_stage3a(m)
+        return
+    if sys.argv[2] in ("stage4-plan", "stage4-broadcast"):
+        artifacts={n:load_public(ROOT / "out" / (n + ".sol") / (n + ".json")) for n in STAGE4_HASHES}
+        trace=(ROOT / "deployments/m4e2.stage4.base-fork-trace.txt").read_text(encoding="utf-8")
+        validate_stage4(m,load_public(ROOT / "deployments/m4e2.stage3b.verified.json"),artifacts,trace,sys.argv[2] == "stage4-broadcast")
         return
     if sys.argv[2] in ("stage3b-plan", "stage3b-broadcast"):
         run_stage3b(m, sys.argv[2] == "stage3b-broadcast")

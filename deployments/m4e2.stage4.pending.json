@@ -1,0 +1,66 @@
+{
+  "stageId": "stage4",
+  "status": "stage4-preparation",
+  "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+  "prerequisite": "deployments/m4e2.stage3b.verified.json",
+  "base": {
+    "chainId": 84532,
+    "nonce": 19,
+    "pendingNonce": 19,
+    "balanceWei": "29720181821410304",
+    "registry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+    "receiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+    "registryGas": 1106051,
+    "receiverGasAssumption": 1500000,
+    "gasPriceCapWei": 15000000,
+    "registryL1Wei": "1756138927855",
+    "receiverL1Wei": "2909973643628",
+    "registryOperatorWei": "0",
+    "receiverOperatorWei": "0",
+    "perTransactionWei": [
+      100000000000000,
+      100000000000000
+    ],
+    "ceilingWei": 200000000000000
+  },
+  "lasna": {
+    "chainId": 5318007,
+    "nonce": 7,
+    "pendingNonce": 7,
+    "balanceWei": "3748439934417000000",
+    "reactive": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+    "gasLimit": 1609520,
+    "gasPriceCapWei": 200000000001,
+    "ceilingWei": 500000000000000000
+  },
+  "scope": [
+    "deployRegistry",
+    "deployReactive",
+    "deployReceiver"
+  ],
+  "artifactHashes": {
+    "RiskSignalRegistry": "0xa78b90f6d6f8cc00536df086123e093e988b10091df75b5985c7dba232a57523",
+    "FinancialReactive": "0x5c92ff868339c6907ec8a743935dcc7a64b9b050e35909f79572667b989f1959",
+    "FinancialCallbackReceiver": "0xda3d7f5bd0ee71f7f17fa0aa64b70382fe262cea4cda23e9a4ecf2b6f2f8a914"
+  },
+  "dependencies": {
+    "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+    "market": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244"
+  },
+  "predictedCodeEmpty": true,
+  "evidence": {
+    "baseFork": "deployments/m4e2.stage4.base-fork-trace.txt",
+    "baseForkTest": "testSequenceStage4Base",
+    "registryLiveSimulation": true,
+    "reactiveLiveSimulation": true,
+    "receiverLiveSimulation": false
+  },
+  "authorization": {
+    "approved": false,
+    "consumed": false,
+    "evidence": null,
+    "baseAggregateWei": null,
+    "basePerTransactionWei": null,
+    "lasnaAggregateWei": null
+  }
+}
