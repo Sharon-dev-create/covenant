@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Wallet } from 'lucide-react';
-import { walletNetwork } from '../lib/chains';
+import { chains, walletNetwork } from '../lib/chains';
+import { financial } from '../lib/financial-deployment';
 
 type Provider = {
-  request(args: { method: string }): Promise<unknown>;
+  request(args: { method: string; params?: readonly unknown[] }): Promise<unknown>;
   on?(event: string, listener: (value: unknown) => void): void;
   removeListener?(event: string, listener: (value: unknown) => void): void;
 };
@@ -14,12 +15,29 @@ const provider = () => (window as Window & { ethereum?: Provider }).ethereum;
 const address = (value: unknown) => Array.isArray(value) && typeof value[0] === 'string' && /^0x[0-9a-f]{40}$/i.test(value[0]) ? value[0] : null;
 const chain = (value: unknown) => typeof value === 'string' && /^0x[0-9a-f]+$/i.test(value) ? Number(value) : null;
 
-export function WalletControl() {
+type ChainChoice = 'base' | 'unichain';
+type WalletSession = {
+  account: string | null;
+  chainId: number | null;
+  pending: boolean;
+  message: string;
+  connect: () => Promise<void>;
+  switchChain: (key: ChainChoice) => Promise<void>;
+};
+
+const WalletContext = createContext<WalletSession | null>(null);
+
+export function useWallet() {
+  const session = useContext(WalletContext);
+  if (!session) throw new Error('WalletProvider is required');
+  return session;
+}
+
+export function WalletProvider({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<string | null>(null);
   const [chainId, setChainId] = useState<number | null>(null);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
-  const network = walletNetwork(chainId);
 
   useEffect(() => {
     const wallet = provider();
@@ -64,9 +82,53 @@ export function WalletControl() {
     }
   }
 
+  async function switchChain(key: ChainChoice) {
+    const wallet = provider();
+    if (!wallet || !account || pending) return;
+    const network = chains[key];
+    const target = '0x' + network.id.toString(16);
+    const switchRequest = { method: 'wallet_switchEthereumChain', params: [{ chainId: target }] };
+    setMessage('');
+    setPending(true);
+    try {
+      try {
+        await wallet.request(switchRequest);
+      } catch (error) {
+        if ((error as { code?: number } | null)?.code !== 4902) throw error;
+        await wallet.request({ method: 'wallet_addEthereumChain', params: [{
+          chainId: target, chainName: network.name, rpcUrls: [financial[key].rpc],
+          nativeCurrency: { name: 'Sepolia Ether', symbol: 'ETH', decimals: 18 },
+        }] });
+        if (chain(await wallet.request({ method: 'eth_chainId' })) !== network.id) await wallet.request(switchRequest);
+      }
+      const current = chain(await wallet.request({ method: 'eth_chainId' }));
+      setChainId(current);
+      if (current !== network.id) setMessage('The wallet has not switched networks.');
+    } catch (error) {
+      setMessage((error as { code?: number } | null)?.code === 4001 ? 'Network switch was declined.' : 'The wallet could not switch networks.');
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return <WalletContext.Provider value={{ account, chainId, pending, message, connect, switchChain }}>{children}</WalletContext.Provider>;
+}
+
+export function WalletControl() {
+  const { account, chainId, pending, message, connect, switchChain } = useWallet();
+  const network = walletNetwork(chainId);
   return <div className="wallet">
-    {account ? <span className="wallet-account" title={account}><Wallet size={16} aria-hidden />{account.slice(0, 6)}…{account.slice(-4)}</span>
-      : <button className="button wallet-button" type="button" onClick={connect} disabled={pending}><Wallet size={16} aria-hidden />{pending ? 'Connecting…' : 'Connect wallet'}</button>}
-    <div role="status" className="wallet-status">{message || (account ? network?.name ?? 'Use Base or Unichain Sepolia' : '')}</div>
+    {account ? <div className="wallet-actions">
+      <span className="wallet-account" title={account}><Wallet size={16} aria-hidden />{account.slice(0, 6)}…{account.slice(-4)}</span>
+      <select aria-label="Wallet network" value={chainId === chains.base.id ? 'base' : chainId === chains.unichain.id ? 'unichain' : ''} disabled={pending} onChange={event => {
+        const key = event.target.value;
+        if (key === 'base' || key === 'unichain') void switchChain(key);
+      }}>
+        <option value="" disabled>Choose testnet</option>
+        <option value="base">Base Sepolia</option>
+        <option value="unichain">Unichain Sepolia</option>
+      </select>
+    </div> : <button className="button wallet-button" type="button" onClick={connect} disabled={pending}><Wallet size={16} aria-hidden />{pending ? 'Connecting…' : 'Connect wallet'}</button>}
+    <div role="status" className="wallet-status">{message || (pending && account ? 'Switching wallet network…' : account ? network?.name ?? 'Unsupported wallet network' : '')}</div>
   </div>;
 }

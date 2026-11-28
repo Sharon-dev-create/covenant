@@ -165,3 +165,24 @@ thead th { color: var(--muted); font-weight: 550; }
 .theme-toggle { width: 2.65rem; padding-inline: 0; flex: none; }
 .theme-toggle .theme-icon-moon, :root[data-theme="light"] .theme-toggle .theme-icon-sun { display: none; }
 :root[data-theme="light"] .theme-toggle .theme-icon-moon { display: block; }
+
+.wallet-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.wallet-actions select, .live-form input, .live-form select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.6rem;
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.live-form { display: flex; flex-wrap: wrap; gap: .65rem; align-items: end; margin-block: .85rem; }
+.live-form label { display: grid; gap: .3rem; font-size: .875rem; max-width: 100%; }
+.live-error { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; margin-block: .65rem; }
+.live-error p { color: var(--danger); }
+.live-envelope { margin: .8rem 0; }
+.live-envelope pre { overflow: auto; padding: .75rem; background: var(--surface); }
+.live-events { padding-left: 1.25rem; }
+.live-hash, .detail-list dd { overflow-wrap: anywhere; min-width: 0; }
