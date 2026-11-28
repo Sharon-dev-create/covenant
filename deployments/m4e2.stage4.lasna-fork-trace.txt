@@ -1,0 +1,82 @@
+Compiling 3 files with Solc 0.8.29
+Solc 0.8.29 finished in 341.73ms
+Compiler run successful with warnings:
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/CreditManagerCore.sol:486:9:
+    |
+486 |         Agreement storage agreement = agreements[id];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/CreditManagerCore.sol:503:9:
+    |
+503 |         Agreement storage agreement = agreements[id];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/CreditManagerCore.sol:509:9:
+    |
+509 |         Agreement storage agreement = agreements[id];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/CreditManagerCore.sol:519:33:
+    |
+519 |     function _close(bytes32 id, Agreement storage agreement) private {
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+2026-11-28T16:59:15.608500Z  WARN foundry_fork_db::cache: Failed to read cache file err=Os { code: 2, kind: NotFound, message: "No such file or directory" } path="/home/topg/.foundry/cache/rpc/5318007/9470965"
+2026-11-28T16:59:16.076172Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/SequenceStage4Lasna.t.sol:Stage4LasnaTest
+[PASS] testStage4LasnaInitialState() (gas: 1310199)
+Traces:
+  [1310199] Stage4LasnaTest::testStage4LasnaInitialState()
+    ├─ [0] VM::getNonce(0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F) [staticcall]
+    │   └─ ← [Return] 7
+    ├─ [0] VM::startPrank(0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F, 0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F)
+    │   └─ ← [Return]
+    ├─ [1238093] → new FinancialReactive@0x50F06f109762F5100678F3Ee48b01bd08fCef167
+    │   └─ ← [Return] 5460 bytes of code
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [260] FinancialReactive::operator() [staticcall]
+    │   └─ ← [Return] 0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F
+    ├─ [238] FinancialReactive::_SERVICE_PROVIDER() [staticcall]
+    │   └─ ← [Return] 0x8888888888888888888888888888888888888888
+    ├─ [2339] FinancialReactive::active() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [2419] FinancialReactive::callbackGas() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2446] FinancialReactive::registry() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [2446] FinancialReactive::receiver() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [2447] FinancialReactive::manager() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ emit RuntimeHash(target: FinancialReactive: [0x50F06f109762F5100678F3Ee48b01bd08fCef167], hash: 0xb503d92558c75f5a5a0a23fcb4e620b4ae5bfa28e607296640a063a52d135f89)
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.63s (1.06s CPU time)
+
+Ran 1 test suite in 3.11s (2.63s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

@@ -3,8 +3,8 @@ import {
   isAddress, isHex, keccak256, padHex, TransactionReceiptNotFoundError, zeroAddress, zeroHash,
 } from 'viem';
 import { baseSepolia, unichainSepolia } from 'viem/chains';
-import { CollateralVault, CreditLiquidityVault, DemoToken, TestnetCreditManager } from './abis/live';
-import { financial } from './financial-deployment';
+import { CollateralVault, CreditLiquidityVault, DemoToken, TestnetCreditManager } from './abis/live.ts';
+import { financial } from './financial-deployment.ts';
 
 const base = createPublicClient({ chain: baseSepolia, transport: http(process.env.COVENANT_BASE_RPC_URL || financial.base.rpc, { timeout: 7500, retryCount: 0 }) });
 const unichain = createPublicClient({ chain: unichainSepolia, transport: http(process.env.COVENANT_UNICHAIN_RPC_URL || financial.unichain.rpc, { timeout: 7500, retryCount: 0 }) });
@@ -28,7 +28,7 @@ function accountAddress(value: string | null, label: string) {
 function uint(value: string | null, label: string, bits = 256) {
   if (!value || !/^\d{1,78}$/.test(value)) throw new QueryInputError(`${label} must be an integer in base units.`);
   const amount = BigInt(value);
-  if (amount >= 1n << BigInt(bits)) throw new QueryInputError(`${label} exceeds its on-chain range.`);
+  if (amount >= (1n << BigInt(bits))) throw new QueryInputError(`${label} exceeds its on-chain range.`);
   return amount;
 }
 
@@ -174,9 +174,15 @@ async function signingDraft(params: URLSearchParams) {
     base.readContract({ ...manager, blockNumber, functionName: 'usedLenderNonce', args: [lender, message.lenderNonce] }),
   ]);
   if (borrowerUsed || lenderUsed) throw new QueryInputError('A borrower or lender nonce has already been consumed.');
-  const types = { Terms: termsFields };
+  const types = {
+    EIP712Domain: [
+      { name: 'name', type: 'string' }, { name: 'version', type: 'string' },
+      { name: 'chainId', type: 'uint256' }, { name: 'verifyingContract', type: 'address' },
+    ],
+    Terms: termsFields,
+  } as const;
   const typedData = { domain: signingDomain, primaryType: 'Terms', types, message } as const;
-  if (hashTypedData(typedData) !== digest) throw new Error('Signing digest differs from the manager');
+  if (hashTypedData({ ...typedData, types: { Terms: termsFields } }) !== digest) throw new Error('Signing digest differs from the manager');
   const lotId = keccak256(encodeAbiParameters(
     [{ type: 'string' }, { type: 'uint256' }, { type: 'address' }, { type: 'bytes32' }],
     ['LOT_V1', message.collateralChainId, message.collateralVault, id],

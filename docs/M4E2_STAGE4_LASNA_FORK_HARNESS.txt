@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.29;
+import {FinancialReactive} from '../src/reactive/financial/FinancialReactive.sol';
+interface VmR { function startPrank(address,address) external; function stopPrank() external; function getNonce(address) external view returns(uint64); }
+contract Stage4LasnaTest {
+ VmR constant vm=VmR(address(uint160(uint256(keccak256('hevm cheat code')))));
+ event RuntimeHash(address target,bytes32 hash);
+ function testStage4LasnaInitialState() public {
+  address d=0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F;
+  require(block.chainid==5318007 && vm.getNonce(d)==7,'nonce');vm.startPrank(d,d);FinancialReactive r=new FinancialReactive(d);vm.stopPrank();
+  require(address(r)==0x50F06f109762F5100678F3Ee48b01bd08fCef167 && r.operator()==d && r._SERVICE_PROVIDER()==0x8888888888888888888888888888888888888888,'bindings');
+  require(!r.active() && r.callbackGas()==0 && r.registry()==address(0) && r.receiver()==address(0) && r.manager()==address(0),'initial');emit RuntimeHash(address(r),address(r).codehash);
+ }
+}

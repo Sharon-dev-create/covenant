@@ -15,3 +15,38 @@ A future bounded trial requires separately authorized provider funding and route
 Scoped `stage4-plan` and `stage4-broadcast` modes validate the fixed deployment scope; the latter rejects until explicit scoped authorization is recorded. These offline checks cannot authenticate approvals or refresh network state. No Stage 4 broadcast is approved. Outstanding execution gates: actual-dependent receiver simulation and refreshed network fee/nonce quotes; defensible reserve amounts and a separately approved bounded live callback test. Do not confuse deployment-only readiness with operational or financial readiness.
 
 Stage 4 predicted addresses were checked for empty code on their respective networks. Base proxy implementation code hash was `0x58346a43df5dfbbb297192e5cebf1617cdef9eade8463ae8896d481819649858`. Lasna system address code hash was `0xcd91126ed666997bcf1522fd3f502aea129c440b353b8a8f3aa73636938010ad`. Repeat before any execution.
+
+## Refreshed deployment-only preflight and conditional operator commands
+
+The M4-E.2 Stage 3B milestone was explicitly accepted. On the refreshed snapshots Base block 64815446 remained nonce 19/19, 0.029720181821410304 ETH, gas quote 6000000 wei; Lasna block 9470787 remained nonce 7/7, 3.748439934417 lREACT, quote 100 gwei. All three predictions had no code at read time; repeat before signing. Lasna `rnk_getFilters` found zero active subscriptions for the predicted Reactive address. System coefficient/extra/payment gas was 1000/100000/50000. The registry constructor only binds existing manager/market. The Reactive constructor checks the system code and binds the operator/provider, but does not call or subscribe to the system; its Lasna fork had `active=false`, callback gas zero, and all route addresses zero. Its predicted immutable-patched runtime hash in that fork was `0xb503d92558c75f5a5a0a23fcb4e620b4ae5bfa28e607296640a063a52d135f89`. Receiver constructor binds predicted Reactive, deployed manager and registry, checks registry manager and immutable Base provider; it does not subscribe. Constructors create no permissions in manager, execute no financial state transitions, and require no financial funding. Later callable public methods remain subject to their own conditions.
+
+Updated registry synthetic L1 quote 1756138927855 wei and receiver quote 2572176106907 wei; buffered registry total 18346903927855 wei, conditional receiver total 25072176106907 wei. Lasna signer-specific `eth_estimateGas` was 1249086, with a 30% planning buffer of 1623812. At a 200000000001 wei execution fee cap, buffered maximum is 0.324762400001623812 lREACT. The earlier 0.32190400000160952 figure is Forge's 1609520-gas script estimate times its 200.000000001 gwei displayed max fee, not a payment or guaranteed expected cost. At 100 gwei, unbuffered RPC gas implies about 0.1249086 lREACT as an illustrative calculation, but actual effective gas pricing and settlement on Lasna must be observed from the receipt; prior zero-effective-price receipts prevent treating this as a forecast. A 200 gwei cap provides headroom over the quoted 100 gwei; no evidence establishes that this exact cap is strictly required. Refresh before submission and stop if either approved budget could be exceeded.
+
+Candidate ceilings, unapproved: Base registry 0.0001 ETH, Base receiver 0.0001 ETH, Base aggregate 0.0002 ETH; Lasna Reactive 0.5 lREACT; Unichain zero. At full ceilings and no other activity, balances would be 0.029520181821410304 Base ETH and 3.248439934417 lREACT. The Lasna remainder is headroom, not demonstrated sufficient for later subscription, reserves, failures or retries. No provider reserve, participant or operational cost is included. Base L1 and operator fees are not hard-capped by transaction execution fee fields.
+
+The following commands are for review only and are **not authorized**. Record explicit scope/ceiling approval, pass `stage4-broadcast`, refresh chain IDs, nonces, balances, provider bindings and fees, and execute one at a time only after the previous receipt and configuration are independently verified. Never repeat a transaction because output was lost.
+
+```bash
+export M4_SIGNER=0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F
+export BASE_RPC=https://base-sepolia-rpc.publicnode.com
+export LASNA_RPC=https://lasna-rpc.rnk.dev/
+"$HOME/.foundry/bin/forge" script script/DeployM4.s.sol:DeployM4 --rpc-url "$BASE_RPC" --sender "$M4_SIGNER" --sig 'deployRegistry(address,address)' 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244 --account covenant-testnet --broadcast --with-gas-price 15000000 --priority-gas-price 1000000 --gas-estimate-multiplier 130
+```
+
+After verifying registry chain, receipt, nonce 19, exact creation bytes, runtime, manager and market, fees and remaining balances:
+
+```bash
+"$HOME/.foundry/bin/forge" script script/DeployM4.s.sol:DeployM4 --rpc-url "$LASNA_RPC" --sender "$M4_SIGNER" --sig 'deployReactive(address)' "$M4_SIGNER" --account covenant-testnet --broadcast --with-gas-price 200000000001 --priority-gas-price 1 --gas-estimate-multiplier 130
+```
+
+After verifying Reactive chain, receipt, nonce 7, code, operator and provider, zero/inactive route configuration, no subscription, gas and balance; and after rerunning the receiver script against both actual deployed addresses at Base nonce 20:
+
+```bash
+"$HOME/.foundry/bin/forge" script script/DeployM4.s.sol:DeployM4 --rpc-url "$BASE_RPC" --sender "$M4_SIGNER" --sig 'deployReceiver(address,address,address)' 0x50F06f109762F5100678F3Ee48b01bd08fCef167 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8 --account covenant-testnet --broadcast --with-gas-price 15000000 --priority-gas-price 1000000 --gas-estimate-multiplier 130
+```
+
+After receiver receipt verify its code, exact constructor data, manager/registry/Reactive/proxy getters, initial state, gas/L1/operator charges and Base nonce 21. A nonce change, pending transaction, provider change, failed simulation or projected ceiling overrun stops the sequence. Refresh actual-state simulations and estimates at every step.
+
+## Later bounded diagnostic design — not authorized
+
+Existing transport probes establish authenticated delivery at their configured 300000 gas, but do not emit `gasleft()` and do not measure the financial callback. Configured transport routes cannot be retargeted by `configureRoute`; stopping an existing route does not clear its immutable-once-set route record. A minimal independent diagnostic would require a separately deployed, non-custodial diagnostic Reactive and Base receiver with the same proxy/sender authentication and a `gasleft()` entry event, plus a source event (an existing isolated emitter may be reusable after confirming subscription isolation). Configure a distinct source filter and receiver; deposit separately bounded reserves only under a subsequent authorization. Emit one nonfinancial event at a nominated limit, record request, successful destination receipt, entry gas, trace and reserve deltas; exercise one controlled revert and one reconciled retry only after automatic retry status is understood. Keep no connection to the credit manager or vaults. This can measure proxy forwarding and charges for the diagnostic payload; it cannot establish the full financial path's gas, success, retry cost or supported upper bound. Actual mock-only financial execution remains a separately authorized test and would consume lifetime principal if it draws. Exact diagnostic budgets and transactions must be simulated and approved after diagnostic code and provider parameters are reviewed; no specific live test is authorized here.

@@ -14,7 +14,7 @@
     "receiverGasAssumption": 1500000,
     "gasPriceCapWei": 15000000,
     "registryL1Wei": "1756138927855",
-    "receiverL1Wei": "2909973643628",
+    "receiverL1Wei": "2572176106907",
     "registryOperatorWei": "0",
     "receiverOperatorWei": "0",
     "perTransactionWei": [
@@ -29,7 +29,7 @@
     "pendingNonce": 7,
     "balanceWei": "3748439934417000000",
     "reactive": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
-    "gasLimit": 1609520,
+    "gasLimit": 1623812,
     "gasPriceCapWei": 200000000001,
     "ceilingWei": 500000000000000000
   },

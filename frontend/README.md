@@ -1,20 +1,19 @@
 # Covenant frontend
 
-Run `pnpm install --frozen-lockfile` then `pnpm dev` from this directory. Use Node 24 and pnpm 12. Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build` for the M7-A checks.
+Use Node 24 and pnpm 12. Run `pnpm install --frozen-lockfile`, then `pnpm dev`. Verification commands are `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
 
-## Application structure
+## Demo and live testnet
 
-- `app/` contains the public entry point, the dashboard shell, and route loading UI.
-- `components/dashboard.tsx` supplies the overview, agreement register and detail, liquidity, collateral, activity, and demonstration views. The agreement creation route describes the future origination flow.
-- `components/ui.tsx` contains shared financial and status components. `wallet.tsx` handles injected wallet consent, account updates, and chain identification.
-- `lib/data.ts` defines the provider and view-state contracts. `lib/demo.ts` owns the pre-execution scenario and `lib/source.ts` selects the provider at the server boundary. Token values use integer base units.
-- `lib/chains.ts` identifies Base Sepolia and Unichain Sepolia for wallet identification and Lasna for read-only monitoring.
-- `lib/abis/reads.json` contains read methods and event definitions copied from compiled Foundry artifacts. Run `pnpm generate:abis` after building the relevant contracts from a reviewed revision.
+Demonstration mode is the default and uses an explicitly labeled pre-execution snapshot. **View live testnet** selects a separate read path for the deployed Base Sepolia and Unichain Sepolia contracts. Live mode reports loading, absence, and read errors without substituting demonstration values. The guided demonstration always opens in demonstration mode.
 
-## Configuration
+The inventory is pinned to the [public deployment handoff](../docs/M4_PUBLIC_DEPLOYMENT_HANDOFF.md). Public RPC defaults are in `lib/financial-deployment.ts`. Optional server-only overrides are `COVENANT_BASE_RPC_URL` and `COVENANT_UNICHAIN_RPC_URL`. Wallet chain addition uses public defaults only. The read layer checks the upstream chain and pins state reads to a block. RPC configuration is never sent to the browser.
 
-Demonstration mode is the default. Select **View live testnet** to request the isolated live provider. Without a reviewed manifest the page displays **Deployment unconfigured**. A configured manifest produces **Live network data unavailable** until a live provider is implemented. Live mode never substitutes fixture data.
+## Integration
 
-Optionally set the server-only `COVENANT_REVIEWED_MANIFEST` to the JSON contents of a reviewed M4 manifest. Its `networks` objects follow the [M4 template](../deployments/m4.integrated.example.json). The parser checks revision presence, expected chain IDs, and required nonzero addresses. Review provenance, runtime bytecode, deployment receipts, and contract bindings independently before configuring any live integration. The template itself does not enable live data. Keep credentials out of manifests and client environment variables.
+- `components/wallet.tsx` handles injected wallet consent, account changes, and switching or adding the two supported testnets.
+- `lib/financial-reads.ts` and `app/api/financial/route.ts` provide public vault accounting, agreement and debt preview by ID, collateral custody, bounded event queries, and receipt lookup. `lib/use-financial-read.ts` handles client loading and retry states.
+- The collateral and repayment forms can prepare unsigned, unsimulated ABI transaction drafts after checking on-chain prerequisites. The agreement form validates an unsigned EIP-712 draft against the deployed manager digest and derives the lot ID. Submission and wallet signing stay gated. The frontend makes no financial write requests.
+- Activity separates Unichain source observations, Base financial outcomes, and unavailable Reactive callback requests. Event results are bounded to the latest 1,000 blocks per chain, at most 30 logs per chain. Receipt status alone does not establish financial execution.
+- `lib/abis/live.ts` and `lib/abis/reads.json` are generated from the Foundry artifacts. Run `pnpm generate:abis` after building the reviewed contracts.
 
-M7-A wallet consent requests an account and reads its chain. There are no signing, switching, write, or transaction submission flows. The guided demonstration models a callback request with no confirmed execution. Outstanding principal in that snapshot is zero. The walkthrough describes the expected post-repayment values separately.
+Financial registry, Reactive, callback receiver, callback gas and reserves, attestation operations, demo asset issuance, lender deposits, and activation remain operational dependencies. cMOCK and the test market are simulated contracts.
