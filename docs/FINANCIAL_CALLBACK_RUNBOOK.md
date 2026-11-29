@@ -1,8 +1,10 @@
 # Financial callback runbook — local specification, live gate pending
 
-No financial callback has been deployed or delivered live. M1-B must first demonstrate all three authenticated probe routes; approved signer identities, collateral finality policy, emergency authority and operator custody remain required. The simulated oracle and market are not production data. Do not use this runbook to infer authorization to deploy, fund or broadcast.
+Stage 4 financial infrastructure is deployed and M1-B transport probes were verified. No financial callback has been delivered live. FinancialReactive remains inactive and unfunded; callback gas, financial reserves, route configuration and demonstration activity require separate authorization. The simulated oracle and market are not production data. See `M4E2_STAGE5_OPERATIONAL_REVIEW.md` for the current state and the remaining verification gate.
 
-## Dependency and deployment inventory
+## Historical dependency and deployment inventory
+
+The deployments below have been completed; the remaining operational configuration has not. Do not repeat deployments.
 
 1. Complete separately budgeted M1-B probe deployments and live verification; probe addresses and reserves cannot simply authorize this different payload/receiver.
 2. Establish M3-C test-only cMOCK, oracle, market, verifier and adapter; deploy `DemoDeploymentFactory` with the predicted nested factory/manager/vault addresses and verify every immutable binding. Deploy the Unichain lock-only vault/binder and confirm source chain and code. See [testnet deployment plan](M3_TESTNET_DEPLOYMENT.md).

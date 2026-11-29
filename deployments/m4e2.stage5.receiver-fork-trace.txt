@@ -1,0 +1,416 @@
+Compiling 41 files with Solc 0.8.29
+Solc 0.8.29 finished in 4.23s
+Compiler run successful with warnings:
+Warning (8760): This declaration has the same name as another declaration.
+   --> /home/topg/covenant/src/CreditManagerCore.sol:486:9:
+    |
+486 |         Agreement storage agreement = agreements[id];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> /home/topg/covenant/src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> /home/topg/covenant/src/CreditManagerCore.sol:503:9:
+    |
+503 |         Agreement storage agreement = agreements[id];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> /home/topg/covenant/src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> /home/topg/covenant/src/CreditManagerCore.sol:509:9:
+    |
+509 |         Agreement storage agreement = agreements[id];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> /home/topg/covenant/src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> /home/topg/covenant/src/CreditManagerCore.sol:519:33:
+    |
+519 |     function _close(bytes32 id, Agreement storage agreement) private {
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> /home/topg/covenant/src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/CreditManagerCore.sol:486:9:
+    |
+486 |         Agreement storage agreement = agreements[id];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/CreditManagerCore.sol:503:9:
+    |
+503 |         Agreement storage agreement = agreements[id];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/CreditManagerCore.sol:509:9:
+    |
+509 |         Agreement storage agreement = agreements[id];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/CreditManagerCore.sol:519:33:
+    |
+519 |     function _close(bytes32 id, Agreement storage agreement) private {
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/CreditManagerCore.sol:514:5:
+    |
+514 |     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+2026-11-29T01:49:38.393549Z  WARN foundry_fork_db::cache: Failed to read cache file err=Os { code: 2, kind: NotFound, message: "No such file or directory" } path="/home/topg/.foundry/cache/rpc/base-sepolia/64975548"
+2026-11-29T01:49:39.289442Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/Stage5Fork.t.sol:Stage5ForkTest
+[PASS] testLiveContractsForkOnlyFinancialCallback() (gas: 2643482)
+Traces:
+  [2896512] Stage5ForkTest::testLiveContractsForkOnlyFinancialCallback()
+    ├─ [2350] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::lifetimePrincipalCreated() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::addr(<pk>)
+    │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    ├─ [0] VM::addr(<pk>)
+    │   └─ ← [Return] 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c
+    ├─ [0] VM::prank(0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F)
+    │   └─ ← [Return]
+    ├─ [70652] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::mint(0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, 1000000000 [1e9])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, amount: 1000000000 [1e9])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0376AAc07Ad725E01357B1725B5ceC61aE10473c)
+    │   └─ ← [Return]
+    ├─ [46115] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::approve(0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865, 1000000000 [1e9])
+    │   ├─ emit Approval(owner: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, spender: 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865, amount: 1000000000 [1e9])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(0x0376AAc07Ad725E01357B1725B5ceC61aE10473c)
+    │   └─ ← [Return]
+    ├─ [132474] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::deposit(1000000000 [1e9])
+    │   ├─ [2538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [2538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x0376AAc07Ad725E01357B1725B5ceC61aE10473c) [staticcall]
+    │   │   └─ ← [Return] 1000000000 [1e9]
+    │   ├─ [31408] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::transferFrom(0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865, 1000000000 [1e9])
+    │   │   ├─ emit Transfer(from: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, to: 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865, amount: 1000000000 [1e9])
+    │   │   └─ ← [Return] true
+    │   ├─ [538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865) [staticcall]
+    │   │   └─ ← [Return] 1000000000 [1e9]
+    │   ├─ [538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x0376AAc07Ad725E01357B1725B5ceC61aE10473c) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit LiquidityDeposited(lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, amount: 1000000000 [1e9])
+    │   └─ ← [Stop]
+    ├─ [4072] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::agreementId(Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0x0000000000000000000000000000000000000000000000000000000000000000, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 })) [staticcall]
+    │   └─ ← [Return] 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e
+    ├─ [3742] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::digest(Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 })) [staticcall]
+    │   └─ ← [Return] 0x45dc8c2e420374f5d89bc82491fd5ce5854d18bb7e3f3339327c0328d19d52a4
+    ├─ [0] VM::sign("<pk>", 0x45dc8c2e420374f5d89bc82491fd5ce5854d18bb7e3f3339327c0328d19d52a4)
+    │   └─ ← [Return] 27, 0xb8e13ad619826c8f1d98e78096a71d8784510c1d65a1d2e794a3464ffc6ca413, 0x24d76efd5707bd6f75301fde7aa71ab8f03339dafa02a47fbc3c2540d4afe2ca
+    ├─ [0] VM::sign("<pk>", 0x45dc8c2e420374f5d89bc82491fd5ce5854d18bb7e3f3339327c0328d19d52a4)
+    │   └─ ← [Return] 27, 0x6e452ea1c195c6b1bc4df225c6b58d94aeec1c2a0dc5622fd7f90cbd1ac389fd, 0x215f029a1dd976943b340ebedb2e698a4d6363a61416b32c724aa63ff0fd4d95
+    ├─ [525300] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::register(Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 }), 0xb8e13ad619826c8f1d98e78096a71d8784510c1d65a1d2e794a3464ffc6ca41324d76efd5707bd6f75301fde7aa71ab8f03339dafa02a47fbc3c2540d4afe2ca1b, 0x6e452ea1c195c6b1bc4df225c6b58d94aeec1c2a0dc5622fd7f90cbd1ac389fd215f029a1dd976943b340ebedb2e698a4d6363a61416b32c724aa63ff0fd4d951b)
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x45dc8c2e420374f5d89bc82491fd5ce5854d18bb7e3f3339327c0328d19d52a4, 27, 83623510802299313195271394936199034641730169497351334830770131261211309548563, 16663900690054949782490450596536536213959452970911373506010082803647670903498) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x45dc8c2e420374f5d89bc82491fd5ce5854d18bb7e3f3339327c0328d19d52a4, 27, 49876647632899263643182868809790881211397486839904774397779185566401595410941, 15094192432869733279730988955230294230841100138154336964571003095305124924821) [staticcall]
+    │   │   └─ ← [Return] 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c
+    │   ├─ emit AgreementRegistered(agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c)
+    │   └─ ← [Return] 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e
+    ├─ [0] VM::prank(0x0376AAc07Ad725E01357B1725B5ceC61aE10473c)
+    │   └─ ← [Return]
+    ├─ [71201] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::setCommitment(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, 300000000 [3e8])
+    │   ├─ emit CommitmentSet(lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, amount: 300000000 [3e8])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F)
+    │   └─ ← [Return]
+    ├─ [67164] 0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680::update(1000000000000 [1e12])
+    │   ├─ emit ValuationUpdated(valuePerEther: 1000000000000 [1e12], timestamp: 1795916978 [1.795e9])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F)
+    │   └─ ← [Return]
+    ├─ [66594] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::setPosition(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 800000000 [8e8], 840000000 [8.4e8])
+    │   └─ ← [Stop]
+    ├─ [0] VM::addr(<pk>)
+    │   └─ ← [Return] 0xE6b3367318C5e11a6eED3Cd0D850eC06A02E9b90
+    ├─ [0] VM::store(0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb, 0x0000000000000000000000000000000000000000000000000000000000000000, 0x000000000000000000000000e6b3367318c5e11a6eed3cd0d850ec06a02e9b90)
+    │   └─ ← [Return]
+    ├─ [0] VM::addr(<pk>)
+    │   └─ ← [Return] 0x88C0e901bd1fd1a77BdA342f0d2210fDC71Cef6B
+    ├─ [0] VM::store(0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb, 0x0000000000000000000000000000000000000000000000000000000000000001, 0x00000000000000000000000088c0e901bd1fd1a77bda342f0d2210fdc71cef6b)
+    │   └─ ← [Return]
+    ├─ [0] VM::addr(<pk>)
+    │   └─ ← [Return] 0x7231C364597f3BfDB72Cf52b197cc59111e71794
+    ├─ [0] VM::store(0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb, 0x0000000000000000000000000000000000000000000000000000000000000002, 0x0000000000000000000000007231c364597f3bfdb72cf52b197cc59111e71794)
+    │   └─ ← [Return]
+    ├─ [0] VM::addr(<pk>)
+    │   └─ ← [Return] 0x043aEd06383F290Ee28FA02794Ec7215CA099683
+    ├─ [0] VM::store(0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb, 0x0000000000000000000000000000000000000000000000000000000000000003, 0x000000000000000000000000043aed06383f290ee28fa02794ec7215ca099683)
+    │   └─ ← [Return]
+    ├─ [3286] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::termsHash(Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 })) [staticcall]
+    │   └─ ← [Return] 0x4ca899a18775a12c259ededdd239bfb8c45961dfba2623745ee8add9ea25bbcf
+    ├─ [2638] 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb::digest(CollateralLockAttestationV1({ sourceChainId: 1301, sourceVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, destinationChainId: 84532 [8.453e4], destinationVerifier: 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb, destinationManager: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, sourceBlockNumber: 100, sourceBlockHash: 0x000000000000000000000000000000000000000000000000000000000000000c, sourceTxHash: 0x000000000000000000000000000000000000000000000000000000000000000d, sourceLogIndex: 0, agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, collateralAmount: 1000000000000000 [1e15], termsHash: 0x4ca899a18775a12c259ededdd239bfb8c45961dfba2623745ee8add9ea25bbcf, signerEpoch: 1, policyVersion: 1, expiresAt: 1795918778 [1.795e9] })) [staticcall]
+    │   └─ ← [Return] 0x924a174eed143b3723f375b89bb842a893a3810bbb7637887b60f553f71432dc
+    ├─ [0] VM::sign("<pk>", 0x924a174eed143b3723f375b89bb842a893a3810bbb7637887b60f553f71432dc)
+    │   └─ ← [Return] 27, 0x6c0f40adcad58d3a0f9f4e448dc93799712679f5ee5af7f2a50605bf98a97e9f, 0x3f16a3f12c58e40c152ed33fae8f63e33d55a8346ffbfa600771d65e9450e36b
+    ├─ [0] VM::sign("<pk>", 0x924a174eed143b3723f375b89bb842a893a3810bbb7637887b60f553f71432dc)
+    │   └─ ← [Return] 27, 0x0c1f984f0b17aae2fdb2301500d1ecf844dab2a4fb1769a9cd9d8148309bf93c, 0x763d11e08c2fcee00c2cf4e4d998c6ea3907d7f89d5c3be0d383b272b41a35c8
+    ├─ [0] VM::sign("<pk>", 0x924a174eed143b3723f375b89bb842a893a3810bbb7637887b60f553f71432dc)
+    │   └─ ← [Return] 28, 0xd3b538e3f25af2b057a5cbc212924e7c4a14bfc4c1b7a472daae10c15adf3e01, 0x36aff7a38eda8c8b9a7c58a92f680ae4a0bc9c3d959d36f5011c4bbda8d4ae23
+    ├─ [318069] 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb::acceptLock(CollateralLockAttestationV1({ sourceChainId: 1301, sourceVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, destinationChainId: 84532 [8.453e4], destinationVerifier: 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb, destinationManager: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, sourceBlockNumber: 100, sourceBlockHash: 0x000000000000000000000000000000000000000000000000000000000000000c, sourceTxHash: 0x000000000000000000000000000000000000000000000000000000000000000d, sourceLogIndex: 0, agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, collateralAmount: 1000000000000000 [1e15], termsHash: 0x4ca899a18775a12c259ededdd239bfb8c45961dfba2623745ee8add9ea25bbcf, signerEpoch: 1, policyVersion: 1, expiresAt: 1795918778 [1.795e9] }), [0x6c0f40adcad58d3a0f9f4e448dc93799712679f5ee5af7f2a50605bf98a97e9f3f16a3f12c58e40c152ed33fae8f63e33d55a8346ffbfa600771d65e9450e36b1b, 0x0c1f984f0b17aae2fdb2301500d1ecf844dab2a4fb1769a9cd9d8148309bf93c763d11e08c2fcee00c2cf4e4d998c6ea3907d7f89d5c3be0d383b272b41a35c81b, 0xd3b538e3f25af2b057a5cbc212924e7c4a14bfc4c1b7a472daae10c15adf3e0136aff7a38eda8c8b9a7c58a92f680ae4a0bc9c3d959d36f5011c4bbda8d4ae231c])
+    │   ├─ [40271] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::agreement(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 }), 1, 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   ├─ [3286] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::termsHash(Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 })) [staticcall]
+    │   │   └─ ← [Return] 0x4ca899a18775a12c259ededdd239bfb8c45961dfba2623745ee8add9ea25bbcf
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x924a174eed143b3723f375b89bb842a893a3810bbb7637887b60f553f71432dc, 27, 48876736750162346699850943557302108757931368789722909189968273662702007189151, 28535711582842888959368095102967651837881662950677968225651362481819861705579) [staticcall]
+    │   │   └─ ← [Return] 0xE6b3367318C5e11a6eED3Cd0D850eC06A02E9b90
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x924a174eed143b3723f375b89bb842a893a3810bbb7637887b60f553f71432dc, 27, 5483577638455996909165057172492304791791833866943965693604904412929960180028, 53480817187256252101237513965852073707033316119897942255311065967942482671048) [staticcall]
+    │   │   └─ ← [Return] 0x88C0e901bd1fd1a77BdA342f0d2210fDC71Cef6B
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x924a174eed143b3723f375b89bb842a893a3810bbb7637887b60f553f71432dc, 28, 95758203013020397647449600692156739969134975211319562425641047078697078570497, 24735801200695817507586807371219131789754778031052753349102792537537701522979) [staticcall]
+    │   │   └─ ← [Return] 0x7231C364597f3BfDB72Cf52b197cc59111e71794
+    │   ├─ emit EvidenceAccepted(agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, eventId: 0xb8d8c6a69bfb4f7d274e108043f362f475b1835eb0b4766802dadbbeb3bd4571, digest: 0x924a174eed143b3723f375b89bb842a893a3810bbb7637887b60f553f71432dc, expiresAt: 1795918778 [1.795e9])
+    │   └─ ← [Stop]
+    ├─ [295583] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::activate(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e)
+    │   ├─ [17922] 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb::verify(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1000000000000000 [1e15]) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [4689] 0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680::valueUSDC(1000000000000000 [1e15]) [staticcall]
+    │   │   └─ ← [Return] 1000000000 [1e9], 1795916978 [1.795e9]
+    │   ├─ [174947] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::reserve(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, 300000000 [3e8])
+    │   │   ├─ emit LiquidityReserved(reservationId: 0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505, agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, amount: 300000000 [3e8])
+    │   │   └─ ← [Return] 0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505
+    │   ├─ emit AgreementActivated(agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, reservationId: 0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505)
+    │   └─ ← [Stop]
+    ├─ [146293] 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8::signal(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e)
+    │   ├─ [40271] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::agreement(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 }), 2, 0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505
+    │   ├─ [5079] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::isDistressed(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [992] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::health(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   └─ ← [Return] 1050000000000000000 [1.05e18]
+    │   ├─ [530] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::debt(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   └─ ← [Return] 800000000 [8e8]
+    │   ├─ emit RiskSignaled(agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, generation: 1, manager: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81)
+    │   └─ ← [Return] 1
+    ├─ [0] VM::prank(0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F)
+    │   └─ ← [Return]
+    ├─ [44784] 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb::setPaused(true)
+    │   ├─ emit PauseChanged(paused: true)
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x476F44b11F5C942c58f4c8E3d0300E5710743585)
+    │   └─ ← [Return]
+    ├─ [231013] 0x857B0Cc84742B24458FA7632FC70AF7C478e54AE::onRiskSignal(0x50F06f109762F5100678F3Ee48b01bd08fCef167, 0x977ad3b54dc4315dfd1a1f4cbdd65b4a7e9189f52cba4b540981e8c4749a8511, FinancialTriggerV1({ version: 1, originChainId: 84532 [8.453e4], originRegistry: 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8, destinationChainId: 84532 [8.453e4], manager: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, generation: 1 }))
+    │   ├─ [40271] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::agreement(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 }), 2, 0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505
+    │   ├─ [2459] 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8::outstanding(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2521] 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8::latestGeneration(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] 1
+    │   ├─ [17140] 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8::eligible(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   ├─ [4271] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::agreement(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   │   └─ ← [Return] Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 }), 2, 0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505
+    │   │   ├─ [5079] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::isDistressed(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [992] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::health(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 1050000000000000000 [1.05e18]
+    │   │   ├─ [530] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::debt(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 800000000 [8e8]
+    │   │   └─ ← [Return] true
+    │   ├─ [2579] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::pendingDraw(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   ├─ [72796] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::observeRisk(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e)
+    │   │   ├─ [1079] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::isDistressed(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [992] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::health(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 1050000000000000000 [1.05e18]
+    │   │   ├─ [530] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::debt(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 800000000 [8e8]
+    │   │   ├─ emit RiskObserved(agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, operationId: 0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208, epoch: 1)
+    │   │   └─ ← [Return] 0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208
+    │   ├─ [29830] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::executePending(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, 0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208, 200000000 [2e8])
+    │   │   ├─ [2856] 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb::verify(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1000000000000000 [1e15]) [staticcall]
+    │   │   │   └─ ← [Return] false
+    │   │   └─ ← [Revert] InvalidCollateral()
+    │   └─ ← [Revert] InvalidCollateral()
+    ├─ emit Measurement(name: "failed-direct-proxy-impersonation", gasUsed: 234423 [2.344e5])
+    ├─ [2513] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::principal(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F)
+    │   └─ ← [Return]
+    ├─ [27663] 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb::setPaused(false)
+    │   ├─ emit PauseChanged(paused: false)
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x476F44b11F5C942c58f4c8E3d0300E5710743585)
+    │   └─ ← [Return]
+    ├─ [659619] 0x857B0Cc84742B24458FA7632FC70AF7C478e54AE::onRiskSignal(0x50F06f109762F5100678F3Ee48b01bd08fCef167, 0x977ad3b54dc4315dfd1a1f4cbdd65b4a7e9189f52cba4b540981e8c4749a8511, FinancialTriggerV1({ version: 1, originChainId: 84532 [8.453e4], originRegistry: 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8, destinationChainId: 84532 [8.453e4], manager: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, generation: 1 }))
+    │   ├─ [40271] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::agreement(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 }), 2, 0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505
+    │   ├─ [2459] 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8::outstanding(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2521] 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8::latestGeneration(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] 1
+    │   ├─ [17140] 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8::eligible(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   ├─ [4271] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::agreement(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   │   └─ ← [Return] Terms({ borrower: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, lender: 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, collateralVault: 0x21AB80a429b48Cc4dFBE35308096930472f56954, collateralChainId: 1301, lotId: 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, collateralAmount: 1000000000000000 [1e15], market: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, debtor: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, policy: 0x0000000000000000000000000000000000000000000000000000000000000001, cap: 300000000 [3e8], autonomousRepayment: 200000000 [2e8], maxHealth: 1100000000000000000 [1.1e18], borrowerNonce: 1, lenderNonce: 1, consentDeadline: 1796003378 [1.796e9], drawDeadline: 1796089778 [1.796e9], maturity: 1796176178 [1.796e9], grace: 100, ltvBps: 5000 }), 2, 0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505
+    │   │   ├─ [5079] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::isDistressed(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [992] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::health(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 1050000000000000000 [1.05e18]
+    │   │   ├─ [530] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::debt(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 800000000 [8e8]
+    │   │   └─ ← [Return] true
+    │   ├─ [2579] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::pendingDraw(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   ├─ [72796] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::observeRisk(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e)
+    │   │   ├─ [1079] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::isDistressed(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [992] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::health(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 1050000000000000000 [1.05e18]
+    │   │   ├─ [530] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::debt(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 800000000 [8e8]
+    │   │   ├─ emit RiskObserved(agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, operationId: 0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208, epoch: 1)
+    │   │   └─ ← [Return] 0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208
+    │   ├─ [413844] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::executePending(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, 0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208, 200000000 [2e8])
+    │   │   ├─ [17922] 0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb::verify(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, 0xb421ae997f609982893ce734de8da669c2df4b8a30bc4080166dc841197b0479, 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1000000000000000 [1e15]) [staticcall]
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [4689] 0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680::valueUSDC(1000000000000000 [1e15]) [staticcall]
+    │   │   │   └─ ← [Return] 1000000000 [1e9], 1795916978 [1.795e9]
+    │   │   ├─ [238] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::asset() [staticcall]
+    │   │   │   └─ ← [Return] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9
+    │   │   ├─ [215] 0x4505Adc907a4706B46502f2a2120320eeA45D214::asset() [staticcall]
+    │   │   │   └─ ← [Return] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9
+    │   │   ├─ [259] 0x4505Adc907a4706B46502f2a2120320eeA45D214::market() [staticcall]
+    │   │   │   └─ ← [Return] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244
+    │   │   ├─ [1079] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::isDistressed(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [992] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::health(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 1050000000000000000 [1.05e18]
+    │   │   ├─ [8986] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::reservations(0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505) [staticcall]
+    │   │   │   └─ ← [Return] 0x0376AAc07Ad725E01357B1725B5ceC61aE10473c, 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, 300000000 [3e8], 1
+    │   │   ├─ [530] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::debt(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 800000000 [8e8]
+    │   │   ├─ [530] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::debt(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 800000000 [8e8]
+    │   │   ├─ [992] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::health(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 1050000000000000000 [1.05e18]
+    │   │   ├─ [2538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [2538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x4505Adc907a4706B46502f2a2120320eeA45D214) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [2538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x2e1DF1C633972B4C8e2d9148484f592A5b48e244) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [2799] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::allowance(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, 0x4505Adc907a4706B46502f2a2120320eeA45D214) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [2799] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::allowance(0x4505Adc907a4706B46502f2a2120320eeA45D214, 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [84559] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::consume(0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505, 200000000 [2e8])
+    │   │   │   ├─ [2538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865) [staticcall]
+    │   │   │   │   └─ ← [Return] 1000000000 [1e9]
+    │   │   │   ├─ [538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81) [staticcall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   ├─ [25880] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::transfer(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, 200000000 [2e8])
+    │   │   │   │   ├─ emit Transfer(from: 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865, to: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, amount: 200000000 [2e8])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   ├─ [538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865) [staticcall]
+    │   │   │   │   └─ ← [Return] 800000000 [8e8]
+    │   │   │   ├─ [538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81) [staticcall]
+    │   │   │   │   └─ ← [Return] 200000000 [2e8]
+    │   │   │   ├─ emit ReservationConsumed(reservationId: 0x530927248207090b7506c14b4627fc6e3936e24d8e22eec10fc8ac64f7292505, spent: 200000000 [2e8], returned: 100000000 [1e8])
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81) [staticcall]
+    │   │   │   └─ ← [Return] 200000000 [2e8]
+    │   │   ├─ [22419] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::approve(0x4505Adc907a4706B46502f2a2120320eeA45D214, 200000000 [2e8])
+    │   │   │   ├─ emit Approval(owner: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, spender: 0x4505Adc907a4706B46502f2a2120320eeA45D214, amount: 200000000 [2e8])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [799] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::allowance(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, 0x4505Adc907a4706B46502f2a2120320eeA45D214) [staticcall]
+    │   │   │   └─ ← [Return] 200000000 [2e8]
+    │   │   ├─ [78905] 0x4505Adc907a4706B46502f2a2120320eeA45D214::repay(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 200000000 [2e8])
+    │   │   │   ├─ [23808] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::transferFrom(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, 0x4505Adc907a4706B46502f2a2120320eeA45D214, 200000000 [2e8])
+    │   │   │   │   ├─ emit Transfer(from: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, to: 0x4505Adc907a4706B46502f2a2120320eeA45D214, amount: 200000000 [2e8])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   ├─ [22419] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::approve(0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, 200000000 [2e8])
+    │   │   │   │   ├─ emit Approval(owner: 0x4505Adc907a4706B46502f2a2120320eeA45D214, spender: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, amount: 200000000 [2e8])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   ├─ [28073] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::repay(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 200000000 [2e8])
+    │   │   │   │   ├─ [23808] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::transferFrom(0x4505Adc907a4706B46502f2a2120320eeA45D214, 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, 200000000 [2e8])
+    │   │   │   │   │   ├─ emit Transfer(from: 0x4505Adc907a4706B46502f2a2120320eeA45D214, to: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, amount: 200000000 [2e8])
+    │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   └─ ← [Return] 200000000 [2e8]
+    │   │   │   ├─ [2519] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::approve(0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, 0)
+    │   │   │   │   ├─ emit Approval(owner: 0x4505Adc907a4706B46502f2a2120320eeA45D214, spender: 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244, amount: 0)
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Return] 200000000 [2e8]
+    │   │   ├─ [2519] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::approve(0x4505Adc907a4706B46502f2a2120320eeA45D214, 0)
+    │   │   │   ├─ emit Approval(owner: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, spender: 0x4505Adc907a4706B46502f2a2120320eeA45D214, amount: 0)
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [799] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::allowance(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, 0x4505Adc907a4706B46502f2a2120320eeA45D214) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [530] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::debt(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 600000000 [6e8]
+    │   │   ├─ [538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x2e1DF1C633972B4C8e2d9148484f592A5b48e244) [staticcall]
+    │   │   │   └─ ← [Return] 200000000 [2e8]
+    │   │   ├─ [538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [538] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::balanceOf(0x4505Adc907a4706B46502f2a2120320eeA45D214) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [799] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::allowance(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, 0x4505Adc907a4706B46502f2a2120320eeA45D214) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [799] 0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9::allowance(0x4505Adc907a4706B46502f2a2120320eeA45D214, 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244) [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [992] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::health(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   │   │   └─ ← [Return] 1400000000000000000 [1.4e18]
+    │   │   ├─ emit DrawExecuted(agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, operationId: 0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208, principal: 200000000 [2e8], timestamp: 1795916978 [1.795e9])
+    │   │   └─ ← [Stop]
+    │   ├─ [514] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::completedDraw(0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [513] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::principal(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   │   └─ ← [Return] 200000000 [2e8]
+    │   ├─ emit Disposition(triggerId: 0x977ad3b54dc4315dfd1a1f4cbdd65b4a7e9189f52cba4b540981e8c4749a8511, agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, outcome: 1, operationId: 0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208)
+    │   └─ ← [Stop]
+    ├─ emit Measurement(name: "success-direct-proxy-impersonation", gasUsed: 662803 [6.628e5])
+    ├─ [2513] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::principal(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   └─ ← [Return] 200000000 [2e8]
+    ├─ [2530] 0x2e1DF1C633972B4C8e2d9148484f592A5b48e244::debt(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7) [staticcall]
+    │   └─ ← [Return] 600000000 [6e8]
+    ├─ [2574] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::free(0x0376AAc07Ad725E01357B1725B5ceC61aE10473c) [staticcall]
+    │   └─ ← [Return] 800000000 [8e8]
+    ├─ [2593] 0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865::reserved(0x0376AAc07Ad725E01357B1725B5ceC61aE10473c) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(0x476F44b11F5C942c58f4c8E3d0300E5710743585)
+    │   └─ ← [Return]
+    ├─ [55369] 0x857B0Cc84742B24458FA7632FC70AF7C478e54AE::onRiskSignal(0x50F06f109762F5100678F3Ee48b01bd08fCef167, 0x977ad3b54dc4315dfd1a1f4cbdd65b4a7e9189f52cba4b540981e8c4749a8511, FinancialTriggerV1({ version: 1, originChainId: 84532 [8.453e4], originRegistry: 0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8, destinationChainId: 84532 [8.453e4], manager: 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81, agreementId: 0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e, generation: 1 }))
+    │   ├─ emit Duplicate(triggerId: 0x977ad3b54dc4315dfd1a1f4cbdd65b4a7e9189f52cba4b540981e8c4749a8511, originalOutcome: 1, operationId: 0x1b4f81199dc397068ed17777116be98e4f7a2c27923869f2a293bcd61810b208)
+    │   └─ ← [Stop]
+    ├─ emit Measurement(name: "duplicate-direct-proxy-impersonation", gasUsed: 58560 [5.856e4])
+    ├─ [2513] 0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81::principal(0x892173011785192dc187e8734ec38c5bb268cab11722672e416f0db601eeee9e) [staticcall]
+    │   └─ ← [Return] 200000000 [2e8]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 22.04s (19.38s CPU time)
+
+Ran 1 test suite in 24.86s (22.04s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

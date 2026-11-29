@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.29;
+import {CreditManagerCore} from '../src/CreditManagerCore.sol';
+import {CreditLiquidityVault} from '../src/CreditLiquidityVault.sol';
+import {TestnetCreditManager} from '../src/TestnetCreditManager.sol';
+import {DemoToken} from '../src/demo/DemoToken.sol';
+import {DemoMarket} from '../src/demo/DemoMarket.sol';
+import {DemoOracle} from '../src/demo/DemoOracle.sol';
+import {CollateralAttestationVerifier} from '../src/demo/CollateralAttestationVerifier.sol';
+import {RiskSignalRegistry} from '../src/reactive/financial/RiskSignalRegistry.sol';
+import {FinancialCallbackReceiver} from '../src/reactive/financial/FinancialCallbackReceiver.sol';
+import {IOmniSystem} from '../src/reactive/transport/IOmniTransport.sol';
+import {FinancialTrigger, FinancialTriggerV1} from '../src/reactive/financial/FinancialTrigger.sol';
+interface Vm {function addr(uint256) external returns(address);function sign(uint256,bytes32) external returns(uint8,bytes32,bytes32);function prank(address) external;function store(address,bytes32,bytes32) external;function deal(address,uint256) external;function prank(address,address) external;function txGasPrice(uint256) external;}
+contract Stage5ProxyForkTest {
+ Vm constant vm=Vm(address(uint160(uint256(keccak256('hevm cheat code')))));
+ address constant OP=0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F;
+ address constant SRC=0x21AB80a429b48Cc4dFBE35308096930472f56954;
+ address constant RX=0x50F06f109762F5100678F3Ee48b01bd08fCef167;
+ address constant PROXY=0x476F44b11F5C942c58f4c8E3d0300E5710743585;
+ CreditManagerCore constant MAN=CreditManagerCore(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81);
+ CreditLiquidityVault constant VAULT=CreditLiquidityVault(0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865);
+ DemoToken constant TOKEN=DemoToken(0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9);
+ DemoMarket constant MARKET=DemoMarket(0x2e1DF1C633972B4C8e2d9148484f592A5b48e244);
+ DemoOracle constant ORACLE=DemoOracle(0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680);
+ CollateralAttestationVerifier constant VER=CollateralAttestationVerifier(0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb);
+ RiskSignalRegistry constant REG=RiskSignalRegistry(0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8);
+ FinancialCallbackReceiver constant REC=FinancialCallbackReceiver(payable(0x857B0Cc84742B24458FA7632FC70AF7C478e54AE));
+ event Measurement(string name,uint256 gasUsed);
+ address constant VALIDATOR=0xF9F61C1D3325e2d4aBb55dd9e0Db84F7A0D914B0;
+ function deliver(bytes32 trigger,FinancialTriggerV1 memory signal) internal returns(bool ok,uint256 used) { bytes memory payload=abi.encodeCall(REC.onRiskSignal,(RX,trigger,signal));bytes memory config=abi.encode(IOmniSystem.CallbackConfiguration(84532,address(REC),1000000,payload)); vm.prank(VALIDATOR,VALIDATOR);uint256 g=gasleft();(ok,)=PROXY.call{gas:1000000}(abi.encodeWithSignature("deliverCallback(uint8,bytes)",0,config));used=g-gasleft(); }
+ function sig(uint256 key,bytes32 digest) internal returns(bytes memory){(uint8 v,bytes32 r,bytes32 s)=vm.sign(key,digest);return abi.encodePacked(r,s,v);}
+ function testLiveContractsWithDeployedProxyForkOnly() public {
+  require(block.chainid==84532 && TestnetCreditManager(address(MAN)).lifetimePrincipalCreated()==0,'initial');
+  address borrower=vm.addr(0xA11CE);address lender=vm.addr(0xB0B);
+  vm.prank(OP);TOKEN.mint(lender,1000e6);vm.prank(lender);TOKEN.approve(address(VAULT),1000e6);vm.prank(lender);VAULT.deposit(1000e6);
+  CreditManagerCore.Terms memory t=CreditManagerCore.Terms(borrower,lender,SRC,1301,bytes32(0),0.001 ether,address(MARKET),borrower,bytes32(uint256(1)),300e6,200e6,11e17,1,1,uint64(block.timestamp+1 days),uint64(block.timestamp+2 days),uint64(block.timestamp+3 days),100,5000);
+  t.lotId=keccak256(abi.encode('LOT_V1',t.collateralChainId,t.collateralVault,MAN.agreementId(t)));bytes32 digest=MAN.digest(t);bytes32 id=MAN.register(t,sig(0xA11CE,digest),sig(0xB0B,digest));vm.prank(lender);VAULT.setCommitment(id,300e6);
+  vm.prank(OP);ORACLE.update(1_000_000e6);vm.prank(OP);MARKET.setPosition(borrower,800e6,840e6);
+  for(uint i;i<4;i++)vm.store(address(VER),bytes32(i),bytes32(uint256(uint160(vm.addr(101+i)))));
+  CollateralAttestationVerifier.CollateralLockAttestationV1 memory a=CollateralAttestationVerifier.CollateralLockAttestationV1(1301,SRC,84532,address(VER),address(MAN),100,bytes32(uint256(12)),bytes32(uint256(13)),0,id,t.lotId,borrower,0.001 ether,MAN.termsHash(t),1,1,uint64(block.timestamp+30 minutes));
+  bytes32 d=VER.digest(a);bytes[] memory ss=new bytes[](3);for(uint i;i<3;i++)ss[i]=sig(101+i,d);VER.acceptLock(a,ss);MAN.activate(id);REG.signal(id);
+  FinancialTriggerV1 memory signal=FinancialTriggerV1(1,84532,address(REG),84532,address(MAN),id,1);bytes32 trigger=FinancialTrigger.id(RX,address(REC),signal);
+  vm.deal(address(this),1 ether);IOmniSystem(PROXY).depositTo{value:0.01 ether}(address(REC));vm.txGasPrice(6000000);
+  vm.prank(OP);VER.setPaused(true);(bool ok,uint256 used)=deliver(trigger,signal);emit Measurement('failure-real-proxy-call',used);require(ok && MAN.principal(id)==0,'failure');
+  vm.prank(OP);VER.setPaused(false);(ok,used)=deliver(trigger,signal);emit Measurement('retry-success-real-proxy-call',used);require(ok,'proxy failure');require(MAN.principal(id)==200e6 && MARKET.debt(borrower)==600e6 && VAULT.free(lender)==800e6 && VAULT.reserved(lender)==0,'accounting');
+  (ok,used)=deliver(trigger,signal);emit Measurement('duplicate-real-proxy-call',used);require(ok,'proxy duplicate');require(MAN.principal(id)==200e6,'duplicate');
+ }
+}
