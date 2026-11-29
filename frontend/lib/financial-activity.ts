@@ -26,3 +26,23 @@ export function describeFinancialEvent(name: string, args: Record<string, unknow
     default: return name;
   }
 }
+
+type ReceiptEvidence = {
+  receipt: 'success' | 'reverted';
+  draws: number;
+  dispositions: number;
+  duplicates: number;
+  verifiedFailedAttempt?: { triggerId: string; requestExists: boolean; receiverRecordAbsent: boolean };
+};
+
+export function classifyReceipt(evidence: ReceiptEvidence) {
+  if (evidence.receipt === 'reverted') {
+    const attempt = evidence.verifiedFailedAttempt;
+    if (attempt?.triggerId && attempt.requestExists && attempt.receiverRecordAbsent) return 'Correlated temporary callback failure';
+    return 'Reverted receipt · callback correlation incomplete';
+  }
+  if (evidence.draws > 0) return 'Successful financial execution';
+  if (evidence.duplicates > 0) return 'Duplicate callback delivery';
+  if (evidence.dispositions > 0) return 'Callback delivered · inspect receiver disposition';
+  return 'Successful receipt · no Covenant execution evidence';
+}

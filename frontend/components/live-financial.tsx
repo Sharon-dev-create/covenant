@@ -1,16 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { type FormEvent, type ReactNode, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { callbackOutcome, describeFinancialEvent } from '../lib/financial-activity';
 import { formatUnits } from '../lib/finance';
-import { financialWriteNotice } from '../lib/financial-deployment';
-import { useFinancialRead } from '../lib/use-financial-read';
+import { financial, financialWriteNotice } from '../lib/financial-deployment';
+import { receiptRefreshEvent, useFinancialRead } from '../lib/use-financial-read';
+import { chains } from '../lib/chains';
+import type { FinancialResponses } from '../lib/financial-reads';
 import { useWallet } from './wallet';
 import { Allocation, Network, Panel, TokenAmount } from './ui';
 
 type Fields = Record<string, string>;
 const amount = (value: string, asset?: 'test ETH') => <TokenAmount value={BigInt(value)} asset={asset} />;
+function timestamp(seconds: string) {
+  const milliseconds = BigInt(seconds) * 1000n;
+  return milliseconds <= 8_640_000_000_000_000n ? new Date(Number(milliseconds)).toISOString() : `${seconds} Unix seconds`;
+}
 const states = ['Absent', 'Draft', 'Active', 'Closed', 'Drawn', 'Defaulted'];
 const isAgreementId = (value?: string) => Boolean(value && /^0x[0-9a-fA-F]{64}$/.test(value) && !/^0x0{64}$/.test(value));
 
@@ -47,6 +53,7 @@ function Cash() {
       ]} /> : <p>Connect a wallet to read lender balances. Public vault totals are available without a wallet.</p>}
       <p>Deposits, withdrawals, and commitments are disabled pending operational approval.</p></div>
     </div>}</ReadResult>
+    <LiquidityPreparation />
   </Panel>;
 }
 
@@ -57,21 +64,62 @@ function Lookup({ initial = '', onLookup }: { initial?: string; onLookup: (id: s
   </form>;
 }
 
-function Envelope({ value }: { value: unknown }) {
-  return <details className="live-envelope"><summary>Inspect unsigned transaction draft</summary><pre>{JSON.stringify(value, null, 2)}</pre><p>This draft is an ABI encoding only. It has not been simulated or submitted.</p></details>;
+function Envelope({ value }: { value: FinancialResponses['prepareLiquidity'] }) {
+  return <div className="live-envelope">
+    <p>Draft checked at block {value.blockNumber}. Refresh before relying on these checks.</p>
+    {value.blockers.length ? <ul aria-label="Preflight blockers">{value.blockers.map(blocker => <li key={blocker}>{blocker}</li>)}</ul> : <p>Unsigned gas estimate succeeded. It excludes any additional rollup fees.</p>}
+    <details><summary>Inspect unsigned transaction draft</summary><pre>{JSON.stringify(value, null, 2)}</pre></details>
+  </div>;
+}
+
+function walletRequirement(account: string | null, chainId: number | null, network: 'base' | 'unichain') {
+  if (!account) return 'Connect a wallet to prepare this draft.';
+  return chainId === chains[network].id ? '' : `Switch your wallet to ${chains[network].name} to prepare this draft.`;
+}
+
+function LiquidityPreparation() {
+  const { account, chainId } = useWallet();
+  const [params, setParams] = useState<Fields>();
+  const requirement = walletRequirement(account, chainId, 'base');
+  const result = useFinancialRead('prepareLiquidity', !requirement && account && params ? { ...params, account } : null);
+  return <div>
+    <h3>Lender transaction preflight</h3>
+    <p>The cMOCK spender for deposits and repayments is CreditLiquidityVault.</p>
+    <form className="live-form" onSubmit={event => { setParams(submitFields(event)); result.refresh(); }}>
+      <label>Action<select name="action"><option value="approve">Approve vault allowance</option><option value="deposit">Deposit liquidity</option><option value="withdraw">Withdraw free liquidity</option></select></label>
+      <label>Amount (cMOCK base units)<input name="amount" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
+      <button className="button" disabled={Boolean(requirement) || result.state.kind === 'loading'}>Check unsigned draft</button>
+    </form>
+    {requirement && <p>{requirement}</p>}
+    <ReadResult result={result}>{value => <Envelope value={value} />}</ReadResult>
+  </div>;
+}
+
+function Activation({ id }: { id: string }) {
+  const { account, chainId } = useWallet();
+  const [prepare, setPrepare] = useState(false);
+  const requirement = walletRequirement(account, chainId, 'base');
+  const result = useFinancialRead('prepareActivation', prepare && account && !requirement ? { id, account } : null);
+  return <div>
+    <h3>Activation preflight</h3>
+    <button className="button" disabled={Boolean(requirement) || result.state.kind === 'loading'} onClick={() => { setPrepare(true); result.refresh(); }}>Check unsigned activation</button>
+    {requirement && <p>{requirement}</p>}
+    <ReadResult result={result}>{value => <Envelope value={value} />}</ReadResult>
+  </div>;
 }
 
 function Repayment({ id, eligible }: { id: string; eligible: boolean }) {
-  const { account } = useWallet();
+  const { account, chainId } = useWallet();
   const [draft, setDraft] = useState<Fields>();
-  const result = useFinancialRead('prepareRepayment', eligible && account && draft ? { ...draft, id, account } : null);
+  const requirement = walletRequirement(account, chainId, 'base');
+  const result = useFinancialRead('prepareRepayment', eligible && !requirement && account && draft ? { ...draft, id, account } : null);
   return <div>
     <h3>Repayment draft</h3>
     {eligible ? <form className="live-form" onSubmit={event => { setDraft(submitFields(event)); result.refresh(); }}>
       <label>Amount (cMOCK base units)<input name="amount" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
       <label>Payment nonce<input name="nonce" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
-      <button className="button" type="submit" disabled={!account}>Prepare unsigned repayment</button>
-      {!account && <p>Connect a wallet to identify the payer.</p>}
+      <button className="button" type="submit" disabled={Boolean(requirement) || result.state.kind === 'loading'}>Prepare unsigned repayment</button>
+      {requirement && <p>{requirement}</p>}
     </form> : <p>A repayment draft requires an agreement with outstanding drawn or defaulted debt.</p>}
     <ReadResult result={result}>{value => <Envelope value={value} />}</ReadResult>
     <button className="button" disabled>Submit repayment</button>
@@ -95,9 +143,18 @@ function Agreements({ initial }: { initial?: string }) {
         ['Risk signal generation', data.generation === '0' ? 'None recorded' : data.generation],
         ['Outstanding risk signal', data.outstanding ? 'Yes' : 'No'],
         ['Outstanding principal', amount(data.principal)], ['Accrued interest', amount(data.interest)], ['Total payable', amount(data.totalPayable)],
-        ...(data.allowance === null ? [] : [['Wallet allowance to manager', amount(data.allowance)] as [string, ReactNode]]),
+        ...(data.allowance === null ? [] : [['Wallet allowance to CreditLiquidityVault', amount(data.allowance)] as [string, ReactNode]]),
+        ['Consent deadline (UTC)', timestamp(data.terms.consentDeadline)],
+        ['Draw deadline (UTC)', timestamp(data.terms.drawDeadline)],
+        ['Maturity (UTC)', timestamp(data.terms.maturity)],
+        ['Lender commitment consent', amount(data.commitment)],
+        ['Lender free liquidity', amount(data.lenderFree)],
+        ['Simulated collateral valuation', amount(data.valuation)],
+        ['Oracle freshness', data.priceFresh ? 'Fresh at observed block' : 'Stale or unset'],
+        ['Lifetime draw capacity remaining', amount(data.lifetimeCapacity)],
         ['Base Sepolia block', data.blockNumber],
       ]} />
+      {data.state === 1 && <Activation key={data.id} id={data.id} />}
       <Repayment key={data.id} id={data.id} eligible={(data.state === 4 || data.state === 5) && BigInt(data.totalPayable) > 0n} />
       <p>Verifier acceptance reflects the deployed attestor policy. It does not establish independent source finality.</p>
     </> : <p>No agreement is registered for that ID.</p>}</ReadResult>
@@ -105,11 +162,12 @@ function Agreements({ initial }: { initial?: string }) {
 }
 
 function Custody({ overview = false }: { overview?: boolean }) {
-  const { account } = useWallet();
+  const { account, chainId } = useWallet();
   const [id, setId] = useState('');
   const [prepare, setPrepare] = useState(false);
   const result = useFinancialRead('collateral', id ? { id } : {});
-  const draft = useFinancialRead('prepareCollateral', id && account && prepare ? { id, account } : null);
+  const requirement = walletRequirement(account, chainId, 'unichain');
+  const draft = useFinancialRead('prepareCollateral', id && account && prepare && !requirement ? { id, account } : null);
   return <Panel title="Unichain collateral custody" action={<Network network="unichain" />}>
     {!overview && <Lookup onLookup={value => { setId(value); setPrepare(false); result.refresh(); }} />}
     <ReadResult result={result}>{data => <>
@@ -123,7 +181,8 @@ function Custody({ overview = false }: { overview?: boolean }) {
             ['Bound amount', amount(data.position.boundAmount, 'test ETH')],
           ] as [string, ReactNode][] : []),
         ]} />
-        <button className="button" disabled={!account || data.position.state !== 0 || BigInt(data.position.boundAmount) === 0n || data.position.boundBorrower.toLowerCase() !== account.toLowerCase()} onClick={() => { setPrepare(true); draft.refresh(); }}>Prepare unsigned lock</button>
+        <button className="button" disabled={Boolean(requirement) || draft.state.kind === 'loading' || !account || data.position.state !== 0 || BigInt(data.position.boundAmount) === 0n || data.position.boundBorrower.toLowerCase() !== account.toLowerCase()} onClick={() => { setPrepare(true); draft.refresh(); }}>Prepare unsigned lock</button>
+        {requirement && <p>{requirement}</p>}
       </>}
     </>}</ReadResult>
     <ReadResult result={draft}>{value => <Envelope value={value} />}</ReadResult>
@@ -140,6 +199,41 @@ const termsInputs = [
   ['maturity', 'Maturity (Unix seconds)'], ['grace', 'Grace period (seconds)'], ['ltvBps', 'Maximum LTV (basis points)'],
 ] as const;
 
+function RegistrationPreparation({ draft }: { draft: FinancialResponses['signingDraft'] }) {
+  const [pending, setPending] = useState(false);
+  const [output, setOutput] = useState<{ data: string } | { error: string }>();
+  async function prepare(event: FormEvent<HTMLFormElement>) {
+    const fields = submitFields(event);
+    setPending(true);
+    setOutput(undefined);
+    try {
+      const { registrationCalldata, restoreTerms } = await import('../lib/financial-signing');
+      const terms = restoreTerms(draft.typedData.message);
+      const now = BigInt(Math.floor(Date.now() / 1000));
+      if (terms.consentDeadline < now || terms.drawDeadline <= now) throw new Error('Terms have expired. Prepare a fresh agreement draft.');
+      if (!/^0x[0-9a-fA-F]{130}$/.test(fields.borrowerSignature) || !/^0x[0-9a-fA-F]{130}$/.test(fields.lenderSignature)) {
+        throw new Error('Enter both complete hexadecimal signatures.');
+      }
+      const data = await registrationCalldata(terms, chains.base.id, financial.base.manager, fields.borrowerSignature as `0x${string}`, fields.lenderSignature as `0x${string}`);
+      setOutput({ data });
+    } catch (error) {
+      setOutput({ error: error instanceof Error ? error.message : 'Signature validation failed.' });
+    } finally {
+      setPending(false);
+    }
+  }
+  return <details className="live-envelope">
+    <summary>Validate existing consent and encode registration</summary>
+    <p>Optional local check for previously authorized signatures. This interface will not prompt a wallet or submit the resulting calldata. Refresh the draft to recheck both nonces before use.</p>
+    <form className="live-form" onSubmit={prepare}>
+      <label>Borrower signature<input name="borrowerSignature" required maxLength={132} autoComplete="off" spellCheck={false} /></label>
+      <label>Lender signature<input name="lenderSignature" required maxLength={132} autoComplete="off" spellCheck={false} /></label>
+      <button className="button" disabled={pending}>Validate and encode locally</button>
+    </form>
+    {output && ('error' in output ? <p role="alert">{output.error}</p> : <details><summary>Inspect registration calldata</summary><pre>{output.data}</pre></details>)}
+  </details>;
+}
+
 function AgreementDraft() {
   const [params, setParams] = useState<Fields>();
   const result = useFinancialRead('signingDraft', params ?? null);
@@ -150,8 +244,9 @@ function AgreementDraft() {
       <button className="button" type="submit">Validate and prepare typed data</button>
     </form>
     <ReadResult result={result}>{data => <>
-      <Ledger rows={[[ 'Derived agreement ID', data.id ], ['Signing digest', data.digest], ['Derived lot ID for registration', data.lotId]]} />
+      <Ledger rows={[[ 'Derived agreement ID', data.id ], ['Signing digest', data.digest], ['Normalized terms hash', data.termsHash], ['Derived lot ID for registration', data.lotId]]} />
       <details className="live-envelope"><summary>Inspect unsigned EIP-712 typed data</summary><pre>{JSON.stringify(data.typedData, null, 2)}</pre></details>
+      <RegistrationPreparation key={data.digest} draft={data} />
     </>}</ReadResult>
     <div className="wallet-actions"><button className="button" disabled>Sign as borrower</button><button className="button" disabled>Sign as lender</button><button className="button" disabled>Submit registration</button></div>
   </Panel>;
@@ -253,14 +348,30 @@ function Activity() {
 function ReceiptLookup() {
   const [params, setParams] = useState<Fields>();
   const result = useFinancialRead('receipt', params ?? null);
+  const status = result.state.kind === 'success' ? result.state.data.status : null;
+  const relevantConfirmed = result.state.kind === 'success' && result.state.data.status === 'Confirmed' &&
+    'events' in result.state.data && result.state.data.events.length > 0;
+  useEffect(() => {
+    if (relevantConfirmed) window.dispatchEvent(new Event(receiptRefreshEvent));
+  }, [relevantConfirmed]);
+  const { refresh } = result;
+  useEffect(() => {
+    if (status !== 'Pending') return;
+    const timeout = window.setTimeout(refresh, 12000);
+    return () => window.clearTimeout(timeout);
+  }, [status, refresh]);
   return <Panel title="Transaction receipt lookup">
     <form className="live-form" onSubmit={event => { setParams(submitFields(event)); result.refresh(); }}>
       <label>Network<select name="chain"><option value="base">Base Sepolia</option><option value="unichain">Unichain Sepolia</option><option value="lasna">Reactive Lasna</option></select></label>
       <label>Transaction hash<input name="hash" required pattern="0x[0-9a-fA-F]{64}" maxLength={66} /></label>
-      <button className="button">Check receipt</button>
+      <button className="button" disabled={result.state.kind === 'loading'}>Check receipt</button>
     </form>
-    <ReadResult result={result}>{data => <p role="status">{data.status}{data.block ? ` at block ${data.block}` : '. The transaction may be pending or unknown on the selected network.'}
-      {data.status === 'Reverted' && ' A reverted callback attempt may be a temporary failure. The receipt alone does not identify a trigger or establish retry eligibility.'}</p>}</ReadResult>
+    <ReadResult result={result}>{data => <>
+      <p role="status">{data.status}{data.block ? ` at block ${data.block}` : ''}</p>
+      {'classification' in data && <p>{data.classification}</p>}
+      {'events' in data && data.events.length > 0 && <ul>{data.events.map((event, index) => <li key={index}>{describeFinancialEvent(event.name, event.args)}</li>)}</ul>}
+      {data.status === 'Reverted' && <p>Confirm the provider attempt and trigger correlation before treating a revert as temporary or eligible for retry.</p>}
+    </>}</ReadResult>
   </Panel>;
 }
 

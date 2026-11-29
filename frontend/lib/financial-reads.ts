@@ -1,11 +1,13 @@
 import {
-  createPublicClient, defineChain, encodeFunctionData, encodeAbiParameters, getAbiItem, hashTypedData, http,
-  isAddress, isHex, keccak256, padHex, parseAbi, TransactionReceiptNotFoundError, zeroAddress, zeroHash,
+  createPublicClient, defineChain, decodeEventLog, encodeFunctionData, encodeAbiParameters, getAbiItem, http,
+  isAddress, isHex, keccak256, padHex, parseAbi, TransactionReceiptNotFoundError, TransactionNotFoundError, zeroAddress, zeroHash, type Address, type Hex,
 } from 'viem';
 import { baseSepolia, unichainSepolia } from 'viem/chains';
-import { CollateralAttestationVerifier, CollateralVault, CreditLiquidityVault, DemoMarket, DemoToken, FinancialCallbackReceiver, FinancialReactive, IOmniDebtProvider, RiskSignalRegistry, TestnetCreditManager } from './abis/live.ts';
+import { CollateralAttestationVerifier, CollateralVault, CreditLiquidityVault, DemoMarket, DemoOracle, DemoToken, FinancialCallbackReceiver, FinancialReactive, IOmniDebtProvider, RiskSignalRegistry, TestnetCreditManager } from './abis/live.ts';
 import { financial } from './financial-deployment.ts';
 import { chains } from './chains.ts';
+import { classifyReceipt } from './financial-activity.ts';
+import { deriveAgreement } from './financial-signing.ts';
 
 const base = createPublicClient({ chain: baseSepolia, transport: http(process.env.COVENANT_BASE_RPC_URL || financial.base.rpc, { timeout: 7500, retryCount: 0 }) });
 const unichain = createPublicClient({ chain: unichainSepolia, transport: http(process.env.COVENANT_UNICHAIN_RPC_URL || financial.unichain.rpc, { timeout: 7500, retryCount: 0 }) });
@@ -27,6 +29,7 @@ const providerReserves = parseAbi(['function reserves(address account) view retu
 const manager = { address: financial.base.manager, abi: TestnetCreditManager } as const;
 const vault = { address: financial.base.vault, abi: CreditLiquidityVault } as const;
 const token = { address: financial.base.token, abi: DemoToken } as const;
+const oracle = { address: financial.base.oracle, abi: DemoOracle } as const;
 const collateralVault = { address: financial.unichain.vault, abi: CollateralVault } as const;
 
 export class QueryInputError extends Error {}
@@ -87,8 +90,22 @@ async function agreement(params: URLSearchParams) {
     base.readContract({ ...registry, blockNumber, functionName: 'outstanding', args: [id] }),
   ]);
   const account = params.has('account') ? accountAddress(params.get('account'), 'payer') : null;
-  const allowance = account ? await base.readContract({ ...token, blockNumber, functionName: 'allowance', args: [account, manager.address] }) : null;
-  return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance, simulatedDebt, distressed, attested, generation, outstanding } as const;
+  const allowance = account ? await base.readContract({ ...token, blockNumber, functionName: 'allowance', args: [account, vault.address] }) : null;
+  const [{ timestamp }, [valuation, updatedAt], maxAge, limit, created, commitment, lenderFree] = await Promise.all([
+    base.getBlock({ blockNumber }),
+    base.readContract({ ...oracle, blockNumber, functionName: 'valueUSDC', args: [terms.collateralAmount] }),
+    base.readContract({ ...manager, blockNumber, functionName: 'MAX_PRICE_AGE' }),
+    base.readContract({ ...manager, blockNumber, functionName: 'DEMO_LIFETIME_LIMIT' }),
+    base.readContract({ ...manager, blockNumber, functionName: 'lifetimePrincipalCreated' }),
+    base.readContract({ ...vault, blockNumber, functionName: 'commitments', args: [terms.lender, id] }),
+    base.readContract({ ...vault, blockNumber, functionName: 'free', args: [terms.lender] }),
+  ]);
+  const priceFresh = valuation > 0n && updatedAt > 0n && timestamp >= updatedAt && timestamp - updatedAt <= maxAge;
+  const activationReady = state === 1 && attested && timestamp < terms.drawDeadline && priceFresh &&
+    terms.cap <= valuation * BigInt(terms.ltvBps) / 10000n && commitment >= terms.cap && lenderFree >= terms.cap;
+  return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance, simulatedDebt,
+    distressed, attested, generation, outstanding, timestamp, valuation, updatedAt, priceFresh, activationReady,
+    commitment, lenderFree, lifetimeCapacity: limit - created } as const;
 }
 
 async function collateral(params: URLSearchParams) {
@@ -224,16 +241,31 @@ async function receipt(params: URLSearchParams) {
   await checkedBlock(client);
   try {
     const receipt = await client.getTransactionReceipt({ hash });
-    return { status: receipt.status === 'success' ? 'Confirmed' : 'Reverted', block: receipt.blockNumber };
+    const events = receipt.logs.flatMap(log => {
+      const group = eventGroups[key].find(item => equalAddress(log.address, item.address));
+      if (!group) return [];
+      try {
+        const decoded = decodeEventLog({ abi: group.events, data: log.data, topics: log.topics });
+        return [{ name: decoded.eventName, args: decoded.args as Record<string, string | bigint | number> }];
+      } catch { return []; }
+    });
+    const count = (name: string) => events.filter(event => event.name === name).length;
+    const classification = classifyReceipt({
+      receipt: receipt.status, draws: count('DrawExecuted'), dispositions: count('Disposition'), duplicates: count('Duplicate'),
+    });
+    return { status: receipt.status === 'success' ? 'Confirmed' : 'Reverted', block: receipt.blockNumber, classification, events };
   } catch (error) {
-    if (error instanceof TransactionReceiptNotFoundError) return { status: 'No receipt found', block: null };
-    throw error;
+    if (!(error instanceof TransactionReceiptNotFoundError)) throw error;
+    try {
+      const tx = await client.getTransaction({ hash });
+      return { status: tx.blockNumber === null ? 'Pending' : 'Receipt unavailable', block: null };
+    } catch (transactionError) {
+      if (transactionError instanceof TransactionNotFoundError) return { status: 'Unknown transaction', block: null };
+      throw transactionError;
+    }
   }
 }
 
-const registerAbi = getAbiItem({ abi: TestnetCreditManager, name: 'register' });
-const termsFields = registerAbi.inputs[0].components;
-const signingDomain = { name: 'Covenant', version: '3', chainId: baseSepolia.id, verifyingContract: manager.address } as const;
 
 async function signingDraft(params: URLSearchParams) {
   const borrower = accountAddress(params.get('borrower'), 'borrower');
@@ -262,37 +294,82 @@ async function signingDraft(params: URLSearchParams) {
       message.maturity <= message.drawDeadline || message.maturity - message.drawDeadline > 31_536_000n) {
     throw new QueryInputError('Terms are outside the deployed limits or deadlines. Check the commitment, LTV and dates.');
   }
-  const [id, digest, borrowerUsed, lenderUsed] = await Promise.all([
+  const [id, digest, termsHash, borrowerUsed, lenderUsed] = await Promise.all([
     base.readContract({ ...manager, blockNumber, functionName: 'agreementId', args: [message] }),
     base.readContract({ ...manager, blockNumber, functionName: 'digest', args: [message] }),
+    base.readContract({ ...manager, blockNumber, functionName: 'termsHash', args: [message] }),
     base.readContract({ ...manager, blockNumber, functionName: 'usedBorrowerNonce', args: [borrower, message.borrowerNonce] }),
     base.readContract({ ...manager, blockNumber, functionName: 'usedLenderNonce', args: [lender, message.lenderNonce] }),
   ]);
   if (borrowerUsed || lenderUsed) throw new QueryInputError('A borrower or lender nonce has already been consumed.');
-  const types = {
-    EIP712Domain: [
-      { name: 'name', type: 'string' }, { name: 'version', type: 'string' },
-      { name: 'chainId', type: 'uint256' }, { name: 'verifyingContract', type: 'address' },
-    ],
-    Terms: termsFields,
-  } as const;
-  const typedData = { domain: signingDomain, primaryType: 'Terms', types, message } as const;
-  if (hashTypedData({ ...typedData, types: { Terms: termsFields } }) !== digest) throw new Error('Signing digest differs from the manager');
-  const lotId = keccak256(encodeAbiParameters(
-    [{ type: 'string' }, { type: 'uint256' }, { type: 'address' }, { type: 'bytes32' }],
-    ['LOT_V1', message.collateralChainId, message.collateralVault, id],
-  ));
-  return { typedData, id, digest, lotId };
+  const derived = deriveAgreement(message, baseSepolia.id, manager.address);
+  if (derived.digest !== digest || derived.id !== id || derived.termsHash !== termsHash) {
+    throw new Error('Signing payload differs from the deployed manager');
+  }
+  return { ...derived, blockNumber };
+}
+
+async function preflight(client: typeof base | typeof unichain, blockNumber: bigint, from: Address, to: Address, value: bigint, data: Hex, blockers: string[] = []) {
+  const nativeBalance = await client.getBalance({ address: from, blockNumber });
+  if (nativeBalance <= value) blockers.push('Insufficient native balance for value and transaction gas.');
+  let estimatedGas: bigint | null = null;
+  let estimatedExecutionFee: bigint | null = null;
+  if (!blockers.length) {
+    try {
+      const [gas, gasPrice] = await Promise.all([
+        client.estimateGas({ account: from, to, data, value, blockNumber }),
+        client.getGasPrice(),
+      ]);
+      estimatedGas = gas;
+      estimatedExecutionFee = gas * gasPrice;
+      if (nativeBalance < value + estimatedExecutionFee) blockers.push('Native balance is below the estimated execution fee plus value.');
+    } catch {
+      blockers.push('Unsigned simulation or gas estimation failed. Refresh state before retrying.');
+    }
+  }
+  return { chainId: client.chain.id, blockNumber, from, to, value, data, nativeBalance, estimatedGas, estimatedExecutionFee, blockers };
+}
+
+async function prepareLiquidity(params: URLSearchParams) {
+  const action = params.get('action');
+  if (action !== 'approve' && action !== 'deposit' && action !== 'withdraw') throw new QueryInputError('Choose approval, deposit, or withdrawal.');
+  const account = accountAddress(params.get('account'), 'wallet');
+  const amount = uint(params.get('amount'), 'Amount');
+  if (!amount) throw new QueryInputError('Enter a positive amount.');
+  const blockNumber = await checkedBlock(base);
+  const blockers: string[] = [];
+  if (action === 'approve') return preflight(base, blockNumber, account, token.address, 0n, encodeFunctionData({ ...token, functionName: 'approve', args: [vault.address, amount] }));
+  if (action === 'deposit') {
+    const [balance, allowance] = await Promise.all([
+      base.readContract({ ...token, blockNumber, functionName: 'balanceOf', args: [account] }),
+      base.readContract({ ...token, blockNumber, functionName: 'allowance', args: [account, vault.address] }),
+    ]);
+    if (balance < amount) blockers.push('Insufficient wallet cMOCK balance.');
+    if (allowance < amount) blockers.push('Missing cMOCK allowance to CreditLiquidityVault.');
+  } else {
+    const free = await base.readContract({ ...vault, blockNumber, functionName: 'free', args: [account] });
+    if (free < amount) blockers.push('Withdrawal exceeds free vault liquidity.');
+  }
+  return preflight(base, blockNumber, account, vault.address, 0n, encodeFunctionData({ ...vault, functionName: action, args: [amount] }), blockers);
+}
+
+async function prepareActivation(params: URLSearchParams) {
+  const id = exactHash(params.get('id'), 'agreement ID');
+  const account = accountAddress(params.get('account'), 'wallet');
+  const data = await agreement(params);
+  if (!data.exists) throw new QueryInputError('Register the agreement before preparing activation.');
+  const blockers = data.activationReady ? [] : ['Activation requires a draft, an open draw window, accepted collateral, fresh valuation within LTV, free liquidity, and lender commitment.'];
+  return preflight(base, data.blockNumber, account, manager.address, 0n, encodeFunctionData({ ...manager, functionName: 'activate', args: [id] }), blockers);
 }
 
 async function prepareCollateral(params: URLSearchParams) {
   const id = exactHash(params.get('id'), 'agreement ID');
   const account = accountAddress(params.get('account'), 'borrower');
-  const { position } = await collateral(params);
+  const { position, blockNumber } = await collateral(params);
   if (!position || position.state !== 0 || position.boundAmount === 0n || !equalAddress(position.boundBorrower, account)) {
     throw new QueryInputError('A matching binder authorization and an unused lot are required.');
   }
-  return { chainId: unichainSepolia.id, from: account, to: collateralVault.address, value: position.boundAmount, data: encodeFunctionData({ ...collateralVault, functionName: 'lock', args: [id] }) };
+  return preflight(unichain, blockNumber, account, collateralVault.address, position.boundAmount, encodeFunctionData({ ...collateralVault, functionName: 'lock', args: [id] }));
 }
 
 async function prepareRepayment(params: URLSearchParams) {
@@ -304,9 +381,22 @@ async function prepareRepayment(params: URLSearchParams) {
   if (!debt.exists || (debt.state !== 4 && debt.state !== 5) || amount === 0n || amount > debt.totalPayable) {
     throw new QueryInputError('Repayment requires drawn or defaulted debt and an amount no greater than the current total payable.');
   }
-  return { chainId: baseSepolia.id, from: account, to: manager.address, value: 0n, data: encodeFunctionData({ ...manager, functionName: 'repay', args: [id, amount, nonce] }) };
+  const blockNumber = debt.blockNumber;
+  const paymentId = keccak256(encodeAbiParameters(
+    [{ type: 'string' }, { type: 'uint256' }, { type: 'address' }, { type: 'bytes32' }, { type: 'address' }, { type: 'uint256' }],
+    ['REPAYMENT_V1', BigInt(baseSepolia.id), manager.address, id, account, nonce],
+  ));
+  const [balance, used] = await Promise.all([
+    base.readContract({ ...token, blockNumber, functionName: 'balanceOf', args: [account] }),
+    base.readContract({ ...vault, blockNumber, functionName: 'repaymentUsed', args: [paymentId] }),
+  ]);
+  const blockers: string[] = [];
+  if (balance < amount) blockers.push('Insufficient wallet cMOCK balance.');
+  if ((debt.allowance ?? 0n) < amount) blockers.push('Missing cMOCK allowance to CreditLiquidityVault.');
+  if (used) blockers.push('This payer has already used the payment nonce for this agreement.');
+  return preflight(base, blockNumber, account, manager.address, 0n, encodeFunctionData({ ...manager, functionName: 'repay', args: [id, amount, nonce] }), blockers);
 }
 
-export const financialQueries = { cash, agreement, collateral, activity, readiness, trigger, receipt, signingDraft, prepareCollateral, prepareRepayment };
+export const financialQueries = { cash, agreement, collateral, activity, readiness, trigger, receipt, signingDraft, prepareLiquidity, prepareActivation, prepareCollateral, prepareRepayment };
 type JsonShape<T> = T extends bigint ? string : T extends object ? { [K in keyof T]: JsonShape<T[K]> } : T;
 export type FinancialResponses = { [Q in keyof typeof financialQueries]: JsonShape<Awaited<ReturnType<(typeof financialQueries)[Q]>>> };

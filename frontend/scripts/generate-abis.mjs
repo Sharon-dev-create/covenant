@@ -31,12 +31,13 @@ const liveSelection = {
   FinancialReactive: ['active', 'callbackGas', 'registry', 'manager', 'receiver', 'requests', 'observed', '_SERVICE_PROVIDER', 'FinancialSignalObserved', 'FinancialCallbackRequested', 'FinancialSignalDuplicate'],
   FinancialCallbackReceiver: ['manager', 'registry', 'reactive', '_SERVICE_PROVIDER', 'records', 'Disposition', 'Duplicate'],
   DemoMarket: ['debt', 'health', 'isDistressed'],
+  DemoOracle: ['valueUSDC', 'updatedAt'],
   CollateralAttestationVerifier: ['verify', 'paused'],
   IOmniDebtProvider: ['debt'],
-  DemoToken: ['balanceOf', 'allowance', 'decimals'],
-  CreditLiquidityVault: ['totalFree', 'totalReserved', 'free', 'reserved', 'LiquidityDeposited', 'LiquidityWithdrawn'],
+  DemoToken: ['balanceOf', 'allowance', 'decimals', 'approve'],
+  CreditLiquidityVault: ['totalFree', 'totalReserved', 'free', 'reserved', 'commitments', 'repaymentUsed', 'deposit', 'withdraw', 'LiquidityDeposited', 'LiquidityWithdrawn'],
   CollateralVault: ['totalLocked', 'positionId', 'positions', 'borrowers', 'lockAmounts', 'lock', 'CollateralLocked'],
-  TestnetCreditManager: ['agreement', 'debtPreview', 'agreementId', 'digest', 'usedBorrowerNonce', 'usedLenderNonce', 'register', 'repay', 'AgreementRegistered', 'AgreementActivated', 'DrawExecuted', 'DebtRepaid'],
+  TestnetCreditManager: ['agreement', 'debtPreview', 'agreementId', 'termsHash', 'digest', 'activate', 'MAX_PRICE_AGE', 'DEMO_LIFETIME_LIMIT', 'lifetimePrincipalCreated', 'usedBorrowerNonce', 'usedLenderNonce', 'register', 'repay', 'AgreementRegistered', 'AgreementActivated', 'DrawExecuted', 'DebtRepaid'],
 };
 const live = await Promise.all(Object.entries(liveSelection).map(async ([name, members]) => {
   const source = name === 'IOmniDebtProvider' ? 'OmniPayer' : name;

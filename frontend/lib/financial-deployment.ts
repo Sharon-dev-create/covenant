@@ -3,6 +3,7 @@ export const financial = {
   base: {
     rpc: 'https://base-sepolia-rpc.publicnode.com',
     token: '0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9',
+    oracle: '0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680',
     market: '0x2e1DF1C633972B4C8e2d9148484f592A5b48e244',
     manager: '0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81',
     vault: '0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865',

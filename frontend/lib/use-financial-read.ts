@@ -1,13 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { FinancialResponses } from './financial-reads';
+
+export const receiptRefreshEvent = 'covenant:confirmed-receipt';
+const refreshable = new Set(['cash', 'agreement', 'collateral', 'activity', 'readiness', 'trigger']);
 
 type ReadState<T> = { kind: 'idle' | 'loading' } | { kind: 'success'; data: T } | { kind: 'error'; message: string };
 
 export function useFinancialRead<Q extends keyof FinancialResponses>(query: Q, params: Record<string, string> | null = {}) {
   const path = params === null ? null : '/api/financial?' + new URLSearchParams({ query, ...params });
   const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    if (!refreshable.has(query)) return;
+    const refresh = () => setRevision(value => value + 1);
+    window.addEventListener(receiptRefreshEvent, refresh);
+    return () => window.removeEventListener(receiptRefreshEvent, refresh);
+  }, [query]);
   const requestId = path && path + '#' + revision;
   const [result, setResult] = useState<{ requestId: string; state: ReadState<FinancialResponses[Q]> }>();
   useEffect(() => {
@@ -26,5 +35,6 @@ export function useFinancialRead<Q extends keyof FinancialResponses>(query: Q, p
     return () => controller.abort();
   }, [path, requestId]);
   const state: ReadState<FinancialResponses[Q]> = !path ? { kind: 'idle' } : result && result.requestId === requestId ? result.state : { kind: 'loading' };
-  return { state, refresh: () => setRevision(value => value + 1) };
+  const refresh = useCallback(() => setRevision(value => value + 1), []);
+  return { state, refresh };
 }
