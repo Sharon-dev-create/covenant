@@ -157,8 +157,12 @@ function AgreementDraft() {
   </Panel>;
 }
 
-function ProviderValue({ value, unit }: { value: string | null; unit: string }) {
+function providerAmount(value: string | null, unit: string) {
   return value === null ? 'Unavailable' : `${formatUnits(BigInt(value), 18)} ${unit}`;
+}
+
+function providerReserve(value: string | null, unit: string) {
+  return providerAmount(value, unit) + (value === '0' ? ' · unfunded' : '');
 }
 
 function Readiness() {
@@ -168,9 +172,9 @@ function Readiness() {
     <ReadResult result={result}>{({ base, lasna }) => <div className="overview-grid">
       <section><h3><Network network="base" /></h3>{base ? <Ledger rows={[
         ['Registry and receiver bindings', base.bindingsMatch ? 'Match verified deployment' : 'Binding mismatch'],
-        ['Receiver provider reserve', <ProviderValue value={base.reserves} unit="ETH" />],
-        ['Receiver provider debt', <ProviderValue value={base.debt} unit="ETH" />],
-        ['Receiver native balance', <ProviderValue value={base.balance} unit="ETH" />],
+        ['Receiver provider reserve', providerReserve(base.reserves, 'ETH')],
+        ['Receiver provider debt', providerAmount(base.debt, 'ETH')],
+        ['Receiver native balance', providerAmount(base.balance, 'ETH')],
         ['Attestation verifier', base.paused ? 'Paused' : 'Unpaused'],
         ['Observed block', base.blockNumber],
       ]} /> : <p>Base readiness reads unavailable.</p>}</section>
@@ -179,9 +183,9 @@ function Readiness() {
         ['Callback gas', lasna.callbackGas === '0' ? 'Unconfigured' : lasna.callbackGas],
         ['Route bindings', lasna.bindingsMatch ? 'Match verified deployment' : 'Unconfigured or mismatched'],
         ['Subscription', lasna.active ? 'Requires provider verification' : 'No active financial route'],
-        ['Reactive provider reserve', <ProviderValue value={lasna.reserves} unit="lREACT" />],
-        ['Reactive provider debt', <ProviderValue value={lasna.debt} unit="lREACT" />],
-        ['Reactive native balance', <ProviderValue value={lasna.balance} unit="lREACT" />],
+        ['Reactive provider reserve', providerReserve(lasna.reserves, 'lREACT')],
+        ['Reactive provider debt', providerAmount(lasna.debt, 'lREACT')],
+        ['Reactive native balance', providerAmount(lasna.balance, 'lREACT')],
         ['Observed block', lasna.blockNumber],
       ]} /> : <p>Lasna readiness reads unavailable.</p>}</section>
     </div>}</ReadResult>
