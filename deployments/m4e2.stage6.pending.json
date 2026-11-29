@@ -1292,7 +1292,7 @@
       "liveMutationAttempted": false
     },
     "receipts": [
-      null,
+      "0xf3ecdef6cc6010dd386facb55eaf76df98f363f0a57fe14a537eda9ba634ce13",
       null,
       null,
       null,
@@ -1310,7 +1310,7 @@
       null
     ],
     "stepChecks": [
-      false,
+      true,
       false,
       false,
       false,
@@ -1327,7 +1327,7 @@
       false,
       false
     ],
-    "nextOrder": 1,
+    "nextOrder": 2,
     "finalStateVerified": false,
     "finalBoundaryChecks": {
       "lifetimePrincipalCreatedZero": true,
@@ -1838,6 +1838,8 @@
     "deployments/m4e2.stage3b.verified.json",
     "deployments/m4e2.stage6.setup-simulation-trace.txt",
     "test/Stage6SetupSequence.t.sol",
-    "deployments/m4e2.stage6.preflight.json"
+    "deployments/m4e2.stage6.preflight.json",
+    "deployments/m4e2.stage6.tx1.reconciliation.json",
+    "deployments/m4e2.stage6.tx2.preflight.json"
   ]
 }
