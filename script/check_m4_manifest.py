@@ -434,7 +434,13 @@ def validate_stage5(m, stage4, broadcast=False):
                 fail("stage5: post-configuration outcome cannot be claimed before its receipt")
         elif not v["subscriptionVerified"] or not v["postConfigurationStateVerified"]:
             fail("stage5: configuration outcome verification incomplete")
-    print("Stage 5 offline " + ("authorization record accepted; no broadcast is performed by this validator" if broadcast else "preparation accepted; candidate parameters are unapproved") + ". Live delivery, source finality and financial execution remain separate gates.")
+    if broadcast:
+        detail = "authorization record accepted; no broadcast is performed by this validator"
+    elif a["approved"]:
+        detail = "scoped funding authorization accepted; configure remains gated on verified reserve receipts"
+    else:
+        detail = "preparation accepted; candidate parameters are unapproved"
+    print("Stage 5 offline " + detail + ". Live delivery, source finality and financial execution remain separate gates.")
 
 
 def main():

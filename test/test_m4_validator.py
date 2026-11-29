@@ -167,6 +167,25 @@ class Stage5ValidationTests(unittest.TestCase):
     def setUp(self):
         self.m = read('deployments/m4e2.stage5.pending.json')
         self.prior = read('deployments/m4e2.stage4.verified.json')
+        # Synthetic pre-authorization fixture, independent of the now-approved public record.
+        self.m['status'] = 'stage5-preparation-pending-authorization'
+        self.m['candidate']['callbackGasStatus'] = 'candidate-not-approved'
+        self.m['verification'] = {
+            'reservesVerifiedBeforeConfigure': False,
+            'reserveReceipts': [None, None],
+            'configurationReceipt': None,
+            'subscriptionVerified': False,
+            'postConfigurationStateVerified': False,
+        }
+        self.m['authorization'] = {
+            'approved': False,
+            'consumed': False,
+            'evidence': None,
+            'callbackGas': None,
+            'reserves': None,
+            'ceilings': None,
+            'sequence': None,
+        }
 
     def validate(self, broadcast=False):
         with redirect_stdout(io.StringIO()):
