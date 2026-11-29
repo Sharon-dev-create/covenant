@@ -1,6 +1,6 @@
 import {
   createPublicClient, defineChain, encodeFunctionData, encodeAbiParameters, getAbiItem, hashTypedData, http,
-  isAddress, isHex, keccak256, padHex, TransactionReceiptNotFoundError, zeroAddress, zeroHash,
+  isAddress, isHex, keccak256, padHex, parseAbi, TransactionReceiptNotFoundError, zeroAddress, zeroHash,
 } from 'viem';
 import { baseSepolia, unichainSepolia } from 'viem/chains';
 import { CollateralAttestationVerifier, CollateralVault, CreditLiquidityVault, DemoMarket, DemoToken, FinancialCallbackReceiver, FinancialReactive, IOmniDebtProvider, RiskSignalRegistry, TestnetCreditManager } from './abis/live.ts';
@@ -21,6 +21,8 @@ const reactive = { address: financial.lasna.reactive, abi: FinancialReactive } a
 const verifier = { address: financial.base.verifier, abi: CollateralAttestationVerifier } as const;
 const market = { address: financial.base.market, abi: DemoMarket } as const;
 const clients = { base, unichain, lasna };
+// Verified provider getter used in docs/M1B_STAGE5_FAILURE_RECOVERY_RUNBOOK.md.
+const providerReserves = parseAbi(['function reserves(address account) view returns (uint256)']);
 
 const manager = { address: financial.base.manager, abi: TestnetCreditManager } as const;
 const vault = { address: financial.base.vault, abi: CreditLiquidityVault } as const;
@@ -76,15 +78,17 @@ async function agreement(params: URLSearchParams) {
   const blockNumber = await checkedBlock(base);
   const [terms, state, reservationId] = await base.readContract({ ...manager, blockNumber, functionName: 'agreement', args: [id] });
   if (state === 0) return { exists: false } as const;
-  const [[principal, interest, totalPayable], simulatedDebt, distressed, attested] = await Promise.all([
+  const [[principal, interest, totalPayable], simulatedDebt, distressed, attested, generation, outstanding] = await Promise.all([
     base.readContract({ ...manager, blockNumber, functionName: 'debtPreview', args: [id] }),
     base.readContract({ ...market, blockNumber, functionName: 'debt', args: [terms.borrower] }),
     base.readContract({ ...market, blockNumber, functionName: 'isDistressed', args: [terms.borrower] }),
     base.readContract({ ...verifier, blockNumber, functionName: 'verify', args: [id, terms.lotId, terms.borrower, terms.collateralAmount] }),
+    base.readContract({ ...registry, blockNumber, functionName: 'latestGeneration', args: [id] }),
+    base.readContract({ ...registry, blockNumber, functionName: 'outstanding', args: [id] }),
   ]);
   const account = params.has('account') ? accountAddress(params.get('account'), 'payer') : null;
   const allowance = account ? await base.readContract({ ...token, blockNumber, functionName: 'allowance', args: [account, manager.address] }) : null;
-  return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance, simulatedDebt, distressed, attested } as const;
+  return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance, simulatedDebt, distressed, attested, generation, outstanding } as const;
 }
 
 async function collateral(params: URLSearchParams) {
@@ -165,8 +169,11 @@ async function readiness() {
         base.getBalance({ address: receiver.address, blockNumber }),
         base.readContract({ ...verifier, blockNumber, functionName: 'paused' }),
       ]);
-      const debt = await base.readContract({ address: provider, abi: IOmniDebtProvider, blockNumber, functionName: 'debt', args: [receiver.address] }).catch(() => null);
-      return { blockNumber, balance, debt, paused, bindingsMatch: equalAddress(registryManager, manager.address) &&
+      const [debt, reserves] = await Promise.all([
+        base.readContract({ address: provider, abi: IOmniDebtProvider, blockNumber, functionName: 'debt', args: [receiver.address] }).catch(() => null),
+        base.readContract({ address: provider, abi: providerReserves, blockNumber, functionName: 'reserves', args: [receiver.address] }).catch(() => null),
+      ]);
+      return { blockNumber, balance, reserves, debt, paused, bindingsMatch: equalAddress(registryManager, manager.address) &&
         equalAddress(registryMarket, market.address) && equalAddress(receiverManager, manager.address) &&
         equalAddress(receiverRegistry, registry.address) && equalAddress(receiverReactive, reactive.address) };
     })(),
@@ -181,8 +188,11 @@ async function readiness() {
         lasna.readContract({ ...reactive, blockNumber, functionName: '_SERVICE_PROVIDER' }),
         lasna.getBalance({ address: reactive.address, blockNumber }),
       ]);
-      const debt = await lasna.readContract({ address: provider, abi: IOmniDebtProvider, blockNumber, functionName: 'debt', args: [reactive.address] }).catch(() => null);
-      return { blockNumber, active, callbackGas, balance, debt, bindingsMatch: equalAddress(routeRegistry, registry.address) &&
+      const [debt, reserves] = await Promise.all([
+        lasna.readContract({ address: provider, abi: IOmniDebtProvider, blockNumber, functionName: 'debt', args: [reactive.address] }).catch(() => null),
+        lasna.readContract({ address: provider, abi: providerReserves, blockNumber, functionName: 'reserves', args: [reactive.address] }).catch(() => null),
+      ]);
+      return { blockNumber, active, callbackGas, balance, reserves, debt, bindingsMatch: equalAddress(routeRegistry, registry.address) &&
         equalAddress(routeManager, manager.address) && equalAddress(routeReceiver, receiver.address) };
     })(),
   ]);
