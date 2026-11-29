@@ -120,7 +120,7 @@
   "snapshot": {
     "base": {
       "chainId": 84532,
-      "block": 65049441,
+      "block": 65056277,
       "nonceLatest": 22,
       "noncePending": 22,
       "balanceWei": "29578409046814170",
@@ -128,28 +128,28 @@
     },
     "lasna": {
       "chainId": 5318007,
-      "block": 9513951,
-      "nonceLatest": 9,
-      "noncePending": 9,
-      "balanceWei": "2869451134415710112",
+      "block": 9515200,
+      "nonceLatest": 10,
+      "noncePending": 10,
+      "balanceWei": "2858943234415605033",
       "gasPriceWei": 100000000000
     },
     "unichain": {
       "chainId": 1301,
-      "block": 69079331,
+      "block": 69080703,
       "nonceLatest": 5,
       "noncePending": 5,
       "balanceWei": "9915062365238172",
       "gasPriceWei": 1500000
     },
-    "refreshedAt": "2026-11-29T05:55:49Z"
+    "refreshedAt": "2026-11-29T06:31:09Z"
   },
   "verification": {
     "reservesVerifiedBeforeConfigure": true,
     "reserveReceipts": ["0x10f01ebc16798fb7d536233ac1eddfd498969a12d0f22e5a6f9f2867b2fa1969", "0x0a401a4c71dfb571e962f2e7efd447edc3c79d2a1c7d9e94b9b7e802ab9d12d3"],
-    "configurationReceipt": null,
-    "subscriptionVerified": false,
-    "postConfigurationStateVerified": false
+    "configurationReceipt": "0x1154a793be472ffd0d89b5c6c851ce05f579d254f7c03b6a446264133fb81397",
+    "subscriptionVerified": true,
+    "postConfigurationStateVerified": true
   },
   "authorization": {
     "approved": true,

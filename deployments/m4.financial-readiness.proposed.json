@@ -75,21 +75,39 @@
       "ceilingBaseEth": null,
       "ceilingUnichainEth": null
     },
-    "financialReactiveReserveWei": null,
-    "financialReceiverReserveWei": null,
+    "financialReactiveReserveWei": 750000000000000000,
+    "financialReceiverReserveWei": 120000000000000,
     "demoLockedTestEthWei": "1000000000000000",
-    "financialCeilings": null
+    "financialCeilings": {
+      "baseWei": 130000000000000,
+      "lasnaWei": 810000000000000000,
+      "unichainWei": 0
+    }
   },
   "financialRoute": {
     "originChainId": 84532,
     "destinationChainId": 84532,
-    "registry": null,
-    "manager": null,
-    "reactive": null,
-    "receiver": null,
+    "registry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+    "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+    "reactive": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+    "receiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
     "callbackGas": 1000000,
-    "subscription": null,
-    "callbackGasStatus": "provisional-not-approved"
+    "subscription": {
+      "status": "verified-active-exactly-one-match",
+      "uid": "0x457a59d917b5614ca94aa8c8f891e20d",
+      "filtersVersion": 17556,
+      "chainId": 84532,
+      "sourceRegistry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+      "eventTopic": "0x63981ac04bbe88760011899ec4dc494562c83d96b77e2f6600b789802ef57994",
+      "ignoredTopic1": "0xa65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad",
+      "ignoredTopic2": "0xa65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad",
+      "subscriberUint": 1392539047763455954600554814185894829378204438145,
+      "configuredContract": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+      "callbackGas": 1000000
+    },
+    "callbackGasStatus": "provisional-not-approved",
+    "stage5OperationalStatus": "configured-and-verified",
+    "fullFinancialReadinessStatus": "not-approved"
   },
   "scenario": {
     "mockLenderDeposit": "1000000000",
@@ -98,7 +116,14 @@
     "mockDraw": "200000000",
     "valuationMockUsdc": "1000000000"
   },
-  "evidence": [],
+  "evidence": [
+    "deployments/m4e2.stage5.verified.json",
+    "docs/M4E2_STAGE5_TX1_VERIFICATION.md",
+    "docs/M4E2_STAGE5_TX2_VERIFICATION.md",
+    "docs/M4E2_STAGE5_TX3_VERIFICATION.md",
+    "docs/M4E2_STAGE5_SUBSCRIPTION_EVIDENCE.md",
+    "docs/M4E2_STAGE5_POSTCONFIG_EVENT_CHECKS.md"
+  ],
   "proposedSigner": {
     "publicAddress": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
     "accountLabel": "covenant-testnet",
@@ -121,8 +146,8 @@
     "finalityPolicy": "M4-E.1 user approval, conditional on source receipt, event, canonical finalized block and destination binding checks; fail closed",
     "governanceAndIncidentResponse": "M4-E.1 user approval for covenant-testnet to monitor, stop, pause, preserve evidence, reconcile costs and review recovery",
     "demoDependencies": null,
-    "callbackGasAndReserves": null,
-    "networkExpenditureCeilings": null,
+    "callbackGasAndReserves": "Stage 5 explicit approval only: callback gas 1000000, Lasna reserve 750000000000000000 wei and Base receiver reserve 120000000000000 wei, verified in deployments/m4e2.stage5.verified.json; no further reserve or participant funding is authorized",
+    "networkExpenditureCeilings": "Stage 5 explicit approval only: Lasna 810000000000000000 wei, Base 130000000000000 wei, Unichain 0; unused amounts are not carried forward",
     "permanentCollateralLock": "M4-E.1 approval of 0.001 test ETH permanent lock policy only; funding and lock transaction separately unauthorized",
     "m1bLiveTransportEvidence": "User explicitly approved M1-B core live transport closure; deployments/transport.stage4.verified.json and deployments/transport.stage5.verified.json",
     "broadcastAuthorized": null
@@ -133,14 +158,14 @@
     "baseToBase": "deployments/transport.stage4.verified.json routes.C and deployments/transport.stage5.verified.json"
   },
   "lastReadOnlySnapshot": {
-    "observedAtUTC": "2026-11-26 22:53 UTC (approximate)",
-    "note": "Independent latest reads; not pinned to block; not authorization or future balance guarantee. Base primary returned HTTP 403; fallback used.",
+    "observedAtUTC": "2026-11-29T06:31:09Z",
+    "note": "Independent latest reads from different chains, not an atomic or pinned cross-chain snapshot; not an authorization or future balance guarantee.",
     "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
     "base": {
-      "rpc": "https://base-sepolia-rpc.publicnode.com",
+      "rpc": "https://sepolia.base.org",
       "chainId": 84532,
-      "observedBlock": 64058454,
-      "balanceWei": "0",
+      "observedBlock": 65056277,
+      "balanceWei": "29578409046814170",
       "gasPriceWei": "6000000",
       "providerCodeBytes": 218,
       "coefficientPer1000": 1100,
@@ -149,8 +174,8 @@
     },
     "unichain": {
       "chainId": 1301,
-      "observedBlock": 68881135,
-      "balanceWei": "10000000000000000",
+      "observedBlock": 69080703,
+      "balanceWei": "9915062365238172",
       "gasPriceWei": "1500000",
       "providerCodeBytes": 218,
       "coefficientPer1000": 1100,
@@ -159,8 +184,8 @@
     },
     "lasna": {
       "chainId": 5318007,
-      "observedBlock": 9331099,
-      "balanceWei": "4725000000000000000",
+      "observedBlock": 9515200,
+      "balanceWei": "2858943234415605033",
       "gasPriceWei": "100000000000",
       "providerCodeBytes": 239,
       "coefficientPer1000": 1000,
@@ -283,5 +308,19 @@
     "lasnaActualWei": "123809300001238093",
     "unusedAllowanceCarriedForward": false,
     "operationalConfigurationApproved": false
-  }
+  },
+  "stage5OperationalConfiguration": {
+    "status": "verified-authorization-closed",
+    "evidence": "deployments/m4e2.stage5.verified.json",
+    "milestoneVerdict": "M4-E.2 STAGE 5 VERIFIED — FINANCIAL REACTIVE ROUTE OPERATIONAL",
+    "configurationReceipt": "0x1154a793be472ffd0d89b5c6c851ce05f579d254f7c03b6a446264133fb81397",
+    "reserveReceipts": [
+      "0x10f01ebc16798fb7d536233ac1eddfd498969a12d0f22e5a6f9f2867b2fa1969",
+      "0x0a401a4c71dfb571e962f2e7efd447edc3c79d2a1c7d9e94b9b7e802ab9d12d3"
+    ],
+    "liveCallbackDeliveryObserved": false,
+    "financialExecutionObserved": false,
+    "unusedAllowanceCarriedForward": false
+  },
+  "stage6Status": "preparation-only-not-authorized"
 }

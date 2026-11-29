@@ -1,0 +1,230 @@
+{
+  "stageId": "stage5",
+  "status": "stage5-verified-financial-route-configured",
+  "milestoneVerdict": "M4-E.2 STAGE 5 VERIFIED — FINANCIAL REACTIVE ROUTE OPERATIONAL",
+  "verifiedAt": "2026-11-29T06:31:09Z",
+  "prerequisite": "deployments/m4e2.stage4.verified.json",
+  "authorizationRecord": "deployments/m4e2.stage5.pending.json",
+  "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+  "accountLabel": "covenant-testnet",
+  "scope": "exactly three manually broadcast testnet transactions; no token issuance, agreement activation, collateral lock, callback delivery, manager execution, collateral release, provider/participant funding beyond the two approved reserves, or Stage 6 transaction",
+  "bindings": {
+    "lasnaSystem": "0x8888888888888888888888888888888888888888",
+    "baseProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+    "reactive": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+    "registry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+    "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+    "receiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE"
+  },
+  "authorization": {
+    "approved": true,
+    "consumed": true,
+    "callbackGas": 1000000,
+    "reserves": {
+      "lasnaReserveWei": 750000000000000000,
+      "baseReserveWei": 120000000000000
+    },
+    "ceilings": {
+      "baseWei": 130000000000000,
+      "lasnaWei": 810000000000000000,
+      "unichainWei": 0,
+      "perTransactionWei": {
+        "depositReactiveReserve": 770000000000000000,
+        "depositReceiverReserve": 130000000000000,
+        "configureFinancialRoute": 40000000000000000
+      }
+    }
+  },
+  "transactions": [
+    {
+      "order": 1,
+      "chainId": 5318007,
+      "hash": "0x10f01ebc16798fb7d536233ac1eddfd498969a12d0f22e5a6f9f2867b2fa1969",
+      "status": "0x1",
+      "block": 9513130,
+      "nonce": 8,
+      "to": "0x8888888888888888888888888888888888888888",
+      "signature": "depositTo(address)",
+      "beneficiary": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+      "valueWei": 750000000000000000,
+      "executionFeeWei": 517950000000051795,
+      "totalExpenditureWei": 755179500000051795,
+      "perTransactionCeilingWei": 770000000000000000,
+      "receiptLogs": 0
+    },
+    {
+      "order": 2,
+      "chainId": 84532,
+      "hash": "0x0a401a4c71dfb571e962f2e7efd447edc3c79d2a1c7d9e94b9b7e802ab9d12d3",
+      "status": "0x1",
+      "block": 65047544,
+      "nonce": 21,
+      "to": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "signature": "depositTo(address)",
+      "beneficiary": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+      "valueWei": 120000000000000,
+      "executionFeeWei": 311334000000,
+      "l1FeeWei": 340352701289,
+      "allInFeeWei": 651686701289,
+      "totalExpenditureWei": 120651686701289,
+      "perTransactionCeilingWei": 130000000000000,
+      "receiptLogs": 0
+    },
+    {
+      "order": 3,
+      "chainId": 5318007,
+      "hash": "0x1154a793be472ffd0d89b5c6c851ce05f579d254f7c03b6a446264133fb81397",
+      "status": "0x1",
+      "block": 9515138,
+      "nonce": 9,
+      "to": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+      "signature": "configure(address,address,address,uint64)",
+      "arguments": {
+        "registry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+        "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "receiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+        "callbackGas": 1000000
+      },
+      "valueWei": 0,
+      "gasUsed": 105079,
+      "receiptEffectiveGasPriceWei": 0,
+      "transactionGasPriceWei": 100000000001,
+      "executionFeeWei": 10507900000105079,
+      "totalExpenditureWei": 10507900000105079,
+      "perTransactionCeilingWei": 40000000000000000,
+      "receiptLogs": 2
+    }
+  ],
+  "expenditure": {
+    "lasna": {
+      "prepaymentWei": 750000000000000000,
+      "executionFeesWei": 623457900000156874,
+      "totalWei": 765687400000156874,
+      "ceilingWei": 810000000000000000,
+      "remainingWei": 44312599999843126
+    },
+    "base": {
+      "prepaymentWei": 120000000000000,
+      "executionFeeWei": 311334000000,
+      "l1FeeWei": 340352701289,
+      "allInFeesWei": 651686701289,
+      "totalWei": 120651686701289,
+      "ceilingWei": 130000000000000,
+      "remainingWei": 9348313298711
+    },
+    "unichain": {
+      "totalWei": 0,
+      "ceilingWei": 0
+    },
+    "aggregateSignerExpenditureWei": 765808051686858163
+  },
+  "verifiedState": {
+    "reactive": {
+      "active": true,
+      "operator": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "serviceProvider": "0x8888888888888888888888888888888888888888",
+      "registry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+      "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "receiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+      "callbackGas": 1000000,
+      "minCallbackGas": 1000000,
+      "maxCallbackGas": 3000000
+    },
+    "providers": {
+      "lasna": {
+        "implementationSlot": "0x000000000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "reserveWei": 750000000000000000,
+        "debtWei": 0
+      },
+      "base": {
+        "implementationSlot": "0x00000000000000000000000049e4ac6954e39c006b0a31955a26a9655c7ce059",
+        "reserveWei": 120000000000000,
+        "debtWei": 0
+      }
+    },
+    "subscription": {
+      "matches": 1,
+      "uid": "0x457a59d917b5614ca94aa8c8f891e20d",
+      "filtersVersion": 17556,
+      "active": true,
+      "sourceChainId": 84532,
+      "sourceRegistry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+      "eventTopic": "0x63981ac04bbe88760011899ec4dc494562c83d96b77e2f6600b789802ef57994",
+      "ignoredTopic1": "0xa65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad",
+      "ignoredTopic2": "0xa65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad",
+      "subscriberUint": 1392539047763455954600554814185894829378204438145,
+      "configuredContract": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+      "rvmId": "0x0000000000000000000000000000000000000000",
+      "routeRegistry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+      "routeManager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "routeReceiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+      "callbackGas": 1000000
+    },
+    "financialState": {
+      "lifetimePrincipalCreatedWei": 0,
+      "demoLifetimeLimitWei": 300000000,
+      "demoTokenTotalSupplyWei": 0,
+      "baseVaultTotalFreeWei": 0,
+      "baseVaultTotalReservedWei": 0,
+      "collateralTotalLockedWei": 0,
+      "marketBorrowerDebtWei": 0
+    }
+  },
+  "eventChecks": {
+    "lasna": {
+      "range": [9515138, 9515200],
+      "financialRouteConfigured": 1,
+      "financialSignalObserved": 0,
+      "financialCallbackRequested": 0,
+      "financialSignalDuplicate": 0,
+      "financialRouteStopped": 0
+    },
+    "base": {
+      "range": [65049442, 65056277],
+      "riskSignaled": 0,
+      "agreementRegistered": 0,
+      "agreementActivated": 0,
+      "drawExecuted": 0,
+      "riskObserved": 0,
+      "demoTokenTransfer": 0
+    },
+    "unichain": {
+      "range": [69079332, 69080703],
+      "collateralLocked": 0
+    }
+  },
+  "networkSnapshot": {
+    "lasna": {
+      "chainId": 5318007,
+      "block": 9515200,
+      "nonceLatest": 10,
+      "noncePending": 10,
+      "balanceWei": "2858943234415605033"
+    },
+    "base": {
+      "chainId": 84532,
+      "block": 65056277,
+      "nonceLatest": 22,
+      "noncePending": 22,
+      "balanceWei": "29578409046814170"
+    },
+    "unichain": {
+      "chainId": 1301,
+      "block": 69080703,
+      "nonceLatest": 5,
+      "noncePending": 5,
+      "balanceWei": "9915062365238172"
+    }
+  },
+  "evidence": [
+    "docs/M4E2_STAGE5_TX1_VERIFICATION.md",
+    "docs/M4E2_STAGE5_TX2_VERIFICATION.md",
+    "docs/M4E2_STAGE5_TX3_VERIFICATION.md",
+    "docs/M4E2_STAGE5_SUBSCRIPTION_EVIDENCE.md",
+    "docs/M4E2_STAGE5_POSTCONFIG_EVENT_CHECKS.md",
+    "docs/M4E2_STAGE5_PRECONFIG_GATE.md"
+  ],
+  "verificationMethod": "independent public RPC reads and receipt/log/rnk_getFilters evidence; no credentials, keystore, password, private key or sensitive cache was accessed",
+  "limitations": "Operational route configuration is verified. No live financial callback delivery, Reactive reaction, source finality, agreement activation, principal draw, repayment, collateral release, provider debt settlement or Stage 6 transaction has occurred. Provider implementation and fees can change; event absence is bounded by the stated block ranges.",
+  "stage6Status": "not authorized by Stage 5; preparation only"
+}

@@ -1,6 +1,6 @@
 # Covenant — verified public financial deployment handoff
 
-Snapshot: 2026-11-28. These are **testnet contracts**; deployment does not mean financial execution, callbacks, collateral release, or lender recovery is enabled. The market and token are simulated. Four attestors are controlled within one developer trust domain. Frontend callers must not present this as production lending or independent consensus verification.
+Snapshot: 2026-11-29. These are **testnet contracts**; deployment and route configuration do not mean financial execution, callbacks, collateral release, or lender recovery has occurred. The market and token are simulated. Four attestors are controlled within one developer trust domain. Frontend callers must not present this as production lending or independent consensus verification.
 
 | Chain | Contract | Address | Block | Deployment transaction | ABI artifact |
 |---|---|---|---:|---|---|
@@ -20,6 +20,14 @@ Snapshot: 2026-11-28. These are **testnet contracts**; deployment does not mean 
 | Reactive Lasna 5318007 | FinancialReactive | `0x50F06f109762F5100678F3Ee48b01bd08fCef167` | 9481820 | `0x9a8717842ff6b0023e2b4531516d4d051e58ff5cd1b5ac1741b84e7ec1cd63b9` | `out/FinancialReactive.sol/FinancialReactive.json` |
 | Base Sepolia 84532 | FinancialCallbackReceiver | `0x857B0Cc84742B24458FA7632FC70AF7C478e54AE` | 64882984 | `0xcfeb213956e3962cf6f66f8b9873050a5c7583323690b595e22eef86b96da3da` | `out/FinancialCallbackReceiver.sol/FinancialCallbackReceiver.json` |
 
+Stage 5 operational verification (all public evidence; no credentials accessed):
+
+| Step | Chain | Transaction | Block | Verified purpose |
+|---|---|---:|---:|---|
+| Reserve | Lasna 5318007 | `0x10f01ebc16798fb7d536233ac1eddfd498969a12d0f22e5a6f9f2867b2fa1969` | 9513130 | `0.75` lREACT prepaid to reactive reserve; debt zero |
+| Reserve | Base 84532 | `0x0a401a4c71dfb571e962f2e7efd447edc3c79d2a1c7d9e94b9b7e802ab9d12d3` | 65047544 | `0.00012` ETH prepaid to receiver reserve; debt zero |
+| Configure | Lasna 5318007 | `0x1154a793be472ffd0d89b5c6c851ce05f579d254f7c03b6a446264133fb81397` | 9515138 | Exact route, gas `1000000`, one active subscription |
+
 The JSON artifacts contain the ABIs. Relevant read methods include token `balanceOf`, `decimals`, manager `agreement`, `debtPreview`, `principal`, vault `free`, `reserved`, `totalFree`, `totalReserved`, and verifier `verify`. Manager ABI includes `register`, `activate`, `observeRisk`, `executePending` and `repay`; vault ABI includes `deposit`, `withdraw`, and `setCommitment`. These interfaces exist on chain but are not an authorization to expose an active financial flow. The collateral vault does not imply an authorized release workflow. Use actual ABI entries, chain-aware provider configuration and contract authorization checks.
 
-Stage 4 registry, financial Reactive and financial callback receiver are deployed but **not operationally configured**. FinancialReactive is inactive with zero callback gas and no subscription; both financial provider reserves were zero at verification. Do not substitute the similarly purposed M1-B transport probe addresses. Callback gas, reserves, subscription, attestation operations, demo asset issuance, deposits and agreement activation remain separately gated. Core manager has 300 cMOCK demonstration commitment/principal/lifetime limits. Core and vault cash were zero at verification.
+Stage 4 registry, financial Reactive and financial callback receiver were deployed in Stage 4. Stage 5 is now **operationally configured and verified**: `FinancialReactive.active=true`, callback gas `1000000`, registry `0xDdAc…5e8`, manager `0xF3EB…8E81`, receiver `0x857B…54AE`, exactly one intended active `rnk_getFilters` subscription, Lasna reserve `0.75` lREACT and Base receiver reserve `0.00012` ETH, with both provider debts zero. Verification is in `deployments/m4e2.stage5.verified.json`. Do not substitute the similarly purposed M1-B transport probe addresses. This configuration does **not** mean a callback has been requested or delivered, a source lock has been finalized, a loan has been activated, or any cMOCK draw/repayment has occurred. Attestation operations, demo asset issuance, deposits and agreement activation remain separately gated. Core manager retains 300 cMOCK demonstration commitment/principal/lifetime limits; at Stage 5 verification lifetime principal created, token supply, vault cash and collateral locked were all zero. The 200 cMOCK demonstration draw remains reserved for a separately authorized Stage 6.
