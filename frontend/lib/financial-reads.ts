@@ -1,13 +1,27 @@
 import {
-  createPublicClient, encodeFunctionData, encodeAbiParameters, getAbiItem, hashTypedData, http,
+  createPublicClient, defineChain, encodeFunctionData, encodeAbiParameters, getAbiItem, hashTypedData, http,
   isAddress, isHex, keccak256, padHex, TransactionReceiptNotFoundError, zeroAddress, zeroHash,
 } from 'viem';
 import { baseSepolia, unichainSepolia } from 'viem/chains';
-import { CollateralVault, CreditLiquidityVault, DemoToken, TestnetCreditManager } from './abis/live.ts';
+import { CollateralAttestationVerifier, CollateralVault, CreditLiquidityVault, DemoMarket, DemoToken, FinancialCallbackReceiver, FinancialReactive, IOmniDebtProvider, RiskSignalRegistry, TestnetCreditManager } from './abis/live.ts';
 import { financial } from './financial-deployment.ts';
+import { chains } from './chains.ts';
 
 const base = createPublicClient({ chain: baseSepolia, transport: http(process.env.COVENANT_BASE_RPC_URL || financial.base.rpc, { timeout: 7500, retryCount: 0 }) });
 const unichain = createPublicClient({ chain: unichainSepolia, transport: http(process.env.COVENANT_UNICHAIN_RPC_URL || financial.unichain.rpc, { timeout: 7500, retryCount: 0 }) });
+const lasnaChain = defineChain({
+  id: chains.lasna.id, name: chains.lasna.name,
+  nativeCurrency: { name: 'Lasna REACT', symbol: 'lREACT', decimals: 18 },
+  rpcUrls: { default: { http: [financial.lasna.rpc] } },
+});
+const lasna = createPublicClient({ chain: lasnaChain, transport: http(process.env.COVENANT_LASNA_RPC_URL || financial.lasna.rpc, { timeout: 7500, retryCount: 0 }) });
+const registry = { address: financial.base.registry, abi: RiskSignalRegistry } as const;
+const receiver = { address: financial.base.receiver, abi: FinancialCallbackReceiver } as const;
+const reactive = { address: financial.lasna.reactive, abi: FinancialReactive } as const;
+const verifier = { address: financial.base.verifier, abi: CollateralAttestationVerifier } as const;
+const market = { address: financial.base.market, abi: DemoMarket } as const;
+const clients = { base, unichain, lasna };
+
 const manager = { address: financial.base.manager, abi: TestnetCreditManager } as const;
 const vault = { address: financial.base.vault, abi: CreditLiquidityVault } as const;
 const token = { address: financial.base.token, abi: DemoToken } as const;
@@ -34,7 +48,7 @@ function uint(value: string | null, label: string, bits = 256) {
 
 const equalAddress = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
-async function checkedBlock(client: typeof base | typeof unichain) {
+async function checkedBlock(client: (typeof clients)[keyof typeof clients]) {
   const [id, block] = await Promise.all([client.getChainId(), client.getBlockNumber()]);
   if (id !== client.chain.id) throw new Error('Wrong RPC chain');
   return block;
@@ -62,10 +76,15 @@ async function agreement(params: URLSearchParams) {
   const blockNumber = await checkedBlock(base);
   const [terms, state, reservationId] = await base.readContract({ ...manager, blockNumber, functionName: 'agreement', args: [id] });
   if (state === 0) return { exists: false } as const;
-  const [principal, interest, totalPayable] = await base.readContract({ ...manager, blockNumber, functionName: 'debtPreview', args: [id] });
+  const [[principal, interest, totalPayable], simulatedDebt, distressed, attested] = await Promise.all([
+    base.readContract({ ...manager, blockNumber, functionName: 'debtPreview', args: [id] }),
+    base.readContract({ ...market, blockNumber, functionName: 'debt', args: [terms.borrower] }),
+    base.readContract({ ...market, blockNumber, functionName: 'isDistressed', args: [terms.borrower] }),
+    base.readContract({ ...verifier, blockNumber, functionName: 'verify', args: [id, terms.lotId, terms.borrower, terms.collateralAmount] }),
+  ]);
   const account = params.has('account') ? accountAddress(params.get('account'), 'payer') : null;
   const allowance = account ? await base.readContract({ ...token, blockNumber, functionName: 'allowance', args: [account, manager.address] }) : null;
-  return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance } as const;
+  return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance, simulatedDebt, distressed, attested } as const;
 }
 
 async function collateral(params: URLSearchParams) {
@@ -84,48 +103,114 @@ async function collateral(params: URLSearchParams) {
 
 const eventGroups = {
   base: [
-    { address: manager.address, events: [
+    { address: manager.address, floor: financial.base.deploymentBlock, events: [
       getAbiItem({ abi: TestnetCreditManager, name: 'AgreementRegistered' }),
       getAbiItem({ abi: TestnetCreditManager, name: 'AgreementActivated' }),
       getAbiItem({ abi: TestnetCreditManager, name: 'DrawExecuted' }),
       getAbiItem({ abi: TestnetCreditManager, name: 'DebtRepaid' }),
     ] },
-    { address: vault.address, events: [
+    { address: vault.address, floor: financial.base.deploymentBlock, events: [
       getAbiItem({ abi: CreditLiquidityVault, name: 'LiquidityDeposited' }),
       getAbiItem({ abi: CreditLiquidityVault, name: 'LiquidityWithdrawn' }),
     ] },
+    { address: registry.address, floor: financial.base.registryBlock, events: [
+      getAbiItem({ abi: RiskSignalRegistry, name: 'RiskSignaled' }),
+      getAbiItem({ abi: RiskSignalRegistry, name: 'RiskSignalRetired' }),
+    ] },
+    { address: receiver.address, floor: financial.base.receiverBlock, events: [
+      getAbiItem({ abi: FinancialCallbackReceiver, name: 'Disposition' }),
+      getAbiItem({ abi: FinancialCallbackReceiver, name: 'Duplicate' }),
+    ] },
   ],
-  unichain: [{ address: collateralVault.address, events: [getAbiItem({ abi: CollateralVault, name: 'CollateralLocked' })] }],
+  lasna: [{ address: reactive.address, floor: financial.lasna.deploymentBlock, events: [
+    getAbiItem({ abi: FinancialReactive, name: 'FinancialSignalObserved' }),
+    getAbiItem({ abi: FinancialReactive, name: 'FinancialCallbackRequested' }),
+    getAbiItem({ abi: FinancialReactive, name: 'FinancialSignalDuplicate' }),
+  ] }],
+  unichain: [{ address: collateralVault.address, floor: financial.unichain.deploymentBlock, events: [getAbiItem({ abi: CollateralVault, name: 'CollateralLocked' })] }],
 } as const;
 
-async function recent(chain: 'base' | 'unichain') {
-  const client = chain === 'base' ? base : unichain;
+async function recent(chain: keyof typeof clients) {
+  const client = clients[chain];
   const toBlock = await checkedBlock(client);
   const floor = financial[chain].deploymentBlock;
   const fromBlock = toBlock - 999n > floor ? toBlock - 999n : floor;
   if (toBlock < floor) throw new Error('RPC head precedes deployment');
-  const logs = (await Promise.all(eventGroups[chain].map(({ address, events }) =>
-    client.getLogs({ address, events, fromBlock, toBlock, strict: true }),
+  const logs = (await Promise.all(eventGroups[chain].map(({ address, events, floor }) =>
+    toBlock < floor ? [] : client.getLogs({ address, events, fromBlock: fromBlock > floor ? fromBlock : floor, toBlock, strict: true }),
   ))).flat();
   logs.sort((a, b) => a.blockNumber === b.blockNumber ? b.logIndex - a.logIndex : a.blockNumber > b.blockNumber ? -1 : 1);
   return { fromBlock, toBlock, events: logs.slice(0, 30).map(log => ({
-    name: log.eventName, blockNumber: log.blockNumber, hash: log.transactionHash, index: log.logIndex,
+    name: log.eventName, blockNumber: log.blockNumber, hash: log.transactionHash, index: log.logIndex, args: log.args as Record<string, string | bigint | number>,
   })) };
 }
 
 async function activity() {
-  const [baseEvents, custodyEvents] = await Promise.allSettled([recent('base'), recent('unichain')]);
-  return {
-    base: baseEvents.status === 'fulfilled' ? baseEvents.value : null,
-    unichain: custodyEvents.status === 'fulfilled' ? custodyEvents.value : null,
-  };
+  const [baseEvents, custodyEvents, reactiveEvents] = await Promise.allSettled([recent('base'), recent('unichain'), recent('lasna')]);
+  const value = <T>(result: PromiseSettledResult<T>) => result.status === 'fulfilled' ? result.value : null;
+  return { base: value(baseEvents), unichain: value(custodyEvents), lasna: value(reactiveEvents) };
+}
+
+async function readiness() {
+  const [origin, orchestration] = await Promise.allSettled([
+    (async () => {
+      const blockNumber = await checkedBlock(base);
+      const [registryManager, registryMarket, receiverManager, receiverRegistry, receiverReactive, provider, balance, paused] = await Promise.all([
+        base.readContract({ ...registry, blockNumber, functionName: 'manager' }),
+        base.readContract({ ...registry, blockNumber, functionName: 'market' }),
+        base.readContract({ ...receiver, blockNumber, functionName: 'manager' }),
+        base.readContract({ ...receiver, blockNumber, functionName: 'registry' }),
+        base.readContract({ ...receiver, blockNumber, functionName: 'reactive' }),
+        base.readContract({ ...receiver, blockNumber, functionName: '_SERVICE_PROVIDER' }),
+        base.getBalance({ address: receiver.address, blockNumber }),
+        base.readContract({ ...verifier, blockNumber, functionName: 'paused' }),
+      ]);
+      const debt = await base.readContract({ address: provider, abi: IOmniDebtProvider, blockNumber, functionName: 'debt', args: [receiver.address] }).catch(() => null);
+      return { blockNumber, balance, debt, paused, bindingsMatch: equalAddress(registryManager, manager.address) &&
+        equalAddress(registryMarket, market.address) && equalAddress(receiverManager, manager.address) &&
+        equalAddress(receiverRegistry, registry.address) && equalAddress(receiverReactive, reactive.address) };
+    })(),
+    (async () => {
+      const blockNumber = await checkedBlock(lasna);
+      const [active, callbackGas, routeRegistry, routeManager, routeReceiver, provider, balance] = await Promise.all([
+        lasna.readContract({ ...reactive, blockNumber, functionName: 'active' }),
+        lasna.readContract({ ...reactive, blockNumber, functionName: 'callbackGas' }),
+        lasna.readContract({ ...reactive, blockNumber, functionName: 'registry' }),
+        lasna.readContract({ ...reactive, blockNumber, functionName: 'manager' }),
+        lasna.readContract({ ...reactive, blockNumber, functionName: 'receiver' }),
+        lasna.readContract({ ...reactive, blockNumber, functionName: '_SERVICE_PROVIDER' }),
+        lasna.getBalance({ address: reactive.address, blockNumber }),
+      ]);
+      const debt = await lasna.readContract({ address: provider, abi: IOmniDebtProvider, blockNumber, functionName: 'debt', args: [reactive.address] }).catch(() => null);
+      return { blockNumber, active, callbackGas, balance, debt, bindingsMatch: equalAddress(routeRegistry, registry.address) &&
+        equalAddress(routeManager, manager.address) && equalAddress(routeReceiver, receiver.address) };
+    })(),
+  ]);
+  return { base: origin.status === 'fulfilled' ? origin.value : null, lasna: orchestration.status === 'fulfilled' ? orchestration.value : null };
+}
+
+async function trigger(params: URLSearchParams) {
+  const id = exactHash(params.get('id'), 'trigger ID');
+  const [request, disposition] = await Promise.allSettled([
+    (async () => {
+      const blockNumber = await checkedBlock(lasna);
+      const [agreementId, generation, retryAfter, attempts, sourceIdentity] = await lasna.readContract({ ...reactive, blockNumber, functionName: 'requests', args: [id] });
+      return { blockNumber, agreementId, generation, retryAfter, attempts, sourceIdentity };
+    })(),
+    (async () => {
+      const blockNumber = await checkedBlock(base);
+      const [outcome, operationId] = await base.readContract({ ...receiver, blockNumber, functionName: 'records', args: [id] });
+      return { blockNumber, outcome, operationId };
+    })(),
+  ]);
+  return { request: request.status === 'fulfilled' ? request.value : null, disposition: disposition.status === 'fulfilled' ? disposition.value : null };
 }
 
 async function receipt(params: URLSearchParams) {
   const hash = exactHash(params.get('hash'), 'transaction hash');
   const key = params.get('chain');
-  if (key !== 'base' && key !== 'unichain') throw new QueryInputError('Choose Base Sepolia or Unichain Sepolia.');
-  const client = key === 'base' ? base : unichain;
+  if (key !== 'base' && key !== 'unichain' && key !== 'lasna') throw new QueryInputError('Choose a supported testnet.');
+  const client = clients[key];
   await checkedBlock(client);
   try {
     const receipt = await client.getTransactionReceipt({ hash });
@@ -212,6 +297,6 @@ async function prepareRepayment(params: URLSearchParams) {
   return { chainId: baseSepolia.id, from: account, to: manager.address, value: 0n, data: encodeFunctionData({ ...manager, functionName: 'repay', args: [id, amount, nonce] }) };
 }
 
-export const financialQueries = { cash, agreement, collateral, activity, receipt, signingDraft, prepareCollateral, prepareRepayment };
+export const financialQueries = { cash, agreement, collateral, activity, readiness, trigger, receipt, signingDraft, prepareCollateral, prepareRepayment };
 type JsonShape<T> = T extends bigint ? string : T extends object ? { [K in keyof T]: JsonShape<T[K]> } : T;
 export type FinancialResponses = { [Q in keyof typeof financialQueries]: JsonShape<Awaited<ReturnType<(typeof financialQueries)[Q]>>> };

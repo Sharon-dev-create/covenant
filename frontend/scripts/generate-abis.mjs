@@ -12,7 +12,8 @@ const selection = {
 };
 
 const bindings = await Promise.all(Object.entries(selection).map(async ([name, members]) => {
-  const artifact = new URL(`../../out/${name}.sol/${name}.json`, import.meta.url);
+  const source = name === 'IOmniDebtProvider' ? 'OmniPayer' : name;
+  const artifact = new URL(`../../out/${source}.sol/${name}.json`, import.meta.url);
   const { abi } = JSON.parse(await readFile(artifact, 'utf8'));
   const subset = abi.filter(item => members.includes(item.name));
   if (subset.length !== members.length || subset.some(item => item.type !== 'event' && item.stateMutability !== 'view' && item.stateMutability !== 'pure')) {
@@ -26,13 +27,20 @@ await mkdir(target, { recursive: true });
 await writeFile(new URL('reads.json', target), JSON.stringify(Object.fromEntries(bindings), null, 2) + '\n');
 
 const liveSelection = {
+  RiskSignalRegistry: ['manager', 'market', 'outstanding', 'latestGeneration', 'RiskSignaled', 'RiskSignalRetired'],
+  FinancialReactive: ['active', 'callbackGas', 'registry', 'manager', 'receiver', 'requests', 'observed', '_SERVICE_PROVIDER', 'FinancialSignalObserved', 'FinancialCallbackRequested', 'FinancialSignalDuplicate'],
+  FinancialCallbackReceiver: ['manager', 'registry', 'reactive', '_SERVICE_PROVIDER', 'records', 'Disposition', 'Duplicate'],
+  DemoMarket: ['debt', 'health', 'isDistressed'],
+  CollateralAttestationVerifier: ['verify', 'paused'],
+  IOmniDebtProvider: ['debt'],
   DemoToken: ['balanceOf', 'allowance', 'decimals'],
   CreditLiquidityVault: ['totalFree', 'totalReserved', 'free', 'reserved', 'LiquidityDeposited', 'LiquidityWithdrawn'],
   CollateralVault: ['totalLocked', 'positionId', 'positions', 'borrowers', 'lockAmounts', 'lock', 'CollateralLocked'],
   TestnetCreditManager: ['agreement', 'debtPreview', 'agreementId', 'digest', 'usedBorrowerNonce', 'usedLenderNonce', 'register', 'repay', 'AgreementRegistered', 'AgreementActivated', 'DrawExecuted', 'DebtRepaid'],
 };
 const live = await Promise.all(Object.entries(liveSelection).map(async ([name, members]) => {
-  const artifact = new URL(`../../out/${name}.sol/${name}.json`, import.meta.url);
+  const source = name === 'IOmniDebtProvider' ? 'OmniPayer' : name;
+  const artifact = new URL(`../../out/${source}.sol/${name}.json`, import.meta.url);
   const { abi } = JSON.parse(await readFile(artifact, 'utf8'));
   const subset = abi.filter(item => members.includes(item.name));
   if (subset.length !== members.length) throw new Error(`Unexpected live ABI in ${name}`);
