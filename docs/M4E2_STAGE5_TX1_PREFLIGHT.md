@@ -9,7 +9,7 @@ Refreshed from public RPC reads at `2026-11-29T05:35:25Z`. These are independent
 - `deployments/m4e2.stage5.pending.json` now records the explicit Stage 5 authorization: approved gas `1000000`, exact separate prepayments, exact per-transaction ceilings, aggregate ceilings, ordered sequence, signer, and mock-only scope.
 - `python3 script/check_m4_manifest.py deployments/m4e2.stage5.pending.json stage5-plan` passes and reports: `scoped funding authorization accepted; configure remains gated on verified reserve receipts`.
 - `python3 script/check_m4_manifest.py deployments/m4e2.stage5.pending.json stage5-broadcast` still rejects: it requires the authorized-state record plus actual verified reserve receipts before `configure`. No validation rule was weakened.
-- Validator regression suite: 107 tests passed. `git diff --check`: clean.
+- Validator regression suite: 107 tests passed. `git diff --check`: clean. (Historical Stage5A discovery run; the direct-file count discrepancy and restoration are reconciled in `docs/M4E2_VALIDATOR_REGRESSION_RECONCILIATION.md`.)
 
 ## Network refresh
 

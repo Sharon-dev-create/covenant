@@ -41,7 +41,7 @@ class Stage3AValidationTests(unittest.TestCase):
         self.assertNotIn("deployAdapter(",out.getvalue())
     def test_full_plan_stays_blocked(self):
         p=subprocess.run(['python3',str(ROOT/'script/check_m4_manifest.py'),str(ROOT/'deployments/m4.financial-readiness.proposed.json'),'plan'],capture_output=True,text=True)
-        self.assertNotEqual(p.returncode,0); self.assertIn('callback gas not approved',p.stderr)
+        self.assertNotEqual(p.returncode,0); self.assertIn('unichainWei: positive integer ceiling required',p.stderr)
     def test_no_full_readiness(self):
         self.validate();self.assertNotEqual(self.o['status'],'approved-for-deployment');self.assertFalse(self.o['approvals']['broadcastAuthorized'])
     def test_missing_authorization(self): self.m['broadcastAuthorized']=False;self.rejected()
@@ -125,8 +125,6 @@ class Stage3BValidationTests(unittest.TestCase):
     def test_factory_gas_less_than_trace(self): self.m['estimates']['factory']['assumedGasLimit']=1;self.rejected()
     def test_changed_attestor(self): self.o['roles']['attestors'][0]='0x'+'12'*20;self.rejected()
 
-if __name__ == '__main__': unittest.main()
-
 
 class Stage4ValidationTests(unittest.TestCase):
     def setUp(self):
@@ -187,13 +185,28 @@ class Stage5ValidationTests(unittest.TestCase):
             'sequence': None,
         }
 
-    def validate(self, broadcast=False):
-        with redirect_stdout(io.StringIO()):
-            v.validate_stage5(self.m, self.prior, broadcast)
+    def validate(self, broadcast=False, verify=False):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            v.validate_stage5(self.m, self.prior, broadcast=broadcast, verify=verify)
+        return out.getvalue()
 
-    def rejected(self, broadcast=False):
+    def rejected(self, broadcast=False, verify=False):
         with self.assertRaises((ValueError, KeyError, TypeError)):
-            self.validate(broadcast)
+            self.validate(broadcast, verify)
+
+    def closed_synthetic(self):
+        self.approve_synthetic()
+        self.m['status'] = 'stage5-completed-verified-authorization-closed'
+        self.m['authorization']['consumed'] = True
+        self.m['authorization']['evidence'] += ' Authorization consumed and closed after verified completion.'
+        self.m['verification'] = {
+            'reservesVerifiedBeforeConfigure': True,
+            'reserveReceipts': ['0x' + '11' * 32, '0x' + '22' * 32],
+            'configurationReceipt': '0x' + '33' * 32,
+            'subscriptionVerified': True,
+            'postConfigurationStateVerified': True,
+        }
 
     def approve_synthetic(self):
         self.m['status'] = 'stage5-authorized-pending-broadcast'
@@ -259,26 +272,372 @@ class Stage5ValidationTests(unittest.TestCase):
         self.approve_synthetic();self.m['verification']['reservesVerifiedBeforeConfigure'] = False;self.rejected(True)
     def test_missing_reserve_receipt_rejected(self):
         self.approve_synthetic();self.m['verification']['reserveReceipts'][1] = None;self.rejected(True)
-    def test_completed_verification_record_passes(self):
-        self.approve_synthetic()
-        self.m['verification']['configurationReceipt'] = '0x' + '33' * 32
-        self.m['verification']['subscriptionVerified'] = True
-        self.m['verification']['postConfigurationStateVerified'] = True
-        self.validate(True)
+    def test_completed_verification_record_passes_closeout_verification(self):
+        self.closed_synthetic()
+        out = self.validate(verify=True)
+        self.assertIn('completed verification record accepted', out)
+    def test_closed_authorization_cannot_authorize_funding(self):
+        closed = read('deployments/m4e2.stage5.pending.json')
+        with self.assertRaisesRegex(ValueError, 'closed Stage 5 authorization cannot authorize further transactions'):
+            v.validate_stage5(closed, self.prior, broadcast=True)
+    def test_closed_authorization_cannot_authorize_configure(self):
+        closed = read('deployments/m4e2.stage5.pending.json')
+        p = subprocess.run(['python3', str(ROOT / 'script/check_m4_manifest.py'), str(ROOT / 'deployments/m4e2.stage5.pending.json'), 'stage5-broadcast'], capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn('closed Stage 5 authorization cannot authorize further transactions', p.stderr)
+    def test_historical_verified_record_cannot_be_new_authorization(self):
+        p = subprocess.run(['python3', str(ROOT / 'script/check_m4_manifest.py'), str(ROOT / 'deployments/m4e2.stage5.verified.json'), 'stage5-broadcast'], capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+    def test_completed_receipt_evidence_independently_verifiable(self):
+        p = subprocess.run(['python3', str(ROOT / 'script/check_m4_manifest.py'), str(ROOT / 'deployments/m4e2.stage5.pending.json'), 'stage5-verify'], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn('completed verification record accepted', p.stdout)
+    def test_closed_record_rejects_preparation(self):
+        p = subprocess.run(['python3', str(ROOT / 'script/check_m4_manifest.py'), str(ROOT / 'deployments/m4e2.stage5.pending.json'), 'stage5-plan'], capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn('closed Stage 5 authorization cannot authorize further transactions', p.stderr)
+    def test_additional_deposit_rejected_after_close(self):
+        closed = read('deployments/m4e2.stage5.pending.json')
+        closed['sequence'].append(copy.deepcopy(closed['sequence'][0]))
+        with self.assertRaises((ValueError, KeyError, TypeError)):
+            v.validate_stage5(closed, self.prior, verify=True)
+    def test_additional_configuration_rejected_after_close(self):
+        closed = read('deployments/m4e2.stage5.pending.json')
+        closed['sequence'].append(copy.deepcopy(closed['sequence'][2]))
+        with self.assertRaises((ValueError, KeyError, TypeError)):
+            v.validate_stage5(closed, self.prior, verify=True)
     def test_incomplete_post_configuration_record_rejected(self):
-        self.approve_synthetic()
-        self.m['verification']['configurationReceipt'] = '0x' + '33' * 32
-        self.rejected(True)
+        self.closed_synthetic()
+        self.m['verification']['postConfigurationStateVerified'] = False
+        self.rejected(verify=True)
     def test_post_configuration_claim_without_receipt_rejected(self):
-        self.approve_synthetic()
-        self.m['verification']['subscriptionVerified'] = True
-        self.rejected(True)
+        self.closed_synthetic()
+        self.m['verification']['configurationReceipt'] = None
+        self.rejected(verify=True)
     def test_unexpected_financial_operation_rejected(self):
         self.m['scope']['agreementActivation'] = True;self.rejected()
     def test_financial_execution_scope_rejected(self):
         self.m['scope']['managerExecution'] = True;self.rejected()
     def test_unexpected_network_spend_rejected(self):
         self.m['ceilings']['unichainWei'] = 1;self.rejected()
-    def test_full_readiness_remains_blocked(self):
+    def test_full_readiness_remains_blocked_by_unichain_ceiling(self):
         p = subprocess.run(['python3', str(ROOT / 'script/check_m4_manifest.py'), str(ROOT / 'deployments/m4.financial-readiness.proposed.json'), 'plan'], capture_output=True, text=True)
-        self.assertNotEqual(p.returncode, 0); self.assertIn('callback gas not approved', p.stderr)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn('unichainWei: positive integer ceiling required', p.stderr)
+        self.assertNotIn('callback gas not approved', p.stderr)
+    def test_readiness_records_verified_stage5_callback_gas(self):
+        o = read('deployments/m4.financial-readiness.proposed.json')
+        self.assertEqual(o['financialRoute']['callbackGas'], 1000000)
+        self.assertEqual(o['financialRoute']['callbackGasStatus'], 'approved')
+        self.assertEqual(o['financialRoute']['subscription']['status'], 'verified-active-exactly-one-match')
+        self.assertTrue(o['approvals']['callbackGasAndReserves'])
+        self.assertNotEqual(o['status'], 'approved-for-deployment')
+        self.assertFalse(o['approvals']['broadcastAuthorized'])
+
+
+class Stage6ValidationTests(unittest.TestCase):
+    """Synthetic Stage 6 setup gates; no live command, signature, broadcast or financial action."""
+
+    def setUp(self):
+        self.m = read('deployments/m4e2.stage6.preparation-only.json')
+        self.s5 = read('deployments/m4e2.stage5.verified.json')
+        self.trace = (ROOT / 'deployments/m4e2.stage6.setup-simulation-trace.txt').read_text()
+
+    def validate(self, broadcast=False, verify=False):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            v.validate_stage6(self.m, self.s5, self.trace, broadcast=broadcast, verify=verify)
+        return out.getvalue()
+
+    def rejected(self, broadcast=False, verify=False):
+        with self.assertRaises((ValueError, KeyError, TypeError)):
+            self.validate(broadcast, verify)
+
+    def set_receipts(self, count):
+        receipts = []
+        steps = []
+        for i in range(16):
+            present = i < count
+            receipts.append('0x' + format(i + 1, '064x') if present else None)
+            steps.append(present)
+        self.m['verification']['receipts'] = receipts
+        self.m['verification']['stepChecks'] = steps
+        self.m['verification']['nextOrder'] = count + 1
+        self.m['verification']['finalStateVerified'] = count == 16
+
+    def approve_synthetic(self):
+        self.m['status'] = 'stage6-authorized-pending-broadcast'
+        self.m['authorized'] = True
+        self.m['verification']['mode'] = 'broadcast'
+        self.m['authorization'] = {
+            'approved': True,
+            'consumed': False,
+            'evidence': 'SYNTHETIC TEST ONLY -- Stage6 setup-only authorization',
+            'scope': copy.deepcopy(self.m['scope']),
+            'sequence': copy.deepcopy(self.m['sequence']),
+            'ceilings': copy.deepcopy(self.m['planningCeilings']),
+            'subAllocations': copy.deepcopy(self.m['planningCeilings']['participantSubAllocationsWei']),
+            'closingBalances': copy.deepcopy(self.m['expectedClosingBalancesAtCeiling']),
+            'authorizationRequest': 'docs/M4E2_STAGE6_SETUP_AUTHORIZATION_REQUEST.md',
+        }
+
+    def closed_synthetic(self):
+        self.approve_synthetic()
+        self.set_receipts(16)
+        self.m['status'] = 'stage6-completed-verified-authorization-closed'
+        self.m['authorization']['consumed'] = True
+        self.m['authorization']['evidence'] += ' Authorization consumed and closed after verified completion.'
+        self.m['verification']['mode'] = 'verify'
+
+    def test_preparation_passes_without_authorization(self):
+        out = self.validate()
+        self.assertIn('no setup transaction is authorized', out)
+        self.assertFalse(self.m['authorized'])
+        self.assertFalse(self.m['authorization']['approved'])
+
+    def test_preparation_cannot_carry_receipt(self):
+        self.m['verification']['receipts'][0] = '0x' + '11' * 32
+        self.m['verification']['stepChecks'][0] = True
+        self.rejected()
+
+    def test_preparation_cannot_be_marked_authorized(self):
+        self.m['authorized'] = True
+        self.rejected()
+
+    def test_preparation_cannot_include_commands(self):
+        self.m['commandsIncluded'] = True
+        self.rejected()
+
+    def test_broadcast_without_setup_authorization_rejected(self):
+        self.rejected(broadcast=True)
+
+    def test_synthetic_setup_authorization_passes(self):
+        self.approve_synthetic()
+        out = self.validate(broadcast=True)
+        self.assertIn('setup-only authorization accepted for next-order release', out)
+        self.assertIn('no broadcast is performed', out)
+
+    def test_stage5_authorization_cannot_authorize_stage6(self):
+        self.approve_synthetic()
+        self.m['authorization']['evidence'] = 'SYNTHETIC TEST ONLY -- Stage5 operational approval'
+        self.rejected(broadcast=True)
+
+    def test_stage4_authorization_cannot_authorize_stage6(self):
+        self.approve_synthetic()
+        self.m['authorization']['evidence'] = 'SYNTHETIC TEST ONLY -- Stage4 deployment approval'
+        self.rejected(broadcast=True)
+
+    def test_authorization_must_be_setup_only(self):
+        self.approve_synthetic()
+        self.m['authorization']['evidence'] = 'SYNTHETIC TEST ONLY Stage6 approval'
+        self.rejected(broadcast=True)
+
+    def test_closed_authorization_cannot_release_more_transactions(self):
+        self.closed_synthetic()
+        with self.assertRaisesRegex(ValueError, 'closed Stage 6 authorization cannot authorize further transactions'):
+            self.validate(broadcast=True)
+
+    def test_completed_verification_passes(self):
+        self.closed_synthetic()
+        out = self.validate(verify=True)
+        self.assertIn('authorization is consumed and closed', out)
+
+    def test_completed_verification_requires_every_receipt(self):
+        self.closed_synthetic()
+        self.m['verification']['receipts'][15] = None
+        self.m['verification']['stepChecks'][15] = False
+        self.m['verification']['nextOrder'] = 16
+        self.m['verification']['finalStateVerified'] = False
+        self.rejected(verify=True)
+
+    def test_noncontiguous_receipts_rejected(self):
+        self.approve_synthetic()
+        self.m['verification']['receipts'][0] = '0x' + '11' * 32
+        self.m['verification']['receipts'][2] = '0x' + '33' * 32
+        self.m['verification']['stepChecks'][0] = True
+        self.m['verification']['stepChecks'][2] = True
+        self.m['verification']['nextOrder'] = 2
+        self.rejected(broadcast=True)
+
+    def test_wrong_next_order_rejected(self):
+        self.approve_synthetic()
+        self.m['verification']['receipts'][0] = '0x' + '11' * 32
+        self.m['verification']['stepChecks'][0] = True
+        self.m['verification']['nextOrder'] = 3
+        self.rejected(broadcast=True)
+
+    def test_step_checks_must_match_receipts(self):
+        self.approve_synthetic()
+        self.m['verification']['receipts'][0] = '0x' + '11' * 32
+        self.m['verification']['nextOrder'] = 2
+        self.rejected(broadcast=True)
+
+    def test_broadcast_cannot_claim_completion(self):
+        self.approve_synthetic()
+        self.set_receipts(16)
+        self.rejected(broadcast=True)
+
+    def test_missing_local_simulation_trace_rejected(self):
+        self.trace = ''
+        self.rejected()
+
+    def test_changed_transfer_value_rejected(self):
+        self.m['sequence'][0]['valueWei'] += 1
+        self.rejected()
+
+    def test_changed_all_inclusive_ceiling_rejected(self):
+        self.m['sequence'][0]['planningCeilingWei'] += 1
+        self.rejected()
+
+    def test_wrong_root_aggregate_rejected(self):
+        self.m['planningCeilings']['rootSignerTotalWei'] += 1
+        self.rejected()
+
+    def test_participant_gas_cannot_be_recounted_as_root_outlay(self):
+        self.m['planningCeilings']['participantSubAllocationsWei']['baseLenderGasCeilings'] += 1
+        self.rejected()
+
+    def test_wrong_closing_balance_rejected(self):
+        self.m['expectedClosingBalancesAtCeiling']['baseSignerWei'] = '1'
+        self.rejected()
+
+    def test_terms_field_order_rejected(self):
+        self.m['sequence'][7]['arguments']['termsFieldOrder'].reverse()
+        self.rejected()
+
+    def test_terms_type_hash_rejected(self):
+        self.m['staticParameters']['termsConstants']['termsTypeHash'] = '0x' + '11' * 32
+        self.rejected()
+
+    def test_domain_separator_rejected(self):
+        self.m['staticParameters']['termsConstants']['domainSeparator'] = '0x' + '22' * 32
+        self.rejected()
+
+    def test_dynamic_value_fabrication_rejected(self):
+        self.m['dynamicValues']['fabricatedDynamicValuesPermitted'] = True
+        self.rejected()
+
+    def test_fabricated_agreement_id_rejected(self):
+        self.m['sequence'][8]['arguments']['agreementId'] = '0x' + '33' * 32
+        self.rejected()
+
+    def test_relative_deadline_policy_rejected(self):
+        self.m['staticParameters']['termsConstants']['deadlinePolicy']['consentDeadline'] = 'anchor+3600'
+        self.rejected()
+
+    def test_activation_before_finalized_evidence_rejected(self):
+        self.m['sequence'][11], self.m['sequence'][13] = self.m['sequence'][13], self.m['sequence'][11]
+        self.rejected()
+
+    def test_activation_before_fresh_oracle_rejected(self):
+        self.m['sequence'][12], self.m['sequence'][13] = self.m['sequence'][13], self.m['sequence'][12]
+        self.rejected()
+
+    def test_reservation_timing_rejected(self):
+        self.m['sequence'][13]['expectedReservationWei'] = None
+        self.m['sequence'][13]['precondition'] = 'setCommitment reserves the commitment early'
+        self.rejected()
+
+    def test_permanent_lock_removed_rejected(self):
+        self.m['sequence'][10]['permanent'] = False
+        self.rejected()
+
+    def test_attestation_threshold_rejected(self):
+        self.m['bindings']['attestationThreshold'] = 2
+        self.rejected()
+
+    def test_pre_signed_attestations_rejected(self):
+        self.m['sequence'][11]['arguments']['signatures'] = 'pre-signed attestations'
+        self.rejected()
+
+    def test_finalized_source_evidence_changed_rejected(self):
+        self.m['sequence'][11]['arguments']['attestation']['sourceBlockHash'] = '0x' + '44' * 32
+        self.rejected()
+
+    def test_interest_arithmetic_rejected(self):
+        self.m['interest']['wholeInterest'] = 27396
+        self.rejected()
+
+    def test_repayment_horizon_rejected(self):
+        self.m['repaymentFundingHorizon']['totalRequiredWei'] += 1
+        self.rejected()
+
+    def test_risk_signal_scope_rejected(self):
+        self.m['scope']['riskSignal'] = True
+        self.rejected()
+
+    def test_callback_scope_rejected(self):
+        self.m['scope']['callback'] = True
+        self.rejected()
+
+    def test_manager_execution_scope_rejected(self):
+        self.m['scope']['managerExecution'] = True
+        self.rejected()
+
+    def test_principal_draw_scope_rejected(self):
+        self.m['scope']['principalDraw'] = True
+        self.rejected()
+
+    def test_repayment_scope_rejected(self):
+        self.m['scope']['repayment'] = True
+        self.rejected()
+
+    def test_collateral_release_scope_rejected(self):
+        self.m['scope']['collateralRelease'] = True
+        self.rejected()
+
+    def test_provider_funding_scope_rejected(self):
+        self.m['scope']['providerFunding'] = True
+        self.rejected()
+
+    def test_debt_settlement_scope_rejected(self):
+        self.m['scope']['debtSettlement'] = True
+        self.rejected()
+
+    def test_unapproved_extra_transaction_rejected(self):
+        self.m['sequence'].append(copy.deepcopy(self.m['sequence'][0]))
+        self.rejected()
+
+    def test_stale_observation_rejected(self):
+        self.m['snapshot']['observedAtUTC'] = '2026-11-28T00:00:00Z'
+        self.rejected()
+
+    def test_changed_binding_rejected(self):
+        self.m['bindings']['manager'] = '0x' + '55' * 20
+        self.rejected()
+
+    def test_modified_stage5_closeout_rejected(self):
+        self.s5['status'] = 'stage5-preparation-pending-authorization'
+        self.rejected()
+
+    def test_reused_stage5_reserves_rejected(self):
+        self.s5['authorization']['reserves']['baseReserveWei'] += 1
+        self.rejected()
+
+    def test_source_hash_rejected(self):
+        self.m['sourceHashes']['src/CreditManagerCore.sol'] = '0' * 64
+        self.rejected()
+
+    def test_l1_reconciliation_rejected(self):
+        self.m['feeModel']['observedL1FeeWei']['1'] += 1
+        self.rejected()
+
+    def test_gas_limit_reduction_rejected(self):
+        self.m['feeModel']['gasLimits']['8'] = 1
+        self.rejected()
+
+    def test_zero_principal_creation_rejected(self):
+        self.m['interest']['principalCreationInSetup'] = 1
+        self.rejected()
+
+    def test_final_distressed_boundary_rejected(self):
+        self.m['sequence'][15]['expectedHealth'] = '1100000000000000000'
+        self.rejected()
+
+    def test_fresh_nonce_rejected(self):
+        self.m['snapshot']['base']['signer']['nonceLatest'] = 23
+        self.rejected()
+
+
+if __name__ == '__main__':
+    unittest.main()

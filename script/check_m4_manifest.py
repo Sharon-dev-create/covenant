@@ -282,16 +282,22 @@ STAGE5_BINDINGS = {
 }
 
 
-def validate_stage5(m, stage4, broadcast=False):
-    """Offline Stage 5 operational preparation; scope is exactly three fixed transactions."""
-    if m.get("stageId") != "stage5" or m.get("status") not in (
-        "stage5-preparation-pending-authorization", "stage5-authorized-pending-broadcast"
-    ):
-        fail("stage5: wrong, closed or invented stage")
-    if broadcast and m["status"] != "stage5-authorized-pending-broadcast":
-        fail("stage5: broadcast requires an authorized Stage 5 record")
-    if not broadcast and m["status"] != "stage5-preparation-pending-authorization":
-        fail("stage5: preparation requires an unapproved Stage 5 record")
+def validate_stage5(m, stage4, broadcast=False, verify=False):
+    """Offline Stage 5 lifecycle check; scope remains exactly three fixed transactions."""
+    if broadcast and verify:
+        fail("stage5: broadcast and completed-record verification are mutually exclusive")
+    mode = "verify" if verify else "broadcast" if broadcast else "plan"
+    expected_status = {
+        "plan": "stage5-preparation-pending-authorization",
+        "broadcast": "stage5-authorized-pending-broadcast",
+        "verify": "stage5-completed-verified-authorization-closed",
+    }[mode]
+    if m.get("stageId") != "stage5":
+        fail("stage5: wrong stage")
+    if m.get("status") == "stage5-completed-verified-authorization-closed" and mode != "verify":
+        fail("stage5: closed Stage 5 authorization cannot authorize further transactions")
+    if m.get("status") != expected_status:
+        fail(f"stage5: {mode} requires status {expected_status}")
     if set(m) != {
         "stageId", "status", "prerequisite", "signer", "bindings", "candidate", "sequence",
         "scope", "evidence", "reserves", "ceilings", "snapshot", "verification", "authorization",
@@ -410,8 +416,13 @@ def validate_stage5(m, stage4, broadcast=False):
     a = m["authorization"]
     if set(a) != {"approved", "consumed", "evidence", "callbackGas", "reserves", "ceilings", "sequence"}:
         fail("stage5: authorization schema mismatch")
-    if type(a["approved"]) is not bool or a["consumed"] is not False:
-        fail("stage5: invalid or consumed Stage 5 authorization")
+    expected_consumed = mode == "verify"
+    if type(a["approved"]) is not bool or a["consumed"] is not expected_consumed:
+        fail(f"stage5: invalid authorization lifecycle for {mode}")
+    if mode in ("plan", "broadcast") and a["approved"] is not (mode == "broadcast"):
+        fail(f"stage5: {mode} authorization state mismatch")
+    if mode == "verify" and a["approved"] is not True:
+        fail("stage5: completed record must retain its Stage 5 approval")
     if a["approved"] and (not isinstance(a["evidence"], str) or not a["evidence"].strip()):
         fail("stage5: Stage 5-specific authorization evidence required")
     if a["approved"] and "stage4" in re.sub(r"[^a-z0-9]", "", a["evidence"].lower()):
@@ -420,7 +431,19 @@ def validate_stage5(m, stage4, broadcast=False):
         fail("stage5: authorization does not match the exact reviewed configuration")
     if not a["approved"] and any(a[key] is not None for key in ("evidence", "callbackGas", "reserves", "ceilings", "sequence")):
         fail("stage5: unapproved authorization cannot carry configuration evidence")
-    if broadcast:
+    if mode == "verify" and ("closed" not in a["evidence"].lower() or "consumed" not in a["evidence"].lower()):
+        fail("stage5: completed record must state authorization closure")
+
+    if mode == "plan":
+        if (
+            v["reservesVerifiedBeforeConfigure"] is not False
+            or any(r is not None for r in v["reserveReceipts"])
+            or v["configurationReceipt"] is not None
+            or v["subscriptionVerified"]
+            or v["postConfigurationStateVerified"]
+        ):
+            fail("stage5: preparation record cannot carry execution evidence")
+    elif mode == "broadcast":
         if a["approved"] is not True:
             fail("stage5: missing Stage 5 broadcast authorization")
         if c["callbackGasStatus"] != "approved" or a["callbackGas"] != gas:
@@ -429,12 +452,21 @@ def validate_stage5(m, stage4, broadcast=False):
             fail("stage5: unapproved reserves, ceilings or sequence")
         if not v["reservesVerifiedBeforeConfigure"] or any(r is None for r in v["reserveReceipts"]):
             fail("stage5: configuration before required reserve verification")
-        if v["configurationReceipt"] is None:
-            if v["subscriptionVerified"] or v["postConfigurationStateVerified"]:
-                fail("stage5: post-configuration outcome cannot be claimed before its receipt")
-        elif not v["subscriptionVerified"] or not v["postConfigurationStateVerified"]:
-            fail("stage5: configuration outcome verification incomplete")
-    if broadcast:
+        if v["configurationReceipt"] is not None or v["subscriptionVerified"] or v["postConfigurationStateVerified"]:
+            fail("stage5: broadcast authorization cannot carry completed configuration evidence; use closed-record verification")
+    else:
+        if (
+            not v["reservesVerifiedBeforeConfigure"]
+            or any(r is None for r in v["reserveReceipts"])
+            or v["configurationReceipt"] is None
+            or not v["subscriptionVerified"]
+            or not v["postConfigurationStateVerified"]
+        ):
+            fail("stage5: completed verification evidence incomplete")
+
+    if mode == "verify":
+        detail = "completed verification record accepted; authorization is consumed and closed"
+    elif mode == "broadcast":
         detail = "authorization record accepted; no broadcast is performed by this validator"
     elif a["approved"]:
         detail = "scoped funding authorization accepted; configure remains gated on verified reserve receipts"
@@ -443,9 +475,703 @@ def validate_stage5(m, stage4, broadcast=False):
     print("Stage 5 offline " + detail + ". Live delivery, source finality and financial execution remain separate gates.")
 
 
+STAGE6_SIGNER = "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f"
+STAGE6_LENDER = "0x7345d4b839b6567525268dc89d12301eb86ef6f6"
+STAGE6_BORROWER = "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295"
+STAGE6_TOKEN = "0xc8013185d548990956b9b0cf4bee55c3be3df3e9"
+STAGE6_VAULT = "0x87b3e5ca30c3ccdd6182539ffff004dba47f3865"
+STAGE6_MANAGER = "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81"
+STAGE6_VERIFIER = "0x62932522ad51c7674efdc6eeed9ff34d2cc9c8bb"
+STAGE6_COLLATERAL = "0x21ab80a429b48cc4dfbe35308096930472f56954"
+STAGE6_ORACLE = "0xebc6b76b9ca1da2934d89e43bd72ef0ba9258680"
+STAGE6_MARKET = "0x2e1df1c633972b4c8e2d9148484f592a5b48e244"
+STAGE6_ADAPTER = "0x4505adc907a4706b46502f2a2120320eea45d214"
+STAGE6_ATTESTORS = [
+    STAGE6_SIGNER,
+    "0x6f4ae62fee718db67652500807886052e98ea422",
+    "0xac1a3b8c98883e8f1d5e014e547cc0e109ead4c9",
+    "0x1243b643c14e8a916f3cef5474b0e047af0757a0",
+]
+STAGE6_STATUS = {
+    "plan": "stage6-preparation-pending-authorization",
+    "broadcast": "stage6-authorized-pending-broadcast",
+    "verify": "stage6-completed-verified-authorization-closed",
+}
+STAGE6_BINDINGS = {
+    "signer": STAGE6_SIGNER,
+    "accountLabel": "covenant-testnet",
+    "tokenAuthority": STAGE6_SIGNER,
+    "oracleOperator": STAGE6_SIGNER,
+    "marketOperator": STAGE6_SIGNER,
+    "binder": STAGE6_SIGNER,
+    "lender": STAGE6_LENDER,
+    "borrower": STAGE6_BORROWER,
+    "demoToken": STAGE6_TOKEN,
+    "baseVault": STAGE6_VAULT,
+    "manager": STAGE6_MANAGER,
+    "attestationVerifier": STAGE6_VERIFIER,
+    "collateralVault": STAGE6_COLLATERAL,
+    "oracle": STAGE6_ORACLE,
+    "market": STAGE6_MARKET,
+    "adapter": STAGE6_ADAPTER,
+    "lasnaSystem": "0x8888888888888888888888888888888888888888",
+    "callbackProxy": "0x476f44b11f5c942c58f4c8e3d0300e5710743585",
+    "reactive": "0x50f06f109762f5100678f3ee48b01bd08fcef167",
+    "registry": "0xddac9a747cbd7108709ca23445d3af175eedf5e8",
+    "receiver": "0x857b0cc84742b24458fa7632fc70af7c478e54ae",
+    "attestors": STAGE6_ATTESTORS,
+    "attestationThreshold": 3,
+}
+STAGE6_STAGE5_STATE = {
+    "observedAtUTC": "2026-11-29T07:49:42Z",
+    "reactiveActive": True,
+    "callbackGas": 1_000_000,
+    "callbackGasStatus": "approved",
+    "lasnaReserveWei": 750_000_000_000_000_000,
+    "baseReserveWei": 120_000_000_000_000,
+    "providerDebtsZero": True,
+    "subscriptionMatches": 1,
+    "registry": "0xddac9a747cbd7108709ca23445d3af175eedf5e8",
+    "manager": STAGE6_MANAGER,
+    "receiver": "0x857b0cc84742b24458fa7632fc70af7c478e54ae",
+    "lifetimePrincipalCreatedWei": 0,
+    "demoLifetimeLimitWei": 300_000_000,
+    "intendedDrawWei": 200_000_000,
+    "tokenTotalSupplyWei": 0,
+    "vaultFreeWei": 0,
+    "vaultReservedWei": 0,
+    "collateralLockedWei": 0,
+    "marketBorrowerDebtWei": 0,
+}
+STAGE6_CEILINGS = [
+    163_169_429_554_656, 53_169_429_554_656, 1_053_924_782_876_312,
+    4_354_429_554_656, 4_354_429_554_656, 3_904_429_554_656,
+    4_354_429_554_656, 14_389_655_579_708, 4_291_103_825_220,
+    4_176_530_247_632, 1_004_206_530_247_632, 12_282_618_408_760,
+    4_291_103_825_220, 5_791_103_825_220, 4_168_635_856_792,
+    4_168_635_856_792,
+]
+STAGE6_BASE_OUTLAY = 255_749_815_991_408
+STAGE6_UNICHAIN_OUTLAY = 1_058_101_313_123_944
+STAGE6_ROOT_TOTAL = 1_313_851_129_115_352
+STAGE6_LENDER_GAS = 26_939_618_514_240
+STAGE6_UNICHAIN_BORROWER_GAS = 4_206_530_247_632
+STAGE6_FUTURE_APPROVE = 3_718_635_856_792
+STAGE6_FUTURE_REPAY = 5_668_635_856_792
+STAGE6_FUTURE_TOTAL = 9_387_271_713_584
+STAGE6_FUTURE_HEADROOM = 40_612_728_286_416
+STAGE6_TERMS_ORDER = [
+    "borrower", "lender", "collateralVault", "collateralChainId", "lotId",
+    "collateralAmount", "market", "debtor", "policy", "cap",
+    "autonomousRepayment", "maxHealth", "borrowerNonce", "lenderNonce",
+    "consentDeadline", "drawDeadline", "maturity", "grace", "ltvBps",
+]
+STAGE6_ATTESTATION_ORDER = [
+    "sourceChainId", "sourceVault", "destinationChainId", "destinationVerifier",
+    "destinationManager", "sourceBlockNumber", "sourceBlockHash", "sourceTxHash",
+    "sourceLogIndex", "agreementId", "lotId", "borrower", "collateralAmount",
+    "termsHash", "signerEpoch", "policyVersion", "expiresAt",
+]
+STAGE6_LOT_RULE = 'keccak256(abi.encode("LOT_V1",1301,collateralVault,agreementId))'
+STAGE6_TERMS_HASH_RULE = "keccak256(abi.encode(TERMS_TYPEHASH, terms with lotId normalized to zero))"
+STAGE6_DIGEST_RULE = "keccak256(0x1901 || liveDomainSeparator || termsHash)"
+STAGE6_TERMS = {
+    "borrower": STAGE6_BORROWER,
+    "lender": STAGE6_LENDER,
+    "collateralVault": STAGE6_COLLATERAL,
+    "collateralChainId": 1301,
+    "lotId": "zero while signing; submitted " + STAGE6_LOT_RULE,
+    "collateralAmount": 1_000_000_000_000_000,
+    "market": STAGE6_MARKET,
+    "debtor": STAGE6_BORROWER,
+    "policy": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "cap": 300_000_000,
+    "autonomousRepayment": 200_000_000,
+    "maxHealth": "1100000000000000000",
+    "borrowerNonce": "fresh unused live manager borrower nonce",
+    "lenderNonce": "fresh unused live manager lender nonce",
+    "consentDeadline": "fresh uint64 anchor+21600",
+    "drawDeadline": "fresh uint64 anchor+86400",
+    "maturity": "fresh uint64 drawDeadline+31536000",
+    "grace": 86_400,
+    "ltvBps": 5000,
+}
+STAGE6_ATTESTATION = {
+    "sourceChainId": 1301,
+    "sourceVault": STAGE6_COLLATERAL,
+    "destinationChainId": 84532,
+    "destinationVerifier": STAGE6_VERIFIER,
+    "destinationManager": STAGE6_MANAGER,
+    "sourceBlockNumber": "finalized live Unichain block number",
+    "sourceBlockHash": "canonical live Unichain block hash",
+    "sourceTxHash": "live Unichain lock receipt transaction hash",
+    "sourceLogIndex": "live CollateralLocked log index",
+    "agreementId": "live agreementId from register",
+    "lotId": "live Unichain positionId and submitted terms lotId",
+    "borrower": STAGE6_BORROWER,
+    "collateralAmount": 1_000_000_000_000_000,
+    "termsHash": "fresh " + STAGE6_TERMS_HASH_RULE,
+    "signerEpoch": "live verifier signerEpoch",
+    "policyVersion": 1,
+    "expiresAt": "fresh uint64 now+1800 at most",
+}
+STAGE6_SEQ_KEYS_COMMON = {
+    "order", "network", "chainId", "from", "action", "to", "contract",
+    "signature", "arguments", "valueWei", "planningCeilingWei",
+    "precondition", "expectedState", "receiptCheck",
+}
+STAGE6_SEQ_KEYS_EXTRA = {
+    11: {"permanent"},
+    14: {"expectedReservationWei"},
+    15: {"stage"},
+    16: {"stage", "expectedHealth", "expectedIsDistressed"},
+}
+STAGE6_SEQUENCE_FINGERPRINT = [
+    (1, "base", 84532, "covenant-testnet", "nativeFunding", STAGE6_LENDER, None, None, {"recipient": STAGE6_LENDER}, 160_000_000_000_000, STAGE6_CEILINGS[0]),
+    (2, "base", 84532, "covenant-testnet", "nativeFunding", STAGE6_BORROWER, None, None, {"recipient": STAGE6_BORROWER}, 50_000_000_000_000, STAGE6_CEILINGS[1]),
+    (3, "unichain", 1301, "covenant-testnet", "nativeFunding", STAGE6_BORROWER, None, None, {"recipient": STAGE6_BORROWER}, 1_050_000_000_000_000, STAGE6_CEILINGS[2]),
+    (4, "base", 84532, "covenant-testnet", "mint", None, STAGE6_TOKEN, "mint(address,uint256)", {"to": STAGE6_LENDER, "amount": 1_000_000_000}, 0, STAGE6_CEILINGS[3]),
+    (5, "base", 84532, "covenant-testnet", "mint", None, STAGE6_TOKEN, "mint(address,uint256)", {"to": STAGE6_BORROWER, "amount": 200_027_398}, 0, STAGE6_CEILINGS[4]),
+    (6, "base", 84532, "lender", "approve", None, STAGE6_TOKEN, "approve(address,uint256)", {"spender": STAGE6_VAULT, "amount": 1_000_000_000}, 0, STAGE6_CEILINGS[5]),
+    (7, "base", 84532, "lender", "deposit", None, STAGE6_VAULT, "deposit(uint256)", {"amount": 1_000_000_000}, 0, STAGE6_CEILINGS[6]),
+    (8, "base", 84532, "lender", "register", None, STAGE6_MANAGER,
+     "register((address,address,address,uint256,bytes32,uint256,address,address,bytes32,uint256,uint256,uint256,uint256,uint256,uint64,uint64,uint64,uint64,uint16),bytes,bytes)",
+     {"terms": STAGE6_TERMS, "termsFieldOrder": STAGE6_TERMS_ORDER,
+      "borrowerSignature": "fresh EIP-712 v3 signature over " + STAGE6_DIGEST_RULE,
+      "lenderSignature": "fresh EIP-712 v3 signature over " + STAGE6_DIGEST_RULE}, 0, STAGE6_CEILINGS[7]),
+    (9, "base", 84532, "lender", "setCommitment", None, STAGE6_VAULT, "setCommitment(bytes32,uint256)",
+     {"agreementId": "live agreementId from register", "amount": 300_000_000}, 0, STAGE6_CEILINGS[8]),
+    (10, "unichain", 1301, "covenant-testnet", "bind", None, STAGE6_COLLATERAL, "bind(bytes32,address,uint256)",
+     {"agreementId": "live agreementId from register", "borrower": STAGE6_BORROWER, "amount": 1_000_000_000_000_000}, 0, STAGE6_CEILINGS[9]),
+    (11, "unichain", 1301, "borrower", "lock", None, STAGE6_COLLATERAL, "lock(bytes32)",
+     {"agreementId": "live agreementId from register"}, 1_000_000_000_000_000, STAGE6_CEILINGS[10]),
+    (12, "base", 84532, "covenant-testnet", "acceptLock", None, STAGE6_VERIFIER,
+     "acceptLock((uint256,address,uint256,address,address,uint256,bytes32,bytes32,uint256,bytes32,bytes32,address,uint256,bytes32,uint64,uint64,uint64),bytes[])",
+     {"attestation": STAGE6_ATTESTATION, "attestationFieldOrder": STAGE6_ATTESTATION_ORDER,
+      "signatures": "three distinct fresh EIP-712 signatures after finalized source evidence; no pre-signing"}, 0, STAGE6_CEILINGS[11]),
+    (13, "base", 84532, "covenant-testnet", "oracleUpdate", None, STAGE6_ORACLE, "update(uint256)",
+     {"valuePerEther": 1_000_000_000_000}, 0, STAGE6_CEILINGS[12]),
+    (14, "base", 84532, "covenant-testnet", "activate", None, STAGE6_MANAGER, "activate(bytes32)",
+     {"agreementId": "live agreementId from register"}, 0, STAGE6_CEILINGS[13]),
+    (15, "base", 84532, "covenant-testnet", "marketSetPosition", None, STAGE6_MARKET, "setPosition(address,uint256,uint256)",
+     {"borrower": STAGE6_BORROWER, "debt": 800_000_000, "collateral": 1_000_000_000}, 0, STAGE6_CEILINGS[14]),
+    (16, "base", 84532, "covenant-testnet", "marketSetPosition", None, STAGE6_MARKET, "setPosition(address,uint256,uint256)",
+     {"borrower": STAGE6_BORROWER, "debt": 800_000_000, "collateral": 840_000_000}, 0, STAGE6_CEILINGS[15]),
+]
+STAGE6_SCOPE = {
+    "actions": ["nativeFunding", "mint", "approve", "deposit", "register",
+                "setCommitment", "bind", "lock", "acceptLock", "oracleUpdate",
+                "activate", "marketSetPosition"],
+    "participantFundingWei": 1_260_000_000_000_000,
+    "providerReserveWei": 0,
+    "tokenIssuance": True,
+    "agreementRegistration": True,
+    "collateralLock": True,
+    "marketConfiguration": True,
+    "agreementActivation": True,
+    "riskSignal": False,
+    "callback": False,
+    "managerExecution": False,
+    "principalDraw": False,
+    "repayment": False,
+    "collateralRelease": False,
+    "providerFunding": False,
+    "debtSettlement": False,
+}
+STAGE6_SNAPSHOT_CHECKS = {
+    "base": (84532, 65083570, 29_578_409_046_814_170, 22, 22, 6_000_000),
+    "unichain": (1301, 69086162, 9_915_062_365_238_172, 5, 5, 1_500_000),
+    "lasna": (5318007, 9520228, 2_858_943_234_415_605_033, 10, 10, 100_000_000_000),
+}
+STAGE6_RUNTIME_HASHES = {
+    "DemoToken": {
+        "address": STAGE6_TOKEN, "chainId": 84532, "codeBytes": 1643,
+        "codeHash": "0xc07a8af57b1ab30f5903e1348b2712f035d2cf3e18fbe808252d5cf0f1f09ba9",
+    },
+    "CreditLiquidityVault": {
+        "address": STAGE6_VAULT, "chainId": 84532, "codeBytes": 7127,
+        "codeHash": "0x6ff13cdb7d603060ccd21c0d75de1ea7e01636a1cbb6cb39dc96876bf64cffc4",
+    },
+    "TestnetCreditManager": {
+        "address": STAGE6_MANAGER, "chainId": 84532, "codeBytes": 18185,
+        "codeHash": "0xb15816636f880a02935e8cf806b624778646d67346a77c233a86d9e39f2eedb0",
+    },
+    "CollateralAttestationVerifier": {
+        "address": STAGE6_VERIFIER, "chainId": 84532, "codeBytes": 8238,
+        "codeHash": "0x2177b31f48a4094a183d4415517188e5694580226f50bcdebe7305024ba1d375",
+    },
+    "DemoOracle": {
+        "address": STAGE6_ORACLE, "chainId": 84532, "codeBytes": 676,
+        "codeHash": "0x6c06c05b4b117a146140b74ef9678100653172d7b8546606ee9a5a31d429e52e",
+    },
+    "DemoMarket": {
+        "address": STAGE6_MARKET, "chainId": 84532, "codeBytes": 1357,
+        "codeHash": "0x8eedb99eb7ed89d9b77469ab149c4a8ca8dd671df541801aa9c13454b50eb836",
+    },
+    "DemoAdapter": {
+        "address": STAGE6_ADAPTER, "chainId": 84532, "codeBytes": 1237,
+        "codeHash": "0x8159ae3bf694d3d99ede273b53938e0487eb304d7a030731adfab87c5f454998",
+    },
+    "CollateralVault": {
+        "address": STAGE6_COLLATERAL, "chainId": 1301, "codeBytes": 1783,
+        "codeHash": "0x5403b0445d1270d125ae86c25f4a6ca4daefd9ff1169a559e1aeb20c10f943c0",
+    },
+}
+STAGE6_SOURCE_HASHES = {
+    "src/CreditManagerCore.sol": "22696a34c266623791dacf98b0da1041e9dfab0012766d7608eba18a3dae6ad1",
+    "src/LiquidityVault.sol": "7e2671f1f5b3e7105c96e4a651398ab45d8bb0ffcc40a5dc51c5c81a229dad62",
+    "src/demo/CollateralAttestationVerifier.sol": "99be322fe41272f60edfe5dff62f2e628e51360007c40c4282f9cf927198b55d",
+    "src/demo/DemoOracle.sol": "3e0e82a74352ab583ebe369d8c6f2420bdacdbfc01946fb6ecc9556cb04da0be",
+    "src/demo/DemoMarket.sol": "42c766df82399cd14a54a7c88994e0b03fa78bec39c1c81778ef068c9bfacb00",
+}
+STAGE6_FINAL_BOUNDARY = {
+    "lifetimePrincipalCreatedZero": True,
+    "noDraw": True,
+    "noRepayment": True,
+    "noRiskSignal": True,
+    "noCallback": True,
+    "noManagerExecution": True,
+    "collateralStillLocked": True,
+}
+STAGE6_TOP_LEVEL_KEYS = {
+    "stageId", "status", "milestoneVerdict", "authorized", "commandsIncluded",
+    "prerequisite", "purpose", "explicitlyExcludedActions", "stage5PrerequisiteState",
+    "bindings", "snapshot", "accountRequirements", "authorizationRequest",
+    "staticParameters", "dynamicValues", "feeModel", "interest", "sourceHashes",
+    "simulationEvidence", "signerSpecificSimulationRequirements", "requiredSignatures",
+    "scope", "sequence", "planningCeilings", "expectedClosingBalancesAtCeiling",
+    "repaymentFundingHorizon", "sequentialReceiptVerification", "requiredFreshChecks",
+    "stopConditions", "verification", "authorization", "evidence",
+}
+STAGE6_AUTH_KEYS = {
+    "approved", "consumed", "evidence", "scope", "sequence", "ceilings",
+    "subAllocations", "closingBalances", "authorizationRequest",
+}
+
+
+def stage6_norm(value):
+    if isinstance(value, str) and re.fullmatch(r"0x[0-9a-fA-F]+", value):
+        return value.lower()
+    if isinstance(value, dict):
+        return {k: stage6_norm(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [stage6_norm(v) for v in value]
+    if isinstance(value, tuple):
+        return tuple(stage6_norm(v) for v in value)
+    return value
+
+
+def stage6_exact(value, expected, label):
+    if stage6_norm(value) != stage6_norm(expected):
+        fail("stage6: " + label + " mismatch")
+
+
+def stage6_flag(value, expected, label):
+    if type(value) is not bool or value is not expected:
+        fail("stage6: invalid " + label)
+
+
+def validate_stage6(m, stage5, trace, broadcast=False, verify=False):
+    """Offline Stage 6 setup gate. It never builds, signs, broadcasts or proves a live transaction."""
+    if broadcast and verify:
+        fail("stage6: broadcast and completed-record verification are mutually exclusive")
+    mode = "verify" if verify else "broadcast" if broadcast else "plan"
+    if m.get("stageId") != "stage6":
+        fail("stage6: wrong stage")
+    if m.get("status") == STAGE6_STATUS["verify"] and mode != "verify":
+        fail("stage6: closed Stage 6 authorization cannot authorize further transactions")
+    if m.get("status") != STAGE6_STATUS[mode]:
+        fail(f"stage6: {mode} requires status {STAGE6_STATUS[mode]}")
+    if set(m) != STAGE6_TOP_LEVEL_KEYS:
+        fail("stage6: unrecognized configuration field")
+    if m.get("milestoneVerdict") is not None or m.get("commandsIncluded") is not False:
+        fail("stage6: milestone and command fields must remain unset")
+    stage6_flag(m.get("authorized"), mode != "plan", "authorized")
+    if m.get("prerequisite") != "deployments/m4e2.stage5.verified.json":
+        fail("stage6: prerequisite evidence mismatch")
+    if (
+        stage5.get("stageId") != "stage5"
+        or stage5.get("status") != "stage5-verified-financial-route-configured"
+        or stage5.get("milestoneVerdict") != "M4-E.2 STAGE 5 VERIFIED — FINANCIAL REACTIVE ROUTE OPERATIONAL"
+        or stage5.get("authorization", {}).get("consumed") is not True
+        or stage5.get("authorization", {}).get("approved") is not True
+        or stage5.get("stage6Status") != "not authorized by Stage 5; preparation only"
+        or address(stage5.get("signer"), "Stage 5 signer") != STAGE6_SIGNER
+    ):
+        fail("stage6: verified closed Stage 5 prerequisite missing")
+    stage5_auth = stage5["authorization"]
+    if stage5_auth.get("callbackGas") != 1_000_000 or stage5_auth.get("reserves") != STAGE6_STAGE5_STATE_RESERVES:
+        fail("stage6: Stage 5 callback gas or reserves do not match closeout")
+    stage5_tx_hashes = [
+        "0x10f01ebc16798fb7d536233ac1eddfd498969a12d0f22e5a6f9f2867b2fa1969",
+        "0x0a401a4c71dfb571e962f2e7efd447edc3c79d2a1c7d9e94b9b7e802ab9d12d3",
+        "0x1154a793be472ffd0d89b5c6c851ce05f579d254f7c03b6a446264133fb81397",
+    ]
+    stage5_txs = stage5.get("transactions")
+    if not isinstance(stage5_txs, list) or len(stage5_txs) != 3:
+        fail("stage6: Stage 5 closeout receipts missing")
+    for i, (item, expected_hash) in enumerate(zip(stage5_txs, stage5_tx_hashes), 1):
+        if (
+            not isinstance(item, dict)
+            or item.get("order") != i
+            or item.get("status") != "0x1"
+            or item.get("hash", "").lower() != expected_hash
+            or uint(item.get("totalExpenditureWei"), "Stage 5 expenditure") > uint(item.get("perTransactionCeilingWei"), "Stage 5 ceiling")
+        ):
+            fail("stage6: Stage 5 closeout receipt " + str(i) + " altered")
+    verified = stage5.get("verifiedState", {})
+    if (
+        verified.get("reactive", {}).get("active") is not True
+        or verified.get("reactive", {}).get("callbackGas") != 1_000_000
+        or address(verified.get("reactive", {}).get("registry"), "Stage 5 registry") != "0xddac9a747cbd7108709ca23445d3af175eedf5e8"
+        or address(verified.get("reactive", {}).get("manager"), "Stage 5 manager") != STAGE6_MANAGER
+        or address(verified.get("reactive", {}).get("receiver"), "Stage 5 receiver") != "0x857b0cc84742b24458fa7632fc70af7c478e54ae"
+        or verified.get("subscription", {}).get("matches") != 1
+        or verified.get("subscription", {}).get("active") is not True
+        or verified.get("subscription", {}).get("callbackGas") != 1_000_000
+        or verified.get("providers", {}).get("lasna", {}).get("reserveWei") != 750_000_000_000_000_000
+        or verified.get("providers", {}).get("base", {}).get("reserveWei") != 120_000_000_000_000
+        or verified.get("providers", {}).get("lasna", {}).get("debtWei") != 0
+        or verified.get("providers", {}).get("base", {}).get("debtWei") != 0
+    ):
+        fail("stage6: Stage 5 route closeout state altered")
+    financial = verified.get("financialState", {})
+    if (
+        financial.get("lifetimePrincipalCreatedWei") != 0
+        or financial.get("demoLifetimeLimitWei") != 300_000_000
+        or financial.get("demoTokenTotalSupplyWei") != 0
+        or financial.get("baseVaultTotalFreeWei") != 0
+        or financial.get("baseVaultTotalReservedWei") != 0
+        or financial.get("collateralTotalLockedWei") != 0
+        or financial.get("marketBorrowerDebtWei") != 0
+    ):
+        fail("stage6: Stage 5 financial closeout state altered")
+    events = stage5.get("eventChecks", {})
+    if (
+        events.get("lasna", {}).get("financialSignalObserved") != 0
+        or events.get("lasna", {}).get("financialCallbackRequested") != 0
+        or events.get("base", {}).get("riskSignaled") != 0
+        or events.get("base", {}).get("agreementRegistered") != 0
+        or events.get("base", {}).get("agreementActivated") != 0
+        or events.get("base", {}).get("drawExecuted") != 0
+        or events.get("base", {}).get("riskObserved") != 0
+        or events.get("unichain", {}).get("collateralLocked") != 0
+    ):
+        fail("stage6: Stage 5 event closeout changed")
+    stage6_exact(m["stage5PrerequisiteState"], STAGE6_STAGE5_STATE, "Stage 5 prerequisite state")
+    stage6_exact(m["bindings"], STAGE6_BINDINGS, "bindings")
+    for key in ("signer", "lender", "borrower", "demoToken", "baseVault", "manager",
+                "attestationVerifier", "collateralVault", "oracle", "market", "adapter"):
+        address(m["bindings"][key], "binding " + key)
+    if [address(v, "attestor") for v in m["bindings"]["attestors"]] != STAGE6_ATTESTORS:
+        fail("stage6: attestor set mismatch")
+    if m["bindings"]["attestationThreshold"] != 3:
+        fail("stage6: attestation threshold mismatch")
+
+    snap = m["snapshot"]
+    if set(snap) != {"observedAtUTC", "base", "unichain", "lasna", "baseState", "lasnaState", "unichainState", "runtimeHashes", "calldataAndL1", "estimates"}:
+        fail("stage6: snapshot schema mismatch")
+    if snap["observedAtUTC"] != "2026-11-29T07:49:42Z":
+        fail("stage6: stale observation timestamp")
+    for key, (chain_id, block, balance, latest, pending, price) in STAGE6_SNAPSHOT_CHECKS.items():
+        s = snap[key]
+        if s["chainId"] != chain_id or uint(s["block"], "block") != block or uint(s["gasPriceWei"], "gas price") != price:
+            fail("stage6: " + key + " chain, block or gas price drift")
+        signer = s["signer"]
+        if (uint(signer["balanceWei"], "signer balance") != balance
+                or signer["nonceLatest"] != latest or signer["noncePending"] != pending
+                or signer["nonceLatest"] != signer["noncePending"]):
+            fail("stage6: " + key + " signer balance or nonce drift")
+        if address(signer["address"], "snapshot signer") != STAGE6_SIGNER:
+            fail("stage6: snapshot signer mismatch")
+        for party in ("lender", "borrower"):
+            p = s[party]
+            if uint(p["balanceWei"], party + " balance") != 0 or p["nonceLatest"] != 0 or p["noncePending"] != 0:
+                fail("stage6: unexpected " + party + " funding or nonce before authorization")
+    stage6_exact(snap["runtimeHashes"], STAGE6_RUNTIME_HASHES, "observed runtime hashes")
+    if snap["baseState"]["managerTermsTypeHash"].lower() != "0x669c38bed1ae421d32d2b337fb86ee03fb2ce82f79fedaf8c20d96b007d63523":
+        fail("stage6: deployed terms type hash mismatch")
+    if snap["baseState"]["managerInterestDenominator"] != 630_720_000 or snap["baseState"]["managerMaxPriceAge"] != 3600:
+        fail("stage6: deployed interest or price-age constants mismatch")
+    if snap["baseState"]["vaultTotalReserved"] != 0 or snap["baseState"]["managerLifetimePrincipalCreated"] != 0:
+        fail("stage6: Stage 6 prerequisite financial state changed")
+    if snap["lasnaState"]["reactiveActive"] is not True or snap["lasnaState"]["callbackGas"] != 1_000_000:
+        fail("stage6: Stage 5 route state changed")
+    if snap["unichainState"]["collateralTotalLocked"] != 0:
+        fail("stage6: collateral already locked")
+    l1 = snap["calldataAndL1"]
+    if set(l1) != {str(i) for i in range(1, 17)} | {"future-approve", "future-repay"}:
+        fail("stage6: L1 quote inventory mismatch")
+    for i in range(1, 17):
+        if uint(l1[str(i)]["l1FeeWei"], "L1 fee") <= 0:
+            fail("stage6: missing L1 fee quote")
+
+    static = m["staticParameters"]
+    if set(static) != {"networks", "contracts", "participants", "demoValues", "termsConstants", "attestationConstants"}:
+        fail("stage6: static parameter schema mismatch")
+    stage6_exact(static["networks"], {"base": 84532, "unichain": 1301, "lasna": 5318007}, "networks")
+    stage6_exact(static["contracts"], {
+        "demoToken": STAGE6_TOKEN, "liquidityVault": STAGE6_VAULT, "manager": STAGE6_MANAGER,
+        "attestationVerifier": STAGE6_VERIFIER, "collateralVault": STAGE6_COLLATERAL,
+        "oracle": STAGE6_ORACLE, "market": STAGE6_MARKET, "adapter": STAGE6_ADAPTER,
+    }, "contract bindings")
+    stage6_exact(static["participants"], {"lender": STAGE6_LENDER, "borrower": STAGE6_BORROWER}, "participants")
+    if static["demoValues"]["borrowerMint"] != 200_027_398 or static["demoValues"]["interestDenominator"] != 630_720_000:
+        fail("stage6: demo mint or interest denominator changed")
+    tc = static["termsConstants"]
+    if tc["termsFieldOrder"] != STAGE6_TERMS_ORDER or tc["termsTypeHash"].lower() != "0x669c38bed1ae421d32d2b337fb86ee03fb2ce82f79fedaf8c20d96b007d63523":
+        fail("stage6: Terms field order or type hash changed")
+    if tc["signingLotId"] != "zero" or STAGE6_LOT_RULE not in tc["submittedLotIdRule"]:
+        fail("stage6: lot derivation changed")
+    if (tc["domainStruct"] != "EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"
+            or tc["domainName"] != "Covenant" or tc["domainVersion"] != "3"
+            or tc["domainChainId"] != 84532 or address(tc["domainVerifyingContract"], "domain contract") != STAGE6_MANAGER
+            or tc["domainSeparator"].lower() != "0x6ef70a07c22811c1c5fee3f4762dc1031418a2b18776fb8b0d7c060579eb10f8"):
+        fail("stage6: EIP-712 domain evidence changed")
+    if "AGREEMENT_V1" not in tc["agreementIdRule"] or "termsHash" not in tc["signatureDigestRule"]:
+        fail("stage6: derived ID or digest rule changed")
+    dp = tc["deadlinePolicy"]
+    if (dp["anchor"] != "fresh live Base block timestamp" or dp["consentDeadline"] != "anchor+21600"
+            or dp["drawDeadline"] != "anchor+86400" or dp["maturity"] != "drawDeadline+31536000"
+            or dp["grace"] != 86_400 or dp["evidenceExpiresAt"] != "now+1800 at most"
+            or dp["maxPriceAgeSeconds"] != 3600):
+        fail("stage6: relative deadline policy changed")
+    ac = static["attestationConstants"]
+    if (ac["threshold"] != 3 or ac["signerCount"] != 4 or ac["maximumValiditySeconds"] != 1800
+            or ac["preSigningPermitted"] is not False or ac["attestationTypeHash"].lower() != "0x6ebb10ba7003ed61c79060a32ca548ea1414859a3922d0adf075ccf2e036b9bf"):
+        fail("stage6: attestation policy changed")
+    stage6_exact(m["dynamicValues"]["fabricatedDynamicValuesPermitted"], False, "dynamic-value fabrication gate")
+    if STAGE6_DIGEST_RULE not in m["dynamicValues"]["signatureDigest"]:
+        fail("stage6: dynamic digest rule changed")
+
+    fee = m["feeModel"]
+    if set(fee) != {"base", "unichain", "gasLimits", "observedL1FeeWei", "futureRepayL1FeeWei", "futureApproveL1FeeWei", "formula", "operatorFeeObservedZero", "gasPriceCapsDoNotCapL1Fees"}:
+        fail("stage6: fee model schema mismatch")
+    if (fee["base"]["maxExecutionGasPriceWei"] != 15_000_000 or fee["unichain"]["maxExecutionGasPriceWei"] != 1_500_000
+            or fee["base"]["l1FeeMultiplier"] != 4 or fee["unichain"]["l1FeeMultiplier"] != 4
+            or fee["base"]["operatorFeeWei"] != 0 or fee["unichain"]["operatorFeeWei"] != 0
+            or fee["operatorFeeObservedZero"] is not True or fee["gasPriceCapsDoNotCapL1Fees"] is not True):
+        fail("stage6: reviewed fee model changed")
+    expected_gas = {1: 21_000, 2: 21_000, 3: 21_000, 4: 100_000, 5: 100_000,
+                    6: 70_000, 7: 100_000, 8: 500_000, 9: 100_000, 10: 100_000,
+                    11: 120_000, 12: 400_000, 13: 100_000, 14: 200_000,
+                    15: 100_000, 16: 100_000}
+    if {int(k): v for k, v in fee["gasLimits"].items()} != expected_gas:
+        fail("stage6: gas limit assumptions changed")
+    if {int(k): uint(v, "fee model L1 fee") for k, v in fee["observedL1FeeWei"].items()} != {int(k): uint(v["l1FeeWei"], "snapshot L1 fee") for k, v in l1.items() if k.isdigit()}:
+        fail("stage6: L1 fee reconciliation mismatch")
+    interest = m["interest"]
+    if (interest["denominator"] != 630_720_000 or interest["wholeInterest"] != 27_397
+            or interest["remainder"] != 164_160_000 or interest["carryUnits"] != 1
+            or interest["roundedInterest"] != 27_398 or interest["oneDayPayoff"] != 200_027_398
+            or interest["repaymentHorizonSeconds"] != 86_400 or interest["principalCreationInSetup"] != 0):
+        fail("stage6: deployed interest arithmetic changed")
+    stage6_exact(m["sourceHashes"], STAGE6_SOURCE_HASHES, "reviewed source hashes")
+    sim = m["simulationEvidence"]
+    if (sim.get("test") != "testStage6FullSetupSequence()" or sim.get("trace") != "deployments/m4e2.stage6.setup-simulation-trace.txt"
+            or sim.get("pass") is not True or sim.get("offlineLocal") is not True
+            or sim.get("notLiveNetworkProof") is not True or sim.get("stepsValidated") != 16):
+        fail("stage6: local simulation evidence missing")
+    if "[PASS] testStage6FullSetupSequence()" not in trace:
+        fail("stage6: passing local simulation trace missing")
+
+    stage6_exact(m["scope"], STAGE6_SCOPE, "scope")
+    seq = m["sequence"]
+    if not isinstance(seq, list) or len(seq) != 16:
+        fail("stage6: exactly 16 ordered transactions required")
+    for i, (item, want) in enumerate(zip(seq, STAGE6_SEQUENCE_FINGERPRINT), 1):
+        if not isinstance(item, dict):
+            fail("stage6: malformed transaction entry")
+        expected_keys = STAGE6_SEQ_KEYS_COMMON | STAGE6_SEQ_KEYS_EXTRA.get(i, set())
+        if set(item) != expected_keys:
+            fail("stage6: unrecognized field in transaction " + str(i))
+        got = (
+            item["order"], item["network"], item["chainId"], item["from"], item["action"],
+            address(item["to"], "transaction " + str(i) + " to") if item["to"] else None,
+            address(item["contract"], "transaction " + str(i) + " contract") if item["contract"] else None,
+            item["signature"], item["arguments"],
+            uint(item["valueWei"], "transaction " + str(i) + " value"),
+            uint(item["planningCeilingWei"], "transaction " + str(i) + " ceiling"),
+        )
+        stage6_exact(got, want, "transaction " + str(i))
+        if not isinstance(item["precondition"], str) or not item["precondition"].strip() or not isinstance(item["receiptCheck"], str) or not item["receiptCheck"].strip():
+            fail("stage6: transaction " + str(i) + " verification evidence missing")
+    if seq[11]["action"] != "acceptLock" or seq[12]["action"] != "oracleUpdate" or seq[13]["action"] != "activate":
+        fail("stage6: finalized evidence and fresh oracle must precede activation")
+    if seq[8]["action"] != "setCommitment" or seq[8]["arguments"]["amount"] != 300_000_000:
+        fail("stage6: commitment consent step changed")
+    if seq[10].get("permanent") is not True or seq[10]["arguments"].get("agreementId") != "live agreementId from register":
+        fail("stage6: permanent lock evidence missing")
+    if seq[13].get("expectedReservationWei") != 300_000_000 or "setCommitment" in seq[13]["precondition"]:
+        fail("stage6: reservation timing evidence missing")
+    if seq[15].get("expectedIsDistressed") is not True or seq[15].get("expectedHealth") != "1050000000000000000":
+        fail("stage6: final distressed boundary changed")
+    if seq[7]["arguments"]["termsFieldOrder"] != STAGE6_TERMS_ORDER:
+        fail("stage6: signed Terms field order changed")
+
+    ceilings = m["planningCeilings"]
+    expected_ceilings = {
+        "baseSignerWei": STAGE6_BASE_OUTLAY, "unichainSignerWei": STAGE6_UNICHAIN_OUTLAY,
+        "lasnaSignerWei": 0, "rootSignerTotalWei": STAGE6_ROOT_TOTAL,
+        "crossChainEthEquivalentWei": STAGE6_ROOT_TOTAL,
+        "perTransactionWei": STAGE6_CEILINGS,
+        "participantSubAllocationsWei": {
+            "baseLenderFromStep1": 160_000_000_000_000,
+            "baseLenderGasCeilings": STAGE6_LENDER_GAS,
+            "baseLenderRetainedNativeWei": 160_000_000_000_000 - STAGE6_LENDER_GAS,
+            "baseBorrowerRetainedFromStep2": 50_000_000_000_000,
+            "unichainBorrowerFromStep3": 1_050_000_000_000_000,
+            "unichainPermanentLock": 1_000_000_000_000_000,
+            "unichainBorrowerGasCeiling": STAGE6_UNICHAIN_BORROWER_GAS,
+            "unichainBorrowerRetainedNativeWei": 1_050_000_000_000_000 - 1_000_000_000_000_000 - STAGE6_UNICHAIN_BORROWER_GAS,
+            "notAddedToRootAgain": True,
+        },
+        "doubleCountCorrection": ceilings["doubleCountCorrection"],
+        "permanentCollateralLockWei": 1_000_000_000_000_000,
+        "futureProviderChargesIncluded": False,
+        "stage5ReservesCountedAgain": False,
+        "approvalStatus": "planning-only-not-approved",
+    }
+    if set(ceilings) != set(expected_ceilings):
+        fail("stage6: expenditure ceiling schema mismatch")
+    for key in set(expected_ceilings) - {"doubleCountCorrection"}:
+        stage6_exact(ceilings[key], expected_ceilings[key], "ceiling " + key)
+    if not str(STAGE6_ROOT_TOTAL) in ceilings["doubleCountCorrection"]:
+        fail("stage6: stale aggregate explanation")
+    if sum(ceilings["perTransactionWei"][i - 1] for i in (1, 2, 4, 5, 12, 13, 14, 15, 16)) != STAGE6_BASE_OUTLAY:
+        fail("stage6: Base ceiling aggregate mismatch")
+    if sum(ceilings["perTransactionWei"][i - 1] for i in (3, 10)) != STAGE6_UNICHAIN_OUTLAY:
+        fail("stage6: Unichain ceiling aggregate mismatch")
+
+    expected_balances = {
+        "basis": ceilings,
+        "baseSignerWei": "29322659230822762",
+        "unichainSignerWei": "8856961052114228",
+        "lasnaSignerWei": "2858943234415605033",
+        "baseLenderNativeWei": "133060381485760",
+        "baseLenderDemoToken": "0",
+        "baseBorrowerNativeWei": "50000000000000",
+        "baseBorrowerDemoToken": "200027398",
+        "unichainBorrowerNativeWei": "45793469752368",
+        "permanentCollateralLockedWei": "1000000000000000",
+        "lifetimePrincipalCreated": "0",
+    }
+    if set(m["expectedClosingBalancesAtCeiling"]) != set(expected_balances):
+        fail("stage6: closing balance schema mismatch")
+    for key in set(expected_balances) - {"basis"}:
+        stage6_exact(m["expectedClosingBalancesAtCeiling"][key], expected_balances[key], "closing balance " + key)
+    horizon = m["repaymentFundingHorizon"]
+    if (horizon["authorized"] is not False or horizon["approveCeilingWei"] != STAGE6_FUTURE_APPROVE
+            or horizon["repayCeilingWei"] != STAGE6_FUTURE_REPAY
+            or horizon["totalRequiredWei"] != STAGE6_FUTURE_TOTAL
+            or horizon["headroomWei"] != STAGE6_FUTURE_HEADROOM
+            or horizon["excludedFromStage6RootTotal"] is not True
+            or horizon["noRepaymentInSetup"] is not True
+            or "debtPreview" not in horizon["basis"]):
+        fail("stage6: unapproved repayment horizon evidence changed")
+
+    v = m["verification"]
+    if set(v) != {"mode", "freshEvidence", "receipts", "stepChecks", "nextOrder", "finalStateVerified", "finalBoundaryChecks"}:
+        fail("stage6: verification schema mismatch")
+    if v["mode"] != mode:
+        fail("stage6: verification mode mismatch")
+    fe = v["freshEvidence"]
+    if set(fe) != {"observedAtUTC", "stage5Evidence", "stage5StateReconciled", "runtimeHashes", "bindingChecks", "observedGasEstimates", "allRpcAccessReadOnly", "liveMutationAttempted"}:
+        fail("stage6: fresh evidence schema mismatch")
+    if (fe["observedAtUTC"] != "2026-11-29T07:49:42Z" or fe["stage5Evidence"] != "deployments/m4e2.stage5.verified.json"
+            or fe["stage5StateReconciled"] is not True or fe["allRpcAccessReadOnly"] is not True
+            or fe["liveMutationAttempted"] is not False):
+        fail("stage6: refreshed read-only evidence missing")
+    stage6_exact(fe["runtimeHashes"], STAGE6_RUNTIME_HASHES, "fresh runtime hash evidence")
+    stage6_exact(fe["bindingChecks"], {
+        "tokenAuthority": STAGE6_SIGNER, "vaultAsset": STAGE6_TOKEN, "vaultManager": STAGE6_MANAGER,
+        "vaultConsumer": STAGE6_MANAGER, "managerVault": STAGE6_VAULT, "managerAsset": STAGE6_TOKEN,
+        "managerVerifier": STAGE6_VERIFIER, "managerOracle": STAGE6_ORACLE, "managerAdapter": STAGE6_ADAPTER,
+        "managerInterestDenominator": 630_720_000,
+        "managerTermsTypeHash": "0x669c38bed1ae421d32d2b337fb86ee03fb2ce82f79fedaf8c20d96b007d63523",
+        "managerMaxPriceAge": 3600, "verifierSourceVault": STAGE6_COLLATERAL,
+        "verifierManager": STAGE6_MANAGER, "verifierEpoch": 1, "verifierPolicy": 1,
+        "verifierPaused": False, "verifierMaxValidity": 1800,
+        "oracleOperator": STAGE6_SIGNER, "marketOperator": STAGE6_SIGNER,
+        "collateralBinder": STAGE6_SIGNER,
+    }, "fresh binding checks")
+    receipts = v["receipts"]
+    steps = v["stepChecks"]
+    if not isinstance(receipts, list) or len(receipts) != 16 or not isinstance(steps, list) or len(steps) != 16:
+        fail("stage6: sequential receipt evidence incomplete")
+    if any(not (r is None or re.fullmatch(r"0x[0-9a-fA-F]{64}", r)) for r in receipts):
+        fail("stage6: malformed receipt hash")
+    if any(type(s) is not bool for s in steps):
+        fail("stage6: malformed step check")
+    count = 0
+    for i in range(16):
+        if receipts[i] is None:
+            if any(receipts[j] is not None for j in range(i + 1, 16)):
+                fail("stage6: receipt recorded before prerequisite receipt")
+            break
+        count += 1
+    next_order = uint(v["nextOrder"], "next order")
+    if next_order != count + 1:
+        fail("stage6: only the next authorized transaction may pass the sequential gate")
+    for i in range(16):
+        if steps[i] is not (receipts[i] is not None):
+            fail("stage6: step verification state disagrees with receipts")
+    if mode == "plan":
+        if count != 0 or v["finalStateVerified"] is not False:
+            fail("stage6: preparation record cannot carry execution evidence")
+    elif mode == "broadcast":
+        if count >= 16 or v["finalStateVerified"] is not False:
+            fail("stage6: broadcast record cannot carry completed evidence; use closed-record verification")
+    else:
+        if count != 16 or next_order != 17 or v["finalStateVerified"] is not True:
+            fail("stage6: completed verification evidence incomplete")
+    stage6_exact(v["finalBoundaryChecks"], STAGE6_FINAL_BOUNDARY, "final boundary checks")
+
+    a = m["authorization"]
+    if set(a) != STAGE6_AUTH_KEYS:
+        fail("stage6: authorization schema mismatch")
+    expected_consumed = mode == "verify"
+    stage6_flag(a["approved"], True if mode != "plan" else False, "authorization approved")
+    stage6_flag(a["consumed"], expected_consumed, "authorization consumed")
+    if mode == "plan":
+        if any(a[key] is not None for key in ("evidence", "scope", "sequence", "ceilings", "subAllocations", "closingBalances", "authorizationRequest")):
+            fail("stage6: unapproved authorization cannot carry configuration evidence")
+    else:
+        evidence = a["evidence"]
+        if not isinstance(evidence, str) or not evidence.strip():
+            fail("stage6: Stage 6-specific setup authorization evidence required")
+        flat = re.sub(r"[^a-z0-9]", "", evidence.lower())
+        if "stage6" not in flat or "setup" not in flat or "stage5" in flat or "stage4" in flat:
+            fail("stage6: authorization must be Stage 6 setup-only, not reused Stage 4 or Stage 5 approval")
+        if mode == "verify" and ("closed" not in flat or "consumed" not in flat):
+            fail("stage6: completed authorization record must state closure")
+        stage6_exact(a["scope"], m["scope"], "authorized scope")
+        stage6_exact(a["sequence"], m["sequence"], "authorized sequence")
+        stage6_exact(a["ceilings"], m["planningCeilings"], "authorized ceilings")
+        stage6_exact(a["subAllocations"], m["planningCeilings"]["participantSubAllocationsWei"], "authorized sub-allocations")
+        stage6_exact(a["closingBalances"], m["expectedClosingBalancesAtCeiling"], "authorized closing balances")
+        if a["authorizationRequest"] != "docs/M4E2_STAGE6_SETUP_AUTHORIZATION_REQUEST.md":
+            fail("stage6: authorization request reference mismatch")
+
+    if mode == "verify":
+        detail = "completed verification record accepted; authorization is consumed and closed"
+    elif mode == "broadcast":
+        detail = "setup-only authorization accepted for next-order release; no broadcast is performed"
+    else:
+        detail = "preparation accepted; no setup transaction is authorized"
+    print("Stage 6 offline " + detail + ". Live state, source finality, signatures, receipts and financial execution remain separate gates.")
+
+
+STAGE6_STAGE5_STATE_RESERVES = {
+    "lasnaReserveWei": 750_000_000_000_000_000,
+    "baseReserveWei": 120_000_000_000_000,
+}
+
+
 def main():
-    if len(sys.argv) != 3 or sys.argv[2] not in ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast", "stage4-plan", "stage4-broadcast", "stage5-plan", "stage5-broadcast"):
-        fail("usage: check_m4_manifest.py MANIFEST plan|wired|stage3a|stage3b-plan|stage3b-broadcast|stage4-plan|stage4-broadcast|stage5-plan|stage5-broadcast")
+    modes = ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast", "stage4-plan", "stage4-broadcast", "stage5-plan", "stage5-broadcast", "stage5-verify", "stage6-plan", "stage6-broadcast", "stage6-verify")
+    if len(sys.argv) != 3 or sys.argv[2] not in modes:
+        fail("usage: check_m4_manifest.py MANIFEST " + "|".join(modes))
     with open(sys.argv[1], encoding="utf-8") as stream:
         m = json.load(stream)
     scan(m)
@@ -460,8 +1186,22 @@ def main():
     if sys.argv[2] in ("stage3b-plan", "stage3b-broadcast"):
         run_stage3b(m, sys.argv[2] == "stage3b-broadcast")
         return
-    if sys.argv[2] in ("stage5-plan", "stage5-broadcast"):
-        validate_stage5(m, load_public(ROOT / "deployments/m4e2.stage4.verified.json"), sys.argv[2] == "stage5-broadcast")
+    if sys.argv[2] in ("stage5-plan", "stage5-broadcast", "stage5-verify"):
+        validate_stage5(
+            m,
+            load_public(ROOT / "deployments/m4e2.stage4.verified.json"),
+            broadcast=sys.argv[2] == "stage5-broadcast",
+            verify=sys.argv[2] == "stage5-verify",
+        )
+        return
+    if sys.argv[2] in ("stage6-plan", "stage6-broadcast", "stage6-verify"):
+        validate_stage6(
+            m,
+            load_public(ROOT / "deployments/m4e2.stage5.verified.json"),
+            (ROOT / "deployments/m4e2.stage6.setup-simulation-trace.txt").read_text(encoding="utf-8"),
+            broadcast=sys.argv[2] == "stage6-broadcast",
+            verify=sys.argv[2] == "stage6-verify",
+        )
         return
     n, roles = m["networks"], m["roles"]
     for chain, chain_id, rpc in (("unichain", 1301, "https://sepolia.unichain.org"), ("base", 84532, "https://sepolia.base.org"), ("lasna", 5318007, "https://lasna-rpc.rnk.dev/")):

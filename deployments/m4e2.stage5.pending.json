@@ -1,6 +1,6 @@
 {
   "stageId": "stage5",
-  "status": "stage5-authorized-pending-broadcast",
+  "status": "stage5-completed-verified-authorization-closed",
   "prerequisite": "deployments/m4e2.stage4.verified.json",
   "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
   "bindings": {
@@ -153,8 +153,8 @@
   },
   "authorization": {
     "approved": true,
-    "consumed": false,
-    "evidence": "Explicit human M4-E.2 Stage 5 bounded operational configuration authorization: three transactions only, callback gas 1000000, separate provider prepayments and exact individual and aggregate ceilings, mock-only testnet demonstration, manual broadcast by covenant-testnet.",
+    "consumed": true,
+    "evidence": "Explicit human M4-E.2 Stage 5 bounded operational configuration authorization: three transactions only, callback gas 1000000, separate provider prepayments and exact individual and aggregate ceilings, mock-only testnet demonstration, manual broadcast by covenant-testnet. Authorization consumed and closed after the verified configure receipt; no reuse is authorized.",
     "callbackGas": 1000000,
     "reserves": {
       "lasnaReserveWei": 750000000000000000,

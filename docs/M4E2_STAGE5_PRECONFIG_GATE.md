@@ -141,5 +141,5 @@ Expenditure envelope:
 
 - `python3 script/check_m4_manifest.py deployments/m4e2.stage5.pending.json stage5-broadcast`: accepted.
 - The earlier scoped funding gate accepted the explicit authorization before the status transition; no validation rule was weakened.
-- Validator regression suite: `Ran 107 tests ... OK`.
+- Validator regression suite: `Ran 107 tests ... OK`. (Historical Stage5A discovery run; the direct-file count discrepancy and restoration are reconciled in `docs/M4E2_VALIDATOR_REGRESSION_RECONCILIATION.md`.)
 - `git diff --check`: clean.

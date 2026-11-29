@@ -79,6 +79,7 @@
     "financialReceiverReserveWei": 120000000000000,
     "demoLockedTestEthWei": "1000000000000000",
     "financialCeilings": {
+      "scope": "stage5-verified-only; stage6 expenditure ceilings remain unapproved",
       "baseWei": 130000000000000,
       "lasnaWei": 810000000000000000,
       "unichainWei": 0
@@ -105,8 +106,9 @@
       "configuredContract": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
       "callbackGas": 1000000
     },
-    "callbackGasStatus": "provisional-not-approved",
-    "stage5OperationalStatus": "configured-and-verified",
+    "callbackGasStatus": "approved",
+    "callbackGasStatusScope": "Stage 5 operational configuration only; full financial readiness remains not approved",
+    "stage5OperationalStatus": "configured-and-verified-authorization-closed",
     "fullFinancialReadinessStatus": "not-approved"
   },
   "scenario": {
@@ -135,7 +137,7 @@
     "finalityPolicy": true,
     "governanceAndIncidentResponse": true,
     "demoDependencies": false,
-    "callbackGasAndReserves": false,
+    "callbackGasAndReserves": true,
     "networkExpenditureCeilings": false,
     "permanentCollateralLock": true,
     "m1bLiveTransportEvidence": true,
@@ -146,7 +148,7 @@
     "finalityPolicy": "M4-E.1 user approval, conditional on source receipt, event, canonical finalized block and destination binding checks; fail closed",
     "governanceAndIncidentResponse": "M4-E.1 user approval for covenant-testnet to monitor, stop, pause, preserve evidence, reconcile costs and review recovery",
     "demoDependencies": null,
-    "callbackGasAndReserves": "Stage 5 explicit approval only: callback gas 1000000, Lasna reserve 750000000000000000 wei and Base receiver reserve 120000000000000 wei, verified in deployments/m4e2.stage5.verified.json; no further reserve or participant funding is authorized",
+    "callbackGasAndReserves": "Stage 5 approval verified and authorization closed: callback gas exactly 1000000, Lasna reserve 750000000000000000 wei and Base receiver reserve 120000000000000 wei, both debts zero and one intended active subscription; evidence deployments/m4e2.stage5.verified.json and deployments/m4e2.stage5.pending.json; no further reserve or participant funding is authorized",
     "networkExpenditureCeilings": "Stage 5 explicit approval only: Lasna 810000000000000000 wei, Base 130000000000000 wei, Unichain 0; unused amounts are not carried forward",
     "permanentCollateralLock": "M4-E.1 approval of 0.001 test ETH permanent lock policy only; funding and lock transaction separately unauthorized",
     "m1bLiveTransportEvidence": "User explicitly approved M1-B core live transport closure; deployments/transport.stage4.verified.json and deployments/transport.stage5.verified.json",
@@ -318,9 +320,19 @@
       "0x10f01ebc16798fb7d536233ac1eddfd498969a12d0f22e5a6f9f2867b2fa1969",
       "0x0a401a4c71dfb571e962f2e7efd447edc3c79d2a1c7d9e94b9b7e802ab9d12d3"
     ],
+    "authorizationRecord": "deployments/m4e2.stage5.pending.json",
+    "authorizationConsumedAndClosed": true,
+    "callbackGasVerified": 1000000,
+    "providerReservesVerified": {
+      "lasnaReserveWei": 750000000000000000,
+      "baseReserveWei": 120000000000000,
+      "providerDebtsZero": true
+    },
+    "subscriptionState": "verified-active-exactly-one-match",
     "liveCallbackDeliveryObserved": false,
     "financialExecutionObserved": false,
     "unusedAllowanceCarriedForward": false
   },
-  "stage6Status": "preparation-only-not-authorized"
+  "stage6Status": "setup-authorization-request-prepared-not-authorized",
+  "stage6Request": "docs/M4E2_STAGE6_SETUP_AUTHORIZATION_REQUEST.md"
 }

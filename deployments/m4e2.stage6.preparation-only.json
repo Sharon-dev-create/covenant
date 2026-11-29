@@ -1,0 +1,1364 @@
+{
+  "stageId": "stage6",
+  "status": "stage6-preparation-pending-authorization",
+  "milestoneVerdict": null,
+  "authorized": false,
+  "commandsIncluded": false,
+  "prerequisite": "deployments/m4e2.stage5.verified.json",
+  "purpose": "exact future demonstration setup planning only; no transaction, risk trigger, callback, manager execution, financial draw, repayment or collateral release is authorized",
+  "explicitlyExcludedActions": [
+    "RiskSignalRegistry.signal",
+    "FinancialReactive reaction",
+    "FinancialCallbackRequested",
+    "FinancialCallbackReceiver disposition",
+    "TestnetCreditManager.observeRisk",
+    "TestnetCreditManager.executePending",
+    "DemoMarket.repay",
+    "TestnetCreditManager.repay",
+    "principal draw",
+    "repayment",
+    "collateral release",
+    "new provider reserve deposits",
+    "debt settlement"
+  ],
+  "stage5PrerequisiteState": {
+    "observedAtUTC": "2026-11-29T07:49:42Z",
+    "reactiveActive": true,
+    "callbackGas": 1000000,
+    "callbackGasStatus": "approved",
+    "lasnaReserveWei": 750000000000000000,
+    "baseReserveWei": 120000000000000,
+    "providerDebtsZero": true,
+    "subscriptionMatches": 1,
+    "registry": "0xddac9a747cbd7108709ca23445d3af175eedf5e8",
+    "manager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+    "receiver": "0x857b0cc84742b24458fa7632fc70af7c478e54ae",
+    "lifetimePrincipalCreatedWei": 0,
+    "demoLifetimeLimitWei": 300000000,
+    "intendedDrawWei": 200000000,
+    "tokenTotalSupplyWei": 0,
+    "vaultFreeWei": 0,
+    "vaultReservedWei": 0,
+    "collateralLockedWei": 0,
+    "marketBorrowerDebtWei": 0
+  },
+  "bindings": {
+    "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+    "accountLabel": "covenant-testnet",
+    "tokenAuthority": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+    "oracleOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+    "marketOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+    "binder": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+    "lender": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+    "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+    "demoToken": "0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9",
+    "baseVault": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+    "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+    "attestationVerifier": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+    "collateralVault": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+    "oracle": "0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680",
+    "market": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+    "adapter": "0x4505Adc907a4706B46502f2a2120320eeA45D214",
+    "lasnaSystem": "0x8888888888888888888888888888888888888888",
+    "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+    "reactive": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+    "registry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+    "receiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+    "attestors": [
+      "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "0x6F4AE62FeE718db67652500807886052e98eA422",
+      "0xAc1a3B8c98883e8F1D5e014e547cc0E109Ead4c9",
+      "0x1243b643C14E8A916f3Cef5474B0E047Af0757A0"
+    ],
+    "attestationThreshold": 3
+  },
+  "snapshot": {
+    "observedAtUTC": "2026-11-29T07:49:42Z",
+    "base": {
+      "expectedChainId": 84532,
+      "chainId": 84532,
+      "block": 65083570,
+      "blockHash": "0x11612e0b2b91346d5e5231f8ad32e69530709e2b47eee6277d2ef713cc3de83d",
+      "timestamp": 1795938582,
+      "timestampUTC": "2026-11-29T07:49:42Z",
+      "baseFeePerGasWei": 5000000,
+      "gasPriceWei": 6000000,
+      "signer": {
+        "address": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "balanceWei": 29578409046814170,
+        "nonceLatest": 22,
+        "noncePending": 22
+      },
+      "lender": {
+        "address": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+        "balanceWei": 0,
+        "nonceLatest": 0,
+        "noncePending": 0
+      },
+      "borrower": {
+        "address": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "balanceWei": 0,
+        "nonceLatest": 0,
+        "noncePending": 0
+      }
+    },
+    "unichain": {
+      "expectedChainId": 1301,
+      "chainId": 1301,
+      "block": 69086162,
+      "blockHash": "0x4274611af0c74a4219b40dbe01194e8a045fba4731473975be7c5a05d29da4d1",
+      "timestamp": 1795938590,
+      "timestampUTC": "2026-11-29T07:49:50Z",
+      "baseFeePerGasWei": 500000,
+      "gasPriceWei": 1500000,
+      "signer": {
+        "address": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "balanceWei": 9915062365238172,
+        "nonceLatest": 5,
+        "noncePending": 5
+      },
+      "lender": {
+        "address": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+        "balanceWei": 0,
+        "nonceLatest": 0,
+        "noncePending": 0
+      },
+      "borrower": {
+        "address": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "balanceWei": 0,
+        "nonceLatest": 0,
+        "noncePending": 0
+      }
+    },
+    "lasna": {
+      "expectedChainId": 5318007,
+      "chainId": 5318007,
+      "block": 9520228,
+      "blockHash": "0xc93e4928ec8427c110eed7d4c18704228ddc212dcf9e784b47228a467ccdc318",
+      "timestamp": 1795938600,
+      "timestampUTC": "2026-11-29T07:50:00Z",
+      "baseFeePerGasWei": 100000000000,
+      "gasPriceWei": 100000000000,
+      "signer": {
+        "address": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "balanceWei": 2858943234415605033,
+        "nonceLatest": 10,
+        "noncePending": 10
+      },
+      "lender": {
+        "address": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+        "balanceWei": 0,
+        "nonceLatest": 0,
+        "noncePending": 0
+      },
+      "borrower": {
+        "address": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "balanceWei": 0,
+        "nonceLatest": 0,
+        "noncePending": 0
+      }
+    },
+    "baseState": {
+      "tokenAuthority": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "tokenTotalSupply": 0,
+      "lenderToken": 0,
+      "borrowerToken": 0,
+      "vaultAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+      "vaultManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "vaultConsumer": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "vaultTotalFree": 0,
+      "vaultTotalReserved": 0,
+      "vaultLenderFree": 0,
+      "vaultLenderReserved": 0,
+      "managerVault": "0x87b3e5ca30c3ccdd6182539ffff004dba47f3865",
+      "managerAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+      "managerVerifier": "0x62932522ad51c7674efdc6eeed9ff34d2cc9c8bb",
+      "managerOracle": "0xebc6b76b9ca1da2934d89e43bd72ef0ba9258680",
+      "managerAdapter": "0x4505adc907a4706b46502f2a2120320eea45d214",
+      "managerAPRBps": 500,
+      "managerInterestDenominator": 630720000,
+      "managerTermsTypeHash": "0x669c38bed1ae421d32d2b337fb86ee03fb2ce82f79fedaf8c20d96b007d63523",
+      "managerMaxPriceAge": 3600,
+      "managerLifetimePrincipalCreated": 0,
+      "managerLifetimeLimit": 300000000,
+      "verifierSourceVault": "0x21ab80a429b48cc4dfbe35308096930472f56954",
+      "verifierManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "verifierEpoch": 1,
+      "verifierPolicy": 1,
+      "verifierPaused": false,
+      "verifierMaxValidity": 1800,
+      "oracleOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "oracleValuePerEther": 0,
+      "oracleUpdatedAt": 0,
+      "marketOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "marketAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+      "marketBorrowerDebt": 0,
+      "marketBorrowerDistressed": false,
+      "marketBorrowerHealth": 115792089237316195423570985008687907853269984665640564039457584007913129639935,
+      "providerDebtReceiver": 0,
+      "providerReserveReceiver": 120000000000000
+    },
+    "lasnaState": {
+      "reactiveActive": true,
+      "callbackGas": 1000000,
+      "registry": "0xddac9a747cbd7108709ca23445d3af175eedf5e8",
+      "manager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "receiver": "0x857b0cc84742b24458fa7632fc70af7c478e54ae",
+      "operator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "serviceProvider": "0x8888888888888888888888888888888888888888",
+      "minCallbackGas": 1000000,
+      "maxCallbackGas": 3000000,
+      "providerDebtReactive": 0,
+      "providerReserveReactive": 750000000000000000
+    },
+    "unichainState": {
+      "collateralBinder": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "collateralTotalLocked": 0,
+      "collateralVaultBalance": 0
+    },
+    "runtimeHashes": {
+      "DemoToken": {
+        "address": "0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9",
+        "chainId": 84532,
+        "codeHash": "0xc07a8af57b1ab30f5903e1348b2712f035d2cf3e18fbe808252d5cf0f1f09ba9",
+        "codeBytes": 1643
+      },
+      "CreditLiquidityVault": {
+        "address": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+        "chainId": 84532,
+        "codeHash": "0x6ff13cdb7d603060ccd21c0d75de1ea7e01636a1cbb6cb39dc96876bf64cffc4",
+        "codeBytes": 7127
+      },
+      "TestnetCreditManager": {
+        "address": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "chainId": 84532,
+        "codeHash": "0xb15816636f880a02935e8cf806b624778646d67346a77c233a86d9e39f2eedb0",
+        "codeBytes": 18185
+      },
+      "CollateralAttestationVerifier": {
+        "address": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+        "chainId": 84532,
+        "codeHash": "0x2177b31f48a4094a183d4415517188e5694580226f50bcdebe7305024ba1d375",
+        "codeBytes": 8238
+      },
+      "DemoOracle": {
+        "address": "0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680",
+        "chainId": 84532,
+        "codeHash": "0x6c06c05b4b117a146140b74ef9678100653172d7b8546606ee9a5a31d429e52e",
+        "codeBytes": 676
+      },
+      "DemoMarket": {
+        "address": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+        "chainId": 84532,
+        "codeHash": "0x8eedb99eb7ed89d9b77469ab149c4a8ca8dd671df541801aa9c13454b50eb836",
+        "codeBytes": 1357
+      },
+      "DemoAdapter": {
+        "address": "0x4505Adc907a4706B46502f2a2120320eeA45D214",
+        "chainId": 84532,
+        "codeHash": "0x8159ae3bf694d3d99ede273b53938e0487eb304d7a030731adfab87c5f454998",
+        "codeBytes": 1237
+      },
+      "CollateralVault": {
+        "address": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+        "chainId": 1301,
+        "codeHash": "0x5403b0445d1270d125ae86c25f4a6ca4daefd9ff1169a559e1aeb20c10f943c0",
+        "codeBytes": 1783
+      }
+    },
+    "calldataAndL1": {
+      "1": {
+        "bytes": 0,
+        "l1FeeWei": 713607388664,
+        "calldataSample": "0x"
+      },
+      "2": {
+        "bytes": 0,
+        "l1FeeWei": 713607388664,
+        "calldataSample": "0x"
+      },
+      "3": {
+        "bytes": 0,
+        "l1FeeWei": 973320719078,
+        "calldataSample": "0x"
+      },
+      "4": {
+        "bytes": 68,
+        "l1FeeWei": 713607388664,
+        "calldataSample": "0x40c10f190000000000000000000000007345d4b839b6567525268dc89d12301eb86ef6f6000000000000000000000000000000000000000000000000000000003b9aca00"
+      },
+      "5": {
+        "bytes": 68,
+        "l1FeeWei": 713607388664,
+        "calldataSample": "0x40c10f1900000000000000000000000018cd37c55cdc0f4e948aaaefc68b23f4a327a295000000000000000000000000000000000000000000000000000000000bec2d06"
+      },
+      "6": {
+        "bytes": 68,
+        "l1FeeWei": 713607388664,
+        "calldataSample": "0x095ea7b300000000000000000000000087b3e5ca30c3ccdd6182539ffff004dba47f3865000000000000000000000000000000000000000000000000000000003b9aca00"
+      },
+      "7": {
+        "bytes": 36,
+        "l1FeeWei": 713607388664,
+        "calldataSample": "0xb6b55f25000000000000000000000000000000000000000000000000000000003b9aca00"
+      },
+      "8": {
+        "bytes": 932,
+        "l1FeeWei": 1722413894927,
+        "calldataSample": "0x243e71b000000000000000000000000018cd37c55cdc0f4e948aaaefc68b23f4a327a2950000000000000000000000007345d4b839b6567525268dc89d12301eb86ef6f600..."
+      },
+      "9": {
+        "bytes": 68,
+        "l1FeeWei": 697775956305,
+        "calldataSample": "0xb98289b344444444444444444444444444444444444444444444444444444444444444440000000000000000000000000000000000000000000000000000000011e1a300"
+      },
+      "10": {
+        "bytes": 100,
+        "l1FeeWei": 1006632561908,
+        "calldataSample": "0xaab84a1f444444444444444444444444444444444444444444444444444444444444444400000000000000000000000018cd37c55cdc0f4e948aaaefc68b23f4a327a29500..."
+      },
+      "11": {
+        "bytes": 36,
+        "l1FeeWei": 1006632561908,
+        "calldataSample": "0x01670ba94444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "12": {
+        "bytes": 1092,
+        "l1FeeWei": 1570654602190,
+        "calldataSample": "0x1b844366000000000000000000000000000000000000000000000000000000000000051500000000000000000000000021ab80a429b48cc4dfbe35308096930472f5695400..."
+      },
+      "13": {
+        "bytes": 36,
+        "l1FeeWei": 697775956305,
+        "calldataSample": "0x82ab890a000000000000000000000000000000000000000000000000000000e8d4a51000"
+      },
+      "14": {
+        "bytes": 36,
+        "l1FeeWei": 697775956305,
+        "calldataSample": "0x59db6e854444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "15": {
+        "bytes": 100,
+        "l1FeeWei": 667158964198,
+        "calldataSample": "0x6d8ae74100000000000000000000000018cd37c55cdc0f4e948aaaefc68b23f4a327a295000000000000000000000000000000000000000000000000000000002faf080000..."
+      },
+      "16": {
+        "bytes": 100,
+        "l1FeeWei": 667158964198,
+        "calldataSample": "0x6d8ae74100000000000000000000000018cd37c55cdc0f4e948aaaefc68b23f4a327a295000000000000000000000000000000000000000000000000000000002faf080000..."
+      },
+      "future-approve": {
+        "bytes": 68,
+        "l1FeeWei": 667158964198,
+        "calldataSample": "0x095ea7b300000000000000000000000087b3e5ca30c3ccdd6182539ffff004dba47f3865000000000000000000000000000000000000000000000000000000000bec2d06"
+      },
+      "future-repay": {
+        "bytes": 100,
+        "l1FeeWei": 667158964198,
+        "calldataSample": "0xe48584941111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000bec2d0600..."
+      }
+    },
+    "estimates": {
+      "1": {
+        "gas": null,
+        "error": "Error: Must specify a recipient address or contract code to deploy"
+      },
+      "2": {
+        "gas": null,
+        "error": "Error: Must specify a recipient address or contract code to deploy"
+      },
+      "3": {
+        "gas": null,
+        "error": "Error: Must specify a recipient address or contract code to deploy"
+      },
+      "4": {
+        "gas": 71515,
+        "error": null
+      },
+      "5": {
+        "gas": 71527,
+        "error": null
+      },
+      "6": {
+        "gas": 46497,
+        "error": null
+      },
+      "9": {
+        "gas": 73560,
+        "error": null
+      },
+      "10": {
+        "gas": 69936,
+        "error": null
+      },
+      "13": {
+        "gas": 68013,
+        "error": null
+      },
+      "15": {
+        "gas": 67441,
+        "error": null
+      },
+      "16": {
+        "gas": 67441,
+        "error": null
+      }
+    }
+  },
+  "accountRequirements": {
+    "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+    "accountLabel": "covenant-testnet",
+    "tokenAuthorityAndOracleOperator": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+    "marketOperator": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+    "binder": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+    "lender": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+    "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+    "attestors": [
+      "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "0x6F4AE62FeE718db67652500807886052e98eA422",
+      "0xAc1a3B8c98883e8F1D5e014e547cc0E109Ead4c9",
+      "0x1243b643C14E8A916f3Cef5474B0E047Af0757A0"
+    ],
+    "attestationThreshold": 3,
+    "attestorsAreOneDeveloperTrustDomain": true
+  },
+  "authorizationRequest": {
+    "document": "docs/M4E2_STAGE6_SETUP_AUTHORIZATION_REQUEST.md",
+    "status": "request-only-not-approved",
+    "authorized": false,
+    "commandsIncluded": false,
+    "purpose": "request separate approval for exactly 16 ordered setup transactions; no risk signal, callback, manager execution, draw, repayment or collateral release"
+  },
+  "staticParameters": {
+    "networks": {
+      "base": 84532,
+      "unichain": 1301,
+      "lasna": 5318007
+    },
+    "contracts": {
+      "demoToken": "0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9",
+      "liquidityVault": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+      "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "attestationVerifier": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+      "collateralVault": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+      "oracle": "0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680",
+      "market": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+      "adapter": "0x4505Adc907a4706B46502f2a2120320eeA45D214"
+    },
+    "participants": {
+      "lender": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+      "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295"
+    },
+    "demoValues": {
+      "lenderLiquidity": 1000000000,
+      "commitment": 300000000,
+      "autonomousRepayment": 200000000,
+      "initialMarketDebt": 800000000,
+      "collateralWei": 1000000000000000,
+      "lifetimePrincipalCapacity": 300000000,
+      "borrowerMint": 200027398,
+      "interestDenominator": 630720000,
+      "oracleValuePerEther": 1000000000000,
+      "finalDistressedCollateral": 840000000,
+      "finalExpectedHealth": "1050000000000000000"
+    },
+    "termsConstants": {
+      "termsFieldOrder": [
+        "borrower",
+        "lender",
+        "collateralVault",
+        "collateralChainId",
+        "lotId",
+        "collateralAmount",
+        "market",
+        "debtor",
+        "policy",
+        "cap",
+        "autonomousRepayment",
+        "maxHealth",
+        "borrowerNonce",
+        "lenderNonce",
+        "consentDeadline",
+        "drawDeadline",
+        "maturity",
+        "grace",
+        "ltvBps"
+      ],
+      "collateralChainId": 1301,
+      "policy": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "cap": 300000000,
+      "autonomousRepayment": 200000000,
+      "maxHealth": "1100000000000000000",
+      "grace": 86400,
+      "ltvBps": 5000,
+      "termsTypeHash": "0x669c38bed1ae421d32d2b337fb86ee03fb2ce82f79fedaf8c20d96b007d63523",
+      "signingLotId": "zero",
+      "submittedLotIdRule": "keccak256(abi.encode(\"LOT_V1\",1301,collateralVault,agreementId))",
+      "domainStruct": "EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)",
+      "domainName": "Covenant",
+      "domainVersion": "3",
+      "domainChainId": 84532,
+      "domainVerifyingContract": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "domainSeparator": "0x6ef70a07c22811c1c5fee3f4762dc1031418a2b18776fb8b0d7c060579eb10f8",
+      "agreementIdRule": "keccak256(abi.encode(\"AGREEMENT_V1\",84532,manager,borrower,lender,borrowerNonce,termsHash))",
+      "termsHashRule": "keccak256(abi.encode(TERMS_TYPEHASH, terms with lotId normalized to zero))",
+      "signatureDigestRule": "keccak256(0x1901 || liveDomainSeparator || termsHash)",
+      "deadlinePolicy": {
+        "anchor": "fresh live Base block timestamp",
+        "consentDeadline": "anchor+21600",
+        "drawDeadline": "anchor+86400",
+        "maturity": "drawDeadline+31536000",
+        "grace": 86400,
+        "evidenceExpiresAt": "now+1800 at most",
+        "maxPriceAgeSeconds": 3600
+      }
+    },
+    "attestationConstants": {
+      "sourceChainId": 1301,
+      "destinationChainId": 84532,
+      "policyVersion": 1,
+      "threshold": 3,
+      "signerCount": 4,
+      "domainName": "CovenantCollateralAttestation",
+      "domainVersion": "1",
+      "domainStruct": "EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)",
+      "domainVerifyingContract": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+      "domainSeparator": "0x25e8de63d00636de0cfa7bde35c4678a10bc6b1875033a69ed8ca1b89b66a9fb",
+      "attestationTypeHash": "0x6ebb10ba7003ed61c79060a32ca548ea1414859a3922d0adf075ccf2e036b9bf",
+      "maximumValiditySeconds": 1800,
+      "preSigningPermitted": false
+    }
+  },
+  "dynamicValues": {
+    "agreementId": "live value from successful register receipt/log",
+    "submittedLotId": "keccak256(abi.encode(\"LOT_V1\",1301,collateralVault,agreementId))",
+    "borrowerNonce": "fresh unused live manager borrower nonce",
+    "lenderNonce": "fresh unused live manager lender nonce",
+    "consentDeadline": "fresh uint64 anchor+21600",
+    "drawDeadline": "fresh uint64 anchor+86400",
+    "maturity": "fresh uint64 drawDeadline+31536000",
+    "sourceBlockNumber": "finalized live Unichain value",
+    "sourceBlockHash": "canonical live Unichain value",
+    "sourceTxHash": "live Unichain lock receipt value",
+    "sourceLogIndex": "live CollateralLocked log index",
+    "termsHash": "fresh keccak256(abi.encode(TERMS_TYPEHASH, terms with lotId normalized to zero))",
+    "signatureDigest": "keccak256(0x1901 || liveDomainSeparator || termsHash)",
+    "borrowerSignature": "fresh EIP-712 v3 signature over live digest",
+    "lenderSignature": "fresh EIP-712 v3 signature over live digest",
+    "signerEpoch": "live verifier value",
+    "attestationExpiresAt": "fresh uint64 now+1800 at most",
+    "attestationSignatures": "three distinct fresh signatures after finalized source evidence; pre-signing forbidden",
+    "noncesBalancesGasAndFees": "fresh signer-specific values immediately before each transaction; L1 data and operator fees separately quoted",
+    "fabricatedDynamicValuesPermitted": false
+  },
+  "feeModel": {
+    "base": {
+      "maxExecutionGasPriceWei": 15000000,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0
+    },
+    "unichain": {
+      "maxExecutionGasPriceWei": 1500000,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0
+    },
+    "gasLimits": {
+      "1": 21000,
+      "2": 21000,
+      "3": 21000,
+      "4": 100000,
+      "5": 100000,
+      "6": 70000,
+      "7": 100000,
+      "8": 500000,
+      "9": 100000,
+      "10": 100000,
+      "11": 120000,
+      "12": 400000,
+      "13": 100000,
+      "14": 200000,
+      "15": 100000,
+      "16": 100000
+    },
+    "observedL1FeeWei": {
+      "1": 713607388664,
+      "2": 713607388664,
+      "3": 973320719078,
+      "4": 713607388664,
+      "5": 713607388664,
+      "6": 713607388664,
+      "7": 713607388664,
+      "8": 1722413894927,
+      "9": 697775956305,
+      "10": 1006632561908,
+      "11": 1006632561908,
+      "12": 1570654602190,
+      "13": 697775956305,
+      "14": 697775956305,
+      "15": 667158964198,
+      "16": 667158964198
+    },
+    "futureRepayL1FeeWei": 667158964198,
+    "futureApproveL1FeeWei": 667158964198,
+    "formula": "valueWei + gasLimit * maxExecutionGasPriceWei + l1FeeMultiplier * observedL1FeeWei + operatorFeeWei",
+    "operatorFeeObservedZero": true,
+    "gasPriceCapsDoNotCapL1Fees": true
+  },
+  "interest": {
+    "denominator": 630720000,
+    "aprBps": 500,
+    "principal": 200000000,
+    "elapsedSeconds": 86400,
+    "wholeInterest": 27397,
+    "remainder": 164160000,
+    "carryUnits": 1,
+    "roundedInterest": 27398,
+    "oneDayPayoff": 200027398,
+    "finalRoundingRule": "crystallize carry on exact payoff or principal-zero-short case",
+    "repaymentHorizonSeconds": 86400,
+    "laterPayoffRule": "live debtPreview required; static mint is not a payoff quote",
+    "principalCreationInSetup": 0
+  },
+  "sourceHashes": {
+    "src/CreditManagerCore.sol": "22696a34c266623791dacf98b0da1041e9dfab0012766d7608eba18a3dae6ad1",
+    "src/LiquidityVault.sol": "7e2671f1f5b3e7105c96e4a651398ab45d8bb0ffcc40a5dc51c5c81a229dad62",
+    "src/demo/CollateralAttestationVerifier.sol": "99be322fe41272f60edfe5dff62f2e628e51360007c40c4282f9cf927198b55d",
+    "src/demo/DemoOracle.sol": "3e0e82a74352ab583ebe369d8c6f2420bdacdbfc01946fb6ecc9556cb04da0be",
+    "src/demo/DemoMarket.sol": "42c766df82399cd14a54a7c88994e0b03fa78bec39c1c81778ef068c9bfacb00"
+  },
+  "simulationEvidence": {
+    "test": "testStage6FullSetupSequence()",
+    "source": "test/Stage6SetupSequence.t.sol",
+    "trace": "deployments/m4e2.stage6.setup-simulation-trace.txt",
+    "pass": true,
+    "offlineLocal": true,
+    "deterministicLocalIdentities": true,
+    "syntheticFinalizedEvidence": true,
+    "notLiveNetworkProof": true,
+    "stepsValidated": 16
+  },
+  "signerSpecificSimulationRequirements": [
+    "Simulate every exact call from its actual signer, account, nonce, value and final calldata; 1-wei or fixture simulations are not sufficient for authorization.",
+    "Quote Base and Unichain L1 data and operator fees separately; gas-price ceilings do not cap those fees.",
+    "Confirm each projected total fits its individual ceiling and the root signer aggregate before any approval.",
+    "Re-simulate after every confirmed transaction or any nonce, balance, binding, implementation or route drift.",
+    "No Lasna simulation or Lasna transaction is included in Stage 6 setup."
+  ],
+  "requiredSignatures": {
+    "bilateralTerms": "borrower and lender EIP-712 v3 signatures over the exact live domain separator and terms digest; signing lotId zero; local fixtures invalid",
+    "collateralAttestations": "three distinct attestors from the four-account set; signed only after finalized Unichain receipt, canonical block hash, log, lot, borrower and amount are reconciled",
+    "transactions": "each setup transaction signed by its listed account; no private key, password or sensitive cache access is part of this package"
+  },
+  "scope": {
+    "actions": [
+      "nativeFunding",
+      "mint",
+      "approve",
+      "deposit",
+      "register",
+      "setCommitment",
+      "bind",
+      "lock",
+      "acceptLock",
+      "oracleUpdate",
+      "activate",
+      "marketSetPosition"
+    ],
+    "participantFundingWei": 1260000000000000,
+    "providerReserveWei": 0,
+    "tokenIssuance": true,
+    "agreementRegistration": true,
+    "collateralLock": true,
+    "marketConfiguration": true,
+    "agreementActivation": true,
+    "riskSignal": false,
+    "callback": false,
+    "managerExecution": false,
+    "principalDraw": false,
+    "repayment": false,
+    "collateralRelease": false,
+    "providerFunding": false,
+    "debtSettlement": false
+  },
+  "sequence": [
+    {
+      "order": 1,
+      "network": "base",
+      "chainId": 84532,
+      "from": "covenant-testnet",
+      "action": "nativeFunding",
+      "to": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+      "contract": null,
+      "signature": null,
+      "arguments": {
+        "recipient": "0x7345d4b839b6567525268dc89d12301eb86ef6f6"
+      },
+      "valueWei": 160000000000000,
+      "planningCeilingWei": 163169429554656,
+      "precondition": "Fresh Base signer and lender nonce/pending state and balance; no drift",
+      "expectedState": "Lender native balance +160000000000000 before participant gas",
+      "receiptCheck": "status=0x1; chain=84532; from=signer; to=lender; value exact; nonce fresh; total fee <= ceiling"
+    },
+    {
+      "order": 2,
+      "network": "base",
+      "chainId": 84532,
+      "from": "covenant-testnet",
+      "action": "nativeFunding",
+      "to": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+      "contract": null,
+      "signature": null,
+      "arguments": {
+        "recipient": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295"
+      },
+      "valueWei": 50000000000000,
+      "planningCeilingWei": 53169429554656,
+      "precondition": "Fresh Base signer and borrower nonce/pending state and balance; no drift",
+      "expectedState": "Borrower retains 50000000000000 native for later settlement; no setup spend",
+      "receiptCheck": "status=0x1; chain=84532; from=signer; to=borrower; value exact; nonce fresh; total fee <= ceiling"
+    },
+    {
+      "order": 3,
+      "network": "unichain",
+      "chainId": 1301,
+      "from": "covenant-testnet",
+      "action": "nativeFunding",
+      "to": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+      "contract": null,
+      "signature": null,
+      "arguments": {
+        "recipient": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295"
+      },
+      "valueWei": 1050000000000000,
+      "planningCeilingWei": 1053924782876312,
+      "precondition": "Fresh Unichain signer and borrower nonce/pending state and balance; no drift",
+      "expectedState": "Borrower receives 1000000000000000 lock amount plus 50000000000000 gas allowance",
+      "receiptCheck": "status=0x1; chain=1301; from=signer; to=borrower; value exact; nonce fresh; total fee <= ceiling"
+    },
+    {
+      "order": 4,
+      "network": "base",
+      "chainId": 84532,
+      "from": "covenant-testnet",
+      "action": "mint",
+      "to": null,
+      "contract": "0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9",
+      "signature": "mint(address,uint256)",
+      "arguments": {
+        "to": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+        "amount": 1000000000
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 4354429554656,
+      "precondition": "Token authority unchanged; step 3 receipt verified",
+      "expectedState": "Lender cMOCK 1000000000; total supply 1000000000",
+      "receiptCheck": "status=0x1; exact calldata; authority signer; nonce fresh; total fee <= ceiling"
+    },
+    {
+      "order": 5,
+      "network": "base",
+      "chainId": 84532,
+      "from": "covenant-testnet",
+      "action": "mint",
+      "to": null,
+      "contract": "0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9",
+      "signature": "mint(address,uint256)",
+      "arguments": {
+        "to": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "amount": 200027398
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 4354429554656,
+      "precondition": "Token authority unchanged; step 4 receipt verified",
+      "expectedState": "Borrower cMOCK 200027398; total supply 1200027398; bounded one-day horizon only",
+      "receiptCheck": "status=0x1; exact calldata; authority signer; nonce fresh; total fee <= ceiling"
+    },
+    {
+      "order": 6,
+      "network": "base",
+      "chainId": 84532,
+      "from": "lender",
+      "action": "approve",
+      "to": null,
+      "contract": "0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9",
+      "signature": "approve(address,uint256)",
+      "arguments": {
+        "spender": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+        "amount": 1000000000
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 3904429554656,
+      "precondition": "Step 5 balance verified; lender funded and nonce fresh",
+      "expectedState": "Vault allowance 1000000000",
+      "receiptCheck": "status=0x1; from=lender; exact calldata; nonce fresh; total fee <= ceiling"
+    },
+    {
+      "order": 7,
+      "network": "base",
+      "chainId": 84532,
+      "from": "lender",
+      "action": "deposit",
+      "to": null,
+      "contract": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+      "signature": "deposit(uint256)",
+      "arguments": {
+        "amount": 1000000000
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 4354429554656,
+      "precondition": "Step 6 allowance verified; lender nonce fresh",
+      "expectedState": "Lender free 1000000000; vault token balance 1000000000; reserved still zero",
+      "receiptCheck": "status=0x1; from=lender; exact calldata; nonce fresh; total fee <= ceiling"
+    },
+    {
+      "order": 8,
+      "network": "base",
+      "chainId": 84532,
+      "from": "lender",
+      "action": "register",
+      "to": null,
+      "contract": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "signature": "register((address,address,address,uint256,bytes32,uint256,address,address,bytes32,uint256,uint256,uint256,uint256,uint256,uint64,uint64,uint64,uint64,uint16),bytes,bytes)",
+      "arguments": {
+        "terms": {
+          "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+          "lender": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+          "collateralVault": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+          "collateralChainId": 1301,
+          "lotId": "zero while signing; submitted keccak256(abi.encode(\"LOT_V1\",1301,collateralVault,agreementId))",
+          "collateralAmount": 1000000000000000,
+          "market": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+          "debtor": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+          "policy": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "cap": 300000000,
+          "autonomousRepayment": 200000000,
+          "maxHealth": "1100000000000000000",
+          "borrowerNonce": "fresh unused live manager borrower nonce",
+          "lenderNonce": "fresh unused live manager lender nonce",
+          "consentDeadline": "fresh uint64 anchor+21600",
+          "drawDeadline": "fresh uint64 anchor+86400",
+          "maturity": "fresh uint64 drawDeadline+31536000",
+          "grace": 86400,
+          "ltvBps": 5000
+        },
+        "termsFieldOrder": [
+          "borrower",
+          "lender",
+          "collateralVault",
+          "collateralChainId",
+          "lotId",
+          "collateralAmount",
+          "market",
+          "debtor",
+          "policy",
+          "cap",
+          "autonomousRepayment",
+          "maxHealth",
+          "borrowerNonce",
+          "lenderNonce",
+          "consentDeadline",
+          "drawDeadline",
+          "maturity",
+          "grace",
+          "ltvBps"
+        ],
+        "borrowerSignature": "fresh EIP-712 v3 signature over keccak256(0x1901 || liveDomainSeparator || termsHash)",
+        "lenderSignature": "fresh EIP-712 v3 signature over keccak256(0x1901 || liveDomainSeparator || termsHash)"
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 14389655579708,
+      "precondition": "Fresh domain separator, nonces, deadlines and uint64 bounds; local fixtures rejected",
+      "expectedState": "Agreement Draft with live agreementId and submitted lotId; nonces consumed; reservation zero",
+      "receiptCheck": "status=0x1; from=lender; recovered signers exact; agreementId and lotId derived; total fee <= ceiling"
+    },
+    {
+      "order": 9,
+      "network": "base",
+      "chainId": 84532,
+      "from": "lender",
+      "action": "setCommitment",
+      "to": null,
+      "contract": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+      "signature": "setCommitment(bytes32,uint256)",
+      "arguments": {
+        "agreementId": "live agreementId from register",
+        "amount": 300000000
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 4291103825220,
+      "precondition": "Step 8 agreement verified; lender nonce fresh",
+      "expectedState": "Lender consent recorded 300000000; totalReserved remains zero",
+      "receiptCheck": "status=0x1; from=lender; agreement binding exact; reserved still zero; total fee <= ceiling"
+    },
+    {
+      "order": 10,
+      "network": "unichain",
+      "chainId": 1301,
+      "from": "covenant-testnet",
+      "action": "bind",
+      "to": null,
+      "contract": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+      "signature": "bind(bytes32,address,uint256)",
+      "arguments": {
+        "agreementId": "live agreementId from register",
+        "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "amount": 1000000000000000
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 4176530247632,
+      "precondition": "Agreement ID verified; binder role unchanged; signer nonce fresh",
+      "expectedState": "Unichain lot bound to borrower and 1000000000000000; no lock yet",
+      "receiptCheck": "status=0x1; from=binder; exact agreement/lot/amount; total fee <= ceiling"
+    },
+    {
+      "order": 11,
+      "network": "unichain",
+      "chainId": 1301,
+      "from": "borrower",
+      "action": "lock",
+      "to": null,
+      "contract": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+      "signature": "lock(bytes32)",
+      "arguments": {
+        "agreementId": "live agreementId from register"
+      },
+      "valueWei": 1000000000000000,
+      "planningCeilingWei": 1004206530247632,
+      "permanent": true,
+      "precondition": "Step 10 lot verified; borrower funded and nonce fresh",
+      "expectedState": "Exactly 1000000000000000 wei permanently locked; no release path",
+      "receiptCheck": "status=0x1; from=borrower; msg.value exact; CollateralLocked log exact; total fee <= ceiling"
+    },
+    {
+      "order": 12,
+      "network": "base",
+      "chainId": 84532,
+      "from": "covenant-testnet",
+      "action": "acceptLock",
+      "to": null,
+      "contract": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+      "signature": "acceptLock((uint256,address,uint256,address,address,uint256,bytes32,bytes32,uint256,bytes32,bytes32,address,uint256,bytes32,uint64,uint64,uint64),bytes[])",
+      "arguments": {
+        "attestation": {
+          "sourceChainId": 1301,
+          "sourceVault": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+          "destinationChainId": 84532,
+          "destinationVerifier": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+          "destinationManager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+          "sourceBlockNumber": "finalized live Unichain block number",
+          "sourceBlockHash": "canonical live Unichain block hash",
+          "sourceTxHash": "live Unichain lock receipt transaction hash",
+          "sourceLogIndex": "live CollateralLocked log index",
+          "agreementId": "live agreementId from register",
+          "lotId": "live Unichain positionId and submitted terms lotId",
+          "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+          "collateralAmount": 1000000000000000,
+          "termsHash": "fresh keccak256(abi.encode(TERMS_TYPEHASH, terms with lotId normalized to zero))",
+          "signerEpoch": "live verifier signerEpoch",
+          "policyVersion": 1,
+          "expiresAt": "fresh uint64 now+1800 at most"
+        },
+        "attestationFieldOrder": [
+          "sourceChainId",
+          "sourceVault",
+          "destinationChainId",
+          "destinationVerifier",
+          "destinationManager",
+          "sourceBlockNumber",
+          "sourceBlockHash",
+          "sourceTxHash",
+          "sourceLogIndex",
+          "agreementId",
+          "lotId",
+          "borrower",
+          "collateralAmount",
+          "termsHash",
+          "signerEpoch",
+          "policyVersion",
+          "expiresAt"
+        ],
+        "signatures": "three distinct fresh EIP-712 signatures after finalized source evidence; no pre-signing"
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 12282618408760,
+      "precondition": "Finalized Unichain block/hash/tx/log reconciled; epoch/policy/expiry valid",
+      "expectedState": "Evidence accepted for live agreement/lot/borrower/amount before activation",
+      "receiptCheck": "status=0x1; three distinct recovered attestors; EvidenceAccepted event; total fee <= ceiling"
+    },
+    {
+      "order": 13,
+      "network": "base",
+      "chainId": 84532,
+      "from": "covenant-testnet",
+      "action": "oracleUpdate",
+      "to": null,
+      "contract": "0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680",
+      "signature": "update(uint256)",
+      "arguments": {
+        "valuePerEther": 1000000000000
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 4291103825220,
+      "precondition": "Finalized collateral evidence already accepted; oracle operator unchanged",
+      "expectedState": "Fresh valuation 1000000000000; updatedAt current Base timestamp; age <= 3600",
+      "receiptCheck": "status=0x1; operator signer; exact value; fresh updatedAt; total fee <= ceiling"
+    },
+    {
+      "order": 14,
+      "network": "base",
+      "chainId": 84532,
+      "from": "covenant-testnet",
+      "action": "activate",
+      "to": null,
+      "contract": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "signature": "activate(bytes32)",
+      "arguments": {
+        "agreementId": "live agreementId from register"
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 5791103825220,
+      "expectedReservationWei": 300000000,
+      "precondition": "Sequence order 12 evidence accepted and 13 fresh oracle before activation; Draft and now < drawDeadline",
+      "expectedState": "Agreement Active; vault reserves exactly 300000000 only at activation",
+      "receiptCheck": "status=0x1; AgreementActivated; reservation lender/id/amount exact; total fee <= ceiling"
+    },
+    {
+      "order": 15,
+      "network": "base",
+      "chainId": 84532,
+      "from": "covenant-testnet",
+      "action": "marketSetPosition",
+      "to": null,
+      "contract": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+      "signature": "setPosition(address,uint256,uint256)",
+      "arguments": {
+        "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "debt": 800000000,
+        "collateral": 1000000000
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 4168635856792,
+      "stage": "healthy precheck",
+      "precondition": "Step 14 activation verified; oracle fresh",
+      "expectedState": "isDistressed=false for the healthy check fixture",
+      "receiptCheck": "status=0x1; operator signer; exact arguments; healthy precheck true; total fee <= ceiling"
+    },
+    {
+      "order": 16,
+      "network": "base",
+      "chainId": 84532,
+      "from": "covenant-testnet",
+      "action": "marketSetPosition",
+      "to": null,
+      "contract": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+      "signature": "setPosition(address,uint256,uint256)",
+      "arguments": {
+        "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "debt": 800000000,
+        "collateral": 840000000
+      },
+      "valueWei": 0,
+      "planningCeilingWei": 4168635856792,
+      "stage": "final distressed fixture",
+      "expectedHealth": "1050000000000000000",
+      "expectedIsDistressed": true,
+      "precondition": "Step 15 healthy precheck verified",
+      "expectedState": "isDistressed=true; health=1050000000000000000; lifetime principal 0",
+      "receiptCheck": "status=0x1; operator signer; exact arguments; distressed boundary; total fee <= ceiling"
+    }
+  ],
+  "planningCeilings": {
+    "baseSignerWei": 255749815991408,
+    "unichainSignerWei": 1058101313123944,
+    "lasnaSignerWei": 0,
+    "rootSignerTotalWei": 1313851129115352,
+    "crossChainEthEquivalentWei": 1313851129115352,
+    "perTransactionWei": [
+      163169429554656,
+      53169429554656,
+      1053924782876312,
+      4354429554656,
+      4354429554656,
+      3904429554656,
+      4354429554656,
+      14389655579708,
+      4291103825220,
+      4176530247632,
+      1004206530247632,
+      12282618408760,
+      4291103825220,
+      5791103825220,
+      4168635856792,
+      4168635856792
+    ],
+    "participantSubAllocationsWei": {
+      "baseLenderFromStep1": 160000000000000,
+      "baseLenderGasCeilings": 26939618514240,
+      "baseLenderRetainedNativeWei": 133060381485760,
+      "baseBorrowerRetainedFromStep2": 50000000000000,
+      "unichainBorrowerFromStep3": 1050000000000000,
+      "unichainPermanentLock": 1000000000000000,
+      "unichainBorrowerGasCeiling": 4206530247632,
+      "unichainBorrowerRetainedNativeWei": 45793469752368,
+      "notAddedToRootAgain": true
+    },
+    "doubleCountCorrection": "Earlier draft 1550000000000000 wei root total was stale after all-inclusive L1 fees were recalculated; current root outlay is 1313851129115352 wei. Participant gas ceilings are funded from signer transfers and are not added again.",
+    "permanentCollateralLockWei": 1000000000000000,
+    "futureProviderChargesIncluded": false,
+    "stage5ReservesCountedAgain": false,
+    "approvalStatus": "planning-only-not-approved"
+  },
+  "expectedClosingBalancesAtCeiling": {
+    "basis": "Assumes each planning ceiling is fully consumed; actual balances may be higher. Native transfers are root signer outlays; participant gas ceilings are sub-allocations, not additive root outlays.",
+    "baseSignerWei": "29322659230822762",
+    "unichainSignerWei": "8856961052114228",
+    "lasnaSignerWei": "2858943234415605033",
+    "baseLenderNativeWei": "133060381485760",
+    "baseLenderDemoToken": "0",
+    "baseBorrowerNativeWei": "50000000000000",
+    "baseBorrowerDemoToken": "200027398",
+    "unichainBorrowerNativeWei": "45793469752368",
+    "permanentCollateralLockedWei": "1000000000000000",
+    "lifetimePrincipalCreated": "0"
+  },
+  "repaymentFundingHorizon": {
+    "authorized": false,
+    "basis": "Static 200027398 cMOCK mint is bounded to a 86400-second one-day horizon; later payoff must use live debtPreview.",
+    "baseBorrowerRetainedNativeWei": "50000000000000",
+    "approveCeilingWei": 3718635856792,
+    "repayCeilingWei": 5668635856792,
+    "totalRequiredWei": 9387271713584,
+    "headroomWei": 40612728286416,
+    "excludedFromStage6RootTotal": true,
+    "noRepaymentInSetup": true
+  },
+  "sequentialReceiptVerification": [
+    "After every transaction require status 0x1, expected chain, signer, target, signature, decoded arguments, value, nonce, gas use and total fee within its individual ceiling; then refresh balances and nonces before proceeding.",
+    "Funding steps: verify recipient balance increase and signer nonce/balance delta; do not count transferred native funds again as participant expenditure.",
+    "Mint steps: verify exact lender and borrower cMOCK balances and total supply; borrower mint is 200027398 and is not a payoff quote.",
+    "Liquidity steps: verify allowance, vault deposit, lender free/reserved balances and that setCommitment records consent without reservation.",
+    "Register: verify live agreementId, recomputed lotId, recovered borrower/lender signatures, deadlines, nonces and Draft state.",
+    "Bind and lock: verify exact Unichain position ID, borrower, msg.value 1000000000000000 wei, CollateralLocked event and absence of a release path.",
+    "Attestation: verify finalized block hash, transaction hash, log index, lot, borrower, amount, terms hash, three distinct valid signatures, epoch, policy and unexpired expiresAt.",
+    "Ordering: acceptLock must precede oracle.update; oracle.update must precede activate; collateral is reserved only at activate.",
+    "Activate and fixtures: verify agreement Active/reserved with 300000000, healthy precheck, then final distressed health 1050000000000000000 and isDistressed true.",
+    "Final boundary: verify lifetime principal created 0, no draw or repayment, no RiskSignaled, no reactive reaction, no callback request/delivery, no manager RiskObserved/executePending, and collateral still locked."
+  ],
+  "requiredFreshChecks": [
+    "chain IDs and provider code/implementation",
+    "all nonces, balances and pending transactions",
+    "manager agreement, role nonces, commitments and zero lifetime principal",
+    "signed terms, domain separator, digest and submitted lot ID",
+    "finalized Unichain receipt, canonical block hash, log, amount and borrower",
+    "source-finality policy and three distinct valid attestations",
+    "signer-specific gas estimates and exact calldata L1/operator fee quotes",
+    "remaining planning ceilings after every confirmed transaction"
+  ],
+  "stopConditions": [
+    "unresolved or unexpected nonce movement",
+    "fee quote or projected total exceeds a ceiling",
+    "changed contract binding, implementation or route",
+    "failed receipt or simulation",
+    "finality disagreement or attestation mismatch",
+    "attestation signed before finalized source evidence",
+    "any requested risk trigger, callback, manager execution, draw, repayment or provider funding"
+  ],
+  "verification": {
+    "mode": "plan",
+    "freshEvidence": {
+      "observedAtUTC": "2026-11-29T07:49:42Z",
+      "stage5Evidence": "deployments/m4e2.stage5.verified.json",
+      "stage5StateReconciled": true,
+      "runtimeHashes": {
+        "DemoToken": {
+          "address": "0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9",
+          "chainId": 84532,
+          "codeHash": "0xc07a8af57b1ab30f5903e1348b2712f035d2cf3e18fbe808252d5cf0f1f09ba9",
+          "codeBytes": 1643
+        },
+        "CreditLiquidityVault": {
+          "address": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+          "chainId": 84532,
+          "codeHash": "0x6ff13cdb7d603060ccd21c0d75de1ea7e01636a1cbb6cb39dc96876bf64cffc4",
+          "codeBytes": 7127
+        },
+        "TestnetCreditManager": {
+          "address": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+          "chainId": 84532,
+          "codeHash": "0xb15816636f880a02935e8cf806b624778646d67346a77c233a86d9e39f2eedb0",
+          "codeBytes": 18185
+        },
+        "CollateralAttestationVerifier": {
+          "address": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+          "chainId": 84532,
+          "codeHash": "0x2177b31f48a4094a183d4415517188e5694580226f50bcdebe7305024ba1d375",
+          "codeBytes": 8238
+        },
+        "DemoOracle": {
+          "address": "0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680",
+          "chainId": 84532,
+          "codeHash": "0x6c06c05b4b117a146140b74ef9678100653172d7b8546606ee9a5a31d429e52e",
+          "codeBytes": 676
+        },
+        "DemoMarket": {
+          "address": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+          "chainId": 84532,
+          "codeHash": "0x8eedb99eb7ed89d9b77469ab149c4a8ca8dd671df541801aa9c13454b50eb836",
+          "codeBytes": 1357
+        },
+        "DemoAdapter": {
+          "address": "0x4505Adc907a4706B46502f2a2120320eeA45D214",
+          "chainId": 84532,
+          "codeHash": "0x8159ae3bf694d3d99ede273b53938e0487eb304d7a030731adfab87c5f454998",
+          "codeBytes": 1237
+        },
+        "CollateralVault": {
+          "address": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+          "chainId": 1301,
+          "codeHash": "0x5403b0445d1270d125ae86c25f4a6ca4daefd9ff1169a559e1aeb20c10f943c0",
+          "codeBytes": 1783
+        }
+      },
+      "bindingChecks": {
+        "tokenAuthority": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+        "vaultAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+        "vaultManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+        "vaultConsumer": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+        "managerVault": "0x87b3e5ca30c3ccdd6182539ffff004dba47f3865",
+        "managerAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+        "managerVerifier": "0x62932522ad51c7674efdc6eeed9ff34d2cc9c8bb",
+        "managerOracle": "0xebc6b76b9ca1da2934d89e43bd72ef0ba9258680",
+        "managerAdapter": "0x4505adc907a4706b46502f2a2120320eea45d214",
+        "managerInterestDenominator": 630720000,
+        "managerTermsTypeHash": "0x669c38bed1ae421d32d2b337fb86ee03fb2ce82f79fedaf8c20d96b007d63523",
+        "managerMaxPriceAge": 3600,
+        "verifierSourceVault": "0x21ab80a429b48cc4dfbe35308096930472f56954",
+        "verifierManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+        "verifierEpoch": 1,
+        "verifierPolicy": 1,
+        "verifierPaused": false,
+        "verifierMaxValidity": 1800,
+        "oracleOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+        "marketOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+        "collateralBinder": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f"
+      },
+      "observedGasEstimates": {
+        "1": {
+          "gas": null,
+          "error": "Error: Must specify a recipient address or contract code to deploy"
+        },
+        "2": {
+          "gas": null,
+          "error": "Error: Must specify a recipient address or contract code to deploy"
+        },
+        "3": {
+          "gas": null,
+          "error": "Error: Must specify a recipient address or contract code to deploy"
+        },
+        "4": {
+          "gas": 71515,
+          "error": null
+        },
+        "5": {
+          "gas": 71527,
+          "error": null
+        },
+        "6": {
+          "gas": 46497,
+          "error": null
+        },
+        "9": {
+          "gas": 73560,
+          "error": null
+        },
+        "10": {
+          "gas": 69936,
+          "error": null
+        },
+        "13": {
+          "gas": 68013,
+          "error": null
+        },
+        "15": {
+          "gas": 67441,
+          "error": null
+        },
+        "16": {
+          "gas": 67441,
+          "error": null
+        }
+      },
+      "allRpcAccessReadOnly": true,
+      "liveMutationAttempted": false
+    },
+    "receipts": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "stepChecks": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "nextOrder": 1,
+    "finalStateVerified": false,
+    "finalBoundaryChecks": {
+      "lifetimePrincipalCreatedZero": true,
+      "noDraw": true,
+      "noRepayment": true,
+      "noRiskSignal": true,
+      "noCallback": true,
+      "noManagerExecution": true,
+      "collateralStillLocked": true
+    }
+  },
+  "authorization": {
+    "approved": false,
+    "consumed": false,
+    "evidence": null,
+    "scope": null,
+    "sequence": null,
+    "ceilings": null,
+    "subAllocations": null,
+    "closingBalances": null,
+    "authorizationRequest": null
+  },
+  "evidence": [
+    "docs/M4E2_STAGE6_SETUP_AUTHORIZATION_REQUEST.md",
+    "docs/M4E2_STAGE6_PREPARATION_ONLY.md",
+    "docs/DEMO_EXECUTION_RUNBOOK.md",
+    "docs/SOURCE_FINALITY_RUNBOOK.md",
+    "docs/M2_SIGNING_VECTOR.md",
+    "deployments/m4e2.stage5.verified.json",
+    "deployments/m4e2.stage3b.verified.json",
+    "deployments/m4e2.stage6.setup-simulation-trace.txt",
+    "test/Stage6SetupSequence.t.sol"
+  ]
+}
