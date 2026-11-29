@@ -1,0 +1,126 @@
+// Stage 5A local instrumented fork harness (documentation copy, not part of the default test suite).
+// Recorded execution command (temporary source retained here): forge test --match-path test/Stage5ATempFork.t.sol --fork-url https://sepolia.base.org --fork-block-number 64975121 -vvvv
+// Instrumented wrapper/delegatecall and minimal-meter paths alter execution; see
+// docs/M4E2_STAGE5_OPERATIONAL_REVIEW.md for the separate unmodified measurements.
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.29;
+import {CreditManagerCore} from '../src/CreditManagerCore.sol';
+import {CreditLiquidityVault} from '../src/CreditLiquidityVault.sol';
+import {TestnetCreditManager} from '../src/TestnetCreditManager.sol';
+import {DemoToken} from '../src/demo/DemoToken.sol';
+import {DemoMarket} from '../src/demo/DemoMarket.sol';
+import {DemoOracle} from '../src/demo/DemoOracle.sol';
+import {CollateralAttestationVerifier} from '../src/demo/CollateralAttestationVerifier.sol';
+import {RiskSignalRegistry} from '../src/reactive/financial/RiskSignalRegistry.sol';
+import {FinancialCallbackReceiver} from '../src/reactive/financial/FinancialCallbackReceiver.sol';
+import {IOmniSystem} from '../src/reactive/transport/IOmniTransport.sol';
+import {FinancialTrigger, FinancialTriggerV1} from '../src/reactive/financial/FinancialTrigger.sol';
+interface Vm2 {function addr(uint256) external returns(address);function sign(uint256,bytes32) external returns(uint8,bytes32,bytes32);function prank(address) external;function prank(address,address) external;function store(address,bytes32,bytes32) external;function load(address,bytes32) external view returns(bytes32);function deal(address,uint256) external;function etch(address,bytes memory) external;function txGasPrice(uint256) external;}
+interface IProxy2 {function reserves(address) external view returns(uint256);function debt(address) external view returns(uint256);function depositTo(address) external payable;}
+contract GasProbe2 {
+  event EntryGas(uint256 gasLeftAtWrapperEntry);
+  address public immutable original;
+  constructor(address original_) { original = original_; }
+  fallback() external payable {
+    emit EntryGas(gasleft());
+    (bool ok, bytes memory ret) = original.delegatecall(msg.data);
+    if (!ok) assembly { revert(add(ret, 0x20), mload(ret)) }
+    assembly { return(add(ret, 0x20), mload(ret)) }
+  }
+}
+contract Stage5ATempForkTest {
+  Vm2 constant vm=Vm2(address(uint160(uint256(keccak256('hevm cheat code')))));
+  address constant OP=0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F;
+  address constant SRC=0x21AB80a429b48Cc4dFBE35308096930472f56954;
+  address constant RX=0x50F06f109762F5100678F3Ee48b01bd08fCef167;
+  address constant PROXY=0x476F44b11F5C942c58f4c8E3d0300E5710743585;
+  address constant VALIDATOR=0xF9F61C1D3325e2d4aBb55dd9e0Db84F7A0D914B0;
+  address constant COPY=0x000000000000000000000000000000000000c0DE;
+  CreditManagerCore constant MAN=CreditManagerCore(0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81);
+  CreditLiquidityVault constant VAULT=CreditLiquidityVault(0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865);
+  DemoToken constant TOKEN=DemoToken(0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9);
+  DemoMarket constant MARKET=DemoMarket(0x2e1DF1C633972B4C8e2d9148484f592A5b48e244);
+  DemoOracle constant ORACLE=DemoOracle(0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680);
+  CollateralAttestationVerifier constant VER=CollateralAttestationVerifier(0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb);
+  RiskSignalRegistry constant REG=RiskSignalRegistry(0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8);
+  FinancialCallbackReceiver constant REC=FinancialCallbackReceiver(payable(0x857B0Cc84742B24458FA7632FC70AF7C478e54AE));
+  event Measurement(string name,uint256 gasUsed);
+  event Provider(string name,uint256 reservesBefore,uint256 reservesAfter,uint256 debtBefore,uint256 debtAfter,uint256 validatorBefore,uint256 validatorAfter);
+  function sig(uint256 key,bytes32 digest) internal returns(bytes memory){(uint8 v,bytes32 r,bytes32 s)=vm.sign(key,digest);return abi.encodePacked(r,s,v);}
+  function deliver(bytes32 trigger,FinancialTriggerV1 memory signal) internal returns(bool ok,uint256 used) {
+    bytes memory payload=abi.encodeCall(REC.onRiskSignal,(RX,trigger,signal));bytes memory config=abi.encode(IOmniSystem.CallbackConfiguration(84532,address(REC),1000000,payload)); vm.prank(VALIDATOR,VALIDATOR);uint256 g=gasleft();(ok,)=PROXY.call{gas:1000000}(abi.encodeWithSignature('deliverCallback(uint8,bytes)',0,config));used=g-gasleft();
+  }
+  function prepare() internal returns(bytes32 trigger,FinancialTriggerV1 memory signal) {
+    require(block.chainid==84532 && TestnetCreditManager(address(MAN)).lifetimePrincipalCreated()==0,'initial');
+    address borrower=vm.addr(0xA11CE);address lender=vm.addr(0xB0B);
+    vm.prank(OP);TOKEN.mint(lender,1000e6);vm.prank(lender);TOKEN.approve(address(VAULT),1000e6);vm.prank(lender);VAULT.deposit(1000e6);
+    CreditManagerCore.Terms memory t=CreditManagerCore.Terms(borrower,lender,SRC,1301,bytes32(0),0.001 ether,address(MARKET),borrower,bytes32(uint256(1)),300e6,200e6,11e17,1,1,uint64(block.timestamp+1 days),uint64(block.timestamp+2 days),uint64(block.timestamp+3 days),100,5000);
+    t.lotId=keccak256(abi.encode('LOT_V1',t.collateralChainId,t.collateralVault,MAN.agreementId(t)));
+    bytes32 digest=MAN.digest(t);bytes32 id=MAN.register(t,sig(0xA11CE,digest),sig(0xB0B,digest));vm.prank(lender);VAULT.setCommitment(id,300e6);
+    vm.prank(OP);ORACLE.update(1_000_000e6);vm.prank(OP);MARKET.setPosition(borrower,800e6,840e6);
+    for(uint i;i<4;i++)vm.store(address(VER),bytes32(i),bytes32(uint256(uint160(vm.addr(101+i)))));
+    CollateralAttestationVerifier.CollateralLockAttestationV1 memory a=CollateralAttestationVerifier.CollateralLockAttestationV1(1301,SRC,84532,address(VER),address(MAN),100,bytes32(uint256(12)),bytes32(uint256(13)),0,id,t.lotId,borrower,0.001 ether,MAN.termsHash(t),1,1,uint64(block.timestamp+30 minutes));
+    bytes32 d=VER.digest(a);bytes[] memory ss=new bytes[](3);for(uint i;i<3;i++)ss[i]=sig(101+i,d);VER.acceptLock(a,ss);MAN.activate(id);REG.signal(id);
+    signal=FinancialTriggerV1(1,84532,address(REG),84532,address(MAN),id,1);
+    trigger=FinancialTrigger.id(RX,address(REC),signal);
+  }
+  function observed(string memory label) internal {
+    uint256 r=IProxy2(PROXY).reserves(address(REC));uint256 d=IProxy2(PROXY).debt(address(REC));
+    emit Provider(label,r,0,d,0,VALIDATOR.balance,0);
+  }
+  function testReproduceProxyMeasurements() public {
+    (bytes32 trigger,FinancialTriggerV1 memory signal)=prepare();
+    vm.deal(address(this),1 ether);IOmniSystem(PROXY).depositTo{value:0.01 ether}(address(REC));vm.txGasPrice(6000000);
+    vm.prank(OP);VER.setPaused(true);
+    (bool ok,uint256 used)=deliver(trigger,signal);emit Measurement('failure-real-proxy-call',used);require(ok && MAN.principal(signal.agreementId)==0,'failure');
+    vm.prank(OP);VER.setPaused(false);
+    (ok,used)=deliver(trigger,signal);emit Measurement('retry-success-real-proxy-call',used);require(ok,'proxy failure');(CreditManagerCore.Terms memory tt,,)=MAN.agreement(signal.agreementId);require(MAN.principal(signal.agreementId)==200e6 && MARKET.debt(tt.borrower)==600e6 && VAULT.free(tt.lender)==800e6 && VAULT.reserved(tt.lender)==0,'accounting');
+    (ok,used)=deliver(trigger,signal);emit Measurement('duplicate-real-proxy-call',used);require(ok,'proxy duplicate');require(MAN.principal(signal.agreementId)==200e6,'duplicate');
+  }
+  function testInstrumentedEntryAndCharges() public {
+    (bytes32 trigger,FinancialTriggerV1 memory signal)=prepare();
+    bytes memory originalCode=address(REC).code;vm.etch(COPY,originalCode);
+    GasProbe2 probe=new GasProbe2(COPY);vm.etch(address(REC),address(probe).code);
+    vm.deal(address(this),1 ether);IOmniSystem(PROXY).depositTo{value:0.01 ether}(address(REC));vm.txGasPrice(6000000);
+    uint256 r0=IProxy2(PROXY).reserves(address(REC));uint256 v0=VALIDATOR.balance;
+    vm.prank(OP);VER.setPaused(true);
+    (bool ok,uint256 used)=deliver(trigger,signal);emit Measurement('instrumented-failure',used);require(ok,'instrumented failure');
+    emit Provider('failure',r0,IProxy2(PROXY).reserves(address(REC)),0,IProxy2(PROXY).debt(address(REC)),v0,VALIDATOR.balance);
+    vm.prank(OP);VER.setPaused(false);uint256 r1=IProxy2(PROXY).reserves(address(REC));
+    (ok,used)=deliver(trigger,signal);emit Measurement('instrumented-success',used);require(ok,'instrumented success');require(MAN.principal(signal.agreementId)==200e6,'instrumented draw');
+    emit Provider('success',r1,IProxy2(PROXY).reserves(address(REC)),0,IProxy2(PROXY).debt(address(REC)),v0,VALIDATOR.balance);
+    uint256 r2=IProxy2(PROXY).reserves(address(REC));
+    (ok,used)=deliver(trigger,signal);emit Measurement('instrumented-duplicate',used);require(ok,'instrumented duplicate');
+    emit Provider('duplicate',r2,IProxy2(PROXY).reserves(address(REC)),0,IProxy2(PROXY).debt(address(REC)),v0,VALIDATOR.balance);
+    vm.etch(address(REC),originalCode);
+  }
+  function testExactCallGasArgument() public {
+    (bytes32 trigger,FinancialTriggerV1 memory signal)=prepare();
+    bytes memory originalCode=address(REC).code;
+    bytes32 slot=keccak256("stage5a.entrygas");
+    bytes memory meter=abi.encodePacked(hex"7f",slot,hex"5a905500");
+    vm.etch(address(REC),meter);
+    vm.deal(address(this),1 ether);IOmniSystem(PROXY).depositTo{value:0.01 ether}(address(REC));vm.txGasPrice(6000000);
+    (bool ok,)=deliver(trigger,signal);require(ok,'meter delivery');
+    uint256 exact=uint256(vm.load(address(REC),slot));
+    emit Measurement('exact-proxy-call-gas-argument',exact);
+    vm.etch(address(REC),originalCode);
+  }
+  function zeroMappingSlot(address target,uint256 value) internal {
+    if(value==0)return;
+    for(uint256 slot=0;slot<30;slot++){bytes32 k=keccak256(abi.encode(target,slot));if(uint256(vm.load(PROXY,k))==value){vm.store(PROXY,k,bytes32(0));return;}}
+    revert('mapping slot not found');
+  }
+  function testDebtAndPaymentPath() public {
+    (bytes32 trigger,FinancialTriggerV1 memory signal)=prepare();
+    vm.deal(address(this),1 ether);IOmniSystem(PROXY).depositTo{value:1 wei}(address(REC));vm.txGasPrice(6000000);
+    vm.prank(OP);VER.setPaused(true);
+    (bool ok,)=deliver(trigger,signal);require(ok,'debt test delivery');
+    uint256 debt=IProxy2(PROXY).debt(address(REC));require(debt>0,'debt expected');
+    emit Provider('debt-created',0,IProxy2(PROXY).reserves(address(REC)),0,debt,0,VALIDATOR.balance);
+    (ok,)=PROXY.call(abi.encodeWithSignature('deliverCallback(uint8,bytes)',0,abi.encode(IOmniSystem.CallbackConfiguration(84532,address(REC),1000000,abi.encodeCall(REC.onRiskSignal,(RX,trigger,signal))))));require(!ok,'in-debt delivery must revert');
+    zeroMappingSlot(address(REC),debt);vm.deal(address(REC),0.01 ether);uint256 bal=address(REC).balance;
+    vm.prank(OP);VER.setPaused(false);(ok,)=deliver(trigger,signal);require(ok,'payment path delivery');require(MAN.principal(signal.agreementId)==200e6,'payment path draw');require(IProxy2(PROXY).debt(address(REC))==0,'debt must settle via pay()');require(address(REC).balance<bal,'pay() must spend receiver balance');
+    emit Provider('paid-from-balance',0,IProxy2(PROXY).reserves(address(REC)),debt,IProxy2(PROXY).debt(address(REC)),bal,address(REC).balance);
+  }
+}

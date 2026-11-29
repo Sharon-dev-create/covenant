@@ -1,0 +1,163 @@
+{
+  "stageId": "stage5",
+  "status": "stage5-preparation-pending-authorization",
+  "prerequisite": "deployments/m4e2.stage4.verified.json",
+  "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+  "bindings": {
+    "lasnaSystem": "0x8888888888888888888888888888888888888888",
+    "baseProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+    "reactive": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+    "registry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+    "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+    "receiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE"
+  },
+  "candidate": {
+    "callbackGas": 1000000,
+    "callbackGasStatus": "candidate-not-approved",
+    "providerRange": {
+      "documentedMinimum": 100000,
+      "documentedMaximum": null,
+      "observedForwardedGas": 834479
+    }
+  },
+  "scope": {
+    "actions": [
+      "depositReactiveReserve",
+      "depositReceiverReserve",
+      "configureFinancialRoute"
+    ],
+    "tokenIssuance": false,
+    "agreementActivation": false,
+    "collateralLock": false,
+    "managerExecution": false,
+    "callbackDelivery": false,
+    "collateralRelease": false
+  },
+  "sequence": [
+    {
+      "order": 1,
+      "chainId": 5318007,
+      "contract": "SystemContract",
+      "signature": "depositTo(address)",
+      "target": "0x8888888888888888888888888888888888888888",
+      "valueWei": 750000000000000000,
+      "arguments": [
+        "0x50F06f109762F5100678F3Ee48b01bd08fCef167"
+      ],
+      "estimatedGas": 75749
+    },
+    {
+      "order": 2,
+      "chainId": 84532,
+      "contract": "CallbackProxy",
+      "signature": "depositTo(address)",
+      "target": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "valueWei": 120000000000000,
+      "arguments": [
+        "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE"
+      ],
+      "estimatedGas": 75887
+    },
+    {
+      "order": 3,
+      "chainId": 5318007,
+      "contract": "FinancialReactive",
+      "signature": "configure(address,address,address,uint64)",
+      "target": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+      "valueWei": 0,
+      "arguments": [
+        "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+        "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+        1000000
+      ],
+      "estimatedGas": 145139
+    }
+  ],
+  "evidence": {
+    "providerDocs": "https://dev.reactive.network/economy and https://dev.reactive.network/callback-contracts: 100000 destination callback gas minimum, separate 900000 Reactive transaction cap, failed callbacks charged, no documented destination maximum",
+    "proxyImplementation": "https://github.com/Reactive-Network/system-smart-contracts/blob/main/src/omni/CallbackProxy.sol and src/omni/base/AbstractProxiedPayableBridge.sol; live proxy implementation matches reviewed provider source",
+    "implementationHash": {
+      "implementation": "0x49e4ac6954e39c006b0a31955a26a9655c7ce059",
+      "codeHash": "0x58346a43df5dfbbb297192e5cebf1617cdef9eade8463ae8896d481819649858"
+    },
+    "proxyParameters": {
+      "coefficient": 1100,
+      "extraGas": 80000,
+      "maxChargeGas": 50000,
+      "calldataGasPerByte": 16
+    },
+    "forkTrace": "deployments/m4e2.stage5.proxy-fork-trace.txt",
+    "forkHarness": "docs/M4E2_STAGE5_PROXY_FORK_HARNESS.txt",
+    "transportEvidence": "deployments/transport.stage5.verified.json",
+    "measurements": {
+      "failureGas": 276194,
+      "successGas": 702575,
+      "duplicateGas": 98336,
+      "callGasArgument": 834479,
+      "receiverExecutionGas": {
+        "failure": 207213,
+        "success": 635819,
+        "duplicate": 31569
+      }
+    },
+    "instrumentedNote": "Instrumented wrapper/delegatecall and minimal-meter harnesses alter the measured execution path; their 834406 entry gas and 834479 exact CALL argument are reported separately from the unmodified 276194/702575/98336 measurements."
+  },
+  "reserves": {
+    "lasnaReserveWei": 750000000000000000,
+    "baseReserveWei": 120000000000000
+  },
+  "ceilings": {
+    "baseWei": 130000000000000,
+    "lasnaWei": 810000000000000000,
+    "unichainWei": 0,
+    "perTransactionWei": {
+      "depositReactiveReserve": 770000000000000000,
+      "depositReceiverReserve": 130000000000000,
+      "configureFinancialRoute": 40000000000000000
+    }
+  },
+  "snapshot": {
+    "base": {
+      "chainId": 84532,
+      "block": 65000808,
+      "nonceLatest": 21,
+      "noncePending": 21,
+      "balanceWei": "29699060733515459",
+      "gasPriceWei": 6000000
+    },
+    "lasna": {
+      "chainId": 5318007,
+      "block": 9504986,
+      "nonceLatest": 8,
+      "noncePending": 8,
+      "balanceWei": "3624630634415761907",
+      "gasPriceWei": 100000000000
+    },
+    "unichain": {
+      "chainId": 1301,
+      "block": 69069614,
+      "nonceLatest": 5,
+      "noncePending": 5,
+      "balanceWei": "9915062365238172",
+      "gasPriceWei": 1500000
+    },
+    "refreshedAt": "2026-11-29T03:15:59Z"
+  },
+  "verification": {
+    "reservesVerifiedBeforeConfigure": false,
+    "reserveReceipts": [null, null],
+    "configurationReceipt": null,
+    "subscriptionVerified": false,
+    "postConfigurationStateVerified": false
+  },
+  "authorization": {
+    "approved": false,
+    "consumed": false,
+    "evidence": null,
+    "callbackGas": null,
+    "reserves": null,
+    "ceilings": null,
+    "sequence": null
+  }
+}

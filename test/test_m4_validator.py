@@ -160,3 +160,106 @@ class Stage4ValidationTests(unittest.TestCase):
     def test_unrelated_top_level_action(self): self.m['providerReserveWei']=1;self.rejected()
     def test_unrelated_chain_action(self): self.m['base']['tokenMint']=True;self.rejected()
     def test_understated_gas(self): self.m['base']['receiverGasAssumption']=1;self.rejected()
+
+
+class Stage5ValidationTests(unittest.TestCase):
+    """Synthetic Stage 5 approval mutations; no live authorization or broadcast is created."""
+    def setUp(self):
+        self.m = read('deployments/m4e2.stage5.pending.json')
+        self.prior = read('deployments/m4e2.stage4.verified.json')
+
+    def validate(self, broadcast=False):
+        with redirect_stdout(io.StringIO()):
+            v.validate_stage5(self.m, self.prior, broadcast)
+
+    def rejected(self, broadcast=False):
+        with self.assertRaises((ValueError, KeyError, TypeError)):
+            self.validate(broadcast)
+
+    def approve_synthetic(self):
+        self.m['status'] = 'stage5-authorized-pending-broadcast'
+        self.m['candidate']['callbackGasStatus'] = 'approved'
+        self.m['verification'] = {
+            'reservesVerifiedBeforeConfigure': True,
+            'reserveReceipts': ['0x' + '11' * 32, '0x' + '22' * 32],
+            'configurationReceipt': None,
+            'subscriptionVerified': False,
+            'postConfigurationStateVerified': False,
+        }
+        self.m['authorization'] = {
+            'approved': True,
+            'consumed': False,
+            'evidence': 'SYNTHETIC TEST ONLY -- Stage 5 operational configuration authorization',
+            'callbackGas': self.m['candidate']['callbackGas'],
+            'reserves': copy.deepcopy(self.m['reserves']),
+            'ceilings': copy.deepcopy(self.m['ceilings']),
+            'sequence': copy.deepcopy(self.m['sequence']),
+        }
+
+    def test_preparation_without_authorization_passes(self): self.validate()
+    def test_broadcast_without_authorization_rejected(self): self.rejected(True)
+    def test_synthetic_exact_authorization_passes(self): self.approve_synthetic();self.validate(True)
+    def test_closed_stage_rejected(self): self.m['status'] = 'stage5-closed';self.rejected()
+    def test_wrong_stage_id_rejected(self): self.m['stageId'] = 'stage4';self.rejected()
+    def test_unapproved_authorization_cannot_carry_evidence(self):
+        self.m['authorization']['evidence'] = 'SYNTHETIC TEST ONLY';self.rejected()
+    def test_consumed_authorization_rejected(self):
+        self.approve_synthetic();self.m['authorization']['consumed'] = True;self.rejected(True)
+    def test_reused_stage4_authorization_rejected(self):
+        self.approve_synthetic();self.m['authorization']['evidence'] = 'Reuse of Stage 4 authorization';self.rejected(True)
+    def test_closed_stage4_artifact_cannot_be_stage5_manifest(self):
+        p = subprocess.run(['python3', str(ROOT / 'script/check_m4_manifest.py'), str(ROOT / 'deployments/m4e2.stage4.verified.json'), 'stage5-broadcast'], capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+    def test_unapproved_callback_gas_status_rejected(self):
+        self.approve_synthetic();self.m['candidate']['callbackGasStatus'] = 'candidate-not-approved';self.rejected(True)
+    def test_wrong_callback_gas_amount_rejected(self):
+        self.m['candidate']['callbackGas'] = 2_000_000;self.rejected()
+    def test_wrong_configure_gas_argument_rejected(self):
+        self.m['sequence'][2]['arguments'][3] = 2_000_000;self.rejected()
+    def test_unapproved_reserve_amount_rejected(self):
+        self.approve_synthetic();self.m['reserves']['lasnaReserveWei'] += 1;self.rejected(True)
+    def test_reserve_sequence_mismatch_rejected(self):
+        self.m['sequence'][0]['valueWei'] += 1;self.rejected()
+    def test_missing_expenditure_ceiling_rejected(self):
+        self.m['ceilings']['perTransactionWei'].pop('configureFinancialRoute');self.rejected()
+    def test_authorization_ceiling_mismatch_rejected(self):
+        self.approve_synthetic();self.m['authorization']['ceilings']['baseWei'] += 1;self.rejected(True)
+    def test_wrong_provider_binding_rejected(self):
+        self.m['bindings']['baseProxy'] = '0x' + '12' * 20;self.rejected()
+    def test_wrong_deployed_binding_rejected(self):
+        self.m['bindings']['manager'] = '0x' + '12' * 20;self.rejected()
+    def test_binding_must_agree_with_stage4_rejected(self):
+        self.prior['registry']['manager'] = '0x' + '12' * 20;self.rejected()
+    def test_wrong_sequence_order_rejected(self):
+        self.approve_synthetic();self.m['sequence'].reverse();self.rejected(True)
+    def test_wrong_sequence_target_rejected(self):
+        self.m['sequence'][0]['target'] = self.m['bindings']['receiver'];self.rejected()
+    def test_extra_transaction_rejected(self):
+        self.approve_synthetic();self.m['sequence'].append(copy.deepcopy(self.m['sequence'][0]));self.rejected(True)
+    def test_reserve_verification_before_configure_rejected(self):
+        self.approve_synthetic();self.m['verification']['reservesVerifiedBeforeConfigure'] = False;self.rejected(True)
+    def test_missing_reserve_receipt_rejected(self):
+        self.approve_synthetic();self.m['verification']['reserveReceipts'][1] = None;self.rejected(True)
+    def test_completed_verification_record_passes(self):
+        self.approve_synthetic()
+        self.m['verification']['configurationReceipt'] = '0x' + '33' * 32
+        self.m['verification']['subscriptionVerified'] = True
+        self.m['verification']['postConfigurationStateVerified'] = True
+        self.validate(True)
+    def test_incomplete_post_configuration_record_rejected(self):
+        self.approve_synthetic()
+        self.m['verification']['configurationReceipt'] = '0x' + '33' * 32
+        self.rejected(True)
+    def test_post_configuration_claim_without_receipt_rejected(self):
+        self.approve_synthetic()
+        self.m['verification']['subscriptionVerified'] = True
+        self.rejected(True)
+    def test_unexpected_financial_operation_rejected(self):
+        self.m['scope']['agreementActivation'] = True;self.rejected()
+    def test_financial_execution_scope_rejected(self):
+        self.m['scope']['managerExecution'] = True;self.rejected()
+    def test_unexpected_network_spend_rejected(self):
+        self.m['ceilings']['unichainWei'] = 1;self.rejected()
+    def test_full_readiness_remains_blocked(self):
+        p = subprocess.run(['python3', str(ROOT / 'script/check_m4_manifest.py'), str(ROOT / 'deployments/m4.financial-readiness.proposed.json'), 'plan'], capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0); self.assertIn('callback gas not approved', p.stderr)

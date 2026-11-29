@@ -272,9 +272,174 @@ def validate_stage4(m, prior, artifacts, trace, broadcast=False):
     print('Stage 4 offline '+('authorization recorded' if broadcast else 'preparation only; no authorization')+'; actual-state receiver simulation, callback configuration and full financial readiness remain separate gates.')
 
 
+STAGE5_BINDINGS = {
+    "lasnaSystem": "0x8888888888888888888888888888888888888888",
+    "baseProxy": "0x476f44b11f5c942c58f4c8e3d0300e5710743585",
+    "reactive": "0x50f06f109762f5100678f3ee48b01bd08fcef167",
+    "registry": "0xddac9a747cbd7108709ca23445d3af175eedf5e8",
+    "manager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+    "receiver": "0x857b0cc84742b24458fa7632fc70af7c478e54ae",
+}
+
+
+def validate_stage5(m, stage4, broadcast=False):
+    """Offline Stage 5 operational preparation; scope is exactly three fixed transactions."""
+    if m.get("stageId") != "stage5" or m.get("status") not in (
+        "stage5-preparation-pending-authorization", "stage5-authorized-pending-broadcast"
+    ):
+        fail("stage5: wrong, closed or invented stage")
+    if broadcast and m["status"] != "stage5-authorized-pending-broadcast":
+        fail("stage5: broadcast requires an authorized Stage 5 record")
+    if not broadcast and m["status"] != "stage5-preparation-pending-authorization":
+        fail("stage5: preparation requires an unapproved Stage 5 record")
+    if set(m) != {
+        "stageId", "status", "prerequisite", "signer", "bindings", "candidate", "sequence",
+        "scope", "evidence", "reserves", "ceilings", "snapshot", "verification", "authorization",
+    }:
+        fail("stage5: unrecognized configuration field")
+    if m.get("prerequisite") != "deployments/m4e2.stage4.verified.json":
+        fail("stage5: prerequisite evidence mismatch")
+    if stage4.get("status") != "stage4-all-deployments-verified-authorization-closed" or stage4.get("authorization", {}).get("consumed") is not True:
+        fail("stage5: verified closed Stage 4 prerequisite missing")
+    if address(m.get("signer"), "signer") != SIGNER:
+        fail("stage5: signer mismatch")
+
+    b = m["bindings"]
+    if set(b) != set(STAGE5_BINDINGS) or any(address(b[k], k) != v for k, v in STAGE5_BINDINGS.items()):
+        fail("stage5: provider or deployed contract binding mismatch")
+    b = {key: address(value, key) for key, value in b.items()}
+    if address(stage4["registry"]["address"], "stage4 registry") != b["registry"] or address(stage4["reactive"]["address"], "stage4 reactive") != b["reactive"] or address(stage4["receiver"]["address"], "stage4 receiver") != b["receiver"] or address(stage4["registry"]["manager"], "stage4 manager") != b["manager"]:
+        fail("stage5: binding disagrees with verified Stage 4 evidence")
+
+    c = m["candidate"]
+    if set(c) != {"callbackGas", "callbackGasStatus", "providerRange"}:
+        fail("stage5: invalid candidate schema")
+    gas = uint(c["callbackGas"], "candidate callback gas")
+    if gas != 1_000_000 or not 1_000_000 <= gas <= 3_000_000 or c["callbackGasStatus"] not in ("candidate-not-approved", "approved"):
+        fail("stage5: callback gas is not the exact reviewed candidate or has an unrecognized approval status")
+    if c["providerRange"] != {"documentedMinimum": 100_000, "documentedMaximum": None, "observedForwardedGas": 834_479}:
+        fail("stage5: provider callback range evidence mismatch")
+
+    if m["scope"] != {
+        "actions": ["depositReactiveReserve", "depositReceiverReserve", "configureFinancialRoute"],
+        "tokenIssuance": False, "agreementActivation": False, "collateralLock": False,
+        "managerExecution": False, "callbackDelivery": False, "collateralRelease": False,
+    }:
+        fail("stage5: unexpected financial operation in scope")
+
+    expected_sequence = [
+        {"order": 1, "chainId": 5318007, "contract": "SystemContract", "signature": "depositTo(address)", "target": b["lasnaSystem"], "valueWei": None, "arguments": [b["reactive"]], "estimatedGas": None},
+        {"order": 2, "chainId": 84532, "contract": "CallbackProxy", "signature": "depositTo(address)", "target": b["baseProxy"], "valueWei": None, "arguments": [b["receiver"]], "estimatedGas": None},
+        {"order": 3, "chainId": 5318007, "contract": "FinancialReactive", "signature": "configure(address,address,address,uint64)", "target": b["reactive"], "valueWei": 0, "arguments": [b["registry"], b["manager"], b["receiver"], gas], "estimatedGas": None},
+    ]
+    seq = m["sequence"]
+    if not isinstance(seq, list) or len(seq) != 3:
+        fail("stage5: exactly three operational transactions required")
+    for i, (item, want) in enumerate(zip(seq, expected_sequence)):
+        if not isinstance(item, dict) or set(item) != set(want):
+            fail("stage5: unrecognized transaction field")
+        normalized = dict(item)
+        normalized["target"] = address(item["target"], "transaction target")
+        normalized["arguments"] = [address(arg, "transaction argument") if isinstance(arg, str) else arg for arg in item["arguments"]]
+        if any(normalized[k] != v for k, v in want.items() if v is not None):
+            fail("stage5: incorrect configuration sequence, chain, contract or arguments")
+        if i == 0 and (uint(item["valueWei"], "reactive reserve") <= 0 or item["estimatedGas"] < 52_188):
+            fail("stage5: reactive reserve simulation missing")
+        if i == 1 and (uint(item["valueWei"], "receiver reserve") <= 0 or item["estimatedGas"] < 52_678):
+            fail("stage5: receiver reserve simulation missing")
+        if i == 2 and item["estimatedGas"] < 106_079:
+            fail("stage5: configuration simulation missing")
+
+    reserves = m["reserves"]
+    if set(reserves) != {"lasnaReserveWei", "baseReserveWei"} or any(uint(reserves[k], k) <= 0 for k in reserves):
+        fail("stage5: positive separate provider reserves required")
+    if reserves["lasnaReserveWei"] != seq[0]["valueWei"] or reserves["baseReserveWei"] != seq[1]["valueWei"]:
+        fail("stage5: reserve amounts disagree with transaction sequence")
+
+    ceilings = m["ceilings"]
+    if set(ceilings) != {"baseWei", "lasnaWei", "unichainWei", "perTransactionWei"}:
+        fail("stage5: expenditure ceiling schema mismatch")
+    if ceilings["unichainWei"] != 0 or any(uint(ceilings[k], k) <= 0 for k in ("baseWei", "lasnaWei")):
+        fail("stage5: missing or unexpected network expenditure ceiling")
+    caps = ceilings["perTransactionWei"]
+    if set(caps) != {"depositReactiveReserve", "depositReceiverReserve", "configureFinancialRoute"} or any(uint(v, "transaction ceiling") <= 0 for v in caps.values()):
+        fail("stage5: per-transaction ceilings missing")
+    if uint(caps["depositReactiveReserve"], "lasna reserve+fee cap") + uint(caps["configureFinancialRoute"], "configure cap") != uint(ceilings["lasnaWei"], "lasna ceiling") or caps["depositReceiverReserve"] != ceilings["baseWei"]:
+        fail("stage5: per-transaction ceilings do not aggregate to network ceilings")
+    for key, item, cap in (("depositReactiveReserve", seq[0], caps["depositReactiveReserve"]), ("depositReceiverReserve", seq[1], caps["depositReceiverReserve"]), ("configureFinancialRoute", seq[2], caps["configureFinancialRoute"])):
+        price = 200_000_000_001 if item["chainId"] == 5318007 else 15_000_000
+        if item["estimatedGas"] * price + item["valueWei"] > uint(cap, key):
+            fail("stage5: " + key + " estimate exceeds approved-execution envelope")
+
+    e = m["evidence"]
+    if set(e) != {"providerDocs", "proxyImplementation", "implementationHash", "proxyParameters", "forkTrace", "forkHarness", "transportEvidence", "measurements", "instrumentedNote"}:
+        fail("stage5: evidence inventory mismatch")
+    if "dev.reactive.network/economy" not in e["providerDocs"] or "CallbackProxy.sol" not in e["proxyImplementation"]:
+        fail("stage5: official provider evidence missing")
+    if e["proxyParameters"] != {"coefficient": 1100, "extraGas": 80000, "maxChargeGas": 50000, "calldataGasPerByte": 16}:
+        fail("stage5: live proxy parameters disagree with reviewed implementation")
+    if set(e["implementationHash"]) != {"implementation", "codeHash"} or address(e["implementationHash"]["implementation"], "implementation") != "0x49e4ac6954e39c006b0a31955a26a9655c7ce059" or not re.fullmatch(r"0x[0-9a-fA-F]{64}", e["implementationHash"]["codeHash"]):
+        fail("stage5: proxy implementation evidence mismatch")
+    if e["forkTrace"] != "deployments/m4e2.stage5.proxy-fork-trace.txt" or e["forkHarness"] != "docs/M4E2_STAGE5_PROXY_FORK_HARNESS.txt" or e["transportEvidence"] != "deployments/transport.stage5.verified.json":
+        fail("stage5: fork or transport evidence reference mismatch")
+    if e["measurements"] != {"failureGas": 276_194, "successGas": 702_575, "duplicateGas": 98_336, "callGasArgument": 834_479, "receiverExecutionGas": {"failure": 207_213, "success": 635_819, "duplicate": 31_569}}:
+        fail("stage5: reproduced fork measurements missing or altered")
+    if "instrument" not in e["instrumentedNote"].lower() or "path" not in e["instrumentedNote"].lower():
+        fail("stage5: instrumented-path disclosure missing")
+
+    snap = m["snapshot"]
+    if set(snap) != {"base", "lasna", "unichain", "refreshedAt"} or not isinstance(snap["refreshedAt"], str) or not snap["refreshedAt"].strip():
+        fail("stage5: refreshed public snapshot missing")
+    for key, chain, nonce in (("base", 84532, stage4["baseLatestPendingNonce"][0]), ("lasna", 5318007, stage4["lasnaLatestPendingNonce"][0]), ("unichain", 1301, 5)):
+        s = snap[key]
+        if set(s) != {"chainId", "block", "nonceLatest", "noncePending", "balanceWei", "gasPriceWei"} or s["chainId"] != chain:
+            fail("stage5: invalid " + key + " snapshot")
+        if uint(s["nonceLatest"], "latest nonce") < nonce or uint(s["noncePending"], "pending nonce") != s["nonceLatest"] or uint(s["block"], "block") == 0 or uint(s["gasPriceWei"], "gas price") == 0 or not isinstance(s["balanceWei"], str) or not s["balanceWei"].isdigit():
+            fail("stage5: " + key + " nonce, balance or fee observation invalid")
+    if int(snap["lasna"]["balanceWei"]) < uint(ceilings["lasnaWei"], "lasna ceiling") or int(snap["base"]["balanceWei"]) < uint(ceilings["baseWei"], "base ceiling"):
+        fail("stage5: signer balance does not cover ceiling")
+
+    v = m["verification"]
+    if set(v) != {"reservesVerifiedBeforeConfigure", "reserveReceipts", "configurationReceipt", "subscriptionVerified", "postConfigurationStateVerified"}:
+        fail("stage5: verification gate schema mismatch")
+    if type(v["reservesVerifiedBeforeConfigure"]) is not bool or type(v["subscriptionVerified"]) is not bool or type(v["postConfigurationStateVerified"]) is not bool or not isinstance(v["reserveReceipts"], list) or len(v["reserveReceipts"]) != 2:
+        fail("stage5: verification gate malformed")
+    if not all(r is None or re.fullmatch(r"0x[0-9a-fA-F]{64}", r) for r in v["reserveReceipts"]) or (v["configurationReceipt"] is not None and not re.fullmatch(r"0x[0-9a-fA-F]{64}", v["configurationReceipt"])):
+        fail("stage5: receipt evidence malformed")
+
+    a = m["authorization"]
+    if set(a) != {"approved", "consumed", "evidence", "callbackGas", "reserves", "ceilings", "sequence"}:
+        fail("stage5: authorization schema mismatch")
+    if type(a["approved"]) is not bool or a["consumed"] is not False:
+        fail("stage5: invalid or consumed Stage 5 authorization")
+    if a["approved"] and (not isinstance(a["evidence"], str) or not a["evidence"].strip()):
+        fail("stage5: Stage 5-specific authorization evidence required")
+    if a["approved"] and "stage4" in re.sub(r"[^a-z0-9]", "", a["evidence"].lower()):
+        fail("stage5: closed Stage 4 authorization cannot authorize Stage 5")
+    if a["approved"] and (a["callbackGas"] != gas or a["reserves"] != reserves or a["ceilings"] != ceilings or a["sequence"] != seq):
+        fail("stage5: authorization does not match the exact reviewed configuration")
+    if not a["approved"] and any(a[key] is not None for key in ("evidence", "callbackGas", "reserves", "ceilings", "sequence")):
+        fail("stage5: unapproved authorization cannot carry configuration evidence")
+    if broadcast:
+        if a["approved"] is not True:
+            fail("stage5: missing Stage 5 broadcast authorization")
+        if c["callbackGasStatus"] != "approved" or a["callbackGas"] != gas:
+            fail("stage5: unapproved callback gas")
+        if a["reserves"] != reserves or a["ceilings"] != ceilings or a["sequence"] != seq:
+            fail("stage5: unapproved reserves, ceilings or sequence")
+        if not v["reservesVerifiedBeforeConfigure"] or any(r is None for r in v["reserveReceipts"]):
+            fail("stage5: configuration before required reserve verification")
+        if v["configurationReceipt"] is None:
+            if v["subscriptionVerified"] or v["postConfigurationStateVerified"]:
+                fail("stage5: post-configuration outcome cannot be claimed before its receipt")
+        elif not v["subscriptionVerified"] or not v["postConfigurationStateVerified"]:
+            fail("stage5: configuration outcome verification incomplete")
+    print("Stage 5 offline " + ("authorization record accepted; no broadcast is performed by this validator" if broadcast else "preparation accepted; candidate parameters are unapproved") + ". Live delivery, source finality and financial execution remain separate gates.")
+
+
 def main():
-    if len(sys.argv) != 3 or sys.argv[2] not in ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast", "stage4-plan", "stage4-broadcast"):
-        fail("usage: check_m4_manifest.py MANIFEST plan|wired|stage3a|stage3b-plan|stage3b-broadcast|stage4-plan|stage4-broadcast")
+    if len(sys.argv) != 3 or sys.argv[2] not in ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast", "stage4-plan", "stage4-broadcast", "stage5-plan", "stage5-broadcast"):
+        fail("usage: check_m4_manifest.py MANIFEST plan|wired|stage3a|stage3b-plan|stage3b-broadcast|stage4-plan|stage4-broadcast|stage5-plan|stage5-broadcast")
     with open(sys.argv[1], encoding="utf-8") as stream:
         m = json.load(stream)
     scan(m)
@@ -288,6 +453,9 @@ def main():
         return
     if sys.argv[2] in ("stage3b-plan", "stage3b-broadcast"):
         run_stage3b(m, sys.argv[2] == "stage3b-broadcast")
+        return
+    if sys.argv[2] in ("stage5-plan", "stage5-broadcast"):
+        validate_stage5(m, load_public(ROOT / "deployments/m4e2.stage4.verified.json"), sys.argv[2] == "stage5-broadcast")
         return
     n, roles = m["networks"], m["roles"]
     for chain, chain_id, rpc in (("unichain", 1301, "https://sepolia.unichain.org"), ("base", 84532, "https://sepolia.base.org"), ("lasna", 5318007, "https://lasna-rpc.rnk.dev/")):
