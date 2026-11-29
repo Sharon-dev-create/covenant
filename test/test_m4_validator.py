@@ -131,6 +131,8 @@ if __name__ == '__main__': unittest.main()
 class Stage4ValidationTests(unittest.TestCase):
     def setUp(self):
         self.m=read('deployments/m4e2.stage4.pending.json');self.prior=read('deployments/m4e2.stage3b.verified.json')
+        self.m['status']='stage4-preparation'  # Synthetic fixture, independent of the closed operational record.
+        self.m['authorization']={'approved':False,'consumed':False,'evidence':None,'baseAggregateWei':None,'basePerTransactionWei':None,'lasnaAggregateWei':None}
         self.art={n:read(f'out/{n}.sol/{n}.json') for n in v.STAGE4_HASHES}
         self.trace=(ROOT/'deployments/m4e2.stage4.base-fork-trace.txt').read_text()
     def validate(self,broadcast=False): v.validate_stage4(self.m,self.prior,self.art,self.trace,broadcast)

@@ -1,6 +1,6 @@
 {
   "stageId": "stage4",
-  "status": "stage4-preparation",
+  "status": "stage4-verified-authorization-closed",
   "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
   "prerequisite": "deployments/m4e2.stage3b.verified.json",
   "base": {
@@ -13,7 +13,7 @@
     "registryGas": 1106051,
     "receiverGasAssumption": 1500000,
     "gasPriceCapWei": 15000000,
-    "registryL1Wei": "1756138927855",
+    "registryL1Wei": "1133871369304",
     "receiverL1Wei": "2572176106907",
     "registryOperatorWei": "0",
     "receiverOperatorWei": "0",
@@ -56,11 +56,14 @@
     "receiverLiveSimulation": false
   },
   "authorization": {
-    "approved": false,
-    "consumed": false,
-    "evidence": null,
-    "baseAggregateWei": null,
-    "basePerTransactionWei": null,
-    "lasnaAggregateWei": null
+    "approved": true,
+    "consumed": true,
+    "evidence": "Explicit human M4-E.2 Stage 4 Deployment Authorization: three deployments only, sequential manual broadcast and verified receipts.",
+    "baseAggregateWei": 200000000000000,
+    "basePerTransactionWei": [
+      100000000000000,
+      100000000000000
+    ],
+    "lasnaAggregateWei": 500000000000000000
   }
 }

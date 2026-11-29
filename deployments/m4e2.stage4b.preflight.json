@@ -1,0 +1,23 @@
+{
+  "chainId": 5318007,
+  "block": 9481183,
+  "balanceWei": 3748439934417000000,
+  "latestNonce": 7,
+  "pendingNonce": 7,
+  "gasQuoteWei": 100000000000,
+  "address": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+  "code": "0x",
+  "systemCodeHash": "0xcd91126ed666997bcf1522fd3f502aea129c440b353b8a8f3aa73636938010ad",
+  "activeSubscriptions": 0,
+  "creationCodeHash": "0x5c92ff868339c6907ec8a743935dcc7a64b9b050e35909f79572667b989f1959",
+  "gasEstimate": 1249086,
+  "bufferedGas": 1623812,
+  "maxPriceWei": 200000000001,
+  "maxGasCostWei": 324762400001623812,
+  "status": "authorized-preflight-passed-not-broadcast",
+  "filterRegistry": "rnk_getFilters queried independently: 8478 entries, zero active matches",
+  "scriptSimulation": "passed without broadcast at block 9481067",
+  "runtimeHashPredictedFromFork": "0xb503d92558c75f5a5a0a23fcb4e620b4ae5bfa28e607296640a063a52d135f89",
+  "lasnaIndividualCeilingWei": "500000000000000000",
+  "remainingBalanceAtCeilingWei": "3248439934417000000"
+}

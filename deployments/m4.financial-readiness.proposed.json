@@ -23,23 +23,25 @@
       "nestedFactory": "0x525d7D8a4856008dbc7C56C2380F5D9cBC3B1bC2",
       "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
       "liquidityVault": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
-      "signalRegistry": null,
-      "financialReceiver": null,
+      "signalRegistry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+      "financialReceiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
       "deploymentReceipts": {
         "demoAsset": "0x645fa98bbd596b914bae5c9004c9463a589b3f77659ed6527257d304db06b996",
         "oracle": "0x46ee624c1dcde7e5706d4db8a98e9d1c98f45a8368f4dd0bafef2c599fdec189",
         "market": "0x377359c66bdac5c651c7423a203fd22bc0700e44b48f0efd9d568fece65b3eb2",
         "attestationVerifier": "0xffcf6af7011da85b2913074bcbde40fc7464589898bd6e3f638625c029227c5e",
         "adapter": "0xc56fbebcb7b2d771679d50d38387073ff62f88dc7b781b86bfd54a34dd729000",
-        "demoFactory": "0x2353170d451d0e127fc923389cbb34e26a34786ab1183480de792c2c1eaec3e2"
+        "demoFactory": "0x2353170d451d0e127fc923389cbb34e26a34786ab1183480de792c2c1eaec3e2",
+        "signalRegistry": "0x2396d588e1768186386ddce05fd84cdfc8e8bb4dd2ac00152fd3c32bb74af423",
+        "financialReceiver": "0xcfeb213956e3962cf6f66f8b9873050a5c7583323690b595e22eef86b96da3da"
       }
     },
     "lasna": {
       "chainId": 5318007,
       "rpc": "https://lasna-rpc.rnk.dev/",
       "system": "0x8888888888888888888888888888888888888888",
-      "financialReactive": null,
-      "deploymentReceipt": null
+      "financialReactive": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+      "deploymentReceipt": "0x9a8717842ff6b0023e2b4531516d4d051e58ff5cd1b5ac1741b84e7ec1cd63b9"
     }
   },
   "roles": {
@@ -273,5 +275,13 @@
     "broadcastAuthorized": false,
     "actualExpenditureWei": "77662380412247",
     "unusedAllowanceCarriedForward": false
+  },
+  "stage4Deployment": {
+    "status": "verified-authorization-closed",
+    "evidence": "deployments/m4e2.stage4.verified.json",
+    "baseActualWei": "21121087894845",
+    "lasnaActualWei": "123809300001238093",
+    "unusedAllowanceCarriedForward": false,
+    "operationalConfigurationApproved": false
   }
 }

@@ -1,0 +1,21 @@
+{
+  "status": "authorized-preflight-passed-not-broadcast",
+  "chainId": 84532,
+  "block": 64878842,
+  "expectedSignerNonce": 20,
+  "predictedAddress": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+  "predictedAddressCode": "0x",
+  "actualStateScriptSimulation": "passed without broadcast at Base block 64880626",
+  "signerSpecificEstimateGas": 1145524,
+  "bufferedGas": 1489182,
+  "maxExecutionPriceWei": "15000000",
+  "syntheticL1FeeWei": "4766970669392",
+  "operatorFeeWei": "0",
+  "estimatedTotalWei": "27104700669392",
+  "individualCeilingWei": "100000000000000",
+  "baseAggregateCeilingWei": "200000000000000",
+  "baseAlreadySpentWei": "8756638276988",
+  "proxyImplementation": "0x49e4ac6954e39c006b0a31955a26a9655c7ce059",
+  "proxyImplementationCodeHash": "0x58346a43df5dfbbb297192e5cebf1617cdef9eade8463ae8896d481819649858",
+  "warning": "Refresh nonces, fees and provider bindings before manual submission; synthetic L1 fee is not hard-capped."
+}
