@@ -146,7 +146,7 @@
   },
   "verification": {
     "reservesVerifiedBeforeConfigure": false,
-    "reserveReceipts": ["0x10f01ebc16798fb7d536233ac1eddfd498969a12d0f22e5a6f9f2867b2fa1969", null],
+    "reserveReceipts": ["0x10f01ebc16798fb7d536233ac1eddfd498969a12d0f22e5a6f9f2867b2fa1969", "0x0a401a4c71dfb571e962f2e7efd447edc3c79d2a1c7d9e94b9b7e802ab9d12d3"],
     "configurationReceipt": null,
     "subscriptionVerified": false,
     "postConfigurationStateVerified": false
