@@ -1,0 +1,297 @@
+{
+  "stageId": "stage6",
+  "artifact": "setup-only preflight",
+  "allRpcAccessReadOnly": true,
+  "liveMutationAttempted": false,
+  "base": {
+    "chainId": 84532,
+    "block": 65247988,
+    "blockHash": "0xf202243fd16bc7c3fd037367787ab552213bdac80b8a0ea199bda71eefce573e",
+    "timestamp": 1795971466,
+    "timestampUTC": "2026-11-29T16:57:46Z",
+    "baseFeePerGasWei": 5000000,
+    "gasPriceWei": 6000000,
+    "signer": {
+      "address": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "balanceWei": 29578409046814170,
+      "nonceLatest": 22,
+      "noncePending": 22
+    },
+    "lender": {
+      "address": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+      "balanceWei": 0,
+      "nonceLatest": 0,
+      "noncePending": 0
+    },
+    "borrower": {
+      "address": "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295",
+      "balanceWei": 0,
+      "nonceLatest": 0,
+      "noncePending": 0
+    },
+    "runtimeHashes": {
+      "token": {
+        "address": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+        "codeHash": "0xc07a8af57b1ab30f5903e1348b2712f035d2cf3e18fbe808252d5cf0f1f09ba9",
+        "expectedCodeHash": "0xc07a8af57b1ab30f5903e1348b2712f035d2cf3e18fbe808252d5cf0f1f09ba9",
+        "hashMatches": true,
+        "codeBytes": 1643,
+        "expectedCodeBytes": 1643,
+        "byteCountMatches": true
+      },
+      "vault": {
+        "address": "0x87b3e5ca30c3ccdd6182539ffff004dba47f3865",
+        "codeHash": "0x6ff13cdb7d603060ccd21c0d75de1ea7e01636a1cbb6cb39dc96876bf64cffc4",
+        "expectedCodeHash": "0x6ff13cdb7d603060ccd21c0d75de1ea7e01636a1cbb6cb39dc96876bf64cffc4",
+        "hashMatches": true,
+        "codeBytes": 7127,
+        "expectedCodeBytes": 7127,
+        "byteCountMatches": true
+      },
+      "manager": {
+        "address": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+        "codeHash": "0xb15816636f880a02935e8cf806b624778646d67346a77c233a86d9e39f2eedb0",
+        "expectedCodeHash": "0xb15816636f880a02935e8cf806b624778646d67346a77c233a86d9e39f2eedb0",
+        "hashMatches": true,
+        "codeBytes": 18185,
+        "expectedCodeBytes": 18185,
+        "byteCountMatches": true
+      },
+      "verifier": {
+        "address": "0x62932522ad51c7674efdc6eeed9ff34d2cc9c8bb",
+        "codeHash": "0x2177b31f48a4094a183d4415517188e5694580226f50bcdebe7305024ba1d375",
+        "expectedCodeHash": "0x2177b31f48a4094a183d4415517188e5694580226f50bcdebe7305024ba1d375",
+        "hashMatches": true,
+        "codeBytes": 8238,
+        "expectedCodeBytes": 8238,
+        "byteCountMatches": true
+      },
+      "oracle": {
+        "address": "0xebc6b76b9ca1da2934d89e43bd72ef0ba9258680",
+        "codeHash": "0x6c06c05b4b117a146140b74ef9678100653172d7b8546606ee9a5a31d429e52e",
+        "expectedCodeHash": "0x6c06c05b4b117a146140b74ef9678100653172d7b8546606ee9a5a31d429e52e",
+        "hashMatches": true,
+        "codeBytes": 676,
+        "expectedCodeBytes": 676,
+        "byteCountMatches": true
+      },
+      "market": {
+        "address": "0x2e1df1c633972b4c8e2d9148484f592a5b48e244",
+        "codeHash": "0x8eedb99eb7ed89d9b77469ab149c4a8ca8dd671df541801aa9c13454b50eb836",
+        "expectedCodeHash": "0x8eedb99eb7ed89d9b77469ab149c4a8ca8dd671df541801aa9c13454b50eb836",
+        "hashMatches": true,
+        "codeBytes": 1357,
+        "expectedCodeBytes": 1357,
+        "byteCountMatches": true
+      },
+      "adapter": {
+        "address": "0x4505adc907a4706b46502f2a2120320eea45d214",
+        "codeHash": "0x8159ae3bf694d3d99ede273b53938e0487eb304d7a030731adfab87c5f454998",
+        "expectedCodeHash": "0x8159ae3bf694d3d99ede273b53938e0487eb304d7a030731adfab87c5f454998",
+        "hashMatches": true,
+        "codeBytes": 1237,
+        "expectedCodeBytes": 1237,
+        "byteCountMatches": true
+      }
+    },
+    "bindings": {
+      "tokenAuthority": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "tokenTotalSupply": 0,
+      "lenderToken": 0,
+      "borrowerToken": 0,
+      "vaultAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+      "vaultManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "vaultConsumer": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "vaultTotalFree": 0,
+      "vaultTotalReserved": 0,
+      "vaultLenderFree": 0,
+      "vaultLenderReserved": 0,
+      "managerVault": "0x87b3e5ca30c3ccdd6182539ffff004dba47f3865",
+      "managerAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+      "managerVerifier": "0x62932522ad51c7674efdc6eeed9ff34d2cc9c8bb",
+      "managerOracle": "0xebc6b76b9ca1da2934d89e43bd72ef0ba9258680",
+      "managerAdapter": "0x4505adc907a4706b46502f2a2120320eea45d214",
+      "managerAPRBps": 500,
+      "managerInterestDenominator": 630720000,
+      "managerTermsTypeHash": "0x669c38bed1ae421d32d2b337fb86ee03fb2ce82f79fedaf8c20d96b007d63523",
+      "managerMaxPriceAge": 3600,
+      "managerLifetimePrincipalCreated": 0,
+      "managerLifetimeLimit": 300000000,
+      "verifierSourceVault": "0x21ab80a429b48cc4dfbe35308096930472f56954",
+      "verifierManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "verifierEpoch": 1,
+      "verifierPolicy": 1,
+      "verifierPaused": false,
+      "verifierMaxValidity": 1800,
+      "verifierDomainSeparator": "0x25e8de63d00636de0cfa7bde35c4678a10bc6b1875033a69ed8ca1b89b66a9fb",
+      "oracleOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "oracleValuePerEther": 0,
+      "oracleUpdatedAt": 0,
+      "marketOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "marketAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+      "marketBorrowerDebt": 0,
+      "marketBorrowerHealth": 115792089237316195423570985008687907853269984665640564039457584007913129639935,
+      "marketBorrowerDistressed": false,
+      "callbackProxyReserveReceiver": 120000000000000,
+      "callbackProxyDebtReceiver": 0,
+      "adapterManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81"
+    },
+    "managerRoleNonces": {
+      "0": {
+        "borrowerUsed": false,
+        "lenderUsed": false
+      },
+      "1": {
+        "borrowerUsed": false,
+        "lenderUsed": false
+      },
+      "2": {
+        "borrowerUsed": false,
+        "lenderUsed": false
+      },
+      "3": {
+        "borrowerUsed": false,
+        "lenderUsed": false
+      }
+    },
+    "eventCounts": {
+      "AgreementRegistered": 0,
+      "AgreementActivated": 0,
+      "DrawExecuted": 0,
+      "_window": {
+        "fromBlock": 65247993,
+        "toBlock": 65248192,
+        "blocks": 200
+      }
+    },
+    "riskSignalEventCount": 0,
+    "observedL1FeeWei": 33757124323,
+    "tx1GasEstimate": 21000,
+    "tx1ProjectedTotalWei": 160450028497292
+  },
+  "unichain": {
+    "chainId": 1301,
+    "block": 69119086,
+    "blockHash": "0x5cd9180b8693994699316597536b0a7ddf9c5ef4c85190a7a5137ba3fa4e2465",
+    "timestamp": 1795971514,
+    "timestampUTC": "2026-11-29T16:58:34Z",
+    "baseFeePerGasWei": 500000,
+    "gasPriceWei": 1500000,
+    "signer": {
+      "address": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "balanceWei": 9915062365238172,
+      "nonceLatest": 5,
+      "noncePending": 5
+    },
+    "borrower": {
+      "address": "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295",
+      "balanceWei": 0,
+      "nonceLatest": 0,
+      "noncePending": 0
+    },
+    "runtimeHashes": {
+      "collateral": {
+        "address": "0x21ab80a429b48cc4dfbe35308096930472f56954",
+        "codeHash": "0x5403b0445d1270d125ae86c25f4a6ca4daefd9ff1169a559e1aeb20c10f943c0",
+        "expectedCodeHash": "0x5403b0445d1270d125ae86c25f4a6ca4daefd9ff1169a559e1aeb20c10f943c0",
+        "hashMatches": true,
+        "codeBytes": 1783,
+        "expectedCodeBytes": 1783,
+        "byteCountMatches": true
+      }
+    },
+    "bindings": {
+      "collateralBinder": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "collateralTotalLocked": 0,
+      "collateralVaultBalance": 0
+    },
+    "collateralEventCounts": {
+      "CollateralLocked": 0,
+      "_window": {
+        "fromBlock": 69118894,
+        "toBlock": 69119093,
+        "blocks": 200
+      }
+    },
+    "tx3GasEstimate": 21000
+  },
+  "lasna": {
+    "chainId": 5318007,
+    "block": 9550645,
+    "blockHash": "0xe232079f8c13ecda36fc94966f2789d896d0693ce16b0f4f7383e0b195293d62",
+    "timestamp": 1795971523,
+    "timestampUTC": "2026-11-29T16:58:43Z",
+    "baseFeePerGasWei": 100000000000,
+    "gasPriceWei": 100000000000,
+    "signer": {
+      "address": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "balanceWei": 2858943234415605033,
+      "nonceLatest": 10,
+      "noncePending": 10
+    },
+    "reactiveCode": {
+      "address": "0x50f06f109762f5100678f3ee48b01bd08fcef167",
+      "codeHash": "0xb503d92558c75f5a5a0a23fcb4e620b4ae5bfa28e607296640a063a52d135f89",
+      "codeBytes": 5460
+    },
+    "bindings": {
+      "operator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "registry": "0xddac9a747cbd7108709ca23445d3af175eedf5e8",
+      "manager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "receiver": "0x857b0cc84742b24458fa7632fc70af7c478e54ae",
+      "callbackGas": 1000000,
+      "active": true,
+      "minCallbackGas": 1000000,
+      "maxCallbackGas": 3000000,
+      "serviceProvider": "0x8888888888888888888888888888888888888888",
+      "providerReserveReactive": 750000000000000000,
+      "providerDebtReactive": 0
+    },
+    "eventCounts": {
+      "FinancialSignalObserved": 0,
+      "FinancialCallbackRequested": 0,
+      "_window": {
+        "fromBlock": 9550461,
+        "toBlock": 9550660,
+        "blocks": 200
+      }
+    },
+    "subscription": {
+      "filtersVersion": 17992,
+      "filterCount": 8640,
+      "financialMatches": [
+        {
+          "uid": "0x457a59d917b5614ca94aa8c8f891e20d",
+          "active": null,
+          "chainId": 84532,
+          "contract": "0xddac9a747cbd7108709ca23445d3af175eedf5e8",
+          "topic0": "0x63981ac04bbe88760011899ec4dc494562c83d96b77e2f6600b789802ef57994",
+          "topic3": "0x000000000000000000000000f3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+          "configContract": "0x50f06f109762f5100678f3ee48b01bd08fcef167",
+          "configRvmId": "0x0000000000000000000000000000000000000000",
+          "configActive": true
+        }
+      ],
+      "matchCount": 1
+    }
+  },
+  "gates": {
+    "baseChainId": true,
+    "baseSignerNonceFresh": true,
+    "baseGasPriceWithinCap": true,
+    "tx1EstimateAtOrBelowGasLimit": true,
+    "tx1ProjectedWithinCeiling": true,
+    "baseRuntimeHashesMatch": true,
+    "baseBindingsMatch": true,
+    "stage5FinancialStateUnchanged": true,
+    "stage6PrerequisitesClean": true,
+    "unichainChainId": true,
+    "unichainRuntimeHashMatches": true,
+    "unichainBinderMatches": true,
+    "lasnaChainId": true,
+    "stage5RouteActive": true,
+    "noFinancialExecutionEvents": true,
+    "managerRoleNoncesUnused": true
+  },
+  "allGatesPass": true
+}
