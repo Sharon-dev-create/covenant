@@ -1298,7 +1298,7 @@
       "0x71f6c43b12bcc19f5610b6ace84f20d022d6e2d1111c8133587cb03f4b6d1d54",
       "0xc46c071a8ad82d5725169032f63b70ce10a6844c5c4904f130873bec57e3dba2",
       "0x90a852eb25a8755673ccd9aa4dac50860bb6359bce1560e56a7f97ca832f2f43",
-      null,
+      "0x809ae81361be2484e4fafce44128815650622a76818af89444e64d51d7a1d888",
       null,
       null,
       null,
@@ -1316,7 +1316,7 @@
       true,
       true,
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -1327,7 +1327,7 @@
       false,
       false
     ],
-    "nextOrder": 7,
+    "nextOrder": 8,
     "finalStateVerified": false,
     "finalBoundaryChecks": {
       "lifetimePrincipalCreatedZero": true,
@@ -1860,6 +1860,8 @@
     "deployments/m4e2.stage6.tx6.reconciliation.json",
     "docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT_REQUEST.md",
     "docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT.md",
-    "deployments/m4e2.stage6.expenditure.amendment.json"
+    "deployments/m4e2.stage6.expenditure.amendment.json",
+    "deployments/m4e2.stage6.tx7.preflight.json",
+    "deployments/m4e2.stage6.tx7.reconciliation.json"
   ]
 }

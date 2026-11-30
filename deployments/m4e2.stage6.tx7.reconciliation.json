@@ -1,0 +1,319 @@
+{
+  "stageId": "stage6",
+  "artifact": "transaction 7 receipt and state reconciliation",
+  "observedAtUTC": "2026-11-30T04:40:31Z",
+  "allRpcAccessReadOnly": true,
+  "liveMutationAttempted": false,
+  "order": 7,
+  "chainId": 84532,
+  "rpc": "https://base-sepolia-rpc.publicnode.com",
+  "authoritativeManifest": "deployments/m4e2.stage6.pending.json",
+  "expenditureAmendment": {
+    "artifact": "deployments/m4e2.stage6.expenditure.amendment.json",
+    "amendmentId": "M4E2-STAGE6-EXPENDITURE-20261130",
+    "status": "authorized-active-not-consumed",
+    "consumed": false
+  },
+  "expectedAction": {
+    "network": "base",
+    "chainId": 84532,
+    "from": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+    "accountLabel": "covenant-lender",
+    "to": null,
+    "contract": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+    "signature": "deposit(uint256)",
+    "arguments": {
+      "amount": 1000000000
+    },
+    "valueWei": 0,
+    "calldata": "0xb6b55f25000000000000000000000000000000000000000000000000000000003b9aca00",
+    "nonce": 1,
+    "gasLimit": 175000,
+    "maxFeePerGasWei": 15000000,
+    "maxPriorityFeePerGasWei": 1000000,
+    "originalPlanningCeilingWei": 4354429554656,
+    "amendedCeilingWei": 12000000000000,
+    "preflight": "deployments/m4e2.stage6.tx7.preflight.json"
+  },
+  "receipt": {
+    "blockHash": "0xa2a97a221f36c0bbcac7c3b03c859b21ff53b2798be4ef3ab1ab2a9695c0dd37",
+    "blockNumber": 65457780,
+    "effectiveGasPriceWei": 6000000,
+    "from": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+    "gasUsed": 105980,
+    "l1FeeWei": 713607388657,
+    "logs": [
+      {
+        "address": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+        "blockHash": "0xa2a97a221f36c0bbcac7c3b03c859b21ff53b2798be4ef3ab1ab2a9695c0dd37",
+        "blockNumber": "0x3e6ce74",
+        "blockTimestamp": "0x6b0cfd70",
+        "data": "0x000000000000000000000000000000000000000000000000000000003b9aca00",
+        "logIndex": "0x1c",
+        "removed": false,
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x0000000000000000000000007345d4b839b6567525268dc89d12301eb86ef6f6",
+          "0x00000000000000000000000087b3e5ca30c3ccdd6182539ffff004dba47f3865"
+        ],
+        "transactionHash": "0x809ae81361be2484e4fafce44128815650622a76818af89444e64d51d7a1d888",
+        "transactionIndex": "0x4"
+      },
+      {
+        "address": "0x87b3e5ca30c3ccdd6182539ffff004dba47f3865",
+        "blockHash": "0xa2a97a221f36c0bbcac7c3b03c859b21ff53b2798be4ef3ab1ab2a9695c0dd37",
+        "blockNumber": "0x3e6ce74",
+        "blockTimestamp": "0x6b0cfd70",
+        "data": "0x000000000000000000000000000000000000000000000000000000003b9aca00",
+        "logIndex": "0x1d",
+        "removed": false,
+        "topics": [
+          "0x7ff07ce9a287649537e4b012e45cf012d90228b12e2b56bb03515a6b5436fcdf",
+          "0x0000000000000000000000007345d4b839b6567525268dc89d12301eb86ef6f6"
+        ],
+        "transactionHash": "0x809ae81361be2484e4fafce44128815650622a76818af89444e64d51d7a1d888",
+        "transactionIndex": "0x4"
+      }
+    ],
+    "operatorFeeWei": 0,
+    "status": "0x1",
+    "to": "0x87b3e5ca30c3ccdd6182539ffff004dba47f3865",
+    "transactionHash": "0x809ae81361be2484e4fafce44128815650622a76818af89444e64d51d7a1d888",
+    "transactionIndex": 4,
+    "type": "0x2"
+  },
+  "transaction": {
+    "chainId": 84532,
+    "gasLimit": 175000,
+    "input": "0xb6b55f25000000000000000000000000000000000000000000000000000000003b9aca00",
+    "inputMatches": true,
+    "maxFeePerGasWei": 15000000,
+    "maxPriorityFeePerGasWei": 1000000,
+    "nonce": 1,
+    "valueWei": 0
+  },
+  "feeReconciliation": {
+    "valueWei": 0,
+    "gasUsed": 105980,
+    "effectiveGasPriceWei": 6000000,
+    "l2ExecutionFeeWei": 635880000000,
+    "observedL1FeeWei": 713607388657,
+    "actualL1FeeMultiplier": 1,
+    "operatorFeeWei": 0,
+    "actualAllInclusiveExpenditureWei": 1349487388657,
+    "preflightProjectedTotalWei": 5205324409692,
+    "preflightConservatismWei": 3855837021035,
+    "originalPlanningCeilingWei": 4354429554656,
+    "amendedIndividualCeilingWei": 12000000000000,
+    "individualCeilingHeadroomWei": 10650512611343,
+    "chargedToLenderNativeWei": 1349487388657,
+    "rootSignerExpenditureDeltaWei": 0,
+    "cumulativeActualBaseSignerExpenditureWei": 212126679658676,
+    "cumulativeActualUnichainSignerExpenditureWei": 1050352097967117,
+    "cumulativeActualRootSignerExpenditureWei": 1262478777625793,
+    "participantLenderCumulativeActualWei": 3191039765796,
+    "participantLenderRemainingFromAmendedSubAllocationWei": 57650512611343,
+    "participantFundingNotAddedToRootCeiling": true,
+    "note": "Lender-funded deposit; the 4x L1 allowance was conservative. The confirmed receipt reports the actual L1 fee once."
+  },
+  "nonceReconciliation": {
+    "signerNonceBefore": 26,
+    "signerNonceAfter": 26,
+    "lenderNonceBefore": 1,
+    "lenderNonceUsed": 1,
+    "lenderNonceAfter": 2,
+    "borrowerNonceBefore": 0,
+    "borrowerNonceAfter": 0,
+    "pendingTransactionsDrift": false
+  },
+  "balanceReconciliation": {
+    "borrowerNativeAfterWei": 50000000000000,
+    "borrowerNativeBeforeWei": 50000000000000,
+    "borrowerNonceLatest": 0,
+    "borrowerNoncePending": 0,
+    "lenderNativeAfterWei": 156808960234204,
+    "lenderNativeBeforeWei": 158158447622861,
+    "lenderNonceBefore": 1,
+    "lenderNonceLatest": 2,
+    "lenderNoncePending": 2,
+    "signerNativeAfterWei": 29366282367155494,
+    "signerNativeBeforeWei": 29366282367155494,
+    "signerNonceLatest": 26,
+    "signerNoncePending": 26
+  },
+  "chainStateAfter": {
+    "base": {
+      "chainId": 84532,
+      "latestBlock": 65458815,
+      "latestBlockHash": "0xea891b7a7afc008f46803ff845efa4245d32a262d8a7ab1d9cf84293ac4e2739",
+      "latestTimestamp": 1796013631,
+      "latestTimestampUTC": "2026-11-30T04:40:31Z",
+      "baseFeePerGasWei": 5000000,
+      "runtimeHashes": {
+        "adapter": {
+          "bytes": 1237,
+          "hash": "0x8159ae3bf694d3d99ede273b53938e0487eb304d7a030731adfab87c5f454998",
+          "matches": true
+        },
+        "manager": {
+          "bytes": 18185,
+          "hash": "0xb15816636f880a02935e8cf806b624778646d67346a77c233a86d9e39f2eedb0",
+          "matches": true
+        },
+        "market": {
+          "bytes": 1357,
+          "hash": "0x8eedb99eb7ed89d9b77469ab149c4a8ca8dd671df541801aa9c13454b50eb836",
+          "matches": true
+        },
+        "oracle": {
+          "bytes": 676,
+          "hash": "0x6c06c05b4b117a146140b74ef9678100653172d7b8546606ee9a5a31d429e52e",
+          "matches": true
+        },
+        "token": {
+          "bytes": 1643,
+          "hash": "0xc07a8af57b1ab30f5903e1348b2712f035d2cf3e18fbe808252d5cf0f1f09ba9",
+          "matches": true
+        },
+        "vault": {
+          "bytes": 7127,
+          "hash": "0x6ff13cdb7d603060ccd21c0d75de1ea7e01636a1cbb6cb39dc96876bf64cffc4",
+          "matches": true
+        },
+        "verifier": {
+          "bytes": 8238,
+          "hash": "0x2177b31f48a4094a183d4415517188e5694580226f50bcdebe7305024ba1d375",
+          "matches": true
+        }
+      },
+      "bindings": {
+        "adapterAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+        "adapterManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+        "adapterMarket": "0x2e1df1c633972b4c8e2d9148484f592a5b48e244",
+        "borrowerToken": 200027398,
+        "lenderToken": 0,
+        "lenderVaultFree": 1000000000,
+        "lenderVaultReserved": 0,
+        "managerAdapter": "0x4505adc907a4706b46502f2a2120320eea45d214",
+        "managerAprBps": 500,
+        "managerAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+        "managerInterestDenominator": 630720000,
+        "managerLifetimePrincipalCreated": 0,
+        "managerMaxPriceAge": 3600,
+        "managerOracle": "0xebc6b76b9ca1da2934d89e43bd72ef0ba9258680",
+        "managerTermsTypeHash": "0x669c38bed1ae421d32d2b337fb86ee03fb2ce82f79fedaf8c20d96b007d63523",
+        "managerVault": "0x87b3e5ca30c3ccdd6182539ffff004dba47f3865",
+        "managerVerifier": "0x62932522ad51c7674efdc6eeed9ff34d2cc9c8bb",
+        "marketAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+        "marketBorrowerDebt": 0,
+        "marketBorrowerDistressed": false,
+        "marketBorrowerHealth": 115792089237316195423570985008687907853269984665640564039457584007913129639935,
+        "marketOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+        "oracleOperator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+        "oracleUpdatedAt": 0,
+        "oracleValuePerEther": 0,
+        "providerDebtReceiver": 0,
+        "providerReserveReceiver": 120000000000000,
+        "tokenAllowanceVaultForLender": 0,
+        "tokenAuthority": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+        "tokenTotalSupply": 1200027398,
+        "vaultAsset": "0xc8013185d548990956b9b0cf4bee55c3be3df3e9",
+        "vaultConsumer": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+        "vaultManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+        "vaultToken": 1000000000,
+        "vaultTotalFree": 1000000000,
+        "vaultTotalReserved": 0,
+        "verifierEpoch": 1,
+        "verifierManager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+        "verifierMaxValidity": 1800,
+        "verifierPaused": false,
+        "verifierPolicy": 1,
+        "verifierSourceVault": "0x21ab80a429b48cc4dfbe35308096930472f56954"
+      },
+      "managerRoleNoncesUnused": {
+        "borrower0": false,
+        "borrower1": false,
+        "borrower2": false,
+        "borrower3": false,
+        "lender0": false,
+        "lender1": false,
+        "lender2": false,
+        "lender3": false
+      }
+    },
+    "unichain": {
+      "borrowerNativeBalanceWei": 1050000000000000,
+      "collateralBinder": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "collateralCodeHashMatches": true,
+      "collateralNativeBalanceWei": 0,
+      "collateralTotalLocked": 0,
+      "signerNonceLatest": 6,
+      "signerNoncePending": 6
+    },
+    "lasna": {
+      "active": true,
+      "callbackGas": 1000000,
+      "manager": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "operator": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "providerDebtReactiveWei": 0,
+      "providerReserveReactiveWei": 750000000000000000,
+      "reactiveCodeHashMatches": true,
+      "receiver": "0x857b0cc84742b24458fa7632fc70af7c478e54ae",
+      "registry": "0xddac9a747cbd7108709ca23445d3af175eedf5e8",
+      "serviceProvider": "0x8888888888888888888888888888888888888888",
+      "signerNonceLatest": 10,
+      "signerNoncePending": 10
+    }
+  },
+  "expectedPostState": {
+    "lenderVaultFree": 1000000000,
+    "vaultTokenBalance": 1000000000,
+    "vaultTotalReserved": 0,
+    "allowanceAfterExactSpend": 0,
+    "lenderTokenAfter": 0,
+    "tokenTotalSupply": 1200027398,
+    "lifetimePrincipalCreated": 0
+  },
+  "gates": {
+    "receiptStatusSuccess": true,
+    "receiptHashMatchesCommand": true,
+    "chainIdMatches": true,
+    "fromLenderMatches": true,
+    "toVaultMatches": true,
+    "nonceMatchesPreflight": true,
+    "gasLimitMatchesPreflight": true,
+    "feeParametersMatchPreflight": true,
+    "valueMatches": true,
+    "calldataMatches": true,
+    "operatorFeeZero": true,
+    "actualTotalMatchesReconciliation": true,
+    "actualWithinAmendedIndividualCeiling": true,
+    "actualWithinOriginalCeiling": true,
+    "preflightProjectionConservative": true,
+    "lenderNativeDebitedExactTotal": true,
+    "tokenTransferLenderToVaultVerified": true,
+    "vaultFreeIncreasedReservedStillZero": true,
+    "rootSignerUnchanged": true,
+    "lenderNonceAdvancedToTwo": true,
+    "noPendingTransactionDrift": true,
+    "tokenSupplyUnchanged": true,
+    "managerLifetimePrincipalStillZero": true,
+    "marketFixtureUnchanged": true,
+    "roleNoncesStillUnused": true,
+    "baseRuntimeHashesUnchanged": true,
+    "unichainRouteUnchanged": true,
+    "lasnaRouteUnchanged": true,
+    "participantFundingNotAddedToRootCeiling": true,
+    "noFinancialExecutionTriggered": true,
+    "amendmentRemainsActiveUntilOrder16": true,
+    "allRpcAccessReadOnly": true,
+    "assistantDidNotSignOrBroadcastThisReceipt": true
+  },
+  "evidence": [
+    "deployments/m4e2.stage6.tx7.preflight.json",
+    "deployments/m4e2.stage6.tx6.reconciliation.json",
+    "deployments/m4e2.stage6.expenditure.amendment.json",
+    "docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT.md"
+  ],
+  "allGatesPass": true
+}
