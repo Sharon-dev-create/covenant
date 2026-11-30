@@ -1293,11 +1293,11 @@
     },
     "receipts": [
       "0xf3ecdef6cc6010dd386facb55eaf76df98f363f0a57fe14a537eda9ba634ce13",
-      null,
-      null,
-      null,
-      null,
-      null,
+      "0x4665dc46c1bf9afec474fab987b787c1dbfcc00484f59a3c4cb6c195d8ec7b7f",
+      "0x85f47f4101a1eae20205328c1f1f19c4e17ddb5781f6cc3274ac79981b52bd7c",
+      "0x71f6c43b12bcc19f5610b6ace84f20d022d6e2d1111c8133587cb03f4b6d1d54",
+      "0xc46c071a8ad82d5725169032f63b70ce10a6844c5c4904f130873bec57e3dba2",
+      "0x90a852eb25a8755673ccd9aa4dac50860bb6359bce1560e56a7f97ca832f2f43",
       null,
       null,
       null,
@@ -1311,11 +1311,11 @@
     ],
     "stepChecks": [
       true,
-      false,
-      false,
-      false,
-      false,
-      false,
+      true,
+      true,
+      true,
+      true,
+      true,
       false,
       false,
       false,
@@ -1327,7 +1327,7 @@
       false,
       false
     ],
-    "nextOrder": 2,
+    "nextOrder": 7,
     "finalStateVerified": false,
     "finalBoundaryChecks": {
       "lifetimePrincipalCreatedZero": true,
@@ -1840,6 +1840,15 @@
     "test/Stage6SetupSequence.t.sol",
     "deployments/m4e2.stage6.preflight.json",
     "deployments/m4e2.stage6.tx1.reconciliation.json",
-    "deployments/m4e2.stage6.tx2.preflight.json"
+    "deployments/m4e2.stage6.tx2.preflight.json",
+    "deployments/m4e2.stage6.tx2.reconciliation.json",
+    "deployments/m4e2.stage6.tx3.preflight.json",
+    "deployments/m4e2.stage6.tx3.reconciliation.json",
+    "deployments/m4e2.stage6.tx4.preflight.json",
+    "deployments/m4e2.stage6.tx4.reconciliation.json",
+    "deployments/m4e2.stage6.tx5.preflight.json",
+    "deployments/m4e2.stage6.tx5.reconciliation.json",
+    "deployments/m4e2.stage6.tx6.preflight.json",
+    "deployments/m4e2.stage6.tx6.reconciliation.json"
   ]
 }
