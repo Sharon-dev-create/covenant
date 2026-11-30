@@ -639,5 +639,149 @@ class Stage6ValidationTests(unittest.TestCase):
         self.rejected()
 
 
+class Stage6ExpenditureAmendmentTests(unittest.TestCase):
+    """Amendment lifecycle negative controls; all fixture copies, no live state."""
+
+    def setUp(self):
+        self.m = read('deployments/m4e2.stage6.pending.json')
+        self.a = read('deployments/m4e2.stage6.expenditure.amendment.json')
+        self.s5 = read('deployments/m4e2.stage5.verified.json')
+        self.trace = (ROOT / 'deployments/m4e2.stage6.setup-simulation-trace.txt').read_text()
+
+    def validate(self, verify=False):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            v.validate_stage6(
+                self.m, self.s5, self.trace,
+                broadcast=not verify, verify=verify, amendment=self.a,
+            )
+        return out.getvalue()
+
+    def rejected(self, verify=False):
+        with self.assertRaises((ValueError, KeyError, TypeError)):
+            self.validate(verify)
+
+    def complete_amended_synthetic(self):
+        receipts = self.m['verification']['receipts']
+        steps = self.m['verification']['stepChecks']
+        for i in range(6, 16):
+            receipts[i] = '0x' + format(100 + i, '064x')
+            steps[i] = True
+        self.m['verification']['nextOrder'] = 17
+        self.m['verification']['finalStateVerified'] = True
+        self.m['verification']['mode'] = 'verify'
+        self.m['status'] = 'stage6-completed-verified-authorization-closed'
+        self.m['authorized'] = True
+        self.m['authorization']['consumed'] = True
+        self.m['authorization']['evidence'] += ' Authorization consumed and closed after verified completion.'
+        self.m['expenditureAmendment'].update({'status': 'applied-consumed', 'consumed': True})
+        self.a.update({'status': 'authorized-consumed', 'consumed': True})
+
+    def test_authorized_amendment_passes_broadcast_gate(self):
+        out = self.validate()
+        self.assertIn('setup-only authorization accepted for next-order release', out)
+        self.assertIn('no broadcast is performed', out)
+        self.assertEqual(self.m['verification']['nextOrder'], 7)
+
+    def test_completed_verification_accepts_consumed_amendment(self):
+        self.complete_amended_synthetic()
+        out = self.validate(verify=True)
+        self.assertIn('authorization is consumed and closed', out)
+
+    def test_unauthorized_ceiling_increase_rejected(self):
+        self.a['revisedIndividualCeilingsWei']['7'] += 1
+        self.rejected()
+
+    def test_modified_completed_receipt_rejected(self):
+        self.m['verification']['receipts'][0] = '0x' + 'ab' * 32
+        self.rejected()
+
+    def test_reopened_completed_transaction_rejected(self):
+        self.m['verification']['receipts'][5] = None
+        self.m['verification']['stepChecks'][5] = False
+        self.m['verification']['nextOrder'] = 6
+        self.rejected()
+
+    def test_unauthorized_amendment_fields_rejected(self):
+        self.a['unauthorizedField'] = 1
+        self.rejected()
+
+    def test_participant_overspending_rejected(self):
+        self.a['revisedParticipantSubAllocationsWei']['lenderRemainingOrders7To9'] += 1
+        self.rejected()
+
+    def test_root_aggregate_overspending_rejected(self):
+        self.a['revisedAggregateCeilingsWei']['combinedRoot'] += 1
+        self.rejected()
+
+    def test_changed_transaction_sequence_rejected(self):
+        self.m['sequence'][6]['arguments']['amount'] += 1
+        self.rejected()
+
+    def test_additional_transaction_rejected(self):
+        self.m['sequence'].append(copy.deepcopy(self.m['sequence'][6]))
+        self.rejected()
+
+    def test_financial_execution_rejected(self):
+        self.m['scope']['principalDraw'] = True
+        self.rejected()
+
+    def test_previous_amendment_rejected(self):
+        self.a['previousAmendments'] = ['deployments/m4e2.stage6.expenditure.amendment.previous.json']
+        self.rejected()
+
+    def test_consumed_amendment_cannot_release_again(self):
+        self.a['consumed'] = True
+        self.rejected()
+
+    def test_closed_amendment_status_rejected(self):
+        self.a['status'] = 'authorized-consumed'
+        self.rejected()
+
+    def test_amendment_revision_two_rejected(self):
+        self.a['revision'] = 2
+        self.rejected()
+
+    def test_gas_limit_below_fresh_estimate_rejected(self):
+        self.a['order7GasLimitBasis']['authorizedGasLimit'] = 134978
+        self.rejected()
+
+    def test_gas_limit_estimate_change_rejected(self):
+        self.a['order7GasLimitBasis']['freshSignerSpecificEstimate'] = 100000
+        self.rejected()
+
+    def test_fee_multiplier_change_rejected(self):
+        self.a['feePolicy']['l1FeeMultiplier'] = 5
+        self.rejected()
+
+    def test_attestation_abi_selector_mismatch_rejected(self):
+        self.a['attestationAbiReconciliation']['selector'] = '0xdeadbeef'
+        self.rejected()
+
+    def test_attestation_field_order_mismatch_rejected(self):
+        self.a['attestationAbiReconciliation']['fieldOrder'][0] = 'destinationChainId'
+        self.rejected()
+
+    def test_final_market_debt_correction_enforced(self):
+        self.a['correctedFinalFixture']['externalMockMarketDebt'] = 0
+        self.rejected()
+
+    def test_original_authorization_ceilings_preserved(self):
+        self.m['authorization']['ceilings']['perTransactionWei'][6] += 1
+        self.rejected()
+
+    def test_original_closing_balances_preserved(self):
+        self.m['expectedClosingBalancesAtCeiling']['baseSignerWei'] = '1'
+        self.rejected()
+
+    def test_amendment_evidence_required_in_manifest(self):
+        self.m['evidence'].remove('docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT.md')
+        self.rejected()
+
+    def test_amendment_reference_mismatch_rejected(self):
+        self.m['expenditureAmendment']['amendmentId'] = 'M4E2-STAGE6-OTHER'
+        self.rejected()
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1828,6 +1828,14 @@
     },
     "authorizationRequest": "docs/M4E2_STAGE6_SETUP_AUTHORIZATION_REQUEST.md"
   },
+  "expenditureAmendment": {
+    "artifact": "deployments/m4e2.stage6.expenditure.amendment.json",
+    "amendmentId": "M4E2-STAGE6-EXPENDITURE-20261130",
+    "status": "applied-active",
+    "applied": true,
+    "consumed": false,
+    "appliesToOrders": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  },
   "evidence": [
     "docs/M4E2_STAGE6_SETUP_AUTHORIZATION_REQUEST.md",
     "docs/M4E2_STAGE6_PREPARATION_ONLY.md",
@@ -1849,6 +1857,9 @@
     "deployments/m4e2.stage6.tx5.preflight.json",
     "deployments/m4e2.stage6.tx5.reconciliation.json",
     "deployments/m4e2.stage6.tx6.preflight.json",
-    "deployments/m4e2.stage6.tx6.reconciliation.json"
+    "deployments/m4e2.stage6.tx6.reconciliation.json",
+    "docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT_REQUEST.md",
+    "docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT.md",
+    "deployments/m4e2.stage6.expenditure.amendment.json"
   ]
 }

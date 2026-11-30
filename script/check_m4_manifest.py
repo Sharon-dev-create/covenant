@@ -747,6 +747,118 @@ STAGE6_AUTH_KEYS = {
     "approved", "consumed", "evidence", "scope", "sequence", "ceilings",
     "subAllocations", "closingBalances", "authorizationRequest",
 }
+STAGE6_AMENDMENT_REF_KEYS = {
+    "artifact", "amendmentId", "status", "applied", "consumed", "appliesToOrders",
+}
+STAGE6_AMENDMENT_KEYS = {
+    "stageId", "artifactType", "amendmentId", "status", "authorized", "consumed",
+    "revision", "approvalEvidence", "document", "request", "originalAuthorization",
+    "operationalManifest", "previousAmendments", "appliesToOrders",
+    "noAdditionalTransactions", "setupOnly", "originalCeilingsPreserved",
+    "completedActualExpenditureWei", "feePolicy", "originalGasLimits",
+    "order7GasLimitBasis", "remainingGasLimitPolicy", "revisedIndividualCeilingsWei",
+    "revisedAggregateCeilingsWei", "revisedParticipantSubAllocationsWei",
+    "revisedClosingBalancesAtCeilingWei", "correctedFinalFixture",
+    "attestationAbiReconciliation", "freshValidationRequirements",
+}
+STAGE6_COMPLETED_RECEIPTS = [
+    "0xf3ecdef6cc6010dd386facb55eaf76df98f363f0a57fe14a537eda9ba634ce13",
+    "0x4665dc46c1bf9afec474fab987b787c1dbfcc00484f59a3c4cb6c195d8ec7b7f",
+    "0x85f47f4101a1eae20205328c1f1f19c4e17ddb5781f6cc3274ac79981b52bd7c",
+    "0x71f6c43b12bcc19f5610b6ace84f20d022d6e2d1111c8133587cb03f4b6d1d54",
+    "0xc46c071a8ad82d5725169032f63b70ce10a6844c5c4904f130873bec57e3dba2",
+    "0x90a852eb25a8755673ccd9aa4dac50860bb6359bce1560e56a7f97ca832f2f43",
+]
+STAGE6_AMENDED_COMPLETED_ACTUAL = {
+    "baseRootSigner": 212_126_679_658_676,
+    "unichainRootSigner": 1_050_352_097_967_117,
+    "combinedRoot": 1_262_478_777_625_793,
+    "lender": 1_841_552_377_139,
+}
+STAGE6_AMENDED_FEE_POLICY = {
+    "baseExecutionGasPriceCapWei": 15_000_000,
+    "unichainExecutionGasPriceCapWei": 1_500_000,
+    "l1FeeMultiplier": 4,
+    "operatorFeeWei": 0,
+    "freshSignerSpecificEstimateSupersedesPlanning": True,
+    "neverReduceGasLimitToPassCeiling": True,
+}
+STAGE6_AMENDED_ORDER7_GAS = {
+    "originalPlanningGasLimit": 100_000,
+    "freshSignerSpecificEstimate": 134_979,
+    "authorizedGasLimit": 175_000,
+    "headroomBasis": "175000 gas = 134979 exact fresh estimate + 40021 gas; 29.65% headroom, above a 25% safety margin",
+    "neverReducedBelowEstimate": True,
+}
+STAGE6_AMENDED_REMAINING_GAS_POLICY = (
+    "Fresh signer-specific estimates supersede planning limits for orders 8-16; "
+    "use safe headroom and never reduce a gas limit merely to pass an expenditure ceiling."
+)
+STAGE6_AMENDED_CEILINGS = {
+    "7": 12_000_000_000_000,
+    "8": 35_000_000_000_000,
+    "9": 12_000_000_000_000,
+    "10": 17_000_000_000_000,
+    "11": 1_040_000_000_000_000,
+    "12": 31_000_000_000_000,
+    "13": 12_000_000_000_000,
+    "14": 14_000_000_000_000,
+    "15": 12_000_000_000_000,
+    "16": 12_000_000_000_000,
+}
+STAGE6_AMENDED_AGGREGATES = {
+    "baseRootSigner": 293_126_679_658_676,
+    "unichainRootSigner": 1_067_352_097_967_117,
+    "lasnaRootSigner": 0,
+    "combinedRoot": 1_360_478_777_625_793,
+}
+STAGE6_AMENDED_SUB_ALLOCATIONS = {
+    "lenderTotalOrders6To9": 60_841_552_377_139,
+    "lenderRemainingOrders7To9": 59_000_000_000_000,
+    "unichainBorrowerTotal": 1_040_000_000_000_000,
+    "permanentCollateralValue": 1_000_000_000_000_000,
+    "unichainBorrowerFeeAllowance": 40_000_000_000_000,
+    "additionalParticipantFunding": False,
+    "notAddedToRootAgain": True,
+}
+STAGE6_AMENDED_CURRENT_BALANCES = {
+    "baseRootSigner": 29_366_282_367_155_494,
+    "unichainRootSigner": 8_864_710_267_271_055,
+    "lasnaRootSigner": 2_858_943_234_415_605_033,
+    "baseLender": 158_158_447_622_861,
+    "baseBorrower": 50_000_000_000_000,
+    "unichainBorrower": 1_050_000_000_000_000,
+}
+STAGE6_AMENDED_CLOSING_BALANCES = {
+    "baseRootSigner": 29_285_282_367_155_494,
+    "unichainRootSigner": 8_847_710_267_271_055,
+    "lasnaRootSigner": 2_858_943_234_415_605_033,
+    "baseLender": 99_158_447_622_861,
+    "baseBorrower": 50_000_000_000_000,
+    "unichainBorrower": 10_000_000_000_000,
+}
+STAGE6_CORRECTED_FINAL_FIXTURE = {
+    "externalMockMarketDebt": 800_000_000,
+    "covenantOutstandingPrincipal": 0,
+    "marketHealth": "1050000000000000000",
+    "marketDistressed": True,
+    "statementCorrection": (
+        "Corrected from an earlier draft that stated market debt 0; after order 16 the "
+        "external mock market debt is 800000000 while Covenant outstanding principal remains 0."
+    ),
+}
+STAGE6_ATTESTATION_TYPES = [
+    "uint256", "address", "uint256", "address", "address", "uint256",
+    "bytes32", "bytes32", "uint256", "bytes32", "bytes32", "address",
+    "uint256", "bytes32", "uint64", "uint64", "uint64",
+]
+STAGE6_AMENDED_FRESH_REQUIREMENTS = [
+    "Refresh live balances, nonces, allowance, token balance, runtime bindings and Stage 5 state.",
+    "Perform fresh signer-specific simulation and exact unsigned-transaction L1 quote.",
+    "Reconcile projected expenditure against individual, aggregate and participant ceilings.",
+    "Verify prior receipt, exact action, chain, signer, target, arguments and value.",
+    "Stop on failed simulation, unresolved receipt, nonce drift, binding drift, fee violation or unexpected state change.",
+]
 
 
 def stage6_norm(value):
@@ -771,7 +883,156 @@ def stage6_flag(value, expected, label):
         fail("stage6: invalid " + label)
 
 
-def validate_stage6(m, stage5, trace, broadcast=False, verify=False):
+def validate_stage6_amendment(m, amendment, mode):
+    """Offline additive ceiling amendment gate; it never changes operational state."""
+    if amendment is None:
+        fail("stage6: expenditure amendment missing")
+    if set(amendment) != STAGE6_AMENDMENT_KEYS:
+        fail("stage6: unrecognized expenditure amendment field")
+    ref = m.get("expenditureAmendment")
+    if not isinstance(ref, dict) or set(ref) != STAGE6_AMENDMENT_REF_KEYS:
+        fail("stage6: operational amendment reference schema mismatch")
+    expected_consumed = mode == "verify"
+    expected_artifact_status = "authorized-consumed" if expected_consumed else "authorized-active-not-consumed"
+    expected_ref_status = "applied-consumed" if expected_consumed else "applied-active"
+    stage6_exact(ref, {
+        "artifact": "deployments/m4e2.stage6.expenditure.amendment.json",
+        "amendmentId": "M4E2-STAGE6-EXPENDITURE-20261130",
+        "status": expected_ref_status,
+        "applied": True,
+        "consumed": expected_consumed,
+        "appliesToOrders": list(range(7, 17)),
+    }, "operational amendment reference")
+    stage6_exact(amendment["stageId"], "stage6", "amendment stage")
+    stage6_exact(amendment["artifactType"], "stage6-expenditure-amendment", "amendment artifact type")
+    stage6_exact(amendment["amendmentId"], "M4E2-STAGE6-EXPENDITURE-20261130", "amendment ID")
+    stage6_exact(amendment["status"], expected_artifact_status, "amendment status")
+    stage6_flag(amendment["authorized"], True, "amendment authorization")
+    stage6_flag(amendment["consumed"], expected_consumed, "amendment consumption")
+    if type(amendment["revision"]) is not int or amendment["revision"] != 1:
+        fail("stage6: only amendment revision 1 is authorized")
+    approval = amendment["approvalEvidence"]
+    if not isinstance(approval, str) or not approval.strip():
+        fail("stage6: amendment approval evidence missing")
+    flat = re.sub(r"[^a-z0-9]", "", approval.lower())
+    if "stage6" not in flat or "setup" not in flat or "stage5" in flat or "stage4" in flat:
+        fail("stage6: amendment approval must be Stage 6 setup-only and not reused")
+    stage6_exact(amendment["originalAuthorization"], {
+        "manifest": "deployments/m4e2.stage6.pending.json",
+        "document": "docs/M4E2_STAGE6_SETUP_AUTHORIZATION_REQUEST.md",
+        "preserved": True,
+        "completedOrders": [1, 2, 3, 4, 5, 6],
+        "nextOrder": 7,
+    }, "preserved original authorization")
+    stage6_exact(amendment["operationalManifest"], "deployments/m4e2.stage6.pending.json", "operational manifest")
+    stage6_exact(amendment["request"], "docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT_REQUEST.md", "amendment request")
+    stage6_exact(amendment["document"], "docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT.md", "amendment document")
+    stage6_exact(amendment["previousAmendments"], [], "previous amendments")
+    stage6_exact(amendment["appliesToOrders"], list(range(7, 17)), "amended orders")
+    stage6_flag(amendment["noAdditionalTransactions"], True, "no additional transactions")
+    stage6_flag(amendment["setupOnly"], True, "setup-only amendment")
+    stage6_flag(amendment["originalCeilingsPreserved"], True, "original ceiling preservation")
+    for path in ("docs/M4E2_STAGE6_SETUP_AUTHORIZATION_REQUEST.md", amendment["document"],
+                 amendment["request"], ref["artifact"]):
+        if not (ROOT / path).is_file():
+            fail("stage6: amendment evidence file missing: " + path)
+    evidence = m.get("evidence")
+    if not isinstance(evidence, list) or any(path not in evidence for path in (
+            "docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT_REQUEST.md",
+            "docs/M4E2_STAGE6_EXPENDITURE_AMENDMENT.md",
+            ref["artifact"])):
+        fail("stage6: operational manifest must record amendment evidence")
+
+    stage6_exact(amendment["completedActualExpenditureWei"], STAGE6_AMENDED_COMPLETED_ACTUAL, "completed actual expenditure")
+    stage6_exact(amendment["feePolicy"], STAGE6_AMENDED_FEE_POLICY, "preserved fee policy")
+    stage6_exact(amendment["originalGasLimits"], m["feeModel"]["gasLimits"], "original gas-limit record")
+    stage6_exact(amendment["order7GasLimitBasis"], STAGE6_AMENDED_ORDER7_GAS, "order 7 gas-limit basis")
+    gas_basis = amendment["order7GasLimitBasis"]
+    if (uint(gas_basis["authorizedGasLimit"], "order 7 gas limit")
+            < uint(gas_basis["freshSignerSpecificEstimate"], "order 7 fresh estimate")):
+        fail("stage6: order 7 gas limit cannot be below fresh supported estimate")
+    if 4 * uint(gas_basis["authorizedGasLimit"], "order 7 gas limit") < 5 * uint(gas_basis["freshSignerSpecificEstimate"], "order 7 fresh estimate"):
+        fail("stage6: order 7 gas limit lacks required safety headroom")
+    stage6_exact(amendment["remainingGasLimitPolicy"], STAGE6_AMENDED_REMAINING_GAS_POLICY, "remaining gas-limit policy")
+
+    ceilings = amendment["revisedIndividualCeilingsWei"]
+    if set(ceilings) != {str(i) for i in range(7, 17)}:
+        fail("stage6: amended individual ceiling set mismatch")
+    stage6_exact(ceilings, STAGE6_AMENDED_CEILINGS, "amended individual ceilings")
+    aggregates = amendment["revisedAggregateCeilingsWei"]
+    stage6_exact(aggregates, STAGE6_AMENDED_AGGREGATES, "amended aggregate ceilings")
+    actual = amendment["completedActualExpenditureWei"]
+    base_future = sum(uint(ceilings[str(i)], "Base ceiling " + str(i)) for i in (12, 13, 14, 15, 16))
+    unichain_future = uint(ceilings["10"], "Unichain ceiling 10")
+    lender_future = sum(uint(ceilings[str(i)], "lender ceiling " + str(i)) for i in (7, 8, 9))
+    if uint(aggregates["baseRootSigner"], "Base root ceiling") != uint(actual["baseRootSigner"], "actual Base") + base_future:
+        fail("stage6: amended Base root aggregate does not reconcile")
+    if uint(aggregates["unichainRootSigner"], "Unichain root ceiling") != uint(actual["unichainRootSigner"], "actual Unichain") + unichain_future:
+        fail("stage6: amended Unichain root aggregate does not reconcile")
+    if uint(aggregates["combinedRoot"], "combined root ceiling") != uint(aggregates["baseRootSigner"], "Base root ceiling") + uint(aggregates["unichainRootSigner"], "Unichain root ceiling"):
+        fail("stage6: amended combined root aggregate does not reconcile")
+    if uint(aggregates["lasnaRootSigner"], "Lasna root ceiling") != 0:
+        fail("stage6: Lasna remains zero-ceiling")
+
+    sub = amendment["revisedParticipantSubAllocationsWei"]
+    stage6_exact(sub, STAGE6_AMENDED_SUB_ALLOCATIONS, "amended participant sub-allocations")
+    if uint(sub["lenderTotalOrders6To9"], "lender total") != uint(actual["lender"], "actual lender") + lender_future:
+        fail("stage6: amended lender sub-allocation does not reconcile")
+    if uint(sub["lenderRemainingOrders7To9"], "lender remaining") != lender_future:
+        fail("stage6: amended lender remaining sub-allocation does not reconcile")
+    if uint(sub["unichainBorrowerTotal"], "borrower total") != uint(sub["permanentCollateralValue"], "permanent collateral") + uint(sub["unichainBorrowerFeeAllowance"], "borrower fee allowance"):
+        fail("stage6: amended borrower sub-allocation does not reconcile")
+
+    closing = amendment["revisedClosingBalancesAtCeilingWei"]
+    stage6_exact(closing, STAGE6_AMENDED_CLOSING_BALANCES, "amended closing balances")
+    current = STAGE6_AMENDED_CURRENT_BALANCES
+    if uint(closing["baseRootSigner"], "Base closing") != uint(current["baseRootSigner"], "Base current") - base_future:
+        fail("stage6: amended Base closing balance does not reconcile")
+    if uint(closing["unichainRootSigner"], "Unichain closing") != uint(current["unichainRootSigner"], "Unichain current") - unichain_future:
+        fail("stage6: amended Unichain closing balance does not reconcile")
+    if uint(closing["baseLender"], "lender closing") != uint(current["baseLender"], "lender current") - lender_future:
+        fail("stage6: amended lender closing balance does not reconcile")
+    if uint(closing["unichainBorrower"], "borrower closing") != uint(current["unichainBorrower"], "borrower current") - uint(sub["unichainBorrowerTotal"], "borrower total"):
+        fail("stage6: amended borrower closing balance does not reconcile")
+    stage6_exact(amendment["correctedFinalFixture"], STAGE6_CORRECTED_FINAL_FIXTURE, "corrected final fixture")
+    stage6_exact(amendment["freshValidationRequirements"], STAGE6_AMENDED_FRESH_REQUIREMENTS, "fresh validation requirements")
+
+    abi = amendment["attestationAbiReconciliation"]
+    if not isinstance(abi, dict) or not (ROOT / abi.get("abiSource", "")).is_file():
+        fail("stage6: reviewed ABI evidence for acceptance attestation missing")
+    entries = load_public(ROOT / abi["abiSource"])["abi"]
+    functions = [entry for entry in entries if entry.get("type") == "function" and entry.get("name") == "acceptLock"]
+    if len(functions) != 1 or len(functions[0].get("inputs", [])) != 2:
+        fail("stage6: acceptLock ABI entry ambiguous")
+    components = functions[0]["inputs"][0].get("components", [])
+    names = [component.get("name") for component in components]
+    types = [component.get("type") for component in components]
+    if names != STAGE6_ATTESTATION_ORDER or types != STAGE6_ATTESTATION_TYPES:
+        fail("stage6: deployed acceptLock tuple is not the reviewed form")
+    if functions[0]["inputs"][1].get("type") != "bytes[]":
+        fail("stage6: deployed acceptLock signatures argument is not bytes[]")
+    canonical = "acceptLock((" + ",".join(types) + "),bytes[])"
+    selector = cast("sig", canonical).lower()
+    stage6_exact(abi, {
+        "abiSource": "out/CollateralAttestationVerifier.sol/CollateralAttestationVerifier.json",
+        "functionName": "acceptLock",
+        "canonicalSignature": canonical,
+        "selector": selector,
+        "fieldOrder": names,
+        "fieldTypes": types,
+        "signaturesType": "bytes[]",
+        "tupleArity": 17,
+        "argumentOrder": ["CollateralLockAttestationV1 a", "bytes[] signatures"],
+        "encoding": "standard ABI encoding of a dynamic 17-field struct followed by a dynamic bytes[] array",
+        "matchesManifestSequence": True,
+        "implementationChanged": False,
+        "mustResolveBeforeOrder": 11,
+    }, "acceptLock ABI reconciliation")
+    if m["sequence"][11]["signature"] != canonical or m["sequence"][11]["arguments"]["attestationFieldOrder"] != names:
+        fail("stage6: manifest acceptance action disagrees with reviewed ABI")
+
+
+def validate_stage6(m, stage5, trace, broadcast=False, verify=False, amendment=None):
     """Offline Stage 6 setup gate. It never builds, signs, broadcasts or proves a live transaction."""
     if broadcast and verify:
         fail("stage6: broadcast and completed-record verification are mutually exclusive")
@@ -782,8 +1043,22 @@ def validate_stage6(m, stage5, trace, broadcast=False, verify=False):
         fail("stage6: closed Stage 6 authorization cannot authorize further transactions")
     if m.get("status") != STAGE6_STATUS[mode]:
         fail(f"stage6: {mode} requires status {STAGE6_STATUS[mode]}")
-    if set(m) != STAGE6_TOP_LEVEL_KEYS:
+    has_amendment_ref = "expenditureAmendment" in m
+    allowed_top_level = STAGE6_TOP_LEVEL_KEYS | ({"expenditureAmendment"} if has_amendment_ref else set())
+    if set(m) != allowed_top_level:
         fail("stage6: unrecognized configuration field")
+    if has_amendment_ref and m["expenditureAmendment"] is None:
+        fail("stage6: null expenditure amendment reference")
+    if has_amendment_ref and mode == "plan":
+        fail("stage6: preparation record cannot carry an applied expenditure amendment")
+    if not has_amendment_ref and amendment is not None:
+        fail("stage6: amendment supplied without an operational reference")
+    if has_amendment_ref and amendment is None:
+        amendment = load_public(ROOT / m["expenditureAmendment"]["artifact"])
+    if has_amendment_ref:
+        if not isinstance(amendment, dict) or m["expenditureAmendment"].get("amendmentId") != amendment.get("amendmentId"):
+            fail("stage6: amendment reference and artifact disagree")
+        validate_stage6_amendment(m, amendment, mode)
     if m.get("milestoneVerdict") is not None or m.get("commandsIncluded") is not False:
         fail("stage6: milestone and command fields must remain unset")
     stage6_flag(m.get("authorized"), mode != "plan", "authorized")
@@ -1110,6 +1385,10 @@ def validate_stage6(m, stage5, trace, broadcast=False, verify=False):
                 fail("stage6: receipt recorded before prerequisite receipt")
             break
         count += 1
+    if amendment is not None:
+        stage6_exact(receipts[:6], STAGE6_COMPLETED_RECEIPTS, "completed receipt prefix")
+        if count < 6:
+            fail("stage6: expenditure amendment cannot reopen completed orders")
     next_order = uint(v["nextOrder"], "next order")
     if next_order != count + 1:
         fail("stage6: only the next authorized transaction may pass the sequential gate")
@@ -1195,12 +1474,16 @@ def main():
         )
         return
     if sys.argv[2] in ("stage6-plan", "stage6-broadcast", "stage6-verify"):
+        amendment = None
+        if "expenditureAmendment" in m:
+            amendment = load_public(ROOT / m["expenditureAmendment"]["artifact"])
         validate_stage6(
             m,
             load_public(ROOT / "deployments/m4e2.stage5.verified.json"),
             (ROOT / "deployments/m4e2.stage6.setup-simulation-trace.txt").read_text(encoding="utf-8"),
             broadcast=sys.argv[2] == "stage6-broadcast",
             verify=sys.argv[2] == "stage6-verify",
+            amendment=amendment,
         )
         return
     n, roles = m["networks"], m["roles"]
