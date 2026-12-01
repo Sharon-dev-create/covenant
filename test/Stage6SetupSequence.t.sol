@@ -251,6 +251,8 @@ contract Stage6SetupSequenceTest {
         _acceptReplacementEvidence(replacementId, replacementLot);
         vm.prank(root);
         oracle.update(1_000_000_000_000);
+        assert(vault.manager() == address(manager));
+        assert(address(manager.vault()) == address(vault));
         vm.prank(root);
         manager.activate(replacementId);
         (, CreditManagerCore.State originalState,) = manager.agreement(originalId);
@@ -268,6 +270,8 @@ contract Stage6SetupSequenceTest {
         _acceptReplacementEvidence(replacementId, replacementLot);
         vm.prank(root);
         oracle.update(1_000_000_000_000);
+        assert(vault.manager() == address(manager));
+        assert(address(manager.vault()) == address(vault));
         vm.prank(root);
         manager.activate(replacementId);
         vm.prank(root);
