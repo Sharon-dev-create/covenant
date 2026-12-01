@@ -788,6 +788,10 @@ class Stage6ExpenditureAmendmentTests(unittest.TestCase):
 class Stage6RecoveryValidationTests(unittest.TestCase):
     def setUp(self):
         self.m = read('deployments/m4e2.stage6.recovery.pending.json')
+        self.m['status'] = 'stage6-recovery-preparation-only-operator-approval-required'
+        self.m['authorized'] = False
+        self.m['authorization']['authorized'] = False
+        self.m['authorization']['approvalEvidence'] = None
 
     def rejected(self, mode='plan'):
         with self.assertRaises((ValueError, KeyError, TypeError)):
@@ -803,6 +807,18 @@ class Stage6RecoveryValidationTests(unittest.TestCase):
 
     def test_recovery_broadcast_requires_separate_operator_approval(self):
         self.rejected('broadcast')
+
+    def test_recovery_broadcast_rejects_failed_preflight_even_when_authorized(self):
+        self.m['status'] = 'stage6-recovery-authorized-preflight-held'
+        self.m['authorized'] = True
+        self.m['authorization']['authorized'] = True
+        self.m['authorization']['approvalEvidence'] = 'Explicit test operator authorization'
+        self.m['authorization']['preflightStatus'] = 'held'
+        self.rejected('broadcast')
+
+    def test_recovery_root_allocation_must_match_corrected_classification(self):
+        self.m['expenditure']['participantSubAllocationsWei']['rootOrders'] = [1, 2, 3]
+        self.rejected()
 
     def test_recovery_manifest_cannot_be_marked_authorized_for_plan(self):
         self.m['authorized'] = True

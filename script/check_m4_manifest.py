@@ -1482,10 +1482,13 @@ def validate_stage6_recovery(m, mode):
         fail("recovery: unsupported mode")
     if m.get("stageId") != "stage6-recovery":
         fail("recovery: wrong stage")
-    if m.get("status") != "stage6-recovery-preparation-only-operator-approval-required":
+    if m.get("status") not in (
+        "stage6-recovery-preparation-only-operator-approval-required",
+        "stage6-recovery-authorized-preflight-held",
+    ):
         fail("recovery: wrong or closed preparation status")
-    if m.get("authorized") is not False or m.get("commandsIncluded") is not False:
-        fail("recovery: the preparation manifest must remain unauthorized and command-free")
+    if m.get("authorized") not in (False, True) or m.get("commandsIncluded") is not False:
+        fail("recovery: the manifest must remain command-free")
     if m.get("milestoneVerdict") is not None:
         fail("recovery: preparation cannot claim a verified milestone")
     expected_keys = {
@@ -1497,7 +1500,10 @@ def validate_stage6_recovery(m, mode):
     }
     if set(m) != expected_keys:
         fail("recovery: unrecognized manifest field")
-    if m["verdict"] != "M4-E.2 STAGE 6 REPLACEMENT AGREEMENT RECOVERY PACKAGE VERIFIED — OPERATOR APPROVAL REQUIRED":
+    if m["verdict"] not in (
+        "M4-E.2 STAGE 6 REPLACEMENT AGREEMENT RECOVERY PACKAGE VERIFIED — OPERATOR APPROVAL REQUIRED",
+        "M4-E.2 STAGE 6 RECOVERY EXECUTION HELD",
+    ):
         fail("recovery: required verdict mismatch")
     if len(m["transactions"]) != 12:
         fail("recovery: exactly twelve replacement actions required")
@@ -1678,11 +1684,33 @@ def validate_stage6_recovery(m, mode):
 
     expenditure = m["expenditure"]
     root = expenditure["additionalRootExpenditureCeilingWei"]
+    allocations = expenditure["participantSubAllocationsWei"]
+    if (
+        allocations.get("rootOrders") != [1, 3, 6, 8, 9, 10, 11, 12]
+        or allocations.get("lenderOrders") != [2, 4, 5]
+        or allocations.get("borrowerOrders") != [7]
+    ):
+        fail("recovery: corrected root/lender/borrower expenditure classification mismatch")
     if root != expenditure["baseRootCeilingWei"] + expenditure["unichainRootCeilingWei"]:
         fail("recovery: root aggregate does not reconcile")
     if root != sum(t["individualCeilingWei"] for t in m["transactions"]
                    if t["signerRole"] == "root"):
         fail("recovery: root transaction ceilings do not sum to root aggregate")
+    explicit_root_orders = allocations["rootOrders"]
+    if root != sum(m["transactions"][i - 1]["individualCeilingWei"] for i in explicit_root_orders):
+        fail("recovery: explicit root-order allocation does not reconcile")
+    if expenditure["baseRootCeilingWei"] != sum(
+        m["transactions"][i - 1]["individualCeilingWei"]
+        for i in explicit_root_orders
+        if m["transactions"][i - 1]["chain"] == "base"
+    ):
+        fail("recovery: Base root-order allocation mismatch")
+    if expenditure["unichainRootCeilingWei"] != sum(
+        m["transactions"][i - 1]["individualCeilingWei"]
+        for i in explicit_root_orders
+        if m["transactions"][i - 1]["chain"] == "unichain"
+    ):
+        fail("recovery: Unichain root-order allocation mismatch")
     if expenditure["participantSubAllocationsWei"].get("participantTransfersAddedToRootAgain") is not False:
         fail("recovery: participant funding is double-counted")
     if expenditure["historicalAggregateExternalAndFeesWei"] != (
@@ -1729,6 +1757,8 @@ def validate_stage6_recovery(m, mode):
     elif mode == "broadcast":
         if authorization.get("authorized") is not True or not authorization.get("approvalEvidence"):
             fail("recovery: recovery broadcast is not authorized")
+        if authorization.get("preflightStatus") != "passed":
+            fail("recovery: mandatory preflight has not passed; execution is held")
         if count >= 12:
             fail("recovery: all actions are already receipted; use recovery-verify")
         window = verification.get("liveWindowCheck")

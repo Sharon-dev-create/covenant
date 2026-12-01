@@ -1,11 +1,11 @@
 {
   "stageId": "stage6-recovery",
-  "status": "stage6-recovery-preparation-only-operator-approval-required",
+  "status": "stage6-recovery-authorized-preflight-held",
   "milestoneVerdict": null,
-  "authorized": false,
+  "authorized": true,
   "commandsIncluded": false,
   "recoveryId": "M4E2-STAGE6-REPLACEMENT-AGREEMENT-RECOVERY-20261201",
-  "verdict": "M4-E.2 STAGE 6 REPLACEMENT AGREEMENT RECOVERY PACKAGE VERIFIED — OPERATOR APPROVAL REQUIRED",
+  "verdict": "M4-E.2 STAGE 6 RECOVERY EXECUTION HELD",
   "purpose": "Alternative C only: preserve deployed contracts, Stage 5, lender liquidity, token balances, original collateral and completed receipts; close the expired original Draft and register a new bilateral agreement against an independently derived collateral lot. Planning only; no transaction, live signature or financial execution is authorized.",
   "blockedLegacyAuthorization": {
     "manifest": "deployments/m4e2.stage6.pending.json",
@@ -626,6 +626,9 @@
     "unichainRootCeilingWei": 1002722358771223,
     "lasnaRootCeilingWei": 0,
     "participantSubAllocationsWei": {
+      "rootOrders": [1, 3, 6, 8, 9, 10, 11, 12],
+      "lenderOrders": [2, 4, 5],
+      "borrowerOrders": [7],
       "baseLenderOrders2_4_5": 25752096581262,
       "unichainBorrowerLockAndFeeCeiling": 1001786746086328,
       "borrowerFeeAllowanceWithinThatCeilingWei": 1786746086328,
@@ -688,8 +691,13 @@
     "receiptGatePolicy": "Only the next unreceipted action can be released; verify chain, signer, target, calldata/arguments, value, status, event/state and fee ceiling after every receipt."
   },
   "authorization": {
-    "authorized": false,
-    "approvalEvidence": null,
+    "authorized": true,
+    "approvalEvidence": "Explicit operator authorization: Covenant Stage 6 Replacement Agreement Recovery Authorization, 2026-12-01. Twelve transactions and approved ceilings recorded; execution remains held until mandatory preflight passes.",
+    "preflightStatus": "held",
+    "preflightBlocker": "Fresh Stage 5 reserve/provider-debt refresh differs from the preserved baseline: Lasna Reactive balance is 0 versus historical 750000000000000000 wei, and Base callback proxy balance is 1824172380900475596 wei versus historical 120000000000000 wei. Stop before transaction 1.",
+    "timestampReconciliation": "Independent approved RPC timestamp checks differed by 63 seconds on Base and 47 seconds on Unichain; use fresh latest chain timestamps for execution, not session wall-clock timestamps.",
+    "callbackProxyRuntimeHash": "0xe9180319ff981b2d5933544a0ae074e451a6e82a7e1da45c1452539e15338f52",
+    "callbackProxyHistoricalStage5Evidence": "Matches the historical Base callback proxy/runtime hash recorded in docs/M4_FUNDING_REQUIREMENTS.md and docs/M4E2_STAGE5_PRECONFIG_GATE.md.",
     "mutualExclusion": "The original Stage 6 manifest is formally blocked; only a separate, explicitly approved recovery manifest may be used. Never enable both.",
     "transactionsAuthorized": false
   },
