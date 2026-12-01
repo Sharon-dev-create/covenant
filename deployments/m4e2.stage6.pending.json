@@ -1867,6 +1867,7 @@
     "deployments/m4e2.stage6.tx8.preflight.json",
     "deployments/m4e2.stage6.tx8.reconciliation.json",
     "deployments/m4e2.stage6.tx9.preflight.json",
-    "deployments/m4e2.stage6.tx9.reconciliation.json"
+    "deployments/m4e2.stage6.tx9.reconciliation.json",
+    "deployments/m4e2.stage6.tx10.preflight.json"
   ]
 }
