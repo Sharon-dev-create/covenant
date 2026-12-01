@@ -1044,7 +1044,10 @@ def validate_stage6(m, stage5, trace, broadcast=False, verify=False, amendment=N
     if m.get("status") != STAGE6_STATUS[mode]:
         fail(f"stage6: {mode} requires status {STAGE6_STATUS[mode]}")
     has_amendment_ref = "expenditureAmendment" in m
-    allowed_top_level = STAGE6_TOP_LEVEL_KEYS | ({"expenditureAmendment"} if has_amendment_ref else set())
+    has_recovery_control = "recoveryControl" in m
+    allowed_top_level = STAGE6_TOP_LEVEL_KEYS - {"recoveryControl"}
+    allowed_top_level |= {"recoveryControl"} if has_recovery_control else set()
+    allowed_top_level |= {"expenditureAmendment"} if has_amendment_ref else set()
     if set(m) != allowed_top_level:
         fail("stage6: unrecognized configuration field")
     if has_amendment_ref and m["expenditureAmendment"] is None:

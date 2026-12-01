@@ -219,7 +219,7 @@ contract Stage6SetupSequenceTest {
         assert(vault.commitments(lender, originalId) == 0);
         assert(vault.free(lender) == 1_000_000_000);
         assert(vault.totalReserved() == 0);
-        assert(collateral.positions(originalLot).state == CollateralState.Locked);
+        assert(_positionState(originalLot) == CollateralState.Locked);
         assert(collateral.totalLocked() == COLLATERAL_WEI);
     }
 
@@ -282,8 +282,8 @@ contract Stage6SetupSequenceTest {
             vault.reservations(reservationId);
         assert(originalState == CreditManagerCore.State.Closed);
         assert(replacementState == CreditManagerCore.State.Active);
-        assert(collateral.positions(originalLot).state == CollateralState.Locked);
-        assert(collateral.positions(replacementLot).state == CollateralState.Locked);
+        assert(_positionState(originalLot) == CollateralState.Locked);
+        assert(_positionState(replacementLot) == CollateralState.Locked);
         assert(collateral.totalLocked() == 2 * COLLATERAL_WEI);
         assert(collateral.totalReleased() == 0);
         assert(vault.free(lender) == 700_000_000);
@@ -393,6 +393,10 @@ contract Stage6SetupSequenceTest {
         for (uint256 i; i < 3; i++) signatures[i] = _sign(0x1100 + i, verifier.digest(a));
         vm.prank(root);
         verifier.acceptLock(a, signatures);
+    }
+
+    function _positionState(bytes32 lotId) private view returns (CollateralState state) {
+        (,,,state) = collateral.positions(lotId);
     }
 
     function _native(uint256 order, address to, uint256 value) private {

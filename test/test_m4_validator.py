@@ -644,6 +644,8 @@ class Stage6ExpenditureAmendmentTests(unittest.TestCase):
 
     def setUp(self):
         self.m = read('deployments/m4e2.stage6.pending.json')
+        self.m['status'] = 'stage6-authorized-pending-broadcast'
+        self.m['authorized'] = True
         self.a = read('deployments/m4e2.stage6.expenditure.amendment.json')
         self.s5 = read('deployments/m4e2.stage5.verified.json')
         self.trace = (ROOT / 'deployments/m4e2.stage6.setup-simulation-trace.txt').read_text()
@@ -824,7 +826,7 @@ class Stage6RecoveryValidationTests(unittest.TestCase):
         self.rejected()
 
     def test_recovery_does_not_double_count_funding_transfer(self):
-        self.m['expenditure']['participantTransfersAddedToRootAgain'] = True
+        self.m['expenditure']['participantSubAllocationsWei']['participantTransfersAddedToRootAgain'] = True
         self.rejected()
 
     def test_original_stage6_broadcast_is_formally_blocked(self):
