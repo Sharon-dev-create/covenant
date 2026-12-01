@@ -90,7 +90,7 @@
     "lasna": {
       "rpc": "https://lasna-rpc.rnk.dev/",
       "chainId": 5318007,
-      "blockNumber": 9687028,
+      "blockNumber": 9680884,
       "timestamp": 1796112814,
       "signer": {
         "address": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",

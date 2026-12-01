@@ -2,6 +2,7 @@
 pragma solidity 0.8.29;
 
 import {CollateralVault} from "../src/CollateralVault.sol";
+import {CollateralState} from "../src/ProtocolTypes.sol";
 import {CreditLiquidityVault} from "../src/CreditLiquidityVault.sol";
 import {CreditManagerCore} from "../src/CreditManagerCore.sol";
 import {TestnetCreditFactory} from "../src/TestnetCreditFactory.sol";

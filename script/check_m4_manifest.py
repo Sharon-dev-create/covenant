@@ -1542,6 +1542,11 @@ def validate_stage6_recovery(m, mode):
     if m["stage5Preservation"].get("artifact") != "deployments/m4e2.stage5.verified.json":
         fail("recovery: Stage 5 evidence reference mismatch")
     stage5 = load_public(ROOT / m["stage5Preservation"]["artifact"])
+    stage1 = load_public(ROOT / "deployments/m4e2.stage1.verified.json")
+    stage2 = load_public(ROOT / "deployments/m4e2.stage2.verified.json")
+    stage3a = load_public(ROOT / "deployments/m4e2.stage3a.verified.json")
+    stage3b = load_public(ROOT / "deployments/m4e2.stage3b.verified.json")
+    stage4 = load_public(ROOT / "deployments/m4e2.stage4.verified.json")
     if (
         stage5.get("status") != "stage5-verified-financial-route-configured"
         or stage5.get("authorization", {}).get("consumed") is not True
@@ -1550,6 +1555,44 @@ def validate_stage6_recovery(m, mode):
         or m["stage5Preservation"].get("noRecoveryActionsTouchStage5") is not True
     ):
         fail("recovery: Stage 5 preserved state or route evidence mismatch")
+    runtime = m["liveSnapshot"]["runtimeAndBindingEvidence"]
+    expected_runtime = {
+        "BaseManager": (stage3b["conditionalAddresses"]["manager"], stage3b["factoryDeployment"]["runtimeHashes"]["manager"]),
+        "BaseLiquidityVault": (stage3b["conditionalAddresses"]["liquidityVault"], stage3b["factoryDeployment"]["runtimeHashes"]["vault"]),
+        "BaseDemoToken": (stage1["tokenPreflight"]["predictedAddress"], stage1["tokenPreflight"]["runtimeBytecodeHash"]),
+        "UnichainCollateralVault": (stage2["predictedAddress"], stage2["expectedRuntimeHashWithBinderAndChainImmutables"]),
+        "BaseVerifier": (stage3b["verifierDeployment"]["address"], stage3b["verifierDeployment"]["runtimeHash"]),
+        "BaseOracle": (stage1["oracle"]["predictedAddress"], stage1["oracle"]["runtimeHashWithOperatorImmutable"]),
+        "BaseMarket": (stage3a["marketReceipt"]["contractAddress"], stage3a["marketReceipt"]["runtimeHash"]),
+        "BaseAdapter": (stage3b["adapterDeployment"]["address"], stage3b["adapterDeployment"]["runtimeHash"]),
+        "BaseRiskSignalRegistry": (stage4["registry"]["address"], stage4["registry"]["runtimeHash"]),
+        "BaseFinancialCallbackReceiver": (stage4["receiver"]["address"], stage4["receiver"]["runtimeHash"]),
+        "LasnaFinancialReactive": (stage4["reactive"]["address"], stage4["reactive"]["runtimeHash"]),
+    }
+    for name, (expected_address, expected_hash) in expected_runtime.items():
+        evidence = runtime.get(name)
+        if (
+            not isinstance(evidence, dict)
+            or address(evidence.get("address"), "runtime evidence " + name) != expected_address.lower()
+            or evidence.get("runtimeHash", "").lower() != expected_hash.lower()
+        ):
+            fail("recovery: runtime hash/address differs from authoritative deployment evidence for " + name)
+    if (
+        address(runtime["BaseCallbackProxy"]["address"], "Stage 5 provider proxy")
+        != address(stage5["bindings"]["baseProxy"], "Stage 5 provider proxy")
+        or address(runtime["liveBindingChecks"]["reactiveRegistry"], "Reactive registry")
+        != address(stage5["bindings"]["registry"], "Stage 5 registry")
+        or address(runtime["liveBindingChecks"]["reactiveManager"], "Reactive manager")
+        != address(stage5["bindings"]["manager"], "Stage 5 manager")
+        or address(runtime["liveBindingChecks"]["reactiveReceiver"], "Reactive receiver")
+        != address(stage5["bindings"]["receiver"], "Stage 5 receiver")
+        or runtime["liveBindingChecks"]["reactiveActive"] is not True
+        or runtime["liveBindingChecks"]["reactiveCallbackGas"] != stage5["verifiedState"]["reactive"]["callbackGas"]
+        or runtime["liveBindingChecks"]["registryManager"] != stage5["bindings"]["manager"]
+        or runtime["liveBindingChecks"]["receiverManager"] != stage5["bindings"]["manager"]
+        or runtime["liveBindingChecks"]["receiverRegistry"] != stage5["bindings"]["registry"]
+    ):
+        fail("recovery: Stage 5 live bindings differ from authoritative deployment evidence")
 
     original = m["originalAgreement"]
     if (
@@ -1628,7 +1671,7 @@ def validate_stage6_recovery(m, mode):
     if root != sum(t["individualCeilingWei"] for t in m["transactions"]
                    if t["signerRole"] == "root"):
         fail("recovery: root transaction ceilings do not sum to root aggregate")
-    if expenditure["participantTransfersAddedToRootAgain"] is not False:
+    if expenditure["participantSubAllocationsWei"].get("participantTransfersAddedToRootAgain") is not False:
         fail("recovery: participant funding is double-counted")
     if expenditure["historicalAggregateExternalAndFeesWei"] != (
         expenditure["historicalRootExpenditureWei"]
