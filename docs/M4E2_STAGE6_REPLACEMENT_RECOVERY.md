@@ -83,3 +83,5 @@ python3 script/check_m4_manifest.py deployments/m4e2.stage6.recovery.pending.jso
 ```
 
 `recovery-broadcast` is expected to fail until a separate operator approval updates an independently reviewed recovery authorization. `recovery-verify` is expected to fail until all twelve real receipts and final state evidence are supplied. Neither validator mode signs or broadcasts transactions.
+
+Validation completed: all 207 validator tests passed (196 existing plus 11 recovery controls), and all 208 Foundry tests passed (204 existing plus four recovery simulations). The recovery-plan validator passed; recovery-broadcast and the legacy stage6-broadcast remain blocked.

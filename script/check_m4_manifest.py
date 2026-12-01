@@ -1601,7 +1601,7 @@ def validate_stage6_recovery(m, mode):
         or runtime["liveBindingChecks"]["receiverManager"] != stage5["bindings"]["manager"]
         or runtime["liveBindingChecks"]["receiverRegistry"] != stage5["bindings"]["registry"]
         or not re.fullmatch(r"0x[0-9a-fA-F]{64}", stage5["verifiedState"]["providers"]["base"]["implementationSlot"])
-        or stage5["verifiedState"]["providers"]["base"]["implementationSlot"][-40:].lower()
+        or ("0x" + stage5["verifiedState"]["providers"]["base"]["implementationSlot"][-40:]).lower()
         != address(stage1["tokenPreflight"]["providerImplementation"], "Stage 1 Base provider implementation")
     ):
         fail("recovery: Stage 5 live bindings differ from authoritative deployment evidence")
