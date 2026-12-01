@@ -352,6 +352,8 @@ contract Stage6SetupSequenceTest {
         assert(!manager.usedBorrowerNonce(borrower, 3));
         assert(!manager.usedLenderNonce(lender, 4));
         _registerTerms(replacementTerms, replacementId);
+        vm.prank(lender);
+        vault.setCommitment(replacementId, 300_000_000);
     }
 
     function _registerTerms(CreditManagerCore.Terms memory agreementTerms, bytes32 expectedId) private {

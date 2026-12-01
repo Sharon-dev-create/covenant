@@ -126,6 +126,16 @@
         "runtimeHash": "0xb15816636f880a02935e8cf806b624778646d67346a77c233a86d9e39f2eedb0",
         "matches": "deployments/m4e2.stage3b.verified.json and Stage 6 historical reconciliation"
       },
+      "BaseTestnetCreditFactory": {
+        "address": "0x525d7D8a4856008dbc7C56C2380F5D9cBC3B1bC2",
+        "runtimeHash": "0xb6ebfad0925b141f6e09406eded75af8d994fdae4267c5a54ad84ca90a5f12e8",
+        "matches": "deployments/m4e2.stage3b.verified.json"
+      },
+      "BaseDemoDeploymentFactory": {
+        "address": "0x7636Ef980CAcf50A85FD0544294A25c9E022a1f6",
+        "runtimeHash": "0xe8eefbb00dd1dd335136e7dcc36755a6acd93d0c47f3f723c3e609e32348782a",
+        "matches": "deployments/m4e2.stage3b.verified.json"
+      },
       "BaseLiquidityVault": {
         "address": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
         "runtimeHash": "0x6ff13cdb7d603060ccd21c0d75de1ea7e01636a1cbb6cb39dc96876bf64cffc4",
@@ -174,7 +184,7 @@
       "BaseCallbackProxy": {
         "address": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
         "runtimeHash": "0xe9180319ff981b2d5933544a0ae074e451a6e82a7e1da45c1452539e15338f52",
-        "matches": "deployments/m4e2.stage5.verified.json provider implementation evidence"
+        "matches": "Live RPC code hash observed; address and provider implementation binding reconciled to Stage 5 and Stage 1 artifacts. No authoritative artifact runtime hash is recorded."
       },
       "LasnaFinancialReactive": {
         "address": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",

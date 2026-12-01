@@ -1562,6 +1562,8 @@ def validate_stage6_recovery(m, mode):
     expected_runtime = {
         "BaseManager": (stage3b["conditionalAddresses"]["manager"], stage3b["factoryDeployment"]["runtimeHashes"]["manager"]),
         "BaseLiquidityVault": (stage3b["conditionalAddresses"]["liquidityVault"], stage3b["factoryDeployment"]["runtimeHashes"]["vault"]),
+        "BaseTestnetCreditFactory": (stage3b["conditionalAddresses"]["nestedFactory"], stage3b["factoryDeployment"]["runtimeHashes"]["factory"]),
+        "BaseDemoDeploymentFactory": (stage3b["conditionalAddresses"]["outerFactoryNonce18"], stage3b["factoryDeployment"]["runtimeHashes"]["outer"]),
         "BaseDemoToken": (stage1["tokenPreflight"]["predictedAddress"], stage1["tokenPreflight"]["runtimeBytecodeHash"]),
         "UnichainCollateralVault": (stage2["predictedAddress"], stage2["expectedRuntimeHashWithBinderAndChainImmutables"]),
         "BaseVerifier": (stage3b["verifierDeployment"]["address"], stage3b["verifierDeployment"]["runtimeHash"]),
@@ -1589,11 +1591,18 @@ def validate_stage6_recovery(m, mode):
         != address(stage5["bindings"]["manager"], "Stage 5 manager")
         or address(runtime["liveBindingChecks"]["reactiveReceiver"], "Reactive receiver")
         != address(stage5["bindings"]["receiver"], "Stage 5 receiver")
+        or address(runtime["liveBindingChecks"]["reactiveOperator"], "Reactive operator")
+        != address(stage4["reactive"]["operator"], "Stage 4 Reactive operator")
         or runtime["liveBindingChecks"]["reactiveActive"] is not True
         or runtime["liveBindingChecks"]["reactiveCallbackGas"] != stage5["verifiedState"]["reactive"]["callbackGas"]
+        or address(runtime["liveBindingChecks"]["registryMarket"], "registry market")
+        != address(stage4["registry"]["market"], "Stage 4 registry market")
         or runtime["liveBindingChecks"]["registryManager"] != stage5["bindings"]["manager"]
         or runtime["liveBindingChecks"]["receiverManager"] != stage5["bindings"]["manager"]
         or runtime["liveBindingChecks"]["receiverRegistry"] != stage5["bindings"]["registry"]
+        or not re.fullmatch(r"0x[0-9a-fA-F]{64}", stage5["verifiedState"]["providers"]["base"]["implementationSlot"])
+        or stage5["verifiedState"]["providers"]["base"]["implementationSlot"][-40:].lower()
+        != address(stage1["tokenPreflight"]["providerImplementation"], "Stage 1 Base provider implementation")
     ):
         fail("recovery: Stage 5 live bindings differ from authoritative deployment evidence")
 
