@@ -1301,8 +1301,8 @@
       "0x809ae81361be2484e4fafce44128815650622a76818af89444e64d51d7a1d888",
       "0x3bb50fc12ce7d34e60d652b40144d67de8c40aaa0b63749543325d3bf5dd3dc1",
       "0x1586314451117401ff07800eb2d7dbd925a1dcc54ac9bee35805551421f2a8ba",
-      null,
-      null,
+      "0xd32f5a2cdbc5148b6978d19c8324ebd8af3f02b086ec8c7453dc231953598216",
+      "0x4d8e3bf4d4b128ca4aa8d01acce8268938dfe9e26a74cdef61b2763be475af45",
       null,
       null,
       null,
@@ -1319,15 +1319,15 @@
       true,
       true,
       true,
-      false,
-      false,
+      true,
+      true,
       false,
       false,
       false,
       false,
       false
     ],
-    "nextOrder": 10,
+    "nextOrder": 12,
     "finalStateVerified": false,
     "finalBoundaryChecks": {
       "lifetimePrincipalCreatedZero": true,
@@ -1868,6 +1868,9 @@
     "deployments/m4e2.stage6.tx8.reconciliation.json",
     "deployments/m4e2.stage6.tx9.preflight.json",
     "deployments/m4e2.stage6.tx9.reconciliation.json",
-    "deployments/m4e2.stage6.tx10.preflight.json"
+    "deployments/m4e2.stage6.tx10.preflight.json",
+    "deployments/m4e2.stage6.tx10.reconciliation.json",
+    "deployments/m4e2.stage6.tx11.preflight.json",
+    "deployments/m4e2.stage6.tx11.reconciliation.json"
   ]
 }

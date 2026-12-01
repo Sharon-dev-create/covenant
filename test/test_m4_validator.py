@@ -681,7 +681,7 @@ class Stage6ExpenditureAmendmentTests(unittest.TestCase):
         out = self.validate()
         self.assertIn('setup-only authorization accepted for next-order release', out)
         self.assertIn('no broadcast is performed', out)
-        self.assertEqual(self.m['verification']['nextOrder'], 10)
+        self.assertEqual(self.m['verification']['nextOrder'], 12)
 
     def test_completed_verification_accepts_consumed_amendment(self):
         self.complete_amended_synthetic()
