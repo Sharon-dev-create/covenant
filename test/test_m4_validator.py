@@ -783,5 +783,74 @@ class Stage6ExpenditureAmendmentTests(unittest.TestCase):
         self.rejected()
 
 
+class Stage6RecoveryValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.m = read('deployments/m4e2.stage6.recovery.pending.json')
+
+    def rejected(self, mode='plan'):
+        with self.assertRaises((ValueError, KeyError, TypeError)):
+            v.validate_stage6_recovery(self.m, mode)
+
+    def test_recovery_plan_passes_but_remains_unauthorized(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            v.validate_stage6_recovery(self.m, 'plan')
+        self.assertIn('does not sign, build or broadcast', out.getvalue())
+        self.assertFalse(self.m['authorized'])
+        self.assertEqual(self.m['verification']['nextOrder'], 1)
+
+    def test_recovery_broadcast_requires_separate_operator_approval(self):
+        self.rejected('broadcast')
+
+    def test_recovery_manifest_cannot_be_marked_authorized_for_plan(self):
+        self.m['authorized'] = True
+        self.rejected()
+
+    def test_recovery_receipts_must_be_contiguous(self):
+        self.m['verification']['receipts'][1] = {
+            'order': 2, 'transactionHash': '0x' + '11' * 32, 'status': '0x1'
+        }
+        self.rejected()
+
+    def test_recovery_next_order_must_follow_verified_prefix(self):
+        self.m['verification']['receipts'][0] = {
+            'order': 1, 'transactionHash': '0x' + '11' * 32, 'status': '0x1'
+        }
+        self.m['verification']['nextOrder'] = 1
+        self.rejected()
+
+    def test_recovery_ceiling_covers_four_times_l1_allowance(self):
+        self.m['transactions'][7]['individualCeilingWei'] = 1
+        self.rejected()
+
+    def test_recovery_does_not_double_count_funding_transfer(self):
+        self.m['expenditure']['participantTransfersAddedToRootAgain'] = True
+        self.rejected()
+
+    def test_original_stage6_broadcast_is_formally_blocked(self):
+        p = subprocess.run(
+            ['python3', str(ROOT / 'script/check_m4_manifest.py'),
+             str(ROOT / 'deployments/m4e2.stage6.pending.json'), 'stage6-broadcast'],
+            capture_output=True, text=True
+        )
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn('requires status', p.stderr)
+
+    def test_registration_deadline_headroom_required(self):
+        v.validate_recovery_deadlines(100000, 100000 + 14400, 100000 + 6 * 86400, 'register')
+        with self.assertRaises(ValueError):
+            v.validate_recovery_deadlines(100000, 100000 + 14399, 100000 + 6 * 86400, 'register')
+
+    def test_lock_requires_seventy_two_hours(self):
+        v.validate_recovery_deadlines(100000, 100000 + 21600, 100000 + 72 * 3600, 'lock')
+        with self.assertRaises(ValueError):
+            v.validate_recovery_deadlines(100000, 100000 + 21600, 100000 + 72 * 3600 - 1, 'lock')
+
+    def test_attestation_and_activation_stop_after_draw_deadline(self):
+        for action in ('attest', 'activate'):
+            with self.assertRaises(ValueError):
+                v.validate_recovery_deadlines(100000, 100000, 100000, action)
+
+
 if __name__ == '__main__':
     unittest.main()
