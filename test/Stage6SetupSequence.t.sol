@@ -21,6 +21,7 @@ interface Stage6Vm {
     function chainId(uint256) external;
     function getNonce(address) external view returns (uint64);
     function computeCreateAddress(address, uint256) external pure returns (address);
+    function expectRevert() external;
 }
 
 /// @dev Faithful local execution of all 16 proposed calls using the reviewed implementations.
@@ -208,6 +209,189 @@ contract Stage6SetupSequenceTest {
         require(manager.lifetimePrincipalCreated() == 0, "zero principal creation");
         require(collateral.totalLocked() == COLLATERAL_WEI && collateral.totalReleased() == 0, "collateral remains locked");
         _step(16, "FINAL_DISTRESSED_BOUNDARY", true);
+    }
+
+    function testRecoveryClosesOriginalAndRevokesCommitment() public {
+        (bytes32 originalId,, bytes32 originalLot,) = _prepareRecoveryAgreements();
+        (, CreditManagerCore.State state,) = manager.agreement(originalId);
+        assert(state == CreditManagerCore.State.Closed);
+        assert(vault.commitments(lender, originalId) == 0);
+        assert(vault.free(lender) == 1_000_000_000);
+        assert(vault.totalReserved() == 0);
+        assert(collateral.positions(originalLot).state == CollateralState.Locked);
+        assert(collateral.totalLocked() == COLLATERAL_WEI);
+    }
+
+    function testRecoveryUsesFreshNoncesAndIndependentDerivedLot() public {
+        (bytes32 originalId, bytes32 replacementId, bytes32 originalLot, bytes32 replacementLot) =
+            _prepareRecoveryAgreements();
+        (CreditManagerCore.Terms memory stored, CreditManagerCore.State state,) = manager.agreement(replacementId);
+        assert(originalId != replacementId);
+        assert(originalLot != replacementLot);
+        assert(state == CreditManagerCore.State.Draft);
+        assert(stored.borrowerNonce == 3 && stored.lenderNonce == 4);
+        assert(stored.consentDeadline >= block.timestamp);
+        assert(stored.drawDeadline > block.timestamp);
+        assert(stored.maturity > stored.drawDeadline);
+        assert(uint256(stored.maturity) - stored.drawDeadline <= manager.MAX_TERM());
+        assert(stored.cap == 300_000_000 && stored.autonomousRepayment == 200_000_000);
+        assert(stored.collateralAmount == COLLATERAL_WEI);
+        assert(manager.usedBorrowerNonce(borrower, 3));
+        assert(manager.usedLenderNonce(lender, 4));
+        assert(collateral.positionId(replacementId) == replacementLot);
+    }
+
+    function testRecoveryRequiresAcceptedEvidenceBeforeActivation() public {
+        (bytes32 originalId, bytes32 replacementId,, bytes32 replacementLot) = _prepareRecoveryAgreements();
+        _lockReplacement(replacementId);
+        vm.chainId(84532);
+        vm.expectRevert();
+        manager.activate(replacementId);
+        _acceptReplacementEvidence(replacementId, replacementLot);
+        vm.prank(root);
+        oracle.update(1_000_000_000_000);
+        vm.prank(root);
+        manager.activate(replacementId);
+        (, CreditManagerCore.State originalState,) = manager.agreement(originalId);
+        (, CreditManagerCore.State replacementState,) = manager.agreement(replacementId);
+        assert(originalState == CreditManagerCore.State.Closed);
+        assert(replacementState == CreditManagerCore.State.Active);
+        assert(verifier.verify(replacementId, replacementLot, borrower, COLLATERAL_WEI));
+    }
+
+    function testRecoveryFullHealthyAndDistressedSimulation() public {
+        (bytes32 originalId, bytes32 replacementId, bytes32 originalLot, bytes32 replacementLot) =
+            _prepareRecoveryAgreements();
+        _lockReplacement(replacementId);
+        vm.chainId(84532);
+        _acceptReplacementEvidence(replacementId, replacementLot);
+        vm.prank(root);
+        oracle.update(1_000_000_000_000);
+        vm.prank(root);
+        manager.activate(replacementId);
+        vm.prank(root);
+        market.setPosition(borrower, 800_000_000, 1_000_000_000);
+        assert(!market.isDistressed(borrower));
+        vm.prank(root);
+        market.setPosition(borrower, 800_000_000, 840_000_000);
+
+        (, CreditManagerCore.State originalState,) = manager.agreement(originalId);
+        (, CreditManagerCore.State replacementState, bytes32 reservationId) = manager.agreement(replacementId);
+        (address reservationLender, bytes32 reservationAgreement, uint256 reservedAmount,) =
+            vault.reservations(reservationId);
+        assert(originalState == CreditManagerCore.State.Closed);
+        assert(replacementState == CreditManagerCore.State.Active);
+        assert(collateral.positions(originalLot).state == CollateralState.Locked);
+        assert(collateral.positions(replacementLot).state == CollateralState.Locked);
+        assert(collateral.totalLocked() == 2 * COLLATERAL_WEI);
+        assert(collateral.totalReleased() == 0);
+        assert(vault.free(lender) == 700_000_000);
+        assert(vault.reserved(lender) == 300_000_000);
+        assert(vault.totalReserved() == 300_000_000);
+        assert(reservationLender == lender && reservationAgreement == replacementId);
+        assert(reservedAmount == 300_000_000);
+        assert(market.debt(borrower) == 800_000_000);
+        assert(market.health(borrower) == 1_050_000_000_000_000_000);
+        assert(market.isDistressed(borrower));
+        assert(token.balanceOf(borrower) == PAYOFF);
+        assert(manager.lifetimePrincipalCreated() == 0);
+        assert(manager.DEMO_LIFETIME_LIMIT() == 300_000_000);
+    }
+
+    function _prepareRecoveryAgreements()
+        private
+        returns (bytes32 originalId, bytes32 replacementId, bytes32 originalLot, bytes32 replacementLot)
+    {
+        vm.deal(root, 2 ether);
+        vm.prank(root);
+        token.mint(lender, 1_000_000_000);
+        vm.prank(root);
+        token.mint(borrower, PAYOFF);
+        vm.prank(lender);
+        token.approve(address(vault), 1_000_000_000);
+        vm.prank(lender);
+        vault.deposit(1_000_000_000);
+
+        CreditManagerCore.Terms memory originalTerms = terms;
+        originalId = manager.agreementId(originalTerms);
+        originalLot = collateral.positionId(originalId);
+        originalTerms.lotId = originalLot;
+        _registerTerms(originalTerms, originalId);
+        vm.prank(lender);
+        vault.setCommitment(originalId, 300_000_000);
+
+        vm.chainId(1301);
+        vm.prank(root);
+        collateral.bind(originalId, borrower, COLLATERAL_WEI);
+        vm.deal(borrower, COLLATERAL_WEI);
+        vm.prank(borrower);
+        collateral.lock{value: COLLATERAL_WEI}(originalId);
+        vm.chainId(84532);
+
+        vm.warp(originalTerms.drawDeadline);
+        vm.prank(root);
+        manager.expireUnused(originalId);
+        vm.prank(lender);
+        vault.setCommitment(originalId, 0);
+
+        CreditManagerCore.Terms memory replacementTerms = originalTerms;
+        replacementTerms.borrowerNonce = 3;
+        replacementTerms.lenderNonce = 4;
+        replacementTerms.consentDeadline = uint64(block.timestamp + 21_600);
+        replacementTerms.drawDeadline = uint64(block.timestamp + 604_800);
+        replacementTerms.maturity = uint64(uint256(replacementTerms.drawDeadline) + 31_536_000);
+        replacementTerms.lotId = bytes32(0);
+        replacementId = manager.agreementId(replacementTerms);
+        replacementLot = collateral.positionId(replacementId);
+        replacementTerms.lotId = replacementLot;
+        assert(!manager.usedBorrowerNonce(borrower, 3));
+        assert(!manager.usedLenderNonce(lender, 4));
+        _registerTerms(replacementTerms, replacementId);
+    }
+
+    function _registerTerms(CreditManagerCore.Terms memory agreementTerms, bytes32 expectedId) private {
+        bytes32 digest = manager.digest(agreementTerms);
+        bytes memory borrowerSignature = _sign(BORROWER_KEY, digest);
+        bytes memory lenderSignature = _sign(LENDER_KEY, digest);
+        vm.prank(lender);
+        assert(manager.register(agreementTerms, borrowerSignature, lenderSignature) == expectedId);
+    }
+
+    function _lockReplacement(bytes32 agreementId) private {
+        vm.chainId(1301);
+        vm.prank(root);
+        collateral.bind(agreementId, borrower, COLLATERAL_WEI);
+        vm.deal(borrower, COLLATERAL_WEI);
+        vm.prank(borrower);
+        collateral.lock{value: COLLATERAL_WEI}(agreementId);
+    }
+
+    function _acceptReplacementEvidence(bytes32 agreementId, bytes32 lotId) private {
+        (CreditManagerCore.Terms memory stored,,) = manager.agreement(agreementId);
+        CollateralAttestationVerifier.CollateralLockAttestationV1 memory a =
+            CollateralAttestationVerifier.CollateralLockAttestationV1({
+                sourceChainId: 1301,
+                sourceVault: address(collateral),
+                destinationChainId: 84532,
+                destinationVerifier: address(verifier),
+                destinationManager: address(manager),
+                sourceBlockNumber: 2000,
+                sourceBlockHash: bytes32(uint256(0x44)),
+                sourceTxHash: bytes32(uint256(0x55)),
+                sourceLogIndex: 9,
+                agreementId: agreementId,
+                lotId: lotId,
+                borrower: borrower,
+                collateralAmount: COLLATERAL_WEI,
+                termsHash: manager.termsHash(stored),
+                signerEpoch: verifier.signerEpoch(),
+                policyVersion: verifier.policyVersion(),
+                expiresAt: uint64(block.timestamp + 1_800)
+            });
+        bytes[] memory signatures = new bytes[](3);
+        for (uint256 i; i < 3; i++) signatures[i] = _sign(0x1100 + i, verifier.digest(a));
+        vm.prank(root);
+        verifier.acceptLock(a, signatures);
     }
 
     function _native(uint256 order, address to, uint256 value) private {

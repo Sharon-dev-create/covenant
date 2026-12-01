@@ -1,8 +1,8 @@
 {
   "stageId": "stage6",
-  "status": "stage6-authorized-pending-broadcast",
+  "status": "stage6-formally-blocked-superseded-by-recovery",
   "milestoneVerdict": null,
-  "authorized": true,
+  "authorized": false,
   "commandsIncluded": false,
   "prerequisite": "deployments/m4e2.stage5.verified.json",
   "purpose": "exact future demonstration setup planning only; no transaction, risk trigger, callback, manager execution, financial draw, repayment or collateral release is authorized",
@@ -1872,5 +1872,14 @@
     "deployments/m4e2.stage6.tx10.reconciliation.json",
     "deployments/m4e2.stage6.tx11.preflight.json",
     "deployments/m4e2.stage6.tx11.reconciliation.json"
-  ]
+  ],
+  "recoveryControl": {
+    "recoveryId": "M4E2-STAGE6-REPLACEMENT-AGREEMENT-RECOVERY-20261201",
+    "blocked": true,
+    "superseded": true,
+    "historicalAuthorizationEvidencePreserved": true,
+    "completedOrdersRemainClosed": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "unexecutedOrders12To16RemainPreservedButBlocked": true,
+    "noBroadcastCommandIncluded": true
+  }
 }

@@ -741,7 +741,7 @@ STAGE6_TOP_LEVEL_KEYS = {
     "simulationEvidence", "signerSpecificSimulationRequirements", "requiredSignatures",
     "scope", "sequence", "planningCeilings", "expectedClosingBalancesAtCeiling",
     "repaymentFundingHorizon", "sequentialReceiptVerification", "requiredFreshChecks",
-    "stopConditions", "verification", "authorization", "evidence",
+    "stopConditions", "verification", "authorization", "evidence", "recoveryControl",
 }
 STAGE6_AUTH_KEYS = {
     "approved", "consumed", "evidence", "scope", "sequence", "ceilings",
@@ -1441,6 +1441,258 @@ def validate_stage6(m, stage5, trace, broadcast=False, verify=False, amendment=N
     print("Stage 6 offline " + detail + ". Live state, source finality, signatures, receipts and financial execution remain separate gates.")
 
 
+RECOVERY_COMPLETED_RECEIPTS = [
+    "0xf3ecdef6cc6010dd386facb55eaf76df98f363f0a57fe14a537eda9ba634ce13",
+    "0x4665dc46c1bf9afec474fab987b787c1dbfcc00484f59a3c4cb6c195d8ec7b7f",
+    "0x85f47f4101a1eae20205328c1f1f19c4e17ddb5781f6cc3274ac79981b52bd7c",
+    "0x71f6c43b12bcc19f5610b6ace84f20d022d6e2d1111c8133587cb03f4b6d1d54",
+    "0xc46c071a8ad82d5725169032f63b70ce10a6844c5c4904f130873bec57e3dba2",
+    "0x90a852eb25a8755673ccd9aa4dac50860bb6359bce1560e56a7f97ca832f2f43",
+    "0x809ae81361be2484e4fafce44128815650622a76818af89444e64d51d7a1d888",
+    "0x3bb50fc12ce7d34e60d652b40144d67de8c40aaa0b63749543325d3bf5dd3dc1",
+    "0x1586314451117401ff07800eb2d7dbd925a1dcc54ac9bee35805551421f2a8ba",
+    "0xd32f5a2cdbc5148b6978d19c8324ebd8af3f02b086ec8c7453dc231953598216",
+    "0x4d8e3bf4d4b128ca4aa8d01acce8268938dfe9e26a74cdef61b2763be475af45",
+]
+
+
+def validate_recovery_deadlines(now_timestamp, consent_deadline, draw_deadline, action):
+    now_ = uint(now_timestamp, "live recovery timestamp")
+    consent = uint(consent_deadline, "recovery consent deadline")
+    draw = uint(draw_deadline, "recovery draw deadline")
+    if action == "register":
+        if consent - now_ < 4 * 60 * 60 or draw - now_ < 6 * 24 * 60 * 60:
+            fail("recovery: insufficient consent or draw window before registration")
+    elif action == "lock":
+        if draw - now_ < 72 * 60 * 60:
+            fail("recovery: less than 72 hours remain before irreversible collateral lock")
+    elif action in ("attest", "activate"):
+        if draw <= now_:
+            fail("recovery: draw deadline passed before " + action)
+    else:
+        fail("recovery: unsupported deadline gate")
+
+
+def validate_stage6_recovery(m, mode):
+    """Validate a recovery plan without producing transactions or signatures."""
+    if mode not in ("plan", "broadcast", "verify"):
+        fail("recovery: unsupported mode")
+    if m.get("stageId") != "stage6-recovery":
+        fail("recovery: wrong stage")
+    if m.get("status") != "stage6-recovery-preparation-only-operator-approval-required":
+        fail("recovery: wrong or closed preparation status")
+    if m.get("authorized") is not False or m.get("commandsIncluded") is not False:
+        fail("recovery: the preparation manifest must remain unauthorized and command-free")
+    if m.get("milestoneVerdict") is not None:
+        fail("recovery: preparation cannot claim a verified milestone")
+    expected_keys = {
+        "stageId", "status", "milestoneVerdict", "authorized", "commandsIncluded",
+        "recoveryId", "verdict", "purpose", "blockedLegacyAuthorization",
+        "preservedArtifacts", "liveSnapshot", "originalAgreement", "replacementTerms",
+        "deadlineSafety", "transactions", "feePolicy", "expenditure", "expectedFinalState",
+        "stage5Preservation", "verification", "authorization", "stopConditions",
+    }
+    if set(m) != expected_keys:
+        fail("recovery: unrecognized manifest field")
+    if m["verdict"] != "M4-E.2 STAGE 6 REPLACEMENT AGREEMENT RECOVERY PACKAGE VERIFIED — OPERATOR APPROVAL REQUIRED":
+        fail("recovery: required verdict mismatch")
+    if len(m["transactions"]) != 12:
+        fail("recovery: exactly twelve replacement actions required")
+
+    legacy = load_public(ROOT / m["blockedLegacyAuthorization"]["manifest"])
+    if (
+        legacy.get("status") != "stage6-formally-blocked-superseded-by-recovery"
+        or legacy.get("authorized") is not False
+        or legacy.get("commandsIncluded") is not False
+        or legacy.get("recoveryControl", {}).get("recoveryId") != m["recoveryId"]
+        or len(legacy.get("sequence", [])) != 16
+        or legacy.get("verification", {}).get("receipts", [])[:11] != RECOVERY_COMPLETED_RECEIPTS
+        or any(legacy.get("verification", {}).get("receipts", [])[11:])
+        or not legacy.get("authorization", {}).get("approved")
+    ):
+        fail("recovery: original Stage 6 authorization is not blocked or historical record changed")
+    if m["blockedLegacyAuthorization"].get("status") != legacy["status"]:
+        fail("recovery: legacy block reference mismatch")
+
+    amendment = load_public(ROOT / "deployments/m4e2.stage6.expenditure.amendment.json")
+    if (
+        amendment.get("amendmentId") != "M4E2-STAGE6-EXPENDITURE-20261130"
+        or amendment.get("authorized") is not True
+        or amendment.get("consumed") is not False
+        or amendment.get("status") != "authorized-active-not-consumed"
+    ):
+        fail("recovery: original expenditure amendment history was not preserved")
+
+    preserved = m["preservedArtifacts"]
+    expected_preserved = {
+        "originalStage6Manifest": "deployments/m4e2.stage6.pending.json",
+        "originalExpenditureAuthorization": "deployments/m4e2.stage6.expenditure.amendment.json",
+        "completedReceipts": [f"deployments/m4e2.stage6.tx{i}.reconciliation.json" for i in range(1, 12)],
+        "originalSigningTerms": "deployments/m4e2.stage6.tx8.signing.terms.json",
+        "originalCollateralEvidence": "deployments/m4e2.stage6.tx11.reconciliation.json",
+        "unexecutedOriginalOrders": [12, 13, 14, 15, 16],
+        "unexecutedOrdersRemainUnreceipted": True,
+    }
+    stage6_exact(preserved, expected_preserved, "preserved original Stage 6 artifacts")
+    for i, expected_hash in enumerate(RECOVERY_COMPLETED_RECEIPTS, 1):
+        receipt = load_public(ROOT / f"deployments/m4e2.stage6.tx{i}.reconciliation.json").get("receipt", {})
+        if receipt.get("transactionHash", "").lower() != expected_hash:
+            fail("recovery: completed receipt " + str(i) + " changed")
+
+    if m["stage5Preservation"].get("artifact") != "deployments/m4e2.stage5.verified.json":
+        fail("recovery: Stage 5 evidence reference mismatch")
+    stage5 = load_public(ROOT / m["stage5Preservation"]["artifact"])
+    if (
+        stage5.get("status") != "stage5-verified-financial-route-configured"
+        or stage5.get("authorization", {}).get("consumed") is not True
+        or stage5.get("verifiedState", {}).get("reactive", {}).get("active") is not True
+        or stage5.get("verifiedState", {}).get("subscription", {}).get("matches") != 1
+        or m["stage5Preservation"].get("noRecoveryActionsTouchStage5") is not True
+    ):
+        fail("recovery: Stage 5 preserved state or route evidence mismatch")
+
+    original = m["originalAgreement"]
+    if (
+        original.get("agreementId") != "0x4d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a8239"
+        or original.get("lotId") != "0x22d29754c9f9436249f3b38f4f1029ccba79283f5745b090db839b3510a1b6c3"
+        or original.get("stateAtSnapshot") != "Draft"
+        or original.get("drawDeadlinePassedAtSnapshot") is not True
+        or original.get("lenderCommitmentWei") != 300_000_000
+        or original.get("reservedWei") != 0
+        or original.get("collateralPermanentlyLockedWei") != 1_000_000_000_000_000
+    ):
+        fail("recovery: original agreement state mismatch")
+
+    terms = m["replacementTerms"]
+    if terms.get("absoluteDeadlinesIncluded") is not False or terms.get("liveSignaturesIncluded") is not False:
+        fail("recovery: absolute deadlines or live signatures must not be included")
+    if (
+        terms.get("borrowerNonce") != 1 or terms.get("lenderNonce") != 1
+        or terms.get("consentDeadlineRule") != "fresh Base signing anchor + 21600"
+        or terms.get("drawDeadlineRule") != "fresh Base signing anchor + 604800"
+        or terms.get("maturityRule") != "drawDeadline + 31536000"
+        or terms.get("maximumTermSeconds") != 31_536_000
+        or terms.get("termSeconds") != 31_536_000
+        or terms.get("relationships") != {
+            "consentDeadline >= registration block.timestamp": True,
+            "drawDeadline > registration block.timestamp": True,
+            "maturity > drawDeadline": True,
+            "maturity - drawDeadline <= MAX_TERM": True,
+        }
+    ):
+        fail("recovery: deadline terms do not match implementation")
+
+    expected_order = [
+        ("base", "expireUnused(bytes32)"),
+        ("base", "setCommitment(bytes32,uint256)"),
+        ("unichain", "native transfer"),
+        ("base", "register((address,address,address,uint256,bytes32,uint256,address,address,bytes32,uint256,uint256,uint256,uint256,uint256,uint64,uint64,uint64,uint64,uint16),bytes,bytes)"),
+        ("base", "setCommitment(bytes32,uint256)"),
+        ("unichain", "bind(bytes32,address,uint256)"),
+        ("unichain", "lock(bytes32)"),
+        ("base", "acceptLock((uint256,address,uint256,address,address,uint256,bytes32,bytes32,uint256,bytes32,bytes32,address,uint256,bytes32,uint64,uint64,uint64),bytes[])"),
+        ("base", "update(uint256)"),
+        ("base", "activate(bytes32)"),
+        ("base", "setPosition(address,uint256,uint256)"),
+        ("base", "setPosition(address,uint256,uint256)"),
+    ]
+    for i, (item, expected) in enumerate(zip(m["transactions"], expected_order), 1):
+        if item.get("order") != i or (item.get("chain"), item.get("signature")) != expected:
+            fail("recovery: transaction order or function mismatch at " + str(i))
+        if item.get("operatorFeeWei") != 0 or item.get("l1FeeMultiplier") != 4:
+            fail("recovery: fee allowance or operator fee mismatch at " + str(i))
+        for field in ("gasLimit", "executionGasPriceCapWei", "l1FeeUpperBoundWei",
+                      "individualCeilingWei", "valueWei"):
+            uint(item.get(field), "recovery transaction " + str(i) + " " + field)
+        if item["individualCeilingWei"] < (
+            item["valueWei"] + item["gasLimit"] * item["executionGasPriceCapWei"]
+            + 4 * item["l1FeeUpperBoundWei"]
+        ):
+            fail("recovery: individual ceiling does not cover execution and 4x L1 at " + str(i))
+
+    deadline_safety = m["deadlineSafety"]
+    if (
+        deadline_safety.get("minimumConsentRemainingAtRegistrationSeconds") < 4 * 3600
+        or deadline_safety.get("minimumDrawRemainingAtRegistrationSeconds") < 6 * 86400
+        or deadline_safety.get("minimumDrawRemainingAtLockSeconds") < 72 * 3600
+        or deadline_safety.get("recheckAtAttestation") is not True
+        or deadline_safety.get("recheckAtActivation") is not True
+        or deadline_safety.get("stopIfInsufficient") is not True
+    ):
+        fail("recovery: deadline safety policy weakened")
+
+    expenditure = m["expenditure"]
+    root = expenditure["additionalRootExpenditureCeilingWei"]
+    if root != expenditure["baseRootCeilingWei"] + expenditure["unichainRootCeilingWei"]:
+        fail("recovery: root aggregate does not reconcile")
+    if root != sum(t["individualCeilingWei"] for t in m["transactions"]
+                   if t["signerRole"] == "root"):
+        fail("recovery: root transaction ceilings do not sum to root aggregate")
+    if expenditure["participantTransfersAddedToRootAgain"] is not False:
+        fail("recovery: participant funding is double-counted")
+    if expenditure["historicalAggregateExternalAndFeesWei"] != (
+        expenditure["historicalRootExpenditureWei"]
+        + expenditure["historicalLenderFeeExpenditureWei"]
+        + expenditure["historicalBorrowerFeeExpenditureWei"]
+    ):
+        fail("recovery: historical expenditure aggregate mismatch")
+    if expenditure["historicalGrossTransactionsIncludingPermanentCollateralWei"] != (
+        expenditure["historicalAggregateExternalAndFeesWei"]
+        + expenditure["originalPermanentCollateralWei"]
+    ):
+        fail("recovery: historical gross transaction cash flow mismatch")
+
+    verification = m["verification"]
+    receipts = verification.get("receipts")
+    if not isinstance(receipts, list) or len(receipts) != 12:
+        fail("recovery: twelve sequential receipt gates are required")
+    count = 0
+    for i, receipt in enumerate(receipts):
+        if receipt is None:
+            if any(later is not None for later in receipts[i + 1:]):
+                fail("recovery: a receipt is recorded before its predecessor")
+            break
+        if (
+            not isinstance(receipt, dict)
+            or receipt.get("order") != i + 1
+            or not re.fullmatch(r"0x[0-9a-fA-F]{64}", receipt.get("transactionHash", ""))
+            or receipt.get("status") != "0x1"
+        ):
+            fail("recovery: malformed or unsuccessful receipt at " + str(i + 1))
+        count += 1
+    if verification.get("nextOrder") != count + 1:
+        fail("recovery: next action is not the first unreceipted transaction")
+    if mode == "plan" and (count != 0 or verification.get("finalStateVerified") is not False):
+        fail("recovery: preparation cannot contain execution or final-state evidence")
+    if mode == "verify" and (count != 12 or verification.get("finalStateVerified") is not True):
+        fail("recovery: full sequential receipt record is incomplete")
+
+    authorization = m["authorization"]
+    if mode == "plan":
+        if authorization.get("authorized") is not False or authorization.get("approvalEvidence") is not None:
+            fail("recovery: plan must remain unauthorized")
+    elif mode == "broadcast":
+        if authorization.get("authorized") is not True or not authorization.get("approvalEvidence"):
+            fail("recovery: recovery broadcast is not authorized")
+        if count >= 12:
+            fail("recovery: all actions are already receipted; use recovery-verify")
+        window = verification.get("liveWindowCheck")
+        action = {4: "register", 7: "lock", 8: "attest", 10: "activate"}.get(count + 1)
+        if action:
+            if not isinstance(window, dict):
+                fail("recovery: fresh deadline window check required before " + action)
+            validate_recovery_deadlines(
+                window.get("latestBaseTimestamp"),
+                window.get("consentDeadline"),
+                window.get("drawDeadline"),
+                action,
+            )
+    elif mode == "verify" and count != 12:
+        fail("recovery: incomplete recovery receipt sequence")
+
+    print("Stage 6 recovery " + mode + " validation passed; this validator does not sign, build or broadcast transactions.")
+
+
 STAGE6_STAGE5_STATE_RESERVES = {
     "lasnaReserveWei": 750_000_000_000_000_000,
     "baseReserveWei": 120_000_000_000_000,
@@ -1448,7 +1700,7 @@ STAGE6_STAGE5_STATE_RESERVES = {
 
 
 def main():
-    modes = ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast", "stage4-plan", "stage4-broadcast", "stage5-plan", "stage5-broadcast", "stage5-verify", "stage6-plan", "stage6-broadcast", "stage6-verify")
+    modes = ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast", "stage4-plan", "stage4-broadcast", "stage5-plan", "stage5-broadcast", "stage5-verify", "stage6-plan", "stage6-broadcast", "stage6-verify", "recovery-plan", "recovery-broadcast", "recovery-verify")
     if len(sys.argv) != 3 or sys.argv[2] not in modes:
         fail("usage: check_m4_manifest.py MANIFEST " + "|".join(modes))
     with open(sys.argv[1], encoding="utf-8") as stream:
@@ -1485,6 +1737,9 @@ def main():
             verify=sys.argv[2] == "stage6-verify",
             amendment=amendment,
         )
+        return
+    if sys.argv[2] in ("recovery-plan", "recovery-broadcast", "recovery-verify"):
+        validate_stage6_recovery(m, sys.argv[2].removeprefix("recovery-"))
         return
     n, roles = m["networks"], m["roles"]
     for chain, chain_id, rpc in (("unichain", 1301, "https://sepolia.unichain.org"), ("base", 84532, "https://sepolia.base.org"), ("lasna", 5318007, "https://lasna-rpc.rnk.dev/")):
