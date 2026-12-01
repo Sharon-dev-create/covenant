@@ -1,11 +1,11 @@
 {
   "stageId": "stage6-recovery",
-  "status": "stage6-recovery-authorized-preflight-held",
-  "milestoneVerdict": null,
+  "status": "stage6-recovery-authorized-preflight-passed",
+  "milestoneVerdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 1 READY FOR OPERATOR EXECUTION",
   "authorized": true,
   "commandsIncluded": false,
   "recoveryId": "M4E2-STAGE6-REPLACEMENT-AGREEMENT-RECOVERY-20261201",
-  "verdict": "M4-E.2 STAGE 6 RECOVERY EXECUTION HELD",
+  "verdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 1 READY FOR OPERATOR EXECUTION",
   "purpose": "Alternative C only: preserve deployed contracts, Stage 5, lender liquidity, token balances, original collateral and completed receipts; close the expired original Draft and register a new bilateral agreement against an independently derived collateral lot. Planning only; no transaction, live signature or financial execution is authorized.",
   "blockedLegacyAuthorization": {
     "manifest": "deployments/m4e2.stage6.pending.json",
@@ -693,8 +693,19 @@
   "authorization": {
     "authorized": true,
     "approvalEvidence": "Explicit operator authorization: Covenant Stage 6 Replacement Agreement Recovery Authorization, 2026-12-01. Twelve transactions and approved ceilings recorded; execution remains held until mandatory preflight passes.",
-    "preflightStatus": "held",
-    "preflightBlocker": "Fresh Stage 5 reserve/provider-debt refresh differs from the preserved baseline: Lasna Reactive balance is 0 versus historical 750000000000000000 wei, and Base callback proxy balance is 1824172380900475596 wei versus historical 120000000000000 wei. Stop before transaction 1.",
+    "preflightStatus": "passed",
+    "preflightBlocker": null,
+    "providerAccounting": {
+      "lasnaReactiveReserveWei": 750000000000000000,
+      "lasnaReactiveDebtWei": 0,
+      "baseReceiverReserveWei": 120000000000000,
+      "baseReceiverDebtWei": 0,
+      "lasnaReserveMethod": "Lasna system reserves(address) for the FinancialReactive beneficiary",
+      "baseReserveMethod": "Base callback proxy reserves(address) for the FinancialCallbackReceiver beneficiary",
+      "nativeBalancesNotUsedAsReserveEvidence": true,
+      "activeSubscriptionUid": "0x457a59d917b5614ca94aa8c8f891e20d",
+      "activeSubscriptionCount": 1
+    },
     "timestampReconciliation": "Independent approved RPC timestamp checks differed by 63 seconds on Base and 47 seconds on Unichain; use fresh latest chain timestamps for execution, not session wall-clock timestamps.",
     "callbackProxyRuntimeHash": "0xe9180319ff981b2d5933544a0ae074e451a6e82a7e1da45c1452539e15338f52",
     "callbackProxyHistoricalStage5Evidence": "Matches the historical Base callback proxy/runtime hash recorded in docs/M4_FUNDING_REQUIREMENTS.md and docs/M4E2_STAGE5_PRECONFIG_GATE.md.",

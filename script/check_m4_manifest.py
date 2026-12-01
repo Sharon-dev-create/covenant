@@ -1485,6 +1485,7 @@ def validate_stage6_recovery(m, mode):
     if m.get("status") not in (
         "stage6-recovery-preparation-only-operator-approval-required",
         "stage6-recovery-authorized-preflight-held",
+        "stage6-recovery-authorized-preflight-passed",
     ):
         fail("recovery: wrong or closed preparation status")
     if m.get("commandsIncluded") is not False:
@@ -1495,10 +1496,15 @@ def validate_stage6_recovery(m, mode):
             or m.get("authorized") is not False
         ):
             fail("recovery: preparation mode must remain unauthorized")
-    elif m.get("status") != "stage6-recovery-authorized-preflight-held":
-        fail("recovery: authorized recovery mode requires the held preflight status")
-    if m.get("milestoneVerdict") is not None:
+    elif m.get("status") not in (
+        "stage6-recovery-authorized-preflight-held",
+        "stage6-recovery-authorized-preflight-passed",
+    ):
+        fail("recovery: authorized recovery mode requires an explicit held or passed preflight status")
+    if mode == "plan" and m.get("milestoneVerdict") is not None:
         fail("recovery: preparation cannot claim a verified milestone")
+    if mode == "broadcast" and m.get("milestoneVerdict") != "M4-E.2 STAGE 6 RECOVERY TRANSACTION 1 READY FOR OPERATOR EXECUTION":
+        fail("recovery: ready milestone mismatch")
     expected_keys = {
         "stageId", "status", "milestoneVerdict", "authorized", "commandsIncluded",
         "recoveryId", "verdict", "purpose", "blockedLegacyAuthorization",
