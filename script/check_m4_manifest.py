@@ -1487,8 +1487,16 @@ def validate_stage6_recovery(m, mode):
         "stage6-recovery-authorized-preflight-held",
     ):
         fail("recovery: wrong or closed preparation status")
-    if m.get("authorized") not in (False, True) or m.get("commandsIncluded") is not False:
+    if m.get("commandsIncluded") is not False:
         fail("recovery: the manifest must remain command-free")
+    if mode == "plan":
+        if (
+            m.get("status") != "stage6-recovery-preparation-only-operator-approval-required"
+            or m.get("authorized") is not False
+        ):
+            fail("recovery: preparation mode must remain unauthorized")
+    elif m.get("status") != "stage6-recovery-authorized-preflight-held":
+        fail("recovery: authorized recovery mode requires the held preflight status")
     if m.get("milestoneVerdict") is not None:
         fail("recovery: preparation cannot claim a verified milestone")
     expected_keys = {
