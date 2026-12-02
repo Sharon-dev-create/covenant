@@ -787,12 +787,7 @@ class Stage6ExpenditureAmendmentTests(unittest.TestCase):
 
 class Stage6RecoveryValidationTests(unittest.TestCase):
     def setUp(self):
-        self.m = read('deployments/m4e2.stage6.recovery.pending.json')
-        self.m['status'] = 'stage6-recovery-preparation-only-operator-approval-required'
-        self.m['authorized'] = False
-        self.m['milestoneVerdict'] = None
-        self.m['authorization']['authorized'] = False
-        self.m['authorization']['approvalEvidence'] = None
+        self.m = read('test/fixtures/m4e2.stage6.recovery.plan.json')
 
     def rejected(self, mode='plan'):
         with self.assertRaises((ValueError, KeyError, TypeError)):
@@ -820,6 +815,17 @@ class Stage6RecoveryValidationTests(unittest.TestCase):
     def test_recovery_root_allocation_must_match_corrected_classification(self):
         self.m['expenditure']['participantSubAllocationsWei']['rootOrders'] = [1, 2, 3]
         self.rejected()
+
+    def test_recovery_amendment_ceiling_must_match_authorized_schedule(self):
+        self.m['expenditure']['authorizedAmendment']['individualCeilingsWei']['2'] = 1
+        self.rejected()
+
+    def test_recovery_broadcast_accepts_approved_order_two(self):
+        approved = read('deployments/m4e2.stage6.recovery.pending.json')
+        out = io.StringIO()
+        with redirect_stdout(out):
+            v.validate_stage6_recovery(approved, 'broadcast')
+        self.assertIn('recovery broadcast validation passed', out.getvalue())
 
     def test_recovery_manifest_cannot_be_marked_authorized_for_plan(self):
         self.m['authorized'] = True

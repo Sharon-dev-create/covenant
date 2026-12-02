@@ -1524,6 +1524,7 @@ def validate_stage6_recovery(m, mode):
         "M4-E.2 STAGE 6 REPLACEMENT AGREEMENT RECOVERY PACKAGE VERIFIED — OPERATOR APPROVAL REQUIRED",
         "M4-E.2 STAGE 6 RECOVERY EXECUTION HELD",
         "M4-E.2 STAGE 6 RECOVERY TRANSACTION 1 READY FOR OPERATOR EXECUTION",
+        "M4-E.2 STAGE 6 RECOVERY TRANSACTION 2 READY FOR OPERATOR EXECUTION",
     ):
         fail("recovery: required verdict mismatch")
     if len(m["transactions"]) != 12:
@@ -1813,6 +1814,46 @@ def validate_stage6_recovery(m, mode):
             fail("recovery: mandatory preflight has not passed; execution is held")
         if count >= 12:
             fail("recovery: all actions are already receipted; use recovery-verify")
+        if verification.get("nextOrder") == 2:
+            order2_preflight = authorization.get("order2Preflight")
+            stage6_exact(order2_preflight, {
+                "readOnly": True,
+                "signatureOrBroadcastGenerated": False,
+                "chainId": 84532,
+                "signer": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+                "latestNonce": 4,
+                "pendingNonce": 4,
+                "originalCommitmentWei": 300_000_000,
+                "simulationEstimateGas": 56_383,
+                "simulationEthCallSucceeded": True,
+                "gasLimit": 80_000,
+                "maxPriorityFeePerGasWei": 1_000_000,
+                "maxFeePerGasWei": 15_000_000,
+                "operatorFeeWei": 0,
+                "feeBlockNumber": 66_343_804,
+                "feeBlockHash": "0x1c0fde23915f010f3105b855a3651d374f5c4bca3c71fd22e2d32aa1afe31577",
+                "feeBlockTimestamp": 1_796_190_629,
+                "independentL1FeeQuotes": [
+                    {"rpc": "https://base-sepolia-rpc.publicnode.com", "wei": 1_518_746_422_922},
+                    {"rpc": "https://sepolia.base.org", "wei": 1_518_746_422_922},
+                ],
+                "unsignedRlp": "0x02f86e83014a3404830f424083e4e1c0830138809487b3e5ca30c3ccdd6182539ffff004dba47f386580b844b98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000c0",
+                "calldata": "0xb98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000",
+                "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 8_729_982_830_026,
+                "approvedIndividualCeilingWei": 25_000_000_000_000,
+            }, "order 2 fresh preflight")
+            quoted_l1 = max(quote["wei"] for quote in order2_preflight["independentL1FeeQuotes"])
+            raw_expenditure = (
+                order2_preflight["gasLimit"] * order2_preflight["maxFeePerGasWei"]
+                + 4 * quoted_l1
+                + order2_preflight["operatorFeeWei"]
+            )
+            projected = (raw_expenditure * 6 + 4) // 5
+            if (
+                projected != order2_preflight["projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei"]
+                or projected > m["transactions"][1]["individualCeilingWei"]
+            ):
+                fail("recovery: order 2 expenditure exceeds its authorized ceiling")
         window = verification.get("liveWindowCheck")
         action = {4: "register", 7: "lock", 8: "attest", 10: "activate"}.get(count + 1)
         if action:
