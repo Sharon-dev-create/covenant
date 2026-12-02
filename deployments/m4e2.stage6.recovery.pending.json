@@ -804,7 +804,7 @@
     "transactionsAuthorized": true
   },
   "stopConditions": [
-    "Do not broadcast from this preparation package; authorized remains false.",
+    "Assistant must not sign or broadcast. Operator execution is manual, sequential, and limited to the next authorized order after all fresh gates pass.",
     "Stop if latest block time, account balances/nonces, original state, roles, runtime hashes, bindings, fees, L1 quote, Stage 5 route or participant liquidity differ from fresh checks.",
     "Stop if either replacement nonce is used, or consent/draw deadline windows fail their gates.",
     "Stop if less than 72 hours remain before drawDeadline at lock time, or drawDeadline has passed before attestation or activation.",
