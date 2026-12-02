@@ -1,0 +1,12 @@
+.container {
+  width: min(100% - (var(--mkt-gutter) * 2), var(--mkt-container));
+  margin-inline: auto;
+}
+
+.narrow {
+  width: min(100% - (var(--mkt-gutter) * 2), var(--mkt-container-narrow));
+}
+
+.full {
+  width: min(100% - (var(--mkt-gutter) * 2), calc(var(--mkt-container) + 8rem));
+}

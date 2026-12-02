@@ -1,0 +1,16 @@
+.section {
+  position: relative;
+  padding-block: var(--mkt-section-y);
+}
+
+.tight {
+  padding-block: var(--mkt-section-y-tight);
+}
+
+.borderTop {
+  border-top: 1px solid var(--mkt-border);
+}
+
+.borderBottom {
+  border-bottom: 1px solid var(--mkt-border);
+}

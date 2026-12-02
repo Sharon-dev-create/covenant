@@ -1,0 +1,88 @@
+.marketing-shell {
+  --mkt-bg: #0B090D;
+  --mkt-surface: #141017;
+  --mkt-surface-alt: #1A151F;
+  --mkt-purple: #8B20DE;
+  --mkt-purple-soft: #A855F7;
+  --mkt-orange: #E68B55;
+  --mkt-text: #F4F0EA;
+  --mkt-text-muted: #B8B1BE;
+  --mkt-border: rgba(244, 240, 234, 0.12);
+  --mkt-border-strong: rgba(244, 240, 234, 0.22);
+  --mkt-grid-line: rgba(244, 240, 234, 0.07);
+  --mkt-focus: #A855F7;
+  --mkt-shadow-purple: rgba(139, 32, 222, 0.18);
+
+  /* Marketing-scoped brand compatibility: preserves logo geometry, allows marketing color. */
+  --brand-mark: var(--mkt-text);
+
+  --mkt-font-sans: var(--font-marketing-sans), Inter, system-ui, -apple-system, sans-serif;
+  --mkt-font-serif: var(--font-marketing-serif), "Instrument Serif", Georgia, serif;
+  --mkt-font-mono: var(--font-marketing-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --mkt-radius-sm: 2px;
+  --mkt-radius-md: 4px;
+  --mkt-radius-lg: 6px;
+
+  --mkt-container: 88rem;
+  --mkt-container-narrow: 52rem;
+  --mkt-gutter: clamp(1rem, 4vw, 3rem);
+  --mkt-section-y: clamp(4.5rem, 8vw, 8rem);
+  --mkt-section-y-tight: clamp(3rem, 5vw, 5rem);
+
+  --mkt-transition: 180ms ease;
+  color-scheme: dark;
+  background: var(--mkt-bg);
+  color: var(--mkt-text);
+  font-family: var(--mkt-font-sans);
+  line-height: 1.6;
+  position: relative;
+  isolation: isolate;
+}
+
+.marketing-shell *,
+.marketing-shell *::before,
+.marketing-shell *::after {
+  box-sizing: border-box;
+}
+
+.marketing-shell :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+
+.marketing-shell :where(img, svg, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+.marketing-shell :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.marketing-shell :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+}
+
+.marketing-shell :focus-visible {
+  outline: 2px solid var(--mkt-focus);
+  outline-offset: 3px;
+}
+
+.marketing-shell ::selection {
+  background: rgba(139, 32, 222, 0.35);
+  color: var(--mkt-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-shell *,
+  .marketing-shell *::before,
+  .marketing-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,9 @@
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--mkt-border);
+}
+
+.strong {
+  background: var(--mkt-border-strong);
+}

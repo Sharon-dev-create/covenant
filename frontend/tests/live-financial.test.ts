@@ -51,3 +51,52 @@ test('invalid IDs fail before a contract read or preparation', async () => {
   await assert.rejects(financialQueries.agreement(new URLSearchParams({ id: 'demo-001' })), QueryInputError);
   await assert.rejects(financialQueries.prepareRepayment(new URLSearchParams({ id: 'demo-001' })), QueryInputError);
 });
+
+test('confirmed receipts define events while unknown transactions omit them', async context => {
+  const hash = '0x' + 'ab'.repeat(32);
+  const address = '0x1111111111111111111111111111111111111111';
+  let transactionKnown = true;
+  context.mock.method(globalThis, 'fetch', async (request: string | URL | Request, init?: RequestInit) => {
+    const { id, method } = await new Request(request, init).json();
+    let result;
+    if (method === 'eth_chainId') result = '0x14a34';
+    else if (method === 'eth_blockNumber') result = '0x3dd0000';
+    else if (method === 'eth_getTransactionReceipt') {
+      result = transactionKnown ? {
+        transactionHash: hash, transactionIndex: '0x0', blockHash: '0x' + 'cd'.repeat(32), blockNumber: '0x3dd0000',
+        from: address, to: address, cumulativeGasUsed: '0x0', gasUsed: '0x0', contractAddress: null,
+        logs: [], logsBloom: '0x' + '00'.repeat(256), status: '0x1', type: '0x2', effectiveGasPrice: '0x1',
+      } : null;
+      transactionKnown = false;
+    } else if (method === 'eth_getTransactionByHash') result = null;
+    else throw new Error(`Unexpected RPC method ${method}`);
+    return Response.json({ jsonrpc: '2.0', id, result });
+  });
+
+  const confirmed = await financialQueries.receipt(new URLSearchParams({ chain: 'base', hash }));
+  assert.equal(confirmed.status, 'Confirmed');
+  assert.deepEqual(confirmed.events, []);
+
+  const unknown = await financialQueries.receipt(new URLSearchParams({ chain: 'base', hash }));
+  assert.equal(unknown.status, 'Unknown transaction');
+  assert.equal('events' in unknown, false);
+});
+
+test('unsigned token approval encodes the CreditLiquidityVault spender', async context => {
+  context.mock.method(globalThis, 'fetch', async (request: string | URL | Request, init?: RequestInit) => {
+    const { id, method } = await new Request(request, init).json();
+    const values: Record<string, string> = {
+      eth_chainId: '0x14a34', eth_blockNumber: '0x3dd0000', eth_getBalance: '0x0',
+    };
+    assert.ok(Object.hasOwn(values, method));
+    return Response.json({ jsonrpc: '2.0', id, result: values[method] });
+  });
+  const result = await financialQueries.prepareLiquidity(new URLSearchParams({
+    account: '0x1111111111111111111111111111111111111111', action: 'approve', amount: '1000000',
+  }));
+  const decoded = decodeFunctionData({ abi: DemoToken, data: result.data });
+  assert.equal(decoded.functionName, 'approve');
+  assert.equal(decoded.args?.[0].toLowerCase(), financial.base.vault.toLowerCase());
+  assert.equal(decoded.args?.[1], 1000000n);
+  assert.match(result.blockers[0], /native balance/);
+});

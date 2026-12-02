@@ -1,10 +1,10 @@
-import { encodeAbiParameters, encodeFunctionData, getAbiItem, hashTypedData, hashStruct, keccak256, recoverAddress, zeroHash, type Address, type Hex } from 'viem';
+import { encodeAbiParameters, encodeFunctionData, getAbiItem, hashTypedData, hashStruct, keccak256, recoverAddress, zeroHash, type AbiParameterToPrimitiveType, type Address, type Hex } from 'viem';
 import { TestnetCreditManager } from './abis/live.ts';
 
 const registration = getAbiItem({ abi: TestnetCreditManager, name: 'register' });
 export const signingTypes = { Terms: registration.inputs[0].components } as const;
 
-type Terms = import('viem').AbiParametersToPrimitiveTypes<typeof registration.inputs>[0];
+type Terms = AbiParameterToPrimitiveType<typeof registration.inputs[0], 'inputs'>;
 
 export type SerializedTerms = { [K in keyof Terms]: Terms[K] extends bigint ? string : Terms[K] };
 

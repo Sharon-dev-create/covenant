@@ -1,0 +1,19 @@
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  background-image:
+    linear-gradient(to right, var(--mkt-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mkt-grid-line) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.2));
+}
+
+.dense {
+  background-size: 2rem 2rem;
+}
+
+.faded {
+  opacity: 0.55;
+}

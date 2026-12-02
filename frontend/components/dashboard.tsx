@@ -113,7 +113,16 @@ export function DashboardContent({ view, overview, agreementId }: { view: View; 
           <li>Emit a signal for the simulated position with 800 cMOCK in external debt. Lasna observes it and requests a Base callback.</li>
           <li>In a successful outcome, Base applies 200 cMOCK to the designated debt. Base then records 200 cMOCK principal, frees the unused reserve, and leaves 800 cMOCK free.</li>
         </ol>
-        <p>The dashboard shows the scenario before the illustrated repayment. The callback request alone does not establish execution.</p>
+        <h3>Expected accounting after execution</h3>
+        <dl className="detail-list">
+          <div><dt>External market debt</dt><dd>600 cMOCK</dd></div>
+          <div><dt>Covenant principal</dt><dd>200 cMOCK</dd></div>
+          <div><dt>Free lender liquidity</dt><dd>800 cMOCK</dd></div>
+          <div><dt>Locked collateral</dt><dd>0.001 Unichain test ETH</dd></div>
+        </dl>
+        <p>Reactive observes the Base risk signal and requests the callback that lets the manager evaluate and execute the authorized draw. Only the manager DrawExecuted event is the evidence of execution.</p>
+        <p>The token, market, balances and outcomes above are illustrative. The live view reads deployed testnet infrastructure. Collateral acceptance uses trusted attestors, and the demonstration vault permanently locks collateral.</p>
+        <Link className="text-link" href="/dashboard/activity?mode=live">Inspect live route readiness and activity</Link>
       </Panel>;
     case 'create':
       return null;

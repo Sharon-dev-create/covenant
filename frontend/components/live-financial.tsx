@@ -350,7 +350,7 @@ function ReceiptLookup() {
   const result = useFinancialRead('receipt', params ?? null);
   const status = result.state.kind === 'success' ? result.state.data.status : null;
   const relevantConfirmed = result.state.kind === 'success' && result.state.data.status === 'Confirmed' &&
-    'events' in result.state.data && result.state.data.events.length > 0;
+    'events' in result.state.data && Boolean(result.state.data.events?.length);
   useEffect(() => {
     if (relevantConfirmed) window.dispatchEvent(new Event(receiptRefreshEvent));
   }, [relevantConfirmed]);
@@ -369,7 +369,7 @@ function ReceiptLookup() {
     <ReadResult result={result}>{data => <>
       <p role="status">{data.status}{data.block ? ` at block ${data.block}` : ''}</p>
       {'classification' in data && <p>{data.classification}</p>}
-      {'events' in data && data.events.length > 0 && <ul>{data.events.map((event, index) => <li key={index}>{describeFinancialEvent(event.name, event.args)}</li>)}</ul>}
+      {'events' in data && Boolean(data.events?.length) && <ul>{data.events?.map((event, index) => <li key={index}>{describeFinancialEvent(event.name, event.args)}</li>)}</ul>}
       {data.status === 'Reverted' && <p>Confirm the provider attempt and trigger correlation before treating a revert as temporary or eligible for retry.</p>}
     </>}</ReadResult>
   </Panel>;

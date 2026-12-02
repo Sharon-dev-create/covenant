@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { callbackOutcome, describeFinancialEvent } from '../lib/financial-activity.ts';
+import { callbackOutcome, classifyReceipt, describeFinancialEvent } from '../lib/financial-activity.ts';
 
 test('only a manager draw event is labeled successful financial execution', () => {
   assert.equal(describeFinancialEvent('RiskSignaled'), 'Risk event detected');
@@ -19,4 +19,16 @@ test('missing, duplicate and terminal records stay distinct', () => {
   assert.equal(describeFinancialEvent('Disposition', { outcome: 3 }), 'Callback delivered · terminal disposition');
   assert.equal(describeFinancialEvent('Duplicate'), 'Duplicate callback delivery');
   assert.equal(describeFinancialEvent('FinancialSignalDuplicate'), 'Duplicate source observation');
+});
+
+test('a receipt distinguishes mined delivery, draw, duplicate and incomplete correlation', () => {
+  const outer = { receipt: 'success', draws: 0, dispositions: 0, duplicates: 0 } as const;
+  assert.match(classifyReceipt(outer), /no Covenant execution evidence/);
+  assert.match(classifyReceipt({ ...outer, dispositions: 1 }), /Callback delivered/);
+  assert.match(classifyReceipt({ ...outer, duplicates: 1 }), /Duplicate/);
+  assert.match(classifyReceipt({ ...outer, draws: 1, dispositions: 1 }), /Successful financial execution/);
+  assert.match(classifyReceipt({ ...outer, receipt: 'reverted' }), /correlation incomplete/);
+  const attempt = { triggerId: 'fixture-trigger', requestExists: true, receiverRecordAbsent: true };
+  assert.match(classifyReceipt({ ...outer, receipt: 'reverted', verifiedFailedAttempt: attempt }), /Correlated temporary/);
+  assert.match(classifyReceipt({ ...outer, receipt: 'reverted', verifiedFailedAttempt: { ...attempt, receiverRecordAbsent: false } }), /correlation incomplete/);
 });

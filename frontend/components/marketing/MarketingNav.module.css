@@ -1,0 +1,193 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--mkt-bg);
+  border-bottom: 1px solid var(--mkt-border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+  min-height: 4.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  flex: none;
+  color: var(--mkt-text);
+}
+
+.brand :global(.covenant-logo) {
+  font-size: 1.08rem;
+  letter-spacing: -0.03em;
+}
+
+.brand :global(.covenant-logo svg) {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.9rem);
+  margin-left: auto;
+}
+
+.link {
+  position: relative;
+  padding-block: 0.4rem;
+  color: var(--mkt-text-muted);
+  font-family: var(--mkt-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: color var(--mkt-transition);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--mkt-purple-soft);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--mkt-transition);
+}
+
+.desktopNav .link {
+  color: var(--mkt-text-muted);
+}
+
+.desktopNav .link:hover {
+  color: var(--mkt-text);
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.launch {
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.045em;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.1rem;
+  border: 0;
+  color: var(--mkt-text);
+  font-family: var(--mkt-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.menuLines {
+  display: grid;
+  gap: 0.28rem;
+  width: 1.1rem;
+}
+
+.menuLines i {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transition: transform var(--mkt-transition);
+}
+
+.menuButton[aria-expanded="true"] .menuLines i:first-child {
+  transform: translateY(0.17rem) rotate(45deg);
+}
+
+.menuButton[aria-expanded="true"] .menuLines i:last-child {
+  transform: translateY(-0.17rem) rotate(-45deg);
+}
+
+.mobilePanel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding-block: 0.35rem 1rem;
+  border-bottom: 1px solid var(--mkt-border);
+  background: var(--mkt-bg);
+  box-shadow: 0 1.75rem 2.5rem rgba(4, 2, 6, 0.45);
+}
+
+.mobileNav {
+  display: grid;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--mkt-border);
+  color: var(--mkt-text);
+  font-family: var(--mkt-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.mobileLink:last-child {
+  border-bottom: 0;
+  color: var(--mkt-purple-soft);
+}
+
+@media (min-width: 861px) {
+  .mobilePanel {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .inner {
+    min-height: 4.25rem;
+  }
+
+  .desktopNav,
+  .launch {
+    display: none;
+  }
+
+  .actions {
+    margin-left: auto;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand :global(.covenant-logo) {
+    font-size: 0.98rem;
+  }
+
+  .brand :global(.covenant-logo svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
