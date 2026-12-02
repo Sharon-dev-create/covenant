@@ -1712,6 +1712,27 @@ def validate_stage6_recovery(m, mode):
         or allocations.get("borrowerOrders") != [7]
     ):
         fail("recovery: corrected root/lender/borrower expenditure classification mismatch")
+    approved_amendment = expenditure.get("authorizedAmendment")
+    expected_amendment_ceilings = {
+        str(item["order"]): item["individualCeilingWei"]
+        for item in m["transactions"][1:]
+    }
+    if (
+        not isinstance(approved_amendment, dict)
+        or approved_amendment.get("amendmentId") != "M4E2-STAGE6-RECOVERY-EXPENDITURE-20261202"
+        or approved_amendment.get("status") != "operator-approved"
+        or approved_amendment.get("appliesToOrders") != list(range(2, 13))
+        or approved_amendment.get("individualCeilingsWei") != expected_amendment_ceilings
+        or approved_amendment.get("baseRootCeilingWei") != 131_000_000_000_000
+        or approved_amendment.get("unichainRootCeilingWei") != 1_048_000_000_000_000
+        or approved_amendment.get("rootAggregateWei") != 1_179_000_000_000_000
+        or approved_amendment.get("lenderCeilingWei") != 77_000_000_000_000
+        or approved_amendment.get("borrowerCeilingWei") != 1_024_000_000_000_000
+        or approved_amendment.get("lasnaCeilingWei") != 0
+        or not isinstance(approved_amendment.get("approvalEvidence"), str)
+        or not approved_amendment["approvalEvidence"].strip()
+    ):
+        fail("recovery: approved expenditure amendment does not match the authorized ceilings")
     if root != expenditure["baseRootCeilingWei"] + expenditure["unichainRootCeilingWei"]:
         fail("recovery: root aggregate does not reconcile")
     explicit_root_orders = allocations["rootOrders"]
@@ -1732,6 +1753,16 @@ def validate_stage6_recovery(m, mode):
         if m["transactions"][i - 1]["chain"] == "unichain"
     ):
         fail("recovery: Unichain root-order allocation mismatch")
+    if allocations["baseLenderOrders2_4_5"] != sum(
+        m["transactions"][i - 1]["individualCeilingWei"]
+        for i in allocations["lenderOrders"]
+    ):
+        fail("recovery: lender participant allocation mismatch")
+    if allocations["unichainBorrowerLockAndFeeCeiling"] != sum(
+        m["transactions"][i - 1]["individualCeilingWei"]
+        for i in allocations["borrowerOrders"]
+    ):
+        fail("recovery: borrower participant allocation mismatch")
     if expenditure["participantSubAllocationsWei"].get("participantTransfersAddedToRootAgain") is not False:
         fail("recovery: participant funding is double-counted")
     if expenditure["historicalAggregateExternalAndFeesWei"] != (
