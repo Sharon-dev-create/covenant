@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600" role="img" aria-labelledby="title description">
+  <title id="title">Covenant Capital Flow</title>
+  <desc id="description">Abstract purple and warm-orange formations connected by fine capital-flow paths.</desc>
+  <defs>
+    <linearGradient id="violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bc42ff"/>
+      <stop offset="1" stop-color="#54108a"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9419e8"/>
+      <stop offset="1" stop-color="#54108a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="600" fill="#0c090b"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M205 284H1715" stroke="#54108a" stroke-opacity=".22"/>
+    <path d="M130 446H1790" stroke="#54108a" stroke-opacity=".3"/>
+    <path d="M350 280 960 346 1600 282" stroke="#9419e8" stroke-opacity=".32"/>
+    <path d="M350 438 960 354 1600 432" stroke="#54108a" stroke-opacity=".3"/>
+    <path d="M480 322 930 370M990 370 1440 324" stroke="#e68b55" stroke-opacity=".4" stroke-dasharray="72 34"/>
+  </g>
+  <g fill="url(#violet)">
+    <rect x="208" y="296" width="21" height="94" rx="10" transform="rotate(-7 218 343)"/>
+    <rect x="250" y="292" width="24" height="166" rx="12" opacity=".58" transform="rotate(4 262 375)"/>
+    <rect x="294" y="274" width="18" height="128" rx="9" transform="rotate(-3 303 338)"/>
+    <rect x="340" y="266" width="28" height="204" rx="14" transform="rotate(7 354 368)"/>
+    <rect x="393" y="272" width="20" height="136" rx="10" transform="rotate(-5 403 340)"/>
+    <rect x="438" y="280" width="24" height="170" rx="12" transform="rotate(3 450 365)"/>
+    <rect x="625" y="286" width="24" height="160" rx="12" transform="rotate(-8 637 366)"/>
+    <rect x="675" y="270" width="18" height="126" rx="9" transform="rotate(4 684 333)"/>
+    <rect x="723" y="276" width="25" height="178" rx="12" transform="rotate(-4 735 365)"/>
+    <rect x="778" y="258" width="19" height="146" rx="9" transform="rotate(6 787 331)"/>
+    <rect x="826" y="268" width="27" height="196" rx="13" transform="rotate(-5 839 366)"/>
+    <rect x="875" y="274" width="20" height="150" rx="10" transform="rotate(3 885 349)"/>
+    <rect x="1436" y="284" width="22" height="128" rx="11" transform="rotate(6 1447 348)"/>
+    <rect x="1483" y="270" width="27" height="192" rx="13" transform="rotate(-5 1496 366)"/>
+    <rect x="1538" y="280" width="18" height="140" rx="9" transform="rotate(4 1547 350)"/>
+    <rect x="1582" y="254" width="28" height="216" rx="14" transform="rotate(-7 1596 362)"/>
+    <rect x="1638" y="274" width="20" height="150" rx="10" transform="rotate(5 1648 349)"/>
+    <rect x="1685" y="280" width="24" height="170" rx="12" transform="rotate(-4 1697 365)"/>
+  </g>
+  <g fill="url(#purple)">
+    <rect x="970" y="270" width="25" height="194" rx="12" transform="rotate(6 982 367)"/>
+    <rect x="1022" y="258" width="20" height="146" rx="10" transform="rotate(-4 1032 331)"/>
+    <rect x="1072" y="264" width="28" height="210" rx="14" transform="rotate(5 1086 369)"/>
+    <rect x="1130" y="272" width="20" height="152" rx="10" transform="rotate(-5 1140 348)"/>
+    <rect x="1178" y="284" width="24" height="174" rx="12" transform="rotate(4 1190 371)"/>
+    <rect x="1228" y="292" width="19" height="130" rx="9" transform="rotate(-3 1237 357)"/>
+  </g>
+  <g fill="#e68b55">
+    <path d="m522 310 7 7-7 7-7-7z"/>
+    <path d="m1380 310 7 7-7 7-7-7z"/>
+  </g>
+  <g fill="none">
+    <circle cx="360" cy="330" r="52" stroke="#9419e8" stroke-opacity=".4"/>
+    <circle cx="960" cy="354" r="54" stroke="#bc42ff" stroke-opacity=".34"/>
+    <circle cx="1600" cy="328" r="48" stroke="#9419e8" stroke-opacity=".38"/>
+  </g>
+  <g fill="#f4f0ea">
+    <circle cx="360" cy="330" r="12" opacity=".82"/>
+    <circle cx="1600" cy="328" r="10" opacity=".76"/>
+  </g>
+  <circle cx="960" cy="354" r="15" fill="#ffb08c"/>
+</svg>

@@ -4,7 +4,7 @@
               name="Covenant Capital Flow" id="0:2">
         <LayoutComponentStyle name="Artboard Style" id="0:5"/>
 
-        <Shape x="960" y="300" opacity="0" name="Pointer Field" id="0:1900">
+        <Shape x="0" y="0" opacity="0" name="Pointer Field" id="0:1900">
             <Rectangle width="1920" height="600" originX="0" originY="0" name="Hit Area"/>
             <Fill name="Invisible Hit Area">
                 <SolidColor colorValue="000C090B" name="Transparent"/>
@@ -44,35 +44,35 @@
             <Fill name="Fill"><SolidColor colorValue="FFF4F0EA" name="Cream"/></Fill>
         </Shape>
 
-        <Shape x="516" y="322" rotation="0.1" opacity="0.38" name="Energy Segment 01">
+        <Shape x="516" y="322" rotation="0.1" opacity="0.38" name="Energy Segment 01" id="0:311">
             <Rectangle width="74" height="3" cornerRadiusTL="1.5" name="Segment"/>
             <Fill name="Fill"><SolidColor colorValue="FFE68B55" name="Warm"/></Fill>
         </Shape>
-        <Shape x="620" y="334" rotation="0.1" opacity="0.18" name="Energy Segment 02">
+        <Shape x="620" y="334" rotation="0.1" opacity="0.18" name="Energy Segment 02" id="0:312">
             <Rectangle width="74" height="3" cornerRadiusTL="1.5" name="Segment"/>
             <Fill name="Fill"><SolidColor colorValue="FFE68B55" name="Warm"/></Fill>
         </Shape>
-        <Shape x="724" y="346" rotation="0.1" opacity="0.12" name="Energy Segment 03">
+        <Shape x="724" y="346" rotation="0.1" opacity="0.12" name="Energy Segment 03" id="0:313">
             <Rectangle width="74" height="3" cornerRadiusTL="1.5" name="Segment"/>
             <Fill name="Fill"><SolidColor colorValue="FFE68B55" name="Warm"/></Fill>
         </Shape>
-        <Shape x="828" y="358" rotation="0.1" opacity="0.12" name="Energy Segment 04">
+        <Shape x="828" y="358" rotation="0.1" opacity="0.12" name="Energy Segment 04" id="0:314">
             <Rectangle width="74" height="3" cornerRadiusTL="1.5" name="Segment"/>
             <Fill name="Fill"><SolidColor colorValue="FFE68B55" name="Warm"/></Fill>
         </Shape>
-        <Shape x="932" y="370" rotation="0.1" opacity="0.12" name="Energy Segment 05">
+        <Shape x="932" y="370" rotation="0.1" opacity="0.12" name="Energy Segment 05" id="0:315">
             <Rectangle width="74" height="3" cornerRadiusTL="1.5" name="Segment"/>
             <Fill name="Fill"><SolidColor colorValue="FFE68B55" name="Warm"/></Fill>
         </Shape>
-        <Shape x="1036" y="358" rotation="-0.07" opacity="0.12" name="Energy Segment 06">
+        <Shape x="1036" y="358" rotation="-0.07" opacity="0.12" name="Energy Segment 06" id="0:316">
             <Rectangle width="74" height="3" cornerRadiusTL="1.5" name="Segment"/>
             <Fill name="Fill"><SolidColor colorValue="FFE68B55" name="Warm"/></Fill>
         </Shape>
-        <Shape x="1140" y="346" rotation="-0.07" opacity="0.18" name="Energy Segment 07">
+        <Shape x="1140" y="346" rotation="-0.07" opacity="0.18" name="Energy Segment 07" id="0:317">
             <Rectangle width="74" height="3" cornerRadiusTL="1.5" name="Segment"/>
             <Fill name="Fill"><SolidColor colorValue="FFE68B55" name="Warm"/></Fill>
         </Shape>
-        <Shape x="1244" y="334" rotation="-0.07" opacity="0.38" name="Energy Segment 08">
+        <Shape x="1244" y="334" rotation="-0.07" opacity="0.38" name="Energy Segment 08" id="0:318">
             <Rectangle width="74" height="3" cornerRadiusTL="1.5" name="Segment"/>
             <Fill name="Fill"><SolidColor colorValue="FFE68B55" name="Warm"/></Fill>
         </Shape>
@@ -371,7 +371,7 @@
                 </AnimationState>
                 <AnimationState x="1520" y="120" animationId="0:205" id="0:93" stateName="Capital Committed">
                     <StateTransition stateToId="0:91"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:41" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:51"/></TransitionViewModelCondition></StateTransition>
-                    <StateTransition stateToId="0:92"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:41" propertyKey="637"/></BindablePropertyEnum></TransitionViewModelComparator><TransitionValueEnumComparator value="0:52"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:92"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:41" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:52"/></TransitionViewModelCondition></StateTransition>
                     <StateTransition stateToId="0:94"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:41" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:54"/></TransitionViewModelCondition></StateTransition>
                     <StateTransition stateToId="0:95"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:41" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:55"/></TransitionViewModelCondition></StateTransition>
                 </AnimationState>
@@ -408,7 +408,7 @@
         <LinearAnimation duration="120" name="Staggered Entrance" id="0:200">
             <KeyedObject objectId="0:321"><KeyedProperty propertyKey="14"><KeyFrameDouble value="392" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="356" frame="30"/><KeyFrameDouble value="356" frame="120"/></KeyedProperty><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.05" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="42"/><KeyFrameDouble value="1" frame="120"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:322"><KeyedProperty propertyKey="14"><KeyFrameDouble value="362" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="326" frame="42"/><KeyFrameDouble value="326" frame="120"/></KeyedProperty><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.05" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="54"/><KeyFrameDouble value="1" frame="120"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:323"><KeyedProperty propertyKey="14"><KeyFrameDouble value="400" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="364" frame="56"/><KeyFrameDouble value="364" frame="120"/></KeyedProperty><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.05" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></CubicEaseInterpolator></KeyFrameDouble><KeyFrameDouble value="1" frame="68"/><KeyFrameDouble value="1" frame="120"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:323"><KeyedProperty propertyKey="14"><KeyFrameDouble value="400" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="364" frame="56"/><KeyFrameDouble value="364" frame="120"/></KeyedProperty><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.05" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="68"/><KeyFrameDouble value="1" frame="120"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:331"><KeyedProperty propertyKey="14"><KeyFrameDouble value="376" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="340" frame="64"/><KeyFrameDouble value="340" frame="120"/></KeyedProperty><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.05" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="76"/><KeyFrameDouble value="1" frame="120"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:332"><KeyedProperty propertyKey="14"><KeyFrameDouble value="404" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="368" frame="72"/><KeyFrameDouble value="368" frame="120"/></KeyedProperty><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.05" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="84"/><KeyFrameDouble value="1" frame="120"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:341"><KeyedProperty propertyKey="14"><KeyFrameDouble value="400" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="364" frame="80"/><KeyFrameDouble value="364" frame="120"/></KeyedProperty><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.05" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.62" x2="0.42" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="92"/><KeyFrameDouble value="1" frame="120"/></KeyedProperty></KeyedObject>
@@ -421,7 +421,14 @@
             <KeyedObject objectId="0:336"><KeyedProperty propertyKey="14"><KeyFrameDouble value="370" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="363" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="378" frame="480" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="370" frame="720"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:343"><KeyedProperty propertyKey="14"><KeyFrameDouble value="358" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="365" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="350" frame="480" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="358" frame="720"/></KeyedProperty></KeyedObject>
 
-            <KeyedObject objectId="0:311"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.12" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.56" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="360" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.56" frame="540" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="720"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:311"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.16" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.62" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.16" frame="180"/><KeyFrameDouble value="0.16" frame="720"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:312"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.16" frame="0"/><KeyFrameDouble value="0.62" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.16" frame="240"/><KeyFrameDouble value="0.16" frame="720"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:313"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.12" frame="0"/><KeyFrameDouble value="0.58" frame="210" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="300"/><KeyFrameDouble value="0.12" frame="720"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:314"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.12" frame="0"/><KeyFrameDouble value="0.58" frame="270" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="360"/><KeyFrameDouble value="0.12" frame="720"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:315"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.12" frame="0"/><KeyFrameDouble value="0.58" frame="330" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="420"/><KeyFrameDouble value="0.12" frame="720"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:316"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.12" frame="0"/><KeyFrameDouble value="0.58" frame="390" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="480"/><KeyFrameDouble value="0.12" frame="720"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:317"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.16" frame="0"/><KeyFrameDouble value="0.62" frame="450" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.16" frame="540"/><KeyFrameDouble value="0.16" frame="720"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:318"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.38" frame="0"/><KeyFrameDouble value="0.62" frame="510" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.38" frame="600"/><KeyFrameDouble value="0.38" frame="720"/></KeyedProperty></KeyedObject>
 
             <KeyedObject objectId="0:361"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.12" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.27" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="360" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.27" frame="540" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="720"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:360"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0.12" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.48" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="360" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.48" frame="540" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.7" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.12" frame="720"/></KeyedProperty></KeyedObject>
