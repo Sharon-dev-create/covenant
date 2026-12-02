@@ -1503,8 +1503,14 @@ def validate_stage6_recovery(m, mode):
         fail("recovery: authorized recovery mode requires an explicit held or passed preflight status")
     if mode == "plan" and m.get("milestoneVerdict") is not None:
         fail("recovery: preparation cannot claim a verified milestone")
-    if mode == "broadcast" and m.get("milestoneVerdict") != "M4-E.2 STAGE 6 RECOVERY TRANSACTION 1 READY FOR OPERATOR EXECUTION":
-        fail("recovery: ready milestone mismatch")
+    if mode == "broadcast":
+        expected_milestone = (
+            "M4-E.2 STAGE 6 RECOVERY TRANSACTION "
+            + str(m["verification"].get("nextOrder"))
+            + " READY FOR OPERATOR EXECUTION"
+        )
+        if m.get("milestoneVerdict") != expected_milestone:
+            fail("recovery: ready milestone mismatch")
     expected_keys = {
         "stageId", "status", "milestoneVerdict", "authorized", "commandsIncluded",
         "recoveryId", "verdict", "purpose", "blockedLegacyAuthorization",
@@ -1701,17 +1707,17 @@ def validate_stage6_recovery(m, mode):
     root = expenditure["additionalRootExpenditureCeilingWei"]
     allocations = expenditure["participantSubAllocationsWei"]
     if (
-        allocations.get("rootOrders") != [1, 3, 6, 8, 9, 10, 11, 12]
+        allocations.get("rootOrders") != [3, 6, 8, 9, 10, 11, 12]
         or allocations.get("lenderOrders") != [2, 4, 5]
         or allocations.get("borrowerOrders") != [7]
     ):
         fail("recovery: corrected root/lender/borrower expenditure classification mismatch")
     if root != expenditure["baseRootCeilingWei"] + expenditure["unichainRootCeilingWei"]:
         fail("recovery: root aggregate does not reconcile")
-    if root != sum(t["individualCeilingWei"] for t in m["transactions"]
-                   if t["signerRole"] == "root"):
-        fail("recovery: root transaction ceilings do not sum to root aggregate")
     explicit_root_orders = allocations["rootOrders"]
+    if root != sum(t["individualCeilingWei"] for t in m["transactions"]
+                   if t["order"] in explicit_root_orders and t["signerRole"] == "root"):
+        fail("recovery: remaining root transaction ceilings do not sum to root aggregate")
     if root != sum(m["transactions"][i - 1]["individualCeilingWei"] for i in explicit_root_orders):
         fail("recovery: explicit root-order allocation does not reconcile")
     if expenditure["baseRootCeilingWei"] != sum(
