@@ -1887,15 +1887,15 @@ def validate_stage6_recovery(m, mode):
                 "operatorFeeWei": 0,
                 "senderBalanceWei": 8_864_606_648_770_920,
                 "recipientBalanceWei": 49_790_025_499_885,
-                "feeBlockNumber": 69_366_922,
-                "feeBlockHash": "0x83fc1e32e62dcac7bbaab600f576687361e3fd1ca3be000d541be6db637f4140",
-                "feeBlockTimestamp": 1_796_219_350,
+                "feeBlockNumber": 69_367_238,
+                "feeBlockHash": "0x00572d3421f32501943014e0faafa1666372e2e4671d616907745f4f636952ae",
+                "feeBlockTimestamp": 1_796_219_666,
                 "independentL1FeeQuotes": [
-                    {"rpc": "https://sepolia.unichain.org", "wei": 421_216_076_545},
-                    {"rpc": "https://unichain-sepolia-rpc.publicnode.com", "wei": 421_216_076_545},
+                    {"rpc": "https://sepolia.unichain.org", "wei": 596_384_941_615},
+                    {"rpc": "https://unichain-sepolia-rpc.publicnode.com", "wei": 596_384_941_615},
                 ],
                 "unsignedRlp": "0x02ee82051507830f4240832dc6c08275309418cd37c55cdc0f4e948aaaefc68b23f4a327a29587038d7ea4c6800080c0",
-                "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 1_002_129_837_167_416,
+                "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 1_002_970_647_719_752,
                 "approvedIndividualCeilingWei": 1_024_000_000_000_000,
             }, "order 3 fresh preflight")
             tx3 = m["transactions"][2]

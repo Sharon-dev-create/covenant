@@ -339,7 +339,7 @@
       "gasLimit": 30000,
       "executionGasPriceCapWei": 3000000,
       "l1CalldataSizeBytes": 36,
-      "l1FeeUpperBoundWei": 421216076545,
+      "l1FeeUpperBoundWei": 596384941615,
       "l1FeeMultiplier": 4,
       "operatorFeeWei": 0,
       "individualCeilingWei": 1024000000000000,
@@ -606,14 +606,14 @@
     }
   ],
   "feePolicy": {
-    "feeObservation": "2026-12-02 Base Sepolia order 2 exact-transaction fee quote at matching block 66482297; other dynamic transaction estimates still require execution-gate refresh.",
+    "feeObservation": "2026-12-02 Base Sepolia order 2 exact-transaction fee quote at matching block 66482297; order 3 exact unsigned EIP-1559 RLP quote at matching Unichain block 69367238.",
     "baseExecutionGasPriceWei": 6000000,
     "baseExecutionGasPriceCapWei": 15000000,
     "baseExecutionPriceHeadroom": "2.5x current gasPrice",
     "unichainExecutionGasPriceWei": 1500000,
     "unichainExecutionGasPriceCapWei": 3000000,
     "unichainExecutionPriceHeadroom": "2x current gasPrice",
-    "l1FeeUpperBoundSource": "Order 2 uses exact unsigned EIP-1559 RLP getL1Fee(bytes), independently quoted at matching Base block 66482297; other calls retain planning estimates until refreshed.",
+    "l1FeeUpperBoundSource": "Orders 2 and 3 use exact unsigned EIP-1559 RLP getL1Fee(bytes), independently quoted at matching Base and Unichain blocks respectively; dynamic later calls retain planning estimates until refreshed.",
     "l1FeeMultiplier": 4,
     "postFeeHeadroom": "20% above gasLimit * priceCap + 4x current L1 upper bound",
     "operatorFeeWei": 0,
@@ -835,21 +835,21 @@
       "operatorFeeWei": 0,
       "senderBalanceWei": 8864606648770920,
       "recipientBalanceWei": 49790025499885,
-      "feeBlockNumber": 69366922,
-      "feeBlockHash": "0x83fc1e32e62dcac7bbaab600f576687361e3fd1ca3be000d541be6db637f4140",
-      "feeBlockTimestamp": 1796219350,
+      "feeBlockNumber": 69367238,
+      "feeBlockHash": "0x00572d3421f32501943014e0faafa1666372e2e4671d616907745f4f636952ae",
+      "feeBlockTimestamp": 1796219666,
       "independentL1FeeQuotes": [
         {
           "rpc": "https://sepolia.unichain.org",
-          "wei": 421216076545
+          "wei": 596384941615
         },
         {
           "rpc": "https://unichain-sepolia-rpc.publicnode.com",
-          "wei": 421216076545
+          "wei": 596384941615
         }
       ],
       "unsignedRlp": "0x02ee82051507830f4240832dc6c08275309418cd37c55cdc0f4e948aaaefc68b23f4a327a29587038d7ea4c6800080c0",
-      "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 1002129837167416,
+      "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 1002970647719752,
       "approvedIndividualCeilingWei": 1024000000000000
     },
     "providerAccounting": {
