@@ -1,4 +1,8 @@
 name: covenant-capital-flow
+main: Covenant Capital Flow
+artboard:
+  width: 1920
+  height: 600
 logs:
   file: build/rive.log
   problems: build/problems.log

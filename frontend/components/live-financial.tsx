@@ -209,8 +209,12 @@ function RegistrationPreparation({ draft }: { draft: FinancialResponses['signing
     try {
       const { registrationCalldata, restoreTerms } = await import('../lib/financial-signing');
       const terms = restoreTerms(draft.typedData.message);
-      const now = BigInt(Math.floor(Date.now() / 1000));
-      if (terms.consentDeadline < now || terms.drawDeadline <= now) throw new Error('Terms have expired. Prepare a fresh agreement draft.');
+      const params = new URLSearchParams({ query: 'signingDraft' });
+      for (const [name] of termsInputs) params.set(name, String(terms[name]));
+      const response = await fetch('/api/financial?' + params, { cache: 'no-store' });
+      const latest = await response.json();
+      if (!response.ok) throw new Error(latest.error ?? 'Could not refresh agreement terms.');
+      if (latest.data.digest !== draft.digest) throw new Error('The refreshed agreement digest differs. Prepare a fresh draft.');
       if (!/^0x[0-9a-fA-F]{130}$/.test(fields.borrowerSignature) || !/^0x[0-9a-fA-F]{130}$/.test(fields.lenderSignature)) {
         throw new Error('Enter both complete hexadecimal signatures.');
       }
