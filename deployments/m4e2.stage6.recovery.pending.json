@@ -621,17 +621,42 @@
     "gasLimitsNeverReducedToFitCeilings": true
   },
   "expenditure": {
-    "additionalRootExpenditureCeilingWei": 1040317810779891,
-    "baseRootCeilingWei": 37595452008668,
-    "unichainRootCeilingWei": 1002722358771223,
+    "authorizedAmendment": {
+      "amendmentId": "M4E2-STAGE6-RECOVERY-EXPENDITURE-20261202",
+      "status": "operator-approved",
+      "approvalEvidence": "Explicit operator approval of recovery expenditure amendment, 2026-12-02. Orders 2-12 and revised root, lender, borrower and Lasna ceilings recorded.",
+      "appliesToOrders": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "individualCeilingsWei": {
+        "2": 25000000000000,
+        "3": 1024000000000000,
+        "4": 26000000000000,
+        "5": 26000000000000,
+        "6": 24000000000000,
+        "7": 1024000000000000,
+        "8": 26000000000000,
+        "9": 25000000000000,
+        "10": 30000000000000,
+        "11": 25000000000000,
+        "12": 25000000000000
+      },
+      "baseRootCeilingWei": 131000000000000,
+      "unichainRootCeilingWei": 1048000000000000,
+      "rootAggregateWei": 1179000000000000,
+      "lenderCeilingWei": 77000000000000,
+      "borrowerCeilingWei": 1024000000000000,
+      "lasnaCeilingWei": 0
+    },
+    "additionalRootExpenditureCeilingWei": 1179000000000000,
+    "baseRootCeilingWei": 131000000000000,
+    "unichainRootCeilingWei": 1048000000000000,
     "lasnaRootCeilingWei": 0,
     "participantSubAllocationsWei": {
-      "rootOrders": [1, 3, 6, 8, 9, 10, 11, 12],
+      "rootOrders": [3, 6, 8, 9, 10, 11, 12],
       "lenderOrders": [2, 4, 5],
       "borrowerOrders": [7],
-      "baseLenderOrders2_4_5": 25752096581262,
-      "unichainBorrowerLockAndFeeCeiling": 1001786746086328,
-      "borrowerFeeAllowanceWithinThatCeilingWei": 1786746086328,
+      "baseLenderOrders2_4_5": 77000000000000,
+      "unichainBorrowerLockAndFeeCeiling": 1024000000000000,
+      "borrowerFeeAllowanceWithinThatCeilingWei": 24000000000000,
       "rootTransferToBorrowerWei": 1000000000000000,
       "rootTransferIsIncludedInRootCeiling": true,
       "participantTransfersAddedToRootAgain": false,
@@ -648,10 +673,10 @@
     "historicalGrossTransactionsIncludingPermanentCollateralWei": 2270179864059976,
     "historicalAccountingNote": "Gross sender cashflows add the borrower’s original 1e15 lock after the root-funded transfer. The non-duplicated aggregate is root outlay plus participant-paid fees; collateral principal is disclosed separately and is not added to root expenditure or funded twice.",
     "projectedClosingBalancesAtCeilingsWei": {
-      "baseRootSigner": 29328686915146826,
-      "unichainRootSigner": 7861884289999697,
-      "baseLender": 126860409984805,
-      "unichainBorrower": 48003279413557,
+      "baseRootSigner": 29234938410266513,
+      "unichainRootSigner": 7816606648770920,
+      "baseLender": 75612506566067,
+      "unichainBorrower": 25790025499885,
       "baseLenderFreeLiquidity": 700000000,
       "baseLenderReservedLiquidity": 300000000
     },
@@ -717,7 +742,7 @@
   },
   "authorization": {
     "authorized": true,
-    "approvalEvidence": "Explicit operator authorization: Covenant Stage 6 Replacement Agreement Recovery Authorization, 2026-12-01. Twelve transactions and approved ceilings recorded; execution remains held until mandatory preflight passes.",
+    "approvalEvidence": "Explicit operator authorization: Covenant Stage 6 Replacement Agreement Recovery Authorization, 2026-12-01, and separate recovery expenditure amendment approval, 2026-12-02. Orders 2-12 ceilings and participant allocations are explicitly approved; execution remains sequential and manual.",
     "preflightStatus": "passed",
     "preflightBlocker": null,
     "providerAccounting": {
@@ -735,7 +760,7 @@
     "callbackProxyRuntimeHash": "0xe9180319ff981b2d5933544a0ae074e451a6e82a7e1da45c1452539e15338f52",
     "callbackProxyHistoricalStage5Evidence": "Matches the historical Base callback proxy/runtime hash recorded in docs/M4_FUNDING_REQUIREMENTS.md and docs/M4E2_STAGE5_PRECONFIG_GATE.md.",
     "mutualExclusion": "The original Stage 6 manifest is formally blocked; only a separate, explicitly approved recovery manifest may be used. Never enable both.",
-    "transactionsAuthorized": false
+    "transactionsAuthorized": true
   },
   "stopConditions": [
     "Do not broadcast from this preparation package; authorized remains false.",
