@@ -684,8 +684,33 @@
   },
   "verification": {
     "mode": "plan",
-    "receipts": [null, null, null, null, null, null, null, null, null, null, null, null],
-    "nextOrder": 1,
+    "receipts": [
+      {
+        "order": 1,
+        "transactionHash": "0xba92703428f6220f964f2df6670dc2e2ab5346c9c0e2ca753951fb04df6229f4",
+        "status": "0x1",
+        "chainId": 84532,
+        "blockNumber": 65975432,
+        "blockHash": "0x45c2e421e54ba9593b395c0896e7ee420c0fdc8ac2ebfcca3e2e3901ce4140ff",
+        "from": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "to": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "gasUsed": 44374,
+        "effectiveGasPriceWei": 6000000,
+        "l1FeeWei": 77712888981
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "nextOrder": 2,
     "finalStateVerified": false,
     "liveWindowCheck": null,
     "receiptGatePolicy": "Only the next unreceipted action can be released; verify chain, signer, target, calldata/arguments, value, status, event/state and fee ceiling after every receipt."

@@ -1517,6 +1517,7 @@ def validate_stage6_recovery(m, mode):
     if m["verdict"] not in (
         "M4-E.2 STAGE 6 REPLACEMENT AGREEMENT RECOVERY PACKAGE VERIFIED — OPERATOR APPROVAL REQUIRED",
         "M4-E.2 STAGE 6 RECOVERY EXECUTION HELD",
+        "M4-E.2 STAGE 6 RECOVERY TRANSACTION 1 READY FOR OPERATOR EXECUTION",
     ):
         fail("recovery: required verdict mismatch")
     if len(m["transactions"]) != 12:

@@ -790,6 +790,7 @@ class Stage6RecoveryValidationTests(unittest.TestCase):
         self.m = read('deployments/m4e2.stage6.recovery.pending.json')
         self.m['status'] = 'stage6-recovery-preparation-only-operator-approval-required'
         self.m['authorized'] = False
+        self.m['milestoneVerdict'] = None
         self.m['authorization']['authorized'] = False
         self.m['authorization']['approvalEvidence'] = None
 
