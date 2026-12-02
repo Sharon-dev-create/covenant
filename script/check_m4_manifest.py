@@ -1819,7 +1819,7 @@ def validate_stage6_recovery(m, mode):
             stage6_exact(order2_preflight, {
                 "readOnly": True,
                 "signatureOrBroadcastGenerated": False,
-                "observedAtUTC": "2026-12-02T05:53:29Z",
+                "observedAtUTC": "2026-12-02T05:50:42Z",
                 "chainId": 84532,
                 "signer": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
                 "latestNonce": 4,
@@ -1839,16 +1839,16 @@ def validate_stage6_recovery(m, mode):
                 "maxPriorityFeePerGasWei": 1_000_000,
                 "maxFeePerGasWei": 15_000_000,
                 "operatorFeeWei": 0,
-                "feeBlockNumber": 66_343_804,
-                "feeBlockHash": "0x1c0fde23915f010f3105b855a3651d374f5c4bca3c71fd22e2d32aa1afe31577",
-                "feeBlockTimestamp": 1_796_190_629,
+                "feeBlockNumber": 66_477_499,
+                "feeBlockHash": "0x7791676a2ad946bbb8c372d33bc5e3159ae26ba1ffb4db3a60425b6722e71d1e",
+                "feeBlockTimestamp": 1_796_217_368,
                 "independentL1FeeQuotes": [
-                    {"rpc": "https://base-sepolia-rpc.publicnode.com", "wei": 1_518_746_422_922},
-                    {"rpc": "https://sepolia.base.org", "wei": 1_518_746_422_922},
+                    {"rpc": "https://base-sepolia-rpc.publicnode.com", "wei": 547_221_829_330},
+                    {"rpc": "https://sepolia.base.org", "wei": 547_221_829_330},
                 ],
                 "unsignedRlp": "0x02f86e83014a3404830f424083e4e1c0830138809487b3e5ca30c3ccdd6182539ffff004dba47f386580b844b98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000c0",
                 "calldata": "0xb98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000",
-                "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 8_729_982_830_026,
+                "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 4_066_664_780_784,
                 "approvedIndividualCeilingWei": 25_000_000_000_000,
             }, "order 2 fresh preflight")
             quoted_l1 = max(quote["wei"] for quote in order2_preflight["independentL1FeeQuotes"])
