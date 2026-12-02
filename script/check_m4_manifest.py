@@ -1520,11 +1520,16 @@ def validate_stage6_recovery(m, mode):
     }
     if set(m) != expected_keys:
         fail("recovery: unrecognized manifest field")
+    ready_verdicts = tuple(
+        "M4-E.2 STAGE 6 RECOVERY TRANSACTION "
+        + str(order)
+        + " READY FOR OPERATOR EXECUTION"
+        for order in range(1, 13)
+    )
     if m["verdict"] not in (
         "M4-E.2 STAGE 6 REPLACEMENT AGREEMENT RECOVERY PACKAGE VERIFIED — OPERATOR APPROVAL REQUIRED",
         "M4-E.2 STAGE 6 RECOVERY EXECUTION HELD",
-        "M4-E.2 STAGE 6 RECOVERY TRANSACTION 1 READY FOR OPERATOR EXECUTION",
-        "M4-E.2 STAGE 6 RECOVERY TRANSACTION 2 READY FOR OPERATOR EXECUTION",
+        *ready_verdicts,
     ):
         fail("recovery: required verdict mismatch")
     if len(m["transactions"]) != 12:
@@ -1819,7 +1824,7 @@ def validate_stage6_recovery(m, mode):
             stage6_exact(order2_preflight, {
                 "readOnly": True,
                 "signatureOrBroadcastGenerated": False,
-                "observedAtUTC": "2026-12-02T05:50:42Z",
+                "observedAtUTC": "2026-12-02T13:33:44Z",
                 "chainId": 84532,
                 "signer": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
                 "latestNonce": 4,
@@ -1839,16 +1844,16 @@ def validate_stage6_recovery(m, mode):
                 "maxPriorityFeePerGasWei": 1_000_000,
                 "maxFeePerGasWei": 15_000_000,
                 "operatorFeeWei": 0,
-                "feeBlockNumber": 66_477_499,
-                "feeBlockHash": "0x7791676a2ad946bbb8c372d33bc5e3159ae26ba1ffb4db3a60425b6722e71d1e",
-                "feeBlockTimestamp": 1_796_217_368,
+                "feeBlockNumber": 66_482_297,
+                "feeBlockHash": "0x8f3e4131cae13f06536b26558462fb2b010a76e25c4685b0dbd6ca58543f61ae",
+                "feeBlockTimestamp": 1_796_218_328,
                 "independentL1FeeQuotes": [
-                    {"rpc": "https://base-sepolia-rpc.publicnode.com", "wei": 547_221_829_330},
-                    {"rpc": "https://sepolia.base.org", "wei": 547_221_829_330},
+                    {"rpc": "https://base-sepolia-rpc.publicnode.com", "wei": 437_250_222_339},
+                    {"rpc": "https://sepolia.base.org", "wei": 437_250_222_339},
                 ],
                 "unsignedRlp": "0x02f86e83014a3404830f424083e4e1c0830138809487b3e5ca30c3ccdd6182539ffff004dba47f386580b844b98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000c0",
                 "calldata": "0xb98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000",
-                "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 4_066_664_780_784,
+                "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 3_538_801_067_228,
                 "approvedIndividualCeilingWei": 25_000_000_000_000,
             }, "order 2 fresh preflight")
             quoted_l1 = max(quote["wei"] for quote in order2_preflight["independentL1FeeQuotes"])
@@ -1863,6 +1868,62 @@ def validate_stage6_recovery(m, mode):
                 or projected > m["transactions"][1]["individualCeilingWei"]
             ):
                 fail("recovery: order 2 expenditure exceeds its authorized ceiling")
+        elif verification.get("nextOrder") == 3:
+            order3_preflight = authorization.get("order3Preflight")
+            stage6_exact(order3_preflight, {
+                "readOnly": True,
+                "signatureOrBroadcastGenerated": False,
+                "chainId": 1301,
+                "signer": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+                "target": "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295",
+                "method": "native transfer",
+                "nonceLatest": 7,
+                "noncePending": 7,
+                "valueWei": 1_000_000_000_000_000,
+                "gasEstimate": 21_000,
+                "gasLimit": 30_000,
+                "maxPriorityFeePerGasWei": 1_000_000,
+                "maxFeePerGasWei": 3_000_000,
+                "operatorFeeWei": 0,
+                "senderBalanceWei": 8_864_606_648_770_920,
+                "recipientBalanceWei": 49_790_025_499_885,
+                "feeBlockNumber": 69_366_922,
+                "feeBlockHash": "0x83fc1e32e62dcac7bbaab600f576687361e3fd1ca3be000d541be6db637f4140",
+                "feeBlockTimestamp": 1_796_219_350,
+                "independentL1FeeQuotes": [
+                    {"rpc": "https://sepolia.unichain.org", "wei": 421_216_076_545},
+                    {"rpc": "https://unichain-sepolia-rpc.publicnode.com", "wei": 421_216_076_545},
+                ],
+                "unsignedRlp": "0x02ee82051507830f4240832dc6c08275309418cd37c55cdc0f4e948aaaefc68b23f4a327a29587038d7ea4c6800080c0",
+                "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 1_002_129_837_167_416,
+                "approvedIndividualCeilingWei": 1_024_000_000_000_000,
+            }, "order 3 fresh preflight")
+            tx3 = m["transactions"][2]
+            if (
+                tx3["chainId"] != order3_preflight["chainId"]
+                or address(tx3["signer"], "order 3 signer") != address(order3_preflight["signer"], "order 3 preflight signer")
+                or address(tx3["target"], "order 3 target") != address(order3_preflight["target"], "order 3 preflight target")
+                or tx3["valueWei"] != order3_preflight["valueWei"]
+                or tx3["gasLimit"] != order3_preflight["gasLimit"]
+                or tx3["executionGasPriceCapWei"] != order3_preflight["maxFeePerGasWei"]
+                or tx3["l1FeeUpperBoundWei"] != max(q["wei"] for q in order3_preflight["independentL1FeeQuotes"])
+                or tx3["individualCeilingWei"] != order3_preflight["approvedIndividualCeilingWei"]
+                or order3_preflight["senderBalanceWei"] < order3_preflight["valueWei"]
+            ):
+                fail("recovery: order 3 transaction does not match its fresh authorized preflight")
+            l1_fee = max(q["wei"] for q in order3_preflight["independentL1FeeQuotes"])
+            raw_expenditure = (
+                order3_preflight["gasLimit"] * order3_preflight["maxFeePerGasWei"]
+                + 4 * l1_fee
+                + order3_preflight["operatorFeeWei"]
+            )
+            projected = order3_preflight["valueWei"] + (raw_expenditure * 6 + 4) // 5
+            if (
+                projected != order3_preflight["projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei"]
+                or projected > tx3["individualCeilingWei"]
+                or order3_preflight["senderBalanceWei"] < projected
+            ):
+                fail("recovery: order 3 expenditure or balance exceeds its authorized ceiling")
         window = verification.get("liveWindowCheck")
         action = {4: "register", 7: "lock", 8: "attest", 10: "activate"}.get(count + 1)
         if action:

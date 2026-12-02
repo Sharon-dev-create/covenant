@@ -1,11 +1,11 @@
 {
   "stageId": "stage6-recovery",
   "status": "stage6-recovery-authorized-preflight-passed",
-  "milestoneVerdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 2 READY FOR OPERATOR EXECUTION",
+  "milestoneVerdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 3 READY FOR OPERATOR EXECUTION",
   "authorized": true,
   "commandsIncluded": false,
   "recoveryId": "M4E2-STAGE6-REPLACEMENT-AGREEMENT-RECOVERY-20261201",
-  "verdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 2 READY FOR OPERATOR EXECUTION",
+  "verdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 3 READY FOR OPERATOR EXECUTION",
   "purpose": "Alternative C only: preserve deployed contracts, Stage 5, lender liquidity, token balances, original collateral and completed receipts; close the expired original Draft and register a new bilateral agreement against an independently derived collateral lot. Explicitly approved for sequential manual operator execution only; this manifest does not sign or broadcast transactions.",
   "blockedLegacyAuthorization": {
     "manifest": "deployments/m4e2.stage6.pending.json",
@@ -312,7 +312,7 @@
       "gasLimit": 80000,
       "executionGasPriceCapWei": 15000000,
       "l1CalldataSizeBytes": 68,
-      "l1FeeUpperBoundWei": 547221829330,
+      "l1FeeUpperBoundWei": 437250222339,
       "l1FeeMultiplier": 4,
       "operatorFeeWei": 0,
       "individualCeilingWei": 25000000000000,
@@ -339,7 +339,7 @@
       "gasLimit": 30000,
       "executionGasPriceCapWei": 3000000,
       "l1CalldataSizeBytes": 36,
-      "l1FeeUpperBoundWei": 222238767985,
+      "l1FeeUpperBoundWei": 421216076545,
       "l1FeeMultiplier": 4,
       "operatorFeeWei": 0,
       "individualCeilingWei": 1024000000000000,
@@ -606,14 +606,14 @@
     }
   ],
   "feePolicy": {
-    "feeObservation": "2026-12-02 Base Sepolia order 2 exact-transaction fee quote at matching block 66477499; other dynamic transaction estimates still require execution-gate refresh.",
+    "feeObservation": "2026-12-02 Base Sepolia order 2 exact-transaction fee quote at matching block 66482297; other dynamic transaction estimates still require execution-gate refresh.",
     "baseExecutionGasPriceWei": 6000000,
     "baseExecutionGasPriceCapWei": 15000000,
     "baseExecutionPriceHeadroom": "2.5x current gasPrice",
     "unichainExecutionGasPriceWei": 1500000,
     "unichainExecutionGasPriceCapWei": 3000000,
     "unichainExecutionPriceHeadroom": "2x current gasPrice",
-    "l1FeeUpperBoundSource": "Order 2 uses exact unsigned EIP-1559 RLP getL1Fee(bytes), independently quoted at matching Base block 66477499; other calls retain planning estimates until refreshed.",
+    "l1FeeUpperBoundSource": "Order 2 uses exact unsigned EIP-1559 RLP getL1Fee(bytes), independently quoted at matching Base block 66482297; other calls retain planning estimates until refreshed.",
     "l1FeeMultiplier": 4,
     "postFeeHeadroom": "20% above gasLimit * priceCap + 4x current L1 upper bound",
     "operatorFeeWei": 0,
@@ -671,6 +671,22 @@
     "historicalAggregateExternalAndFeesWei": 1270179864059976,
     "originalPermanentCollateralWei": 1000000000000000,
     "historicalGrossTransactionsIncludingPermanentCollateralWei": 2270179864059976,
+    "recoveryActualTransactions": [
+      {
+        "order": 1,
+        "transactionHash": "0xba92703428f6220f964f2df6670dc2e2ab5346c9c0e2ca753951fb04df6229f4",
+        "executionWei": 266244000000,
+        "l1FeeWei": 77712888981,
+        "totalWei": 343956888981
+      },
+      {
+        "order": 2,
+        "transactionHash": "0x5dda71d3770c4f456561567b329c2b6920d4a478f8bd1a8f36e3d071af7f6cc6",
+        "executionWei": 259512000000,
+        "l1FeeWei": 547221829330,
+        "totalWei": 806733829330
+      }
+    ],
     "historicalAccountingNote": "Gross sender cashflows add the borrower’s original 1e15 lock after the root-funded transfer. The non-duplicated aggregate is root outlay plus participant-paid fees; collateral principal is disclosed separately and is not added to root expenditure or funded twice.",
     "projectedClosingBalancesAtCeilingsWei": {
       "baseRootSigner": 29234938410266513,
@@ -723,7 +739,23 @@
         "effectiveGasPriceWei": 6000000,
         "l1FeeWei": 77712888981
       },
-      null,
+      {
+        "order": 2,
+        "transactionHash": "0x5dda71d3770c4f456561567b329c2b6920d4a478f8bd1a8f36e3d071af7f6cc6",
+        "status": "0x1",
+        "chainId": 84532,
+        "blockNumber": 66483783,
+        "blockHash": "0x71d0a7814fc3eb4d89213cc8709678132b8922d97d23c3c75226cb720698f1cf",
+        "from": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+        "to": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+        "nonce": 4,
+        "calldata": "0xb98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000",
+        "valueWei": 0,
+        "gasUsed": 43252,
+        "effectiveGasPriceWei": 6000000,
+        "l1FeeWei": 547221829330,
+        "actualExpenditureWei": 806733829330
+      },
       null,
       null,
       null,
@@ -735,7 +767,7 @@
       null,
       null
     ],
-    "nextOrder": 2,
+    "nextOrder": 3,
     "finalStateVerified": false,
     "liveWindowCheck": null,
     "receiptGatePolicy": "Only the next unreceipted action can be released; verify chain, signer, target, calldata/arguments, value, status, event/state and fee ceiling after every receipt."
@@ -748,7 +780,7 @@
     "order2Preflight": {
       "readOnly": true,
       "signatureOrBroadcastGenerated": false,
-      "observedAtUTC": "2026-12-02T05:50:42Z",
+      "observedAtUTC": "2026-12-02T13:33:44Z",
       "chainId": 84532,
       "signer": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
       "latestNonce": 4,
@@ -768,23 +800,57 @@
       "maxPriorityFeePerGasWei": 1000000,
       "maxFeePerGasWei": 15000000,
       "operatorFeeWei": 0,
-      "feeBlockNumber": 66477499,
-      "feeBlockHash": "0x7791676a2ad946bbb8c372d33bc5e3159ae26ba1ffb4db3a60425b6722e71d1e",
-      "feeBlockTimestamp": 1796217368,
+      "feeBlockNumber": 66482297,
+      "feeBlockHash": "0x8f3e4131cae13f06536b26558462fb2b010a76e25c4685b0dbd6ca58543f61ae",
+      "feeBlockTimestamp": 1796218328,
       "independentL1FeeQuotes": [
         {
           "rpc": "https://base-sepolia-rpc.publicnode.com",
-          "wei": 547221829330
+          "wei": 437250222339
         },
         {
           "rpc": "https://sepolia.base.org",
-          "wei": 547221829330
+          "wei": 437250222339
         }
       ],
       "unsignedRlp": "0x02f86e83014a3404830f424083e4e1c0830138809487b3e5ca30c3ccdd6182539ffff004dba47f386580b844b98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000c0",
       "calldata": "0xb98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000",
-      "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 4066664780784,
+      "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 3538801067228,
       "approvedIndividualCeilingWei": 25000000000000
+    },
+    "order3Preflight": {
+      "readOnly": true,
+      "signatureOrBroadcastGenerated": false,
+      "chainId": 1301,
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+      "method": "native transfer",
+      "nonceLatest": 7,
+      "noncePending": 7,
+      "valueWei": 1000000000000000,
+      "gasEstimate": 21000,
+      "gasLimit": 30000,
+      "maxPriorityFeePerGasWei": 1000000,
+      "maxFeePerGasWei": 3000000,
+      "operatorFeeWei": 0,
+      "senderBalanceWei": 8864606648770920,
+      "recipientBalanceWei": 49790025499885,
+      "feeBlockNumber": 69366922,
+      "feeBlockHash": "0x83fc1e32e62dcac7bbaab600f576687361e3fd1ca3be000d541be6db637f4140",
+      "feeBlockTimestamp": 1796219350,
+      "independentL1FeeQuotes": [
+        {
+          "rpc": "https://sepolia.unichain.org",
+          "wei": 421216076545
+        },
+        {
+          "rpc": "https://unichain-sepolia-rpc.publicnode.com",
+          "wei": 421216076545
+        }
+      ],
+      "unsignedRlp": "0x02ee82051507830f4240832dc6c08275309418cd37c55cdc0f4e948aaaefc68b23f4a327a29587038d7ea4c6800080c0",
+      "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 1002129837167416,
+      "approvedIndividualCeilingWei": 1024000000000000
     },
     "providerAccounting": {
       "lasnaReactiveReserveWei": 750000000000000000,
