@@ -1,0 +1,25 @@
+pragma solidity 0.8.29;
+interface VmRenew {function store(address,bytes32,bytes32) external;function addr(uint256) external returns(address);function sign(uint256,bytes32) external returns(uint8,bytes32,bytes32);function prank(address) external;function writeFile(string calldata,string calldata) external;function toString(uint256) external pure returns(string memory);}
+interface VerifyRenew {struct Att {uint256 sourceChainId;address sourceVault;uint256 destinationChainId;address destinationVerifier;address destinationManager;uint256 sourceBlockNumber;bytes32 sourceBlockHash;bytes32 sourceTxHash;uint256 sourceLogIndex;bytes32 agreementId;bytes32 lotId;address borrower;uint256 collateralAmount;bytes32 termsHash;uint64 signerEpoch;uint64 policyVersion;uint64 expiresAt;}function digest(Att calldata) external view returns(bytes32);function acceptLock(Att calldata,bytes[] calldata) external;function verify(bytes32,bytes32,address,uint256) external view returns(bool);function conflict(bytes32) external view returns(bool);}
+interface ManagerRenew {function activate(bytes32) external;}
+interface OracleRenew {function update(uint256) external;function updatedAt() external view returns(uint256);}
+struct TriggerFixture {uint32 version;uint256 originChainId;address originRegistry;uint256 destinationChainId;address manager;bytes32 agreementId;uint64 generation;}
+interface MarketFixture {function setPosition(address,uint256,uint256) external;function isDistressed(address) external view returns(bool);function health(address) external view returns(uint256);function debt(address) external view returns(uint256);}
+interface RegistryFixture {function signal(bytes32) external returns(uint64);}
+interface ReceiverFixture {function onRiskSignal(address,bytes32,TriggerFixture calldata) external;}
+interface PrincipalFixture {function principal(bytes32) external view returns(uint256);}
+interface VaultRenew {function free(address) external view returns(uint256);function reserved(address) external view returns(uint256);}
+contract RenewalTest {
+ VmRenew constant vm=VmRenew(address(uint160(uint256(keccak256('hevm cheat code')))));address constant ROOT=0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F;address constant BOR=0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295;address constant LENDER=0x7345d4b839b6567525268dc89d12301eb86ef6f6;bytes32 constant ID=0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be;bytes32 constant LOT=0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d;
+ function testRenewalToDraw() public {
+ VerifyRenew v=VerifyRenew(0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb);address man=0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81;
+ for(uint i=0;i<3;i++)vm.store(address(v),bytes32(i),bytes32(uint256(uint160(vm.addr(i+1)))));
+ VerifyRenew.Att memory a=VerifyRenew.Att(1301,0x21AB80a429b48Cc4dFBE35308096930472f56954,84532,address(v),man,69446849,0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e,0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec,0,ID,LOT,BOR,1000000000000000,0x8b7fda2a05e2610b281ff65cb4ab2765449261d1be362c53175dc4733e6bed40,1,1,uint64(block.timestamp+1200));
+ bytes32 d=v.digest(a);bytes[] memory sigs=new bytes[](3);for(uint i=0;i<3;i++){(uint8 vv,bytes32 rr,bytes32 ss)=vm.sign(i+1,d);sigs[i]=abi.encodePacked(rr,ss,vv);}v.acceptLock(a,sigs);require(v.verify(ID,LOT,BOR,1000000000000000)&&!v.conflict(ID),'renewal');
+ OracleRenew o=OracleRenew(0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680);if(block.timestamp-o.updatedAt()>3600){vm.prank(ROOT);o.update(1000000000000);}
+ vm.prank(ROOT);ManagerRenew(man).activate(ID);VaultRenew vault=VaultRenew(0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865);require(vault.free(LENDER)==700000000 && vault.reserved(LENDER)==300000000,'accounting');
+ MarketFixture market=MarketFixture(0x2e1DF1C633972B4C8e2d9148484f592A5b48e244);vm.prank(ROOT);market.setPosition(BOR,800000000,1000000000);require(!market.isDistressed(BOR),'healthy');vm.prank(ROOT);market.setPosition(BOR,800000000,840000000);require(market.isDistressed(BOR)&&market.health(BOR)==1050000000000000000,'distressed');
+ address reg=0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8;address recv=0x857B0Cc84742B24458FA7632FC70AF7C478e54AE;address reactive=0x50F06f109762F5100678F3Ee48b01bd08fCef167;uint256 gasBefore=gasleft();uint64 gen=RegistryFixture(reg).signal(ID);vm.writeFile("/tmp/covenant-signal-gas.txt",vm.toString(gasBefore-gasleft()));TriggerFixture memory t=TriggerFixture(1,84532,reg,84532,man,ID,gen);bytes32 trigger=keccak256(abi.encode('COVENANT_RISK_TRIGGER_V1',5318007,reactive,uint256(84532),reg,uint256(84532),recv,man,ID,gen));
+ vm.prank(0x476F44b11F5C942c58f4c8E3d0300E5710743585);gasBefore=gasleft();ReceiverFixture(recv).onRiskSignal(reactive,trigger,t);vm.writeFile("/tmp/covenant-callback-gas.txt",vm.toString(gasBefore-gasleft()));require(PrincipalFixture(man).principal(ID)==200000000&&market.debt(BOR)==600000000&&vault.free(LENDER)==800000000&&vault.reserved(LENDER)==0,'draw accounting');
+ }
+}

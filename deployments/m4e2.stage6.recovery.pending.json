@@ -1,7 +1,7 @@
 {
   "stageId": "stage6-recovery",
   "status": "stage6-recovery-authorized-preflight-held",
-  "milestoneVerdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 9 VERIFIED \u2014 ACTIVATION HELD ON COLLATERAL EVIDENCE EXPIRY",
+  "milestoneVerdict": "M4-E.2 COORDINATED FINANCIAL EXECUTION \u2014 BLOCKED ON SOURCE EVIDENCE AND FINANCIAL AUTHORIZATION",
   "authorized": true,
   "commandsIncluded": false,
   "recoveryId": "M4E2-STAGE6-REPLACEMENT-AGREEMENT-RECOVERY-20261201",
@@ -1068,8 +1068,8 @@
   "authorization": {
     "authorized": true,
     "approvalEvidence": "Explicit operator authorization: Covenant Stage 6 Replacement Agreement Recovery Authorization, 2026-12-01, and separate recovery expenditure amendment approval, 2026-12-02. Orders 2-12 ceilings and participant allocations are explicitly approved; execution remains sequential and manual.",
-    "preflightStatus": "held-attestation-expiry",
-    "preflightBlocker": "Accepted evidence expires at 1796311499; local fork confirms verifier returns false and activation reverts after expiry. Renewal requires a separately authorized transaction.",
+    "preflightStatus": "held-source-receipt-and-financial-execution-authorization",
+    "preflightBlocker": "PublicNode cannot return required historical source receipt; risk signal and financial draw require separate authorization.",
     "order2Preflight": {
       "readOnly": true,
       "signatureOrBroadcastGenerated": false,
@@ -1583,6 +1583,43 @@
       "signaturesGenerated": false,
       "broadcastAuthorized": true,
       "approvalConditions": "Source receipt and finality gate resolved and exact preflight passed; no command before those gates."
+    },
+    "coordinatedFinancialExecutionPreparation": {
+      "status": "preparation-only-financial-execution-not-authorized",
+      "documentation": "docs/M4E2_COORDINATED_FINANCIAL_EXECUTION.md",
+      "pinnedForkBlock": 66950570,
+      "pinnedForkPassed": true,
+      "syntheticCommitteeAndImpersonatedCallback": true,
+      "realReactiveCallbackProven": false,
+      "sourceReceiptPublicnodeAvailable": false,
+      "separateSignalAndDrawAuthorizationRequired": true,
+      "noAttestationGenerated": true,
+      "financialProviderReserves": {
+        "baseReserve": "120000000000000 [1.2e14]",
+        "baseDebt": "0",
+        "lasnaReserve": "750000000000000000 [7.5e17]",
+        "lasnaDebt": "0",
+        "active": "true",
+        "callbackGas": "1000000 [1e6]",
+        "registry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+        "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "receiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE"
+      },
+      "signalFeeQuote": {
+        "block": 66955152,
+        "blockHash": "0xec14960c917441fbf21fd371f833e4297ec5e026668599f95ff4937d82000cab",
+        "timestamp": 1796312899,
+        "nonceAssumption": 33,
+        "gasLimit": 250000,
+        "calldata": "0xf78d5e15eb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be",
+        "unsignedBytes": 80,
+        "quotes": {
+          "exact": 976933878793,
+          "upper": 976933878793,
+          "operator": 0
+        },
+        "projectedWei": 9189282618207
+      }
     }
   },
   "stopConditions": [

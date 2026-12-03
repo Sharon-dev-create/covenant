@@ -923,5 +923,17 @@ class Stage6Order8AmendmentTests(Stage6Order4PreflightTests):
     def test_aggregate_must_match(self): self.m['expenditure']['additionalRootExpenditureCeilingWei']+=1;self.reject()
 
 
+class Stage6RenewalAmendmentTests(Stage6Order8AmendmentTests):
+    def setUp(self):
+        super().setUp()
+        self.m['expenditure']['collateralRenewalAuthorizedAmendment']={'status':'operator-approved-conditional','approvalEvidence':'User explicitly authorized one collateral attestation renewal conditional on source verification and exact preflight.','maxTransactions':1,'individualCeilingWei':80_000_000_000_000,'previousBaseRootCeilingWei':255_000_000_000_000,'revisedBaseRootCeilingWei':335_000_000_000_000,'previousRootAggregateWei':1_303_000_000_000_000,'revisedRootAggregateWei':1_383_000_000_000_000}
+        self.m['expenditure']['baseRootCeilingWei']=335_000_000_000_000
+        self.m['expenditure']['additionalRootExpenditureCeilingWei']=1_383_000_000_000_000
+    def test_renewal_amendment_passes(self): self.validate()
+    def test_renewal_cannot_increase_ceiling(self): self.m['expenditure']['collateralRenewalAuthorizedAmendment']['individualCeilingWei']+=1; self.reject()
+    def test_renewal_cannot_add_second_transaction(self): self.m['expenditure']['collateralRenewalAuthorizedAmendment']['maxTransactions']=2; self.reject()
+    def test_renewal_requires_explicit_approval(self): self.m['expenditure']['collateralRenewalAuthorizedAmendment']['status']='pending'; self.reject()
+
+
 if __name__ == '__main__':
     unittest.main()

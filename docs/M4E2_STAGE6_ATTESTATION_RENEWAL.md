@@ -1,5 +1,7 @@
 # Stage 6 collateral evidence renewal — authorization package
 
+> **Status update:** The operator has conditionally authorized one renewal transaction with the 80,000,000,000,000 wei ceiling and corresponding aggregate increases below. Source-receipt reconciliation and exact preflight remain mandatory. This does not authorize a risk signal or financial draw. See [coordinated execution preparation](M4E2_COORDINATED_FINANCIAL_EXECUTION.md).
+
 Preparation only. No signing or broadcast is authorized by this package. Renewal is an additional Base transaction and is not order 8 replay or an automatic use of its unused ceiling. The recorded order 8–9 receipts remain unchanged.
 
 ## Verified mechanism and scope
