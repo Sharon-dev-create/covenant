@@ -1,0 +1,43 @@
+{
+  "status": "supplemental-reconciliation-not-an-authorization",
+  "chainSnapshot": {
+    "lasna": {
+      "block": 9814477,
+      "active": true,
+      "callbackGas": 1000000,
+      "reserveWei": "750000000000000000",
+      "debtWei": "0",
+      "latestPendingNonce": [
+        10,
+        10
+      ]
+    },
+    "base": {
+      "block": 66680560,
+      "reserveWei": "120000000000000",
+      "debtWei": "0",
+      "lifetimePrincipalCreated": "0",
+      "totalSupply": "1200027398",
+      "vaultFree": "1000000000",
+      "vaultReserved": "0"
+    },
+    "unichain": {
+      "block": 69405727,
+      "totalLockedWei": "1000000000000000",
+      "signerLatestPendingNonce": [
+        7,
+        7
+      ]
+    }
+  },
+  "recordedStage5ReceiptProductsWei": [
+    "5179500000051795",
+    "10507900000105079"
+  ],
+  "correctCombinedExecutionWei": "15687400000156874",
+  "existingRecordedTotalWei": "765687400000156874",
+  "observedSubscriptionUid": "0x457a59d917b5614ca94aa8c8f891e20d",
+  "sourceArtifact": "deployments/m4e2.stage5.verified.json",
+  "sourcePreserved": true,
+  "noLiveTransactions": true
+}

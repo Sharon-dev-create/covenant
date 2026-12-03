@@ -22,16 +22,17 @@ rive . --verify
 rive inspect . --summary
 rive . --screenshot=build/desktop.png --viewport=1920x600 --advance=3s
 rive . --screenshot=build/mobile.png --viewport=390x122 --advance=3s
+rive . --publish=local --output-dir=../../public/animations
 ```
 
 The editable source is `scene.rml`; artboard dimensions and project name are in
 `rive.yaml`. `fallback.svg` is a static, self-contained fallback for consumers
-that cannot render Rive.
+that cannot render Rive. The compiled file is
+`../../public/animations/covenant-capital-flow.riv`.
 
-To publish a signed `.riv` asset, sign in with `rive login` and follow the
-official publishing workflow. Local verification and screenshots work without
-an account. No `.riv` was published during this source-only stage because the
-CLI is not signed in.
+Local verification and screenshots work without an account. Local `.riv`
+publishing uses `rive login`; this export contains no scripts to sign and has
+the Rive splash-screen watermark applied by the current workspace plan.
 
 ## Palette
 

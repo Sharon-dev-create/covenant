@@ -1,0 +1,8 @@
+name: covenant-immersive-hero
+main: Covenant Immersive Hero
+artboard:
+  width: 1920
+  height: 1080
+logs:
+  file: build/rive.log
+  problems: build/problems.log

@@ -1,0 +1,2062 @@
+<Rive version="1" kind="fragment">
+    <Artboard width="390" height="844" name="Covenant Immersive Hero · Mobile" id="0:2">
+        <Node name="D-energy-propagation">
+            <Shape x="353.73" y="572.23" name="Fold-violet-core">
+                <Ellipse originX="0.5" originY="0.5" width="2.3" height="2.3" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFE8CCFF" name="Color"/>
+                </Fill>
+            </Shape>
+            <Shape x="353.73" y="572.23" name="Fold-violet-atmosphere">
+                <Ellipse originX="0.5" originY="0.5" width="18" height="18" name="Path"/>
+                <Fill name="Fill">
+                    <RadialGradient startX="0" startY="0" endX="9" endY="0" name="Gradient">
+                        <GradientStop colorValue="E0F1D9FF" position="0"/>
+                        <GradientStop colorValue="ABCA8BFD" position="0.13"/>
+                        <GradientStop colorValue="52AB5AEB" position="0.36"/>
+                        <GradientStop colorValue="00AB5AEB" position="1"/>
+                    </RadialGradient>
+                </Fill>
+            </Shape>
+            <Shape x="158.73" y="716.56" name="Field-warm-gold-core">
+                <Ellipse originX="0.5" originY="0.5" width="2.3" height="2.3" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFFFE1B0" name="Color"/>
+                </Fill>
+            </Shape>
+            <Shape x="158.73" y="716.56" name="Field-warm-gold-atmosphere">
+                <Ellipse originX="0.5" originY="0.5" width="22" height="22" name="Path"/>
+                <Fill name="Fill">
+                    <RadialGradient startX="0" startY="0" endX="11" endY="0" name="Gradient">
+                        <GradientStop colorValue="B8FFE3B6" position="0"/>
+                        <GradientStop colorValue="61EDAC69" position="0.24"/>
+                        <GradientStop colorValue="00EDAC69" position="1"/>
+                    </RadialGradient>
+                </Fill>
+            </Shape>
+            <Shape x="288.99" y="717.4" name="Fold-cyan-core">
+                <Ellipse originX="0.5" originY="0.5" width="2.3" height="2.3" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFDCFFFC" name="Color"/>
+                </Fill>
+            </Shape>
+            <Shape x="288.99" y="717.4" name="Fold-cyan-atmosphere">
+                <Ellipse originX="0.5" originY="0.5" width="36" height="36" name="Path"/>
+                <Fill name="Fill">
+                    <RadialGradient startX="0" startY="0" endX="18" endY="0" name="Gradient">
+                        <GradientStop colorValue="B8BCF9F5" position="0"/>
+                        <GradientStop colorValue="6365D9DC" position="0.24"/>
+                        <GradientStop colorValue="0065D9DC" position="1"/>
+                    </RadialGradient>
+                </Fill>
+            </Shape>
+            <Shape x="98" y="65" name="Orbital-white-violet-core">
+                <Ellipse originX="0.5" originY="0.5" width="2.76" height="2.76" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFF4F0EA" name="Color"/>
+                </Fill>
+            </Shape>
+            <Shape x="98" y="65" name="Orbital-white-violet-atmosphere">
+                <Ellipse originX="0.5" originY="0.5" width="46" height="46" name="Path"/>
+                <Fill name="Fill">
+                    <RadialGradient startX="0" startY="0" endX="23" endY="0" name="Gradient">
+                        <GradientStop colorValue="E0F1D9FF" position="0"/>
+                        <GradientStop colorValue="ABCA8BFD" position="0.13"/>
+                        <GradientStop colorValue="52AB5AEB" position="0.36"/>
+                        <GradientStop colorValue="00AB5AEB" position="1"/>
+                    </RadialGradient>
+                </Fill>
+            </Shape>
+            <Shape x="68.5" y="79.5" name="Orbital-light-trail">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-29.5" y="14.5" outRotation="-0.25169" outDistance="24.0924"/>
+                    <CubicDetachedVertex x="29.5" y="-14.5" inRotation="2.44685" inDistance="20.8273"/>
+                </PointsPath>
+                <Stroke thickness="1.05" name="Stroke">
+                    <LinearGradient startX="-29.5" startY="14.5" endX="29.5" endY="-14.5" name="Gradient">
+                        <GradientStop colorValue="00CE98FF" position="0"/>
+                        <GradientStop colorValue="CCE5C2FF" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+        </Node>
+        <Node name="C-lower-right-fold">
+            <Shape x="469.165" y="688.28" name="Fold-filament-52">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-96.135" y="257" outRotation="-1.07378" outDistance="201.636"/>
+                    <CubicDetachedVertex x="-50.895" y="-184.41" inRotation="2.11926" inDistance="123.634" outRotation="-0.861537" outDistance="63.399"/>
+                    <CubicDetachedVertex x="96.135" y="-257" inRotation="2.61888" inDistance="74.394"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="96.135" startY="-257" endX="-80.7534" endY="257" name="Gradient">
+                        <GradientStop colorValue="188B4BC5" position="0"/>
+                        <GradientStop colorValue="66AC71E1" position="0.34"/>
+                        <GradientStop colorValue="7365D9DC" position="0.62"/>
+                        <GradientStop colorValue="173B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="466.62" y="689.1" name="Fold-filament-51">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-97.69" y="256.18" outRotation="-1.06722" outDistance="201.984"/>
+                    <CubicDetachedVertex x="-51.12" y="-183.4" inRotation="2.11981" inDistance="123.523" outRotation="-0.860859" outDistance="63.6865"/>
+                    <CubicDetachedVertex x="97.69" y="-256.18" inRotation="2.62824" inDistance="75.789"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="97.69" startY="-256.18" endX="-82.0596" endY="256.18" name="Gradient">
+                        <GradientStop colorValue="198B4BC5" position="0"/>
+                        <GradientStop colorValue="6DAC71E1" position="0.34"/>
+                        <GradientStop colorValue="7A65D9DC" position="0.62"/>
+                        <GradientStop colorValue="183B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="464.07" y="689.92" name="Fold-filament-50">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-99.24" y="255.36" outRotation="-1.06067" outDistance="202.341"/>
+                    <CubicDetachedVertex x="-51.34" y="-182.38" inRotation="2.12043" inDistance="123.417" outRotation="-0.860289" outDistance="63.9816"/>
+                    <CubicDetachedVertex x="99.24" y="-255.36" inRotation="2.6372" inDistance="77.1816"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="99.24" startY="-255.36" endX="-83.3616" endY="255.36" name="Gradient">
+                        <GradientStop colorValue="1A8B4BC5" position="0"/>
+                        <GradientStop colorValue="73AC71E1" position="0.34"/>
+                        <GradientStop colorValue="8165D9DC" position="0.62"/>
+                        <GradientStop colorValue="193B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="461.52" y="690.74" name="Fold-filament-49">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-100.79" y="254.54" outRotation="-1.0542" outDistance="202.702"/>
+                    <CubicDetachedVertex x="-51.56" y="-181.36" inRotation="2.12102" inDistance="123.298" outRotation="-0.859723" outDistance="64.2767"/>
+                    <CubicDetachedVertex x="100.79" y="-254.54" inRotation="2.64584" inDistance="78.5801"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="100.79" startY="-254.54" endX="-84.6636" endY="254.54" name="Gradient">
+                        <GradientStop colorValue="1C8B4BC5" position="0"/>
+                        <GradientStop colorValue="7AAC71E1" position="0.34"/>
+                        <GradientStop colorValue="8965D9DC" position="0.62"/>
+                        <GradientStop colorValue="1B3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="458.965" y="691.56" name="Fold-filament-48">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-102.345" y="253.72" outRotation="-1.04766" outDistance="203.081"/>
+                    <CubicDetachedVertex x="-51.775" y="-180.34" inRotation="2.12157" inDistance="123.187" outRotation="-0.859265" outDistance="64.5794"/>
+                    <CubicDetachedVertex x="102.345" y="-253.72" inRotation="2.65418" inDistance="79.9844"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="102.345" startY="-253.72" endX="-85.9698" endY="253.72" name="Gradient">
+                        <GradientStop colorValue="1D8B4BC5" position="0"/>
+                        <GradientStop colorValue="80AC71E1" position="0.34"/>
+                        <GradientStop colorValue="9065D9DC" position="0.62"/>
+                        <GradientStop colorValue="1C3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="456.42" y="692.38" name="Fold-filament-47">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-103.9" y="252.9" outRotation="-1.04118" outDistance="203.464"/>
+                    <CubicDetachedVertex x="-52.01" y="-179.33" inRotation="2.12206" inDistance="123.071" outRotation="-0.858492" outDistance="64.8735"/>
+                    <CubicDetachedVertex x="103.9" y="-252.9" inRotation="2.66218" inDistance="81.4075"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="103.9" startY="-252.9" endX="-87.276" endY="252.9" name="Gradient">
+                        <GradientStop colorValue="1F8B4BC5" position="0"/>
+                        <GradientStop colorValue="86AC71E1" position="0.34"/>
+                        <GradientStop colorValue="9765D9DC" position="0.62"/>
+                        <GradientStop colorValue="1E3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="453.87" y="693.195" name="Fold-filament-46">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-105.45" y="252.085" outRotation="-1.03471" outDistance="203.847"/>
+                    <CubicDetachedVertex x="-52.23" y="-178.305" inRotation="2.12261" inDistance="122.96" outRotation="-0.858059" outDistance="65.1621"/>
+                    <CubicDetachedVertex x="105.45" y="-252.085" inRotation="2.66985" inDistance="82.8267"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="105.45" startY="-252.085" endX="-88.578" endY="252.085" name="Gradient">
+                        <GradientStop colorValue="208B4BC5" position="0"/>
+                        <GradientStop colorValue="8CAC71E1" position="0.34"/>
+                        <GradientStop colorValue="9E65D9DC" position="0.62"/>
+                        <GradientStop colorValue="1F3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="451.32" y="694.015" name="Fold-filament-45">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-107" y="251.265" outRotation="-1.02829" outDistance="204.247"/>
+                    <CubicDetachedVertex x="-52.45" y="-177.285" inRotation="2.12328" inDistance="122.847" outRotation="-0.857513" outDistance="65.4573"/>
+                    <CubicDetachedVertex x="107" y="-251.265" inRotation="2.67736" inDistance="84.2461"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="107" startY="-251.265" endX="-89.88" endY="251.265" name="Gradient">
+                        <GradientStop colorValue="228B4BC5" position="0"/>
+                        <GradientStop colorValue="92AC71E1" position="0.34"/>
+                        <GradientStop colorValue="A465D9DC" position="0.62"/>
+                        <GradientStop colorValue="203B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="448.765" y="694.835" name="Fold-filament-44">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-108.555" y="250.445" outRotation="-1.02189" outDistance="204.655"/>
+                    <CubicDetachedVertex x="-52.665" y="-176.275" inRotation="2.12383" inDistance="122.736" outRotation="-0.856874" outDistance="65.7449"/>
+                    <CubicDetachedVertex x="108.555" y="-250.445" inRotation="2.68463" inDistance="85.6701"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="108.555" startY="-250.445" endX="-91.1862" endY="250.445" name="Gradient">
+                        <GradientStop colorValue="238B4BC5" position="0"/>
+                        <GradientStop colorValue="98AC71E1" position="0.34"/>
+                        <GradientStop colorValue="AB65D9DC" position="0.62"/>
+                        <GradientStop colorValue="213B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="446.215" y="695.655" name="Fold-filament-43">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-110.105" y="249.625" outRotation="-1.01552" outDistance="205.072"/>
+                    <CubicDetachedVertex x="-52.885" y="-175.255" inRotation="2.12439" inDistance="122.625" outRotation="-0.856339" outDistance="66.0402"/>
+                    <CubicDetachedVertex x="110.105" y="-249.625" inRotation="2.69165" inDistance="87.0986"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="110.105" startY="-249.625" endX="-92.4882" endY="249.625" name="Gradient">
+                        <GradientStop colorValue="248B4BC5" position="0"/>
+                        <GradientStop colorValue="9DAC71E1" position="0.34"/>
+                        <GradientStop colorValue="B165D9DC" position="0.62"/>
+                        <GradientStop colorValue="233B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="443.67" y="696.475" name="Fold-filament-42">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-111.66" y="248.805" outRotation="-1.00917" outDistance="205.496"/>
+                    <CubicDetachedVertex x="-53.12" y="-174.235" inRotation="2.12492" inDistance="122.501" outRotation="-0.855794" outDistance="66.3495"/>
+                    <CubicDetachedVertex x="111.66" y="-248.805" inRotation="2.6985" inDistance="88.5402"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="111.66" startY="-248.805" endX="-93.7944" endY="248.805" name="Gradient">
+                        <GradientStop colorValue="258B4BC5" position="0"/>
+                        <GradientStop colorValue="A3AC71E1" position="0.34"/>
+                        <GradientStop colorValue="B765D9DC" position="0.62"/>
+                        <GradientStop colorValue="243B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="441.12" y="697.295" name="Fold-filament-41">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-113.21" y="247.985" outRotation="-1.00285" outDistance="205.93"/>
+                    <CubicDetachedVertex x="-53.34" y="-173.225" inRotation="2.12544" inDistance="122.399" outRotation="-0.855171" outDistance="66.6373"/>
+                    <CubicDetachedVertex x="113.21" y="-247.985" inRotation="2.70513" inDistance="89.9858"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="113.21" startY="-247.985" endX="-95.0964" endY="247.985" name="Gradient">
+                        <GradientStop colorValue="278B4BC5" position="0"/>
+                        <GradientStop colorValue="A8AC71E1" position="0.34"/>
+                        <GradientStop colorValue="BD65D9DC" position="0.62"/>
+                        <GradientStop colorValue="253B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="438.565" y="698.11" name="Fold-filament-40">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-114.765" y="247.17" outRotation="-0.996515" outDistance="206.376"/>
+                    <CubicDetachedVertex x="-53.555" y="-172.2" inRotation="2.12611" inDistance="122.285" outRotation="-0.85465" outDistance="66.9325"/>
+                    <CubicDetachedVertex x="114.765" y="-247.17" inRotation="2.71141" inDistance="91.4303"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="114.765" startY="-247.17" endX="-96.4026" endY="247.17" name="Gradient">
+                        <GradientStop colorValue="288B4BC5" position="0"/>
+                        <GradientStop colorValue="ADAC71E1" position="0.34"/>
+                        <GradientStop colorValue="C265D9DC" position="0.62"/>
+                        <GradientStop colorValue="263B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="436.015" y="698.93" name="Fold-filament-39">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-116.315" y="246.35" outRotation="-0.99029" outDistance="206.82"/>
+                    <CubicDetachedVertex x="-53.775" y="-171.18" inRotation="2.12667" inDistance="122.175" outRotation="-0.854135" outDistance="67.2278"/>
+                    <CubicDetachedVertex x="116.315" y="-246.35" inRotation="2.71758" inDistance="92.8743"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="116.315" startY="-246.35" endX="-97.7046" endY="246.35" name="Gradient">
+                        <GradientStop colorValue="298B4BC5" position="0"/>
+                        <GradientStop colorValue="B1AC71E1" position="0.34"/>
+                        <GradientStop colorValue="C865D9DC" position="0.62"/>
+                        <GradientStop colorValue="273B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="433.465" y="699.75" name="Fold-filament-38">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-117.865" y="245.53" outRotation="-0.984052" outDistance="207.278"/>
+                    <CubicDetachedVertex x="-53.995" y="-170.16" inRotation="2.12728" inDistance="122.056" outRotation="-0.853624" outDistance="67.5232"/>
+                    <CubicDetachedVertex x="117.865" y="-245.53" inRotation="2.72348" inDistance="94.3257"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="117.865" startY="-245.53" endX="-99.0066" endY="245.53" name="Gradient">
+                        <GradientStop colorValue="2A8B4BC5" position="0"/>
+                        <GradientStop colorValue="B6AC71E1" position="0.34"/>
+                        <GradientStop colorValue="CC65D9DC" position="0.62"/>
+                        <GradientStop colorValue="283B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="430.92" y="700.57" name="Fold-filament-37">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-119.42" y="244.71" outRotation="-0.977841" outDistance="207.743"/>
+                    <CubicDetachedVertex x="-54.23" y="-169.15" inRotation="2.12773" inDistance="121.949" outRotation="-0.85291" outDistance="67.8175"/>
+                    <CubicDetachedVertex x="119.42" y="-244.71" inRotation="2.72933" inDistance="95.7854"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="119.42" startY="-244.71" endX="-100.313" endY="244.71" name="Gradient">
+                        <GradientStop colorValue="2B8B4BC5" position="0"/>
+                        <GradientStop colorValue="BAAC71E1" position="0.34"/>
+                        <GradientStop colorValue="D165D9DC" position="0.62"/>
+                        <GradientStop colorValue="293B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="428.365" y="701.39" name="Fold-filament-36">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-120.975" y="243.89" outRotation="-0.971591" outDistance="208.214"/>
+                    <CubicDetachedVertex x="-54.445" y="-168.13" inRotation="2.12833" inDistance="121.83" outRotation="-0.852505" outDistance="68.1204"/>
+                    <CubicDetachedVertex x="120.975" y="-243.89" inRotation="2.73496" inDistance="97.2392"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="120.975" startY="-243.89" endX="-101.619" endY="243.89" name="Gradient">
+                        <GradientStop colorValue="2C8B4BC5" position="0"/>
+                        <GradientStop colorValue="BEAC71E1" position="0.34"/>
+                        <GradientStop colorValue="D565D9DC" position="0.62"/>
+                        <GradientStop colorValue="2A3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="425.815" y="702.21" name="Fold-filament-35">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-122.525" y="243.07" outRotation="-0.965437" outDistance="208.696"/>
+                    <CubicDetachedVertex x="-54.665" y="-167.11" inRotation="2.12897" inDistance="121.725" outRotation="-0.852007" outDistance="68.4158"/>
+                    <CubicDetachedVertex x="122.525" y="-243.07" inRotation="2.74043" inDistance="98.6959"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="122.525" startY="-243.07" endX="-102.921" endY="243.07" name="Gradient">
+                        <GradientStop colorValue="2C8B4BC5" position="0"/>
+                        <GradientStop colorValue="C1AC71E1" position="0.34"/>
+                        <GradientStop colorValue="D965D9DC" position="0.62"/>
+                        <GradientStop colorValue="2A3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="423.265" y="703.025" name="Fold-filament-34">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-124.075" y="242.255" outRotation="-0.95935" outDistance="209.179"/>
+                    <CubicDetachedVertex x="-54.885" y="-166.095" inRotation="2.12954" inDistance="121.615" outRotation="-0.851419" outDistance="68.7037"/>
+                    <CubicDetachedVertex x="124.075" y="-242.255" inRotation="2.74564" inDistance="100.159"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="124.075" startY="-242.255" endX="-104.223" endY="242.255" name="Gradient">
+                        <GradientStop colorValue="2D8B4BC5" position="0"/>
+                        <GradientStop colorValue="C4AC71E1" position="0.34"/>
+                        <GradientStop colorValue="DC65D9DC" position="0.62"/>
+                        <GradientStop colorValue="2B3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="420.71" y="703.845" name="Fold-filament-33">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-125.63" y="241.435" outRotation="-0.953213" outDistance="209.682"/>
+                    <CubicDetachedVertex x="-55.1" y="-165.075" inRotation="2.13015" inDistance="121.496" outRotation="-0.85093" outDistance="68.9991"/>
+                    <CubicDetachedVertex x="125.63" y="-241.435" inRotation="2.7508" inDistance="101.622"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="125.63" startY="-241.435" endX="-105.529" endY="241.435" name="Gradient">
+                        <GradientStop colorValue="2E8B4BC5" position="0"/>
+                        <GradientStop colorValue="C7AC71E1" position="0.34"/>
+                        <GradientStop colorValue="DF65D9DC" position="0.62"/>
+                        <GradientStop colorValue="2C3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="418.165" y="704.665" name="Fold-filament-32">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-127.185" y="240.615" outRotation="-0.947146" outDistance="210.187"/>
+                    <CubicDetachedVertex x="-55.335" y="-164.055" inRotation="2.13064" inDistance="121.38" outRotation="-0.850337" outDistance="69.3011"/>
+                    <CubicDetachedVertex x="127.185" y="-240.615" inRotation="2.75584" inDistance="103.096"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="127.185" startY="-240.615" endX="-106.835" endY="240.615" name="Gradient">
+                        <GradientStop colorValue="2E8B4BC5" position="0"/>
+                        <GradientStop colorValue="C9AC71E1" position="0.34"/>
+                        <GradientStop colorValue="E265D9DC" position="0.62"/>
+                        <GradientStop colorValue="2C3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="415.615" y="705.485" name="Fold-filament-31">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-128.735" y="239.795" outRotation="-0.941107" outDistance="210.7"/>
+                    <CubicDetachedVertex x="-55.555" y="-163.045" inRotation="2.13128" inDistance="121.276" outRotation="-0.849763" outDistance="69.5891"/>
+                    <CubicDetachedVertex x="128.735" y="-239.795" inRotation="2.76071" inDistance="104.563"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="128.735" startY="-239.795" endX="-108.137" endY="239.795" name="Gradient">
+                        <GradientStop colorValue="2F8B4BC5" position="0"/>
+                        <GradientStop colorValue="CBAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E465D9DC" position="0.62"/>
+                        <GradientStop colorValue="2D3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="413.065" y="706.305" name="Fold-filament-30">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-130.285" y="238.975" outRotation="-0.935136" outDistance="211.215"/>
+                    <CubicDetachedVertex x="-55.775" y="-162.025" inRotation="2.13185" inDistance="121.166" outRotation="-0.849382" outDistance="69.8921"/>
+                    <CubicDetachedVertex x="130.285" y="-238.975" inRotation="2.76545" inDistance="106.033"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="130.285" startY="-238.975" endX="-109.439" endY="238.975" name="Gradient">
+                        <GradientStop colorValue="2F8B4BC5" position="0"/>
+                        <GradientStop colorValue="CCAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E665D9DC" position="0.62"/>
+                        <GradientStop colorValue="2D3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="410.51" y="707.125" name="Fold-filament-29">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-131.84" y="238.155" outRotation="-0.929118" outDistance="211.748"/>
+                    <CubicDetachedVertex x="-55.99" y="-161.005" inRotation="2.13247" inDistance="121.047" outRotation="-0.84891" outDistance="70.1875"/>
+                    <CubicDetachedVertex x="131.84" y="-238.155" inRotation="2.76996" inDistance="107.509"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="131.84" startY="-238.155" endX="-110.746" endY="238.155" name="Gradient">
+                        <GradientStop colorValue="2F8B4BC5" position="0"/>
+                        <GradientStop colorValue="CEAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E765D9DC" position="0.62"/>
+                        <GradientStop colorValue="2D3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="407.96" y="707.94" name="Fold-filament-28">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-133.39" y="237.34" outRotation="-0.923169" outDistance="212.284"/>
+                    <CubicDetachedVertex x="-56.21" y="-159.99" inRotation="2.133" inDistance="120.945" outRotation="-0.848349" outDistance="70.4755"/>
+                    <CubicDetachedVertex x="133.39" y="-237.34" inRotation="2.77436" inDistance="108.987"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="133.39" startY="-237.34" endX="-112.048" endY="237.34" name="Gradient">
+                        <GradientStop colorValue="2F8B4BC5" position="0"/>
+                        <GradientStop colorValue="CEAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E865D9DC" position="0.62"/>
+                        <GradientStop colorValue="2D3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="405.415" y="708.76" name="Fold-filament-27">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-134.945" y="236.52" outRotation="-0.917249" outDistance="212.827"/>
+                    <CubicDetachedVertex x="-56.445" y="-158.97" inRotation="2.13355" inDistance="120.822" outRotation="-0.84778" outDistance="70.7776"/>
+                    <CubicDetachedVertex x="134.945" y="-236.52" inRotation="2.77875" inDistance="110.473"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="134.945" startY="-236.52" endX="-113.354" endY="236.52" name="Gradient">
+                        <GradientStop colorValue="308B4BC5" position="0"/>
+                        <GradientStop colorValue="CFAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E965D9DC" position="0.62"/>
+                        <GradientStop colorValue="2E3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="402.865" y="709.58" name="Fold-filament-26">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-136.495" y="235.7" outRotation="-0.911332" outDistance="213.369"/>
+                    <CubicDetachedVertex x="-56.665" y="-157.95" inRotation="2.13419" inDistance="120.717" outRotation="-0.847321" outDistance="71.0732"/>
+                    <CubicDetachedVertex x="136.495" y="-235.7" inRotation="2.783" inDistance="111.951"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="136.495" startY="-235.7" endX="-114.656" endY="235.7" name="Gradient">
+                        <GradientStop colorValue="308B4BC5" position="0"/>
+                        <GradientStop colorValue="CFAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E965D9DC" position="0.62"/>
+                        <GradientStop colorValue="2E3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="400.31" y="710.4" name="Fold-filament-25">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-138.05" y="234.88" outRotation="-0.905473" outDistance="213.927"/>
+                    <CubicDetachedVertex x="-56.88" y="-156.93" inRotation="2.13481" inDistance="120.599" outRotation="-0.846865" outDistance="71.3687"/>
+                    <CubicDetachedVertex x="138.05" y="-234.88" inRotation="2.78713" inDistance="113.431"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="138.05" startY="-234.88" endX="-115.962" endY="234.88" name="Gradient">
+                        <GradientStop colorValue="2F8B4BC5" position="0"/>
+                        <GradientStop colorValue="CEAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E865D9DC" position="0.62"/>
+                        <GradientStop colorValue="2D3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="397.76" y="711.22" name="Fold-filament-24">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-139.6" y="234.06" outRotation="-0.899645" outDistance="214.492"/>
+                    <CubicDetachedVertex x="-57.1" y="-155.92" inRotation="2.13534" inDistance="120.497" outRotation="-0.846414" outDistance="71.6643"/>
+                    <CubicDetachedVertex x="139.6" y="-234.06" inRotation="2.79116" inDistance="114.914"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="139.6" startY="-234.06" endX="-117.264" endY="234.06" name="Gradient">
+                        <GradientStop colorValue="2F8B4BC5" position="0"/>
+                        <GradientStop colorValue="CEAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E765D9DC" position="0.62"/>
+                        <GradientStop colorValue="2D3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="395.21" y="712.04" name="Fold-filament-23">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-141.15" y="233.24" outRotation="-0.893848" outDistance="215.064"/>
+                    <CubicDetachedVertex x="-57.32" y="-154.9" inRotation="2.13596" inDistance="120.379" outRotation="-0.845966" outDistance="71.9599"/>
+                    <CubicDetachedVertex x="141.15" y="-233.24" inRotation="2.79509" inDistance="116.398"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="141.15" startY="-233.24" endX="-118.566" endY="233.24" name="Gradient">
+                        <GradientStop colorValue="2F8B4BC5" position="0"/>
+                        <GradientStop colorValue="CCAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E665D9DC" position="0.62"/>
+                        <GradientStop colorValue="2D3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="392.665" y="712.855" name="Fold-filament-22">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-142.705" y="232.425" outRotation="-0.888082" outDistance="215.644"/>
+                    <CubicDetachedVertex x="-57.555" y="-153.875" inRotation="2.13652" inDistance="120.256" outRotation="-0.845418" outDistance="72.2621"/>
+                    <CubicDetachedVertex x="142.705" y="-232.425" inRotation="2.79887" inDistance="117.897"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="142.705" startY="-232.425" endX="-119.872" endY="232.425" name="Gradient">
+                        <GradientStop colorValue="2F8B4BC5" position="0"/>
+                        <GradientStop colorValue="CBAC71E1" position="0.34"/>
+                        <GradientStop colorValue="E465D9DC" position="0.62"/>
+                        <GradientStop colorValue="2D3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="390.11" y="713.675" name="Fold-filament-21">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-144.26" y="231.605" outRotation="-0.882311" outDistance="216.237"/>
+                    <CubicDetachedVertex x="-57.77" y="-152.865" inRotation="2.13712" inDistance="120.16" outRotation="-0.844887" outDistance="72.5502"/>
+                    <CubicDetachedVertex x="144.26" y="-231.605" inRotation="2.8026" inDistance="119.384"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="144.26" startY="-231.605" endX="-121.178" endY="231.605" name="Gradient">
+                        <GradientStop colorValue="2E8B4BC5" position="0"/>
+                        <GradientStop colorValue="C9AC71E1" position="0.34"/>
+                        <GradientStop colorValue="E265D9DC" position="0.62"/>
+                        <GradientStop colorValue="2C3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="387.56" y="714.495" name="Fold-filament-20">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-145.81" y="230.785" outRotation="-0.876643" outDistance="216.824"/>
+                    <CubicDetachedVertex x="-57.99" y="-151.845" inRotation="2.13775" inDistance="120.041" outRotation="-0.844451" outDistance="72.8459"/>
+                    <CubicDetachedVertex x="145.81" y="-230.785" inRotation="2.80616" inDistance="120.877"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="145.81" startY="-230.785" endX="-122.48" endY="230.785" name="Gradient">
+                        <GradientStop colorValue="2E8B4BC5" position="0"/>
+                        <GradientStop colorValue="C7AC71E1" position="0.34"/>
+                        <GradientStop colorValue="DF65D9DC" position="0.62"/>
+                        <GradientStop colorValue="2C3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="385.01" y="715.315" name="Fold-filament-19">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-147.36" y="229.965" outRotation="-0.87097" outDistance="217.425"/>
+                    <CubicDetachedVertex x="-58.21" y="-150.825" inRotation="2.13833" inDistance="119.932" outRotation="-0.844018" outDistance="73.1415"/>
+                    <CubicDetachedVertex x="147.36" y="-229.965" inRotation="2.80971" inDistance="122.367"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="147.36" startY="-229.965" endX="-123.782" endY="229.965" name="Gradient">
+                        <GradientStop colorValue="2D8B4BC5" position="0"/>
+                        <GradientStop colorValue="C4AC71E1" position="0.34"/>
+                        <GradientStop colorValue="DC65D9DC" position="0.62"/>
+                        <GradientStop colorValue="2B3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="382.46" y="716.135" name="Fold-filament-18">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-148.92" y="229.145" outRotation="-0.865294" outDistance="218.039"/>
+                    <CubicDetachedVertex x="-58.43" y="-149.815" inRotation="2.13891" inDistance="119.822" outRotation="-0.843589" outDistance="73.4371"/>
+                    <CubicDetachedVertex x="148.92" y="-229.145" inRotation="2.8132" inDistance="123.869"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="148.92" startY="-229.145" endX="-125.093" endY="229.145" name="Gradient">
+                        <GradientStop colorValue="2C8B4BC5" position="0"/>
+                        <GradientStop colorValue="C1AC71E1" position="0.34"/>
+                        <GradientStop colorValue="D965D9DC" position="0.62"/>
+                        <GradientStop colorValue="2A3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="379.91" y="716.955" name="Fold-filament-17">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-150.47" y="228.325" outRotation="-0.859685" outDistance="218.654"/>
+                    <CubicDetachedVertex x="-58.66" y="-148.795" inRotation="2.13943" inDistance="119.707" outRotation="-0.843062" outDistance="73.7394"/>
+                    <CubicDetachedVertex x="150.47" y="-228.325" inRotation="2.81659" inDistance="125.363"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="150.47" startY="-228.325" endX="-126.395" endY="228.325" name="Gradient">
+                        <GradientStop colorValue="2C8B4BC5" position="0"/>
+                        <GradientStop colorValue="BEAC71E1" position="0.34"/>
+                        <GradientStop colorValue="D565D9DC" position="0.62"/>
+                        <GradientStop colorValue="2A3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="377.36" y="717.77" name="Fold-filament-16">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-152.02" y="227.51" outRotation="-0.854077" outDistance="219.267"/>
+                    <CubicDetachedVertex x="-58.88" y="-147.77" inRotation="2.14013" inDistance="119.595" outRotation="-0.84264" outDistance="74.0351"/>
+                    <CubicDetachedVertex x="152.02" y="-227.51" inRotation="2.81982" inDistance="126.861"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="152.02" startY="-227.51" endX="-127.697" endY="227.51" name="Gradient">
+                        <GradientStop colorValue="2B8B4BC5" position="0"/>
+                        <GradientStop colorValue="BAAC71E1" position="0.34"/>
+                        <GradientStop colorValue="D165D9DC" position="0.62"/>
+                        <GradientStop colorValue="293B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="374.81" y="718.59" name="Fold-filament-15">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-153.57" y="226.69" outRotation="-0.848565" outDistance="219.889"/>
+                    <CubicDetachedVertex x="-59.1" y="-146.76" inRotation="2.14067" inDistance="119.494" outRotation="-0.842131" outDistance="74.3234"/>
+                    <CubicDetachedVertex x="153.57" y="-226.69" inRotation="2.82305" inDistance="128.357"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="153.57" startY="-226.69" endX="-128.999" endY="226.69" name="Gradient">
+                        <GradientStop colorValue="2A8B4BC5" position="0"/>
+                        <GradientStop colorValue="B6AC71E1" position="0.34"/>
+                        <GradientStop colorValue="CC65D9DC" position="0.62"/>
+                        <GradientStop colorValue="283B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="372.255" y="719.41" name="Fold-filament-14">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-155.125" y="225.87" outRotation="-0.843017" outDistance="220.531"/>
+                    <CubicDetachedVertex x="-59.315" y="-145.74" inRotation="2.1413" inDistance="119.376" outRotation="-0.841716" outDistance="74.619"/>
+                    <CubicDetachedVertex x="155.125" y="-225.87" inRotation="2.8262" inDistance="129.855"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="155.125" startY="-225.87" endX="-130.305" endY="225.87" name="Gradient">
+                        <GradientStop colorValue="298B4BC5" position="0"/>
+                        <GradientStop colorValue="B1AC71E1" position="0.34"/>
+                        <GradientStop colorValue="C865D9DC" position="0.62"/>
+                        <GradientStop colorValue="273B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="369.71" y="720.23" name="Fold-filament-13">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-156.68" y="225.05" outRotation="-0.837534" outDistance="221.172"/>
+                    <CubicDetachedVertex x="-59.55" y="-144.72" inRotation="2.14182" inDistance="119.261" outRotation="-0.841206" outDistance="74.9215"/>
+                    <CubicDetachedVertex x="156.68" y="-225.05" inRotation="2.8293" inDistance="131.364"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="156.68" startY="-225.05" endX="-131.611" endY="225.05" name="Gradient">
+                        <GradientStop colorValue="288B4BC5" position="0"/>
+                        <GradientStop colorValue="ADAC71E1" position="0.34"/>
+                        <GradientStop colorValue="C265D9DC" position="0.62"/>
+                        <GradientStop colorValue="263B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="367.16" y="721.05" name="Fold-filament-12">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-158.23" y="224.23" outRotation="-0.832084" outDistance="221.821"/>
+                    <CubicDetachedVertex x="-59.77" y="-143.7" inRotation="2.14246" inDistance="119.143" outRotation="-0.840985" outDistance="75.218"/>
+                    <CubicDetachedVertex x="158.23" y="-224.23" inRotation="2.83231" inDistance="132.864"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="158.23" startY="-224.23" endX="-132.913" endY="224.23" name="Gradient">
+                        <GradientStop colorValue="278B4BC5" position="0"/>
+                        <GradientStop colorValue="A8AC71E1" position="0.34"/>
+                        <GradientStop colorValue="BD65D9DC" position="0.62"/>
+                        <GradientStop colorValue="253B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="364.61" y="721.87" name="Fold-filament-11">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-159.78" y="223.41" outRotation="-0.826665" outDistance="222.476"/>
+                    <CubicDetachedVertex x="-59.99" y="-142.69" inRotation="2.14312" inDistance="119.039" outRotation="-0.840492" outDistance="75.5063"/>
+                    <CubicDetachedVertex x="159.78" y="-223.41" inRotation="2.83519" inDistance="134.368"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="159.78" startY="-223.41" endX="-134.215" endY="223.41" name="Gradient">
+                        <GradientStop colorValue="258B4BC5" position="0"/>
+                        <GradientStop colorValue="A3AC71E1" position="0.34"/>
+                        <GradientStop colorValue="B765D9DC" position="0.62"/>
+                        <GradientStop colorValue="243B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="362.055" y="722.685" name="Fold-filament-10">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-161.335" y="222.595" outRotation="-0.821278" outDistance="223.137"/>
+                    <CubicDetachedVertex x="-60.205" y="-141.665" inRotation="2.14371" inDistance="118.93" outRotation="-0.84009" outDistance="75.8021"/>
+                    <CubicDetachedVertex x="161.335" y="-222.595" inRotation="2.838" inDistance="135.874"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="161.335" startY="-222.595" endX="-135.521" endY="222.595" name="Gradient">
+                        <GradientStop colorValue="248B4BC5" position="0"/>
+                        <GradientStop colorValue="9DAC71E1" position="0.34"/>
+                        <GradientStop colorValue="B165D9DC" position="0.62"/>
+                        <GradientStop colorValue="233B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="359.505" y="723.505" name="Fold-filament-09">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-162.885" y="221.775" outRotation="-0.815924" outDistance="223.805"/>
+                    <CubicDetachedVertex x="-60.425" y="-140.645" inRotation="2.14435" inDistance="118.813" outRotation="-0.83969" outDistance="76.0978"/>
+                    <CubicDetachedVertex x="162.885" y="-221.775" inRotation="2.84081" inDistance="137.377"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="162.885" startY="-221.775" endX="-136.823" endY="221.775" name="Gradient">
+                        <GradientStop colorValue="238B4BC5" position="0"/>
+                        <GradientStop colorValue="98AC71E1" position="0.34"/>
+                        <GradientStop colorValue="AB65D9DC" position="0.62"/>
+                        <GradientStop colorValue="213B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="356.96" y="724.325" name="Fold-filament-08">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-164.44" y="220.955" outRotation="-0.810601" outDistance="224.479"/>
+                    <CubicDetachedVertex x="-60.66" y="-139.635" inRotation="2.14483" inDistance="118.706" outRotation="-0.83911" outDistance="76.3929"/>
+                    <CubicDetachedVertex x="164.44" y="-220.955" inRotation="2.84359" inDistance="138.892"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="164.44" startY="-220.955" endX="-138.13" endY="220.955" name="Gradient">
+                        <GradientStop colorValue="228B4BC5" position="0"/>
+                        <GradientStop colorValue="92AC71E1" position="0.34"/>
+                        <GradientStop colorValue="A465D9DC" position="0.62"/>
+                        <GradientStop colorValue="203B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="354.41" y="725.145" name="Fold-filament-07">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-165.99" y="220.135" outRotation="-0.80531" outDistance="225.159"/>
+                    <CubicDetachedVertex x="-60.88" y="-138.615" inRotation="2.14547" inDistance="118.589" outRotation="-0.838718" outDistance="76.6887"/>
+                    <CubicDetachedVertex x="165.99" y="-220.135" inRotation="2.84631" inDistance="140.407"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="165.99" startY="-220.135" endX="-139.432" endY="220.135" name="Gradient">
+                        <GradientStop colorValue="208B4BC5" position="0"/>
+                        <GradientStop colorValue="8CAC71E1" position="0.34"/>
+                        <GradientStop colorValue="9E65D9DC" position="0.62"/>
+                        <GradientStop colorValue="1F3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="351.855" y="725.965" name="Fold-filament-06">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-167.545" y="219.315" outRotation="-0.799989" outDistance="225.846"/>
+                    <CubicDetachedVertex x="-61.095" y="-137.595" inRotation="2.14613" inDistance="118.485" outRotation="-0.838416" outDistance="76.9919"/>
+                    <CubicDetachedVertex x="167.545" y="-219.315" inRotation="2.84895" inDistance="141.914"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="167.545" startY="-219.315" endX="-140.738" endY="219.315" name="Gradient">
+                        <GradientStop colorValue="1F8B4BC5" position="0"/>
+                        <GradientStop colorValue="86AC71E1" position="0.34"/>
+                        <GradientStop colorValue="9765D9DC" position="0.62"/>
+                        <GradientStop colorValue="1E3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="349.305" y="726.785" name="Fold-filament-05">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-169.095" y="218.495" outRotation="-0.794794" outDistance="226.532"/>
+                    <CubicDetachedVertex x="-61.315" y="-136.585" inRotation="2.14673" inDistance="118.376" outRotation="-0.837943" outDistance="77.2803"/>
+                    <CubicDetachedVertex x="169.095" y="-218.495" inRotation="2.85153" inDistance="143.421"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="169.095" startY="-218.495" endX="-142.04" endY="218.495" name="Gradient">
+                        <GradientStop colorValue="1D8B4BC5" position="0"/>
+                        <GradientStop colorValue="80AC71E1" position="0.34"/>
+                        <GradientStop colorValue="9065D9DC" position="0.62"/>
+                        <GradientStop colorValue="1C3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="346.755" y="727.6" name="Fold-filament-04">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-170.645" y="217.68" outRotation="-0.789599" outDistance="227.231"/>
+                    <CubicDetachedVertex x="-61.535" y="-135.56" inRotation="2.14733" inDistance="118.267" outRotation="-0.837559" outDistance="77.5761"/>
+                    <CubicDetachedVertex x="170.645" y="-217.68" inRotation="2.854" inDistance="144.933"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="170.645" startY="-217.68" endX="-143.342" endY="217.68" name="Gradient">
+                        <GradientStop colorValue="1C8B4BC5" position="0"/>
+                        <GradientStop colorValue="7AAC71E1" position="0.34"/>
+                        <GradientStop colorValue="8965D9DC" position="0.62"/>
+                        <GradientStop colorValue="1B3B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="344.21" y="728.42" name="Fold-filament-03">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-172.2" y="216.86" outRotation="-0.784437" outDistance="227.936"/>
+                    <CubicDetachedVertex x="-61.77" y="-134.54" inRotation="2.14791" inDistance="118.144" outRotation="-0.837084" outDistance="77.8787"/>
+                    <CubicDetachedVertex x="172.2" y="-216.86" inRotation="2.85649" inDistance="146.452"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="172.2" startY="-216.86" endX="-144.648" endY="216.86" name="Gradient">
+                        <GradientStop colorValue="1A8B4BC5" position="0"/>
+                        <GradientStop colorValue="73AC71E1" position="0.34"/>
+                        <GradientStop colorValue="8165D9DC" position="0.62"/>
+                        <GradientStop colorValue="193B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="341.655" y="729.24" name="Fold-filament-02">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-173.755" y="216.04" outRotation="-0.779275" outDistance="228.654"/>
+                    <CubicDetachedVertex x="-61.985" y="-133.52" inRotation="2.14851" inDistance="118.035" outRotation="-0.836707" outDistance="78.1745"/>
+                    <CubicDetachedVertex x="173.755" y="-216.04" inRotation="2.85892" inDistance="147.962"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="173.755" startY="-216.04" endX="-145.954" endY="216.04" name="Gradient">
+                        <GradientStop colorValue="198B4BC5" position="0"/>
+                        <GradientStop colorValue="6DAC71E1" position="0.34"/>
+                        <GradientStop colorValue="7A65D9DC" position="0.62"/>
+                        <GradientStop colorValue="183B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="339.105" y="730.06" name="Fold-filament-01">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-175.305" y="215.22" outRotation="-0.774177" outDistance="229.372"/>
+                    <CubicDetachedVertex x="-62.205" y="-132.51" inRotation="2.14918" inDistance="117.932" outRotation="-0.836248" outDistance="78.463"/>
+                    <CubicDetachedVertex x="175.305" y="-215.22" inRotation="2.86123" inDistance="149.476"/>
+                </PointsPath>
+                <Stroke thickness="0.74" name="Stroke">
+                    <LinearGradient startX="175.305" startY="-215.22" endX="-147.256" endY="215.22" name="Gradient">
+                        <GradientStop colorValue="188B4BC5" position="0"/>
+                        <GradientStop colorValue="66AC71E1" position="0.34"/>
+                        <GradientStop colorValue="7365D9DC" position="0.62"/>
+                        <GradientStop colorValue="173B4B85" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="330.62" y="664.65" name="Outer-fold-edge">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-166.82" y="259.53" outRotation="-1.00934" outDistance="244.282"/>
+                    <CubicDetachedVertex x="-36.76" y="-158.25" inRotation="2.50045" inDistance="127" outRotation="-0.658277" outDistance="78.6426"/>
+                    <CubicDetachedVertex x="166.82" y="-259.53" inRotation="2.69603" inDistance="93.9973"/>
+                </PointsPath>
+                <Stroke thickness="0.8" name="Stroke">
+                    <LinearGradient startX="-166.82" startY="-259.53" endX="166.82" endY="259.53" name="Gradient">
+                        <GradientStop colorValue="1AA35BD8" position="0"/>
+                        <GradientStop colorValue="99A35BD8" position="0.47"/>
+                        <GradientStop colorValue="388B52B7" position="0.8"/>
+                        <GradientStop colorValue="008B52B7" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="364.55" y="734.28" name="Fold-surface-reveal">
+                <PointsPath isClosed="true" name="Path">
+                    <CubicDetachedVertex x="-155.51" y="177.24" outRotation="-0.960023" outDistance="207.079"/>
+                    <CubicDetachedVertex x="-54.29" y="-183.15" inRotation="2.4298" inDistance="115.004" outRotation="-0.730243" outDistance="83.5019"/>
+                    <CubicDetachedVertex x="138.55" y="-278.52" inRotation="2.54247" inDistance="104.767"/>
+                    <StraightVertex x="155.51" y="278.52"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <LinearGradient startX="99.5264" startY="-256.238" endX="-115.077" endY="239.527" name="Gradient">
+                        <GradientStop colorValue="FF29255B" position="0"/>
+                        <GradientStop colorValue="FF351752" position="0.45"/>
+                        <GradientStop colorValue="FF0C0917" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+            <Shape x="341.93" y="708.96" name="Outer-fold">
+                <PointsPath isClosed="true" name="Path">
+                    <CubicDetachedVertex x="-178.13" y="215.22" outRotation="-1.00934" outDistance="244.282"/>
+                    <CubicDetachedVertex x="-48.07" y="-202.56" inRotation="2.50045" inDistance="127" outRotation="-0.658277" outDistance="78.6426"/>
+                    <CubicDetachedVertex x="155.51" y="-303.84" inRotation="2.69603" inDistance="93.9973"/>
+                    <StraightVertex x="178.13" y="303.84"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <LinearGradient startX="160.317" startY="-243.072" endX="-106.878" endY="273.456" name="Gradient">
+                        <GradientStop colorValue="FF282759" position="0"/>
+                        <GradientStop colorValue="FF2C2358" position="0.32"/>
+                        <GradientStop colorValue="FF23113F" position="0.65"/>
+                        <GradientStop colorValue="FF0A080F" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+        </Node>
+        <Node name="B-central-radial-field">
+            <Shape x="491.664" y="719.775" name="Radial-curve-78">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-260.584" y="170.645" outRotation="-2.06648" outDistance="93.1174"/>
+                    <CubicDetachedVertex x="265.116" y="-170.645" inRotation="2.82567" inDistance="296.598"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-491.664" startY="183.305" endX="-366.864" endY="-466.575" name="Gradient">
+                        <GradientStop colorValue="4E73469E" position="0"/>
+                        <GradientStop colorValue="33613B8F" position="0.35"/>
+                        <GradientStop colorValue="21482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="487.715" y="709.855" name="Radial-curve-77">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-257.174" y="180.565" outRotation="-2.02726" outDistance="96.5559"/>
+                    <CubicDetachedVertex x="261.436" y="-180.565" inRotation="2.80364" inDistance="294.096"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-487.715" startY="193.225" endX="-362.914" endY="-456.655" name="Gradient">
+                        <GradientStop colorValue="7673469E" position="0"/>
+                        <GradientStop colorValue="4E613B8F" position="0.35"/>
+                        <GradientStop colorValue="32482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="483.387" y="700.01" name="Radial-curve-76">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-253.377" y="190.41" outRotation="-1.99274" outDistance="100.187"/>
+                    <CubicDetachedVertex x="257.413" y="-190.41" inRotation="2.78112" inDistance="291.505"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-483.387" startY="203.07" endX="-358.587" endY="-446.81" name="Gradient">
+                        <GradientStop colorValue="5373469E" position="0"/>
+                        <GradientStop colorValue="37613B8F" position="0.35"/>
+                        <GradientStop colorValue="23482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="478.681" y="690.25" name="Radial-curve-75">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-249.201" y="200.17" outRotation="-1.96245" outDistance="103.951"/>
+                    <CubicDetachedVertex x="253.049" y="-200.17" inRotation="2.75802" inDistance="288.828"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-478.681" startY="212.83" endX="-353.881" endY="-437.05" name="Gradient">
+                        <GradientStop colorValue="5673469E" position="0"/>
+                        <GradientStop colorValue="39613B8F" position="0.35"/>
+                        <GradientStop colorValue="24482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="473.582" y="680.59" name="Radial-curve-74">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-244.632" y="209.83" outRotation="-1.93625" outDistance="107.842"/>
+                    <CubicDetachedVertex x="248.338" y="-209.83" inRotation="2.73432" inDistance="286.058"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-473.582" startY="222.49" endX="-348.782" endY="-427.39" name="Gradient">
+                        <GradientStop colorValue="5973469E" position="0"/>
+                        <GradientStop colorValue="3B613B8F" position="0.35"/>
+                        <GradientStop colorValue="25482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="468.105" y="671.055" name="Radial-curve-73">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-239.685" y="219.365" outRotation="-1.91368" outDistance="111.808"/>
+                    <CubicDetachedVertex x="243.285" y="-219.365" inRotation="2.71005" inDistance="283.214"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-468.105" startY="232.025" endX="-343.305" endY="-417.855" name="Gradient">
+                        <GradientStop colorValue="8773469E" position="0"/>
+                        <GradientStop colorValue="59613B8F" position="0.35"/>
+                        <GradientStop colorValue="39482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="462.236" y="661.655" name="Radial-curve-72">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-234.356" y="228.765" outRotation="-1.89457" outDistance="115.828"/>
+                    <CubicDetachedVertex x="237.894" y="-228.765" inRotation="2.6852" inDistance="280.299"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-462.236" startY="241.425" endX="-337.436" endY="-408.455" name="Gradient">
+                        <GradientStop colorValue="5E73469E" position="0"/>
+                        <GradientStop colorValue="3E613B8F" position="0.35"/>
+                        <GradientStop colorValue="28482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="455.992" y="652.4" name="Radial-curve-71">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-228.642" y="238.02" outRotation="-1.87859" outDistance="119.884"/>
+                    <CubicDetachedVertex x="232.158" y="-238.02" inRotation="2.65969" inDistance="277.323"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-455.992" startY="250.68" endX="-331.192" endY="-399.2" name="Gradient">
+                        <GradientStop colorValue="6173469E" position="0"/>
+                        <GradientStop colorValue="40613B8F" position="0.35"/>
+                        <GradientStop colorValue="29482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="449.36" y="643.32" name="Radial-curve-70">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-222.54" y="247.1" outRotation="-1.86555" outDistance="123.956"/>
+                    <CubicDetachedVertex x="226.08" y="-247.1" inRotation="2.63353" inDistance="274.296"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-449.36" startY="259.76" endX="-324.56" endY="-390.12" name="Gradient">
+                        <GradientStop colorValue="6473469E" position="0"/>
+                        <GradientStop colorValue="42613B8F" position="0.35"/>
+                        <GradientStop colorValue="2A482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="442.349" y="634.425" name="Radial-curve-69">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-216.059" y="255.995" outRotation="-1.85519" outDistance="128.022"/>
+                    <CubicDetachedVertex x="219.671" y="-255.995" inRotation="2.60675" inDistance="271.216"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-442.349" startY="268.655" endX="-317.549" endY="-381.225" name="Gradient">
+                        <GradientStop colorValue="9773469E" position="0"/>
+                        <GradientStop colorValue="64613B8F" position="0.35"/>
+                        <GradientStop colorValue="3F482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="434.958" y="625.73" name="Radial-curve-68">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-209.198" y="264.69" outRotation="-1.84735" outDistance="132.068"/>
+                    <CubicDetachedVertex x="212.932" y="-264.69" inRotation="2.57928" inDistance="268.089"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-434.958" startY="277.35" endX="-310.158" endY="-372.53" name="Gradient">
+                        <GradientStop colorValue="6973469E" position="0"/>
+                        <GradientStop colorValue="46613B8F" position="0.35"/>
+                        <GradientStop colorValue="2C482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="427.194" y="617.255" name="Radial-curve-67">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-201.964" y="273.165" outRotation="-1.84173" outDistance="136.084"/>
+                    <CubicDetachedVertex x="205.876" y="-273.165" inRotation="2.55111" inDistance="264.942"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-427.194" startY="285.825" endX="-302.394" endY="-364.055" name="Gradient">
+                        <GradientStop colorValue="6C73469E" position="0"/>
+                        <GradientStop colorValue="47613B8F" position="0.35"/>
+                        <GradientStop colorValue="2D482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="419.05" y="609.015" name="Radial-curve-66">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-194.36" y="281.405" outRotation="-1.8381" outDistance="140.043"/>
+                    <CubicDetachedVertex x="198.51" y="-281.405" inRotation="2.52224" inDistance="261.772"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-419.05" startY="294.065" endX="-294.25" endY="-355.815" name="Gradient">
+                        <GradientStop colorValue="6E73469E" position="0"/>
+                        <GradientStop colorValue="49613B8F" position="0.35"/>
+                        <GradientStop colorValue="2E482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="410.534" y="601.03" name="Radial-curve-65">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-186.374" y="289.39" outRotation="-1.83648" outDistance="143.961"/>
+                    <CubicDetachedVertex x="190.836" y="-289.39" inRotation="2.49266" inDistance="258.582"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-410.534" startY="302.05" endX="-285.734" endY="-347.83" name="Gradient">
+                        <GradientStop colorValue="A673469E" position="0"/>
+                        <GradientStop colorValue="6E613B8F" position="0.35"/>
+                        <GradientStop colorValue="46482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="401.653" y="593.315" name="Radial-curve-64">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-178.023" y="297.105" outRotation="-1.8367" outDistance="147.804"/>
+                    <CubicDetachedVertex x="182.877" y="-297.105" inRotation="2.46235" inDistance="255.395"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-401.653" startY="309.765" endX="-276.853" endY="-340.115" name="Gradient">
+                        <GradientStop colorValue="7373469E" position="0"/>
+                        <GradientStop colorValue="4C613B8F" position="0.35"/>
+                        <GradientStop colorValue="30482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="392.405" y="585.885" name="Radial-curve-63">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-169.305" y="304.535" outRotation="-1.83859" outDistance="151.583"/>
+                    <CubicDetachedVertex x="174.645" y="-304.535" inRotation="2.43132" inDistance="252.208"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-392.405" startY="317.195" endX="-267.605" endY="-332.685" name="Gradient">
+                        <GradientStop colorValue="7673469E" position="0"/>
+                        <GradientStop colorValue="4E613B8F" position="0.35"/>
+                        <GradientStop colorValue="31482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="382.793" y="578.755" name="Radial-curve-62">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-160.223" y="311.665" outRotation="-1.84202" outDistance="155.276"/>
+                    <CubicDetachedVertex x="166.157" y="-311.665" inRotation="2.39956" inDistance="249.044"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-382.793" startY="324.325" endX="-257.993" endY="-325.555" name="Gradient">
+                        <GradientStop colorValue="7873469E" position="0"/>
+                        <GradientStop colorValue="4F613B8F" position="0.35"/>
+                        <GradientStop colorValue="32482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="372.815" y="571.94" name="Radial-curve-61">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-150.785" y="318.48" outRotation="-1.84687" outDistance="158.887"/>
+                    <CubicDetachedVertex x="157.435" y="-318.48" inRotation="2.36706" inDistance="245.904"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-372.815" startY="331.14" endX="-248.015" endY="-318.74" name="Gradient">
+                        <GradientStop colorValue="B473469E" position="0"/>
+                        <GradientStop colorValue="77613B8F" position="0.35"/>
+                        <GradientStop colorValue="4B482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="362.48" y="565.46" name="Radial-curve-60">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-140.98" y="324.96" outRotation="-1.85321" outDistance="162.414"/>
+                    <CubicDetachedVertex x="148.5" y="-324.96" inRotation="2.33383" inDistance="242.796"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-362.48" startY="337.62" endX="-237.68" endY="-312.26" name="Gradient">
+                        <GradientStop colorValue="7C73469E" position="0"/>
+                        <GradientStop colorValue="52613B8F" position="0.35"/>
+                        <GradientStop colorValue="34482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="351.779" y="559.325" name="Radial-curve-59">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-130.809" y="331.095" outRotation="-1.86082" outDistance="165.856"/>
+                    <CubicDetachedVertex x="139.371" y="-331.095" inRotation="2.29989" inDistance="239.736"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-351.779" startY="343.755" endX="-226.979" endY="-306.125" name="Gradient">
+                        <GradientStop colorValue="7E73469E" position="0"/>
+                        <GradientStop colorValue="54613B8F" position="0.35"/>
+                        <GradientStop colorValue="35482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="340.717" y="553.555" name="Radial-curve-58">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-120.277" y="336.865" outRotation="-1.86967" outDistance="169.201"/>
+                    <CubicDetachedVertex x="130.083" y="-336.865" inRotation="2.26523" inDistance="236.721"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-340.717" startY="349.525" endX="-215.917" endY="-300.355" name="Gradient">
+                        <GradientStop colorValue="8073469E" position="0"/>
+                        <GradientStop colorValue="55613B8F" position="0.35"/>
+                        <GradientStop colorValue="36482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="329.286" y="548.155" name="Radial-curve-57">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-109.376" y="342.265" outRotation="-1.87971" outDistance="172.453"/>
+                    <CubicDetachedVertex x="120.664" y="-342.265" inRotation="2.22982" inDistance="233.774"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-329.286" startY="354.925" endX="-204.486" endY="-294.955" name="Gradient">
+                        <GradientStop colorValue="C073469E" position="0"/>
+                        <GradientStop colorValue="7F613B8F" position="0.35"/>
+                        <GradientStop colorValue="51482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="317.487" y="543.145" name="Radial-curve-56">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-98.1074" y="347.275" outRotation="-1.8908" outDistance="175.605"/>
+                    <CubicDetachedVertex x="111.153" y="-347.275" inRotation="2.19376" inDistance="230.905"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-317.487" startY="359.935" endX="-192.687" endY="-289.945" name="Gradient">
+                        <GradientStop colorValue="8473469E" position="0"/>
+                        <GradientStop colorValue="57613B8F" position="0.35"/>
+                        <GradientStop colorValue="37482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="305.301" y="538.535" name="Radial-curve-55">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-86.4613" y="351.885" outRotation="-1.90295" outDistance="178.666"/>
+                    <CubicDetachedVertex x="101.589" y="-351.885" inRotation="2.15701" inDistance="228.104"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-305.301" startY="364.545" endX="-180.501" endY="-285.335" name="Gradient">
+                        <GradientStop colorValue="8673469E" position="0"/>
+                        <GradientStop colorValue="59613B8F" position="0.35"/>
+                        <GradientStop colorValue="38482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="292.727" y="534.34" name="Radial-curve-54">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-74.4173" y="356.08" outRotation="-1.91614" outDistance="181.644"/>
+                    <CubicDetachedVertex x="92.0127" y="-356.08" inRotation="2.11971" inDistance="225.392"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-292.727" startY="368.74" endX="-167.927" endY="-281.14" name="Gradient">
+                        <GradientStop colorValue="8873469E" position="0"/>
+                        <GradientStop colorValue="5A613B8F" position="0.35"/>
+                        <GradientStop colorValue="39482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="279.748" y="530.565" name="Radial-curve-53">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-61.9676" y="359.855" outRotation="-1.93026" outDistance="184.524"/>
+                    <CubicDetachedVertex x="82.4724" y="-359.855" inRotation="2.08172" inDistance="222.769"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-279.748" startY="372.515" endX="-154.948" endY="-277.365" name="Gradient">
+                        <GradientStop colorValue="C973469E" position="0"/>
+                        <GradientStop colorValue="85613B8F" position="0.35"/>
+                        <GradientStop colorValue="55482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="266.334" y="527.22" name="Radial-curve-52">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-49.0845" y="363.2" outRotation="-1.94533" outDistance="187.325"/>
+                    <CubicDetachedVertex x="73.0255" y="-363.2" inRotation="2.0432" inDistance="220.252"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-266.334" startY="375.86" endX="-141.534" endY="-274.02" name="Gradient">
+                        <GradientStop colorValue="8B73469E" position="0"/>
+                        <GradientStop colorValue="5C613B8F" position="0.35"/>
+                        <GradientStop colorValue="3A482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="252.474" y="524.315" name="Radial-curve-51">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-35.7536" y="366.105" outRotation="-1.96126" outDistance="190.033"/>
+                    <CubicDetachedVertex x="63.7364" y="-366.105" inRotation="2.00414" inDistance="217.835"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-252.474" startY="378.765" endX="-127.674" endY="-271.115" name="Gradient">
+                        <GradientStop colorValue="8C73469E" position="0"/>
+                        <GradientStop colorValue="5D613B8F" position="0.35"/>
+                        <GradientStop colorValue="3B482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="238.132" y="521.86" name="Radial-curve-50">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-21.9523" y="368.56" outRotation="-1.97794" outDistance="192.659"/>
+                    <CubicDetachedVertex x="54.6777" y="-368.56" inRotation="1.96465" inDistance="215.532"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-238.132" startY="381.22" endX="-113.332" endY="-268.66" name="Gradient">
+                        <GradientStop colorValue="8D73469E" position="0"/>
+                        <GradientStop colorValue="5D613B8F" position="0.35"/>
+                        <GradientStop colorValue="3B482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="223.26" y="519.865" name="Radial-curve-49">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-7.61015" y="370.555" outRotation="-1.99551" outDistance="195.214"/>
+                    <CubicDetachedVertex x="45.9198" y="-370.555" inRotation="1.92475" inDistance="213.324"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-223.26" startY="383.215" endX="-98.4601" endY="-266.665" name="Gradient">
+                        <GradientStop colorValue="D173469E" position="0"/>
+                        <GradientStop colorValue="8A613B8F" position="0.35"/>
+                        <GradientStop colorValue="58482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="207.816" y="518.33" name="Radial-curve-48">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="7.30435" y="372.09" outRotation="-2.01386" outDistance="197.688"/>
+                    <CubicDetachedVertex x="37.5544" y="-372.09" inRotation="1.88443" inDistance="211.234"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-207.816" startY="384.75" endX="-83.0156" endY="-265.13" name="Gradient">
+                        <GradientStop colorValue="8F73469E" position="0"/>
+                        <GradientStop colorValue="5F613B8F" position="0.35"/>
+                        <GradientStop colorValue="3C482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="191.742" y="517.26" name="Radial-curve-47">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="22.8477" y="373.16" outRotation="-2.03288" outDistance="200.106"/>
+                    <CubicDetachedVertex x="29.6877" y="-373.16" inRotation="1.84388" inDistance="209.265"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-191.742" startY="385.82" endX="-66.9423" endY="-264.06" name="Gradient">
+                        <GradientStop colorValue="9073469E" position="0"/>
+                        <GradientStop colorValue="5F613B8F" position="0.35"/>
+                        <GradientStop colorValue="3D482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="183.294" y="516.66" name="Radial-curve-46">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="30.7655" y="373.76" outRotation="-2.05265" outDistance="202.451"/>
+                    <CubicDetachedVertex x="14.0855" y="-373.76" inRotation="1.80306" inDistance="207.399"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-183.294" startY="386.42" endX="-58.4945" endY="-263.46" name="Gradient">
+                        <GradientStop colorValue="9173469E" position="0"/>
+                        <GradientStop colorValue="60613B8F" position="0.35"/>
+                        <GradientStop colorValue="3D482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="177.505" y="516.54" name="Radial-curve-45">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="36.0253" y="373.88" outRotation="-2.07303" outDistance="204.744"/>
+                    <CubicDetachedVertex x="-4.22467" y="-373.88" inRotation="1.76205" inDistance="205.639"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-177.505" startY="386.54" endX="-52.7047" endY="-263.34" name="Gradient">
+                        <GradientStop colorValue="D673469E" position="0"/>
+                        <GradientStop colorValue="8E613B8F" position="0.35"/>
+                        <GradientStop colorValue="5A482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="170.816" y="516.89" name="Radial-curve-44">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="42.1744" y="373.53" outRotation="-2.09405" outDistance="206.985"/>
+                    <CubicDetachedVertex x="-21.6556" y="-373.53" inRotation="1.72092" inDistance="204.004"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-170.816" startY="386.19" endX="-46.0156" endY="-263.69" name="Gradient">
+                        <GradientStop colorValue="9273469E" position="0"/>
+                        <GradientStop colorValue="61613B8F" position="0.35"/>
+                        <GradientStop colorValue="3D482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="163.1" y="517.72" name="Radial-curve-43">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="49.3599" y="372.7" outRotation="-2.1156" outDistance="209.184"/>
+                    <CubicDetachedVertex x="-38.0301" y="-372.7" inRotation="1.67977" inDistance="202.461"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-163.1" startY="385.36" endX="-38.3001" endY="-264.52" name="Gradient">
+                        <GradientStop colorValue="9373469E" position="0"/>
+                        <GradientStop colorValue="61613B8F" position="0.35"/>
+                        <GradientStop colorValue="3E482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="154.186" y="519.025" name="Radial-curve-42">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="57.7437" y="371.395" outRotation="-2.13779" outDistance="211.34"/>
+                    <CubicDetachedVertex x="-53.1362" y="-371.395" inRotation="1.63866" inDistance="201.013"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-154.186" startY="384.055" endX="-29.3862" endY="-265.825" name="Gradient">
+                        <GradientStop colorValue="9373469E" position="0"/>
+                        <GradientStop colorValue="61613B8F" position="0.35"/>
+                        <GradientStop colorValue="3E482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="143.893" y="520.805" name="Radial-curve-41">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="67.5072" y="369.615" outRotation="-2.16048" outDistance="213.471"/>
+                    <CubicDetachedVertex x="-66.7527" y="-369.615" inRotation="1.59759" inDistance="199.662"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-143.893" startY="382.275" endX="-19.0927" endY="-267.605" name="Gradient">
+                        <GradientStop colorValue="D973469E" position="0"/>
+                        <GradientStop colorValue="8F613B8F" position="0.35"/>
+                        <GradientStop colorValue="5B482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="132.125" y="523.055" name="Radial-curve-40">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="78.745" y="367.365" outRotation="-2.18362" outDistance="215.567"/>
+                    <CubicDetachedVertex x="-78.745" y="-367.365" inRotation="1.55663" inDistance="198.4"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-132.125" startY="380.025" endX="-7.325" endY="-269.855" name="Gradient">
+                        <GradientStop colorValue="9373469E" position="0"/>
+                        <GradientStop colorValue="62613B8F" position="0.35"/>
+                        <GradientStop colorValue="3E482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="120.075" y="525.775" name="Radial-curve-39">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="90.255" y="364.645" outRotation="-2.20719" outDistance="217.633"/>
+                    <CubicDetachedVertex x="-90.255" y="-364.645" inRotation="1.5159" inDistance="197.207"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-120.075" startY="377.305" endX="4.72501" endY="-272.575" name="Gradient">
+                        <GradientStop colorValue="9373469E" position="0"/>
+                        <GradientStop colorValue="62613B8F" position="0.35"/>
+                        <GradientStop colorValue="3E482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="108.145" y="528.96" name="Radial-curve-38">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="101.655" y="361.46" outRotation="-2.23121" outDistance="219.693"/>
+                    <CubicDetachedVertex x="-101.655" y="-361.46" inRotation="1.47544" inDistance="196.081"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-108.145" startY="374.12" endX="16.655" endY="-275.76" name="Gradient">
+                        <GradientStop colorValue="9373469E" position="0"/>
+                        <GradientStop colorValue="62613B8F" position="0.35"/>
+                        <GradientStop colorValue="3E482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="96.355" y="532.6" name="Radial-curve-37">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="112.915" y="357.82" outRotation="-2.25557" outDistance="221.739"/>
+                    <CubicDetachedVertex x="-112.915" y="-357.82" inRotation="1.43521" inDistance="195.01"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-96.355" startY="370.48" endX="28.445" endY="-279.4" name="Gradient">
+                        <GradientStop colorValue="D873469E" position="0"/>
+                        <GradientStop colorValue="8F613B8F" position="0.35"/>
+                        <GradientStop colorValue="5B482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="84.725" y="536.69" name="Radial-curve-36">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="124.015" y="353.73" outRotation="-2.28029" outDistance="223.793"/>
+                    <CubicDetachedVertex x="-124.015" y="-353.73" inRotation="1.39536" inDistance="193.998"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-84.725" startY="366.39" endX="40.075" endY="-283.49" name="Gradient">
+                        <GradientStop colorValue="9373469E" position="0"/>
+                        <GradientStop colorValue="61613B8F" position="0.35"/>
+                        <GradientStop colorValue="3E482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="73.27" y="541.23" name="Radial-curve-35">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="134.94" y="349.19" outRotation="-2.30526" outDistance="225.832"/>
+                    <CubicDetachedVertex x="-134.94" y="-349.19" inRotation="1.35583" inDistance="193.002"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-73.27" startY="361.85" endX="51.53" endY="-288.03" name="Gradient">
+                        <GradientStop colorValue="9273469E" position="0"/>
+                        <GradientStop colorValue="61613B8F" position="0.35"/>
+                        <GradientStop colorValue="3D482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="62.01" y="546.195" name="Radial-curve-34">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="145.67" y="344.225" outRotation="-2.3305" outDistance="227.891"/>
+                    <CubicDetachedVertex x="-145.67" y="-344.225" inRotation="1.31672" inDistance="192.045"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-62.01" startY="356.885" endX="62.79" endY="-292.995" name="Gradient">
+                        <GradientStop colorValue="9273469E" position="0"/>
+                        <GradientStop colorValue="60613B8F" position="0.35"/>
+                        <GradientStop colorValue="3D482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="50.965" y="551.59" name="Radial-curve-33">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="156.175" y="338.83" outRotation="-2.35592" outDistance="229.944"/>
+                    <CubicDetachedVertex x="-156.175" y="-338.83" inRotation="1.27809" inDistance="191.098"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-50.965" startY="351.49" endX="73.835" endY="-298.39" name="Gradient">
+                        <GradientStop colorValue="D573469E" position="0"/>
+                        <GradientStop colorValue="8D613B8F" position="0.35"/>
+                        <GradientStop colorValue="5A482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="40.155" y="557.4" name="Radial-curve-32">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="166.455" y="333.02" outRotation="-2.38152" outDistance="232.013"/>
+                    <CubicDetachedVertex x="-166.455" y="-333.02" inRotation="1.23983" inDistance="190.149"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-40.155" startY="345.68" endX="84.645" endY="-304.2" name="Gradient">
+                        <GradientStop colorValue="9073469E" position="0"/>
+                        <GradientStop colorValue="5F613B8F" position="0.35"/>
+                        <GradientStop colorValue="3D482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="29.6" y="563.61" name="Radial-curve-31">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="176.48" y="326.81" outRotation="-2.40726" outDistance="234.103"/>
+                    <CubicDetachedVertex x="-176.48" y="-326.81" inRotation="1.20206" inDistance="189.186"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-29.6" startY="339.47" endX="95.2" endY="-310.41" name="Gradient">
+                        <GradientStop colorValue="8F73469E" position="0"/>
+                        <GradientStop colorValue="5F613B8F" position="0.35"/>
+                        <GradientStop colorValue="3C482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="19.31" y="570.205" name="Radial-curve-30">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="186.24" y="320.215" outRotation="-2.43311" outDistance="236.214"/>
+                    <CubicDetachedVertex x="-186.24" y="-320.215" inRotation="1.16477" inDistance="188.223"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="-19.31" startY="332.875" endX="105.49" endY="-317.005" name="Gradient">
+                        <GradientStop colorValue="8E73469E" position="0"/>
+                        <GradientStop colorValue="5E613B8F" position="0.35"/>
+                        <GradientStop colorValue="3C482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="9.3" y="577.18" name="Radial-curve-29">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="195.72" y="313.24" outRotation="-2.459" outDistance="238.344"/>
+                    <CubicDetachedVertex x="-195.72" y="-313.24" inRotation="1.12791" inDistance="187.213"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="-9.3" startY="325.9" endX="115.5" endY="-323.98" name="Gradient">
+                        <GradientStop colorValue="D073469E" position="0"/>
+                        <GradientStop colorValue="89613B8F" position="0.35"/>
+                        <GradientStop colorValue="57482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-0.410004" y="584.515" name="Radial-curve-28">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="204.89" y="305.905" outRotation="-2.48486" outDistance="240.495"/>
+                    <CubicDetachedVertex x="-204.89" y="-305.905" inRotation="1.09156" inDistance="186.162"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="0.410004" startY="318.565" endX="125.21" endY="-331.315" name="Gradient">
+                        <GradientStop colorValue="8C73469E" position="0"/>
+                        <GradientStop colorValue="5D613B8F" position="0.35"/>
+                        <GradientStop colorValue="3B482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-9.81001" y="592.2" name="Radial-curve-27">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="213.76" y="298.22" outRotation="-2.51068" outDistance="242.677"/>
+                    <CubicDetachedVertex x="-213.76" y="-298.22" inRotation="1.0556" inDistance="185.061"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="9.81001" startY="310.88" endX="134.61" endY="-339" name="Gradient">
+                        <GradientStop colorValue="8B73469E" position="0"/>
+                        <GradientStop colorValue="5C613B8F" position="0.35"/>
+                        <GradientStop colorValue="3A482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-18.875" y="600.215" name="Radial-curve-26">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="222.295" y="290.205" outRotation="-2.53649" outDistance="244.88"/>
+                    <CubicDetachedVertex x="-222.295" y="-290.205" inRotation="1.02015" inDistance="183.892"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="18.875" startY="302.865" endX="143.675" endY="-347.015" name="Gradient">
+                        <GradientStop colorValue="8973469E" position="0"/>
+                        <GradientStop colorValue="5B613B8F" position="0.35"/>
+                        <GradientStop colorValue="3A482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-27.605" y="608.545" name="Radial-curve-25">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="230.495" y="281.875" outRotation="-2.56219" outDistance="247.111"/>
+                    <CubicDetachedVertex x="-230.495" y="-281.875" inRotation="0.985087" inDistance="182.655"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="27.605" startY="294.535" endX="152.405" endY="-355.345" name="Gradient">
+                        <GradientStop colorValue="C773469E" position="0"/>
+                        <GradientStop colorValue="84613B8F" position="0.35"/>
+                        <GradientStop colorValue="54482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-35.985" y="617.175" name="Radial-curve-24">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="238.345" y="273.245" outRotation="-2.58772" outDistance="249.361"/>
+                    <CubicDetachedVertex x="-238.345" y="-273.245" inRotation="0.950425" inDistance="181.341"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="35.985" startY="285.905" endX="160.785" endY="-363.975" name="Gradient">
+                        <GradientStop colorValue="8673469E" position="0"/>
+                        <GradientStop colorValue="59613B8F" position="0.35"/>
+                        <GradientStop colorValue="38482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-44.005" y="626.085" name="Radial-curve-23">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="245.835" y="264.335" outRotation="-2.61312" outDistance="251.639"/>
+                    <CubicDetachedVertex x="-245.835" y="-264.335" inRotation="0.916114" inDistance="179.945"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="44.005" startY="276.995" endX="168.805" endY="-372.885" name="Gradient">
+                        <GradientStop colorValue="8473469E" position="0"/>
+                        <GradientStop colorValue="57613B8F" position="0.35"/>
+                        <GradientStop colorValue="37482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-51.66" y="635.26" name="Radial-curve-22">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="252.95" y="255.16" outRotation="-2.63827" outDistance="253.931"/>
+                    <CubicDetachedVertex x="-252.95" y="-255.16" inRotation="0.882157" inDistance="178.446"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="51.66" startY="267.82" endX="176.46" endY="-382.06" name="Gradient">
+                        <GradientStop colorValue="8273469E" position="0"/>
+                        <GradientStop colorValue="56613B8F" position="0.35"/>
+                        <GradientStop colorValue="37482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-58.925" y="644.68" name="Radial-curve-21">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="259.685" y="245.74" outRotation="-2.66323" outDistance="256.254"/>
+                    <CubicDetachedVertex x="-259.685" y="-245.74" inRotation="0.848573" inDistance="176.854"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="58.925" startY="258.4" endX="183.725" endY="-391.48" name="Gradient">
+                        <GradientStop colorValue="BD73469E" position="0"/>
+                        <GradientStop colorValue="7D613B8F" position="0.35"/>
+                        <GradientStop colorValue="4F482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-65.805" y="654.325" name="Radial-curve-20">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="266.035" y="236.095" outRotation="-2.68798" outDistance="258.592"/>
+                    <CubicDetachedVertex x="-266.035" y="-236.095" inRotation="0.815195" inDistance="175.157"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="65.805" startY="248.755" endX="190.605" endY="-401.125" name="Gradient">
+                        <GradientStop colorValue="7E73469E" position="0"/>
+                        <GradientStop colorValue="54613B8F" position="0.35"/>
+                        <GradientStop colorValue="35482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-72.29" y="664.185" name="Radial-curve-19">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="271.99" y="226.235" outRotation="-2.7124" outDistance="260.947"/>
+                    <CubicDetachedVertex x="-271.99" y="-226.235" inRotation="0.782094" inDistance="173.348"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="72.29" startY="238.895" endX="197.09" endY="-410.985" name="Gradient">
+                        <GradientStop colorValue="7C73469E" position="0"/>
+                        <GradientStop colorValue="52613B8F" position="0.35"/>
+                        <GradientStop colorValue="34482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-78.38" y="674.235" name="Radial-curve-18">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="277.55" y="216.185" outRotation="-2.73651" outDistance="263.31"/>
+                    <CubicDetachedVertex x="-277.55" y="-216.185" inRotation="0.749093" inDistance="171.431"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="78.38" startY="228.845" endX="203.18" endY="-421.035" name="Gradient">
+                        <GradientStop colorValue="7A73469E" position="0"/>
+                        <GradientStop colorValue="51613B8F" position="0.35"/>
+                        <GradientStop colorValue="33482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-84.065" y="684.455" name="Radial-curve-17">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="282.695" y="205.965" outRotation="-2.7603" outDistance="265.669"/>
+                    <CubicDetachedVertex x="-282.695" y="-205.965" inRotation="0.716259" inDistance="169.396"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="84.065" startY="218.625" endX="208.865" endY="-431.255" name="Gradient">
+                        <GradientStop colorValue="B073469E" position="0"/>
+                        <GradientStop colorValue="75613B8F" position="0.35"/>
+                        <GradientStop colorValue="4A482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-89.34" y="694.835" name="Radial-curve-16">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="287.44" y="195.585" outRotation="-2.78377" outDistance="268.048"/>
+                    <CubicDetachedVertex x="-287.44" y="-195.585" inRotation="0.683453" inDistance="167.243"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="89.34" startY="208.245" endX="214.14" endY="-441.635" name="Gradient">
+                        <GradientStop colorValue="7673469E" position="0"/>
+                        <GradientStop colorValue="4E613B8F" position="0.35"/>
+                        <GradientStop colorValue="31482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-94.2" y="705.345" name="Radial-curve-15">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="291.77" y="185.075" outRotation="-2.80685" outDistance="270.42"/>
+                    <CubicDetachedVertex x="-291.77" y="-185.075" inRotation="0.650751" inDistance="164.976"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="94.2" startY="197.735" endX="219" endY="-452.145" name="Gradient">
+                        <GradientStop colorValue="7373469E" position="0"/>
+                        <GradientStop colorValue="4C613B8F" position="0.35"/>
+                        <GradientStop colorValue="30482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-98.65" y="715.97" name="Radial-curve-14">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="295.69" y="174.45" outRotation="-2.82957" outDistance="272.781"/>
+                    <CubicDetachedVertex x="-295.69" y="-174.45" inRotation="0.617961" inDistance="162.589"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="98.65" startY="187.11" endX="223.45" endY="-462.77" name="Gradient">
+                        <GradientStop colorValue="7173469E" position="0"/>
+                        <GradientStop colorValue="4B613B8F" position="0.35"/>
+                        <GradientStop colorValue="2F482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-102.69" y="726.695" name="Radial-curve-13">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="299.2" y="163.725" outRotation="-2.85191" outDistance="275.133"/>
+                    <CubicDetachedVertex x="-299.2" y="-163.725" inRotation="0.58504" inDistance="160.096"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="102.69" startY="176.385" endX="227.49" endY="-473.495" name="Gradient">
+                        <GradientStop colorValue="A273469E" position="0"/>
+                        <GradientStop colorValue="6B613B8F" position="0.35"/>
+                        <GradientStop colorValue="44482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-106.315" y="737.5" name="Radial-curve-12">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="302.295" y="152.92" outRotation="-2.87387" outDistance="277.465"/>
+                    <CubicDetachedVertex x="-302.295" y="-152.92" inRotation="0.551996" inDistance="157.479"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="106.315" startY="165.58" endX="231.115" endY="-484.3" name="Gradient">
+                        <GradientStop colorValue="6C73469E" position="0"/>
+                        <GradientStop colorValue="47613B8F" position="0.35"/>
+                        <GradientStop colorValue="2D482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-109.53" y="748.365" name="Radial-curve-11">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="304.97" y="142.055" outRotation="-2.89538" outDistance="279.777"/>
+                    <CubicDetachedVertex x="-304.97" y="-142.055" inRotation="0.518641" inDistance="154.751"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="109.53" startY="154.715" endX="234.33" endY="-495.165" name="Gradient">
+                        <GradientStop colorValue="6973469E" position="0"/>
+                        <GradientStop colorValue="46613B8F" position="0.35"/>
+                        <GradientStop colorValue="2C482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-112.335" y="759.28" name="Radial-curve-10">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="307.245" y="131.14" outRotation="-2.91651" outDistance="282.054"/>
+                    <CubicDetachedVertex x="-307.245" y="-131.14" inRotation="0.484873" inDistance="151.921"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="112.335" startY="143.8" endX="237.135" endY="-506.08" name="Gradient">
+                        <GradientStop colorValue="6673469E" position="0"/>
+                        <GradientStop colorValue="44613B8F" position="0.35"/>
+                        <GradientStop colorValue="2B482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-114.73" y="770.215" name="Radial-curve-09">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="309.11" y="120.205" outRotation="-2.93722" outDistance="284.307"/>
+                    <CubicDetachedVertex x="-309.11" y="-120.205" inRotation="0.45077" inDistance="148.993"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="114.73" startY="132.865" endX="239.53" endY="-517.015" name="Gradient">
+                        <GradientStop colorValue="9373469E" position="0"/>
+                        <GradientStop colorValue="61613B8F" position="0.35"/>
+                        <GradientStop colorValue="3E482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-116.725" y="781.165" name="Radial-curve-08">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="310.575" y="109.255" outRotation="-2.95753" outDistance="286.52"/>
+                    <CubicDetachedVertex x="-310.575" y="-109.255" inRotation="0.416047" inDistance="145.961"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="116.725" startY="121.915" endX="241.525" endY="-527.965" name="Gradient">
+                        <GradientStop colorValue="6173469E" position="0"/>
+                        <GradientStop colorValue="40613B8F" position="0.35"/>
+                        <GradientStop colorValue="29482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-118.32" y="792.105" name="Radial-curve-07">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="311.64" y="98.315" outRotation="-2.9774" outDistance="288.693"/>
+                    <CubicDetachedVertex x="-311.64" y="-98.315" inRotation="0.38078" inDistance="142.852"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="118.32" startY="110.975" endX="243.12" endY="-538.905" name="Gradient">
+                        <GradientStop colorValue="5E73469E" position="0"/>
+                        <GradientStop colorValue="3E613B8F" position="0.35"/>
+                        <GradientStop colorValue="28482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-119.53" y="803.02" name="Radial-curve-06">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="312.31" y="87.4" outRotation="-2.99683" outDistance="290.802"/>
+                    <CubicDetachedVertex x="-312.31" y="-87.4" inRotation="0.344734" inDistance="139.667"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="119.53" startY="100.06" endX="244.33" endY="-549.82" name="Gradient">
+                        <GradientStop colorValue="5C73469E" position="0"/>
+                        <GradientStop colorValue="3D613B8F" position="0.35"/>
+                        <GradientStop colorValue="26482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-120.345" y="813.9" name="Radial-curve-05">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="312.595" y="76.52" outRotation="-3.01584" outDistance="292.862"/>
+                    <CubicDetachedVertex x="-312.595" y="-76.52" inRotation="0.30777" inDistance="136.399"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="120.345" startY="89.18" endX="245.145" endY="-560.7" name="Gradient">
+                        <GradientStop colorValue="8373469E" position="0"/>
+                        <GradientStop colorValue="56613B8F" position="0.35"/>
+                        <GradientStop colorValue="37482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-120.78" y="824.73" name="Radial-curve-04">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="312.5" y="65.69" outRotation="-3.03446" outDistance="294.871"/>
+                    <CubicDetachedVertex x="-312.5" y="-65.69" inRotation="0.269785" inDistance="133.084"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="120.78" startY="78.35" endX="245.58" endY="-571.53" name="Gradient">
+                        <GradientStop colorValue="5673469E" position="0"/>
+                        <GradientStop colorValue="39613B8F" position="0.35"/>
+                        <GradientStop colorValue="24482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-120.845" y="835.49" name="Radial-curve-03">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="312.035" y="54.93" outRotation="-3.05263" outDistance="296.804"/>
+                    <CubicDetachedVertex x="-312.035" y="-54.93" inRotation="0.230693" inDistance="129.716"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="120.845" startY="67.59" endX="245.645" endY="-582.29" name="Gradient">
+                        <GradientStop colorValue="5373469E" position="0"/>
+                        <GradientStop colorValue="37613B8F" position="0.35"/>
+                        <GradientStop colorValue="23482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-120.55" y="846.17" name="Radial-curve-02">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="311.21" y="44.25" outRotation="-3.07042" outDistance="298.666"/>
+                    <CubicDetachedVertex x="-311.21" y="-44.25" inRotation="0.190332" inDistance="126.331"/>
+                </PointsPath>
+                <Stroke thickness="0.46" name="Stroke">
+                    <LinearGradient startX="120.55" startY="56.91" endX="245.35" endY="-592.97" name="Gradient">
+                        <GradientStop colorValue="5073469E" position="0"/>
+                        <GradientStop colorValue="35613B8F" position="0.35"/>
+                        <GradientStop colorValue="22482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="-119.895" y="856.76" name="Radial-curve-01">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="310.025" y="33.66" outRotation="-3.08778" outDistance="300.455"/>
+                    <CubicDetachedVertex x="-310.025" y="-33.66" inRotation="0.148456" inDistance="122.912"/>
+                </PointsPath>
+                <Stroke thickness="0.7" name="Stroke">
+                    <LinearGradient startX="119.895" startY="46.32" endX="244.695" endY="-603.56" name="Gradient">
+                        <GradientStop colorValue="7273469E" position="0"/>
+                        <GradientStop colorValue="4B613B8F" position="0.35"/>
+                        <GradientStop colorValue="30482C72" position="0.69"/>
+                        <GradientStop colorValue="00392767" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+        </Node>
+        <Node name="A-upper-left-orbit">
+            <Node x="-27.5162" y="6.81434" rotation="-0.453786" name="Transform">
+                <Shape x="10.92" y="67.96" name="Outer-inclined-trace">
+                    <Ellipse originX="0.5" originY="0.5" width="312.48" height="131.44" name="Path"/>
+                    <Stroke thickness="0.55" name="Stroke">
+                        <SolidColor colorValue="1FAD7CDA" name="Color"/>
+                    </Stroke>
+                </Shape>
+            </Node>
+            <Node x="-27.5162" y="6.81434" rotation="-0.453786" name="Transform">
+                <Shape x="10.92" y="67.96" name="Inclined-orbit">
+                    <Ellipse originX="0.5" originY="0.5" width="295.12" height="116.56" name="Path"/>
+                    <Stroke thickness="0.65" name="Stroke">
+                        <SolidColor colorValue="47AD7CDA" name="Color"/>
+                    </Stroke>
+                </Shape>
+            </Node>
+            <Shape x="1" y="63" name="Orbital-rim">
+                <Ellipse originX="0.5" originY="0.5" width="248" height="228.16" name="Path"/>
+                <Stroke thickness="1" name="Stroke">
+                    <LinearGradient startX="-124" startY="-114.08" endX="124" endY="114.08" name="Gradient">
+                        <GradientStop colorValue="1AA35BD8" position="0"/>
+                        <GradientStop colorValue="99A35BD8" position="0.47"/>
+                        <GradientStop colorValue="388B52B7" position="0.8"/>
+                        <GradientStop colorValue="008B52B7" position="1"/>
+                    </LinearGradient>
+                </Stroke>
+            </Shape>
+            <Shape x="1" y="63" name="Outer-orbital-body">
+                <Ellipse originX="0.5" originY="0.5" width="248" height="228.16" name="Path"/>
+                <Fill name="Fill">
+                    <RadialGradient startX="47.12" startY="29.6608" endX="240.56" endY="29.6608" name="Gradient">
+                        <GradientStop colorValue="FF38204C" position="0"/>
+                        <GradientStop colorValue="FF1A102C" position="0.48"/>
+                        <GradientStop colorValue="FF100819" position="0.77"/>
+                        <GradientStop colorValue="FF030304" position="1"/>
+                    </RadialGradient>
+                </Fill>
+            </Shape>
+            <Shape x="1" y="63" name="Orbital-atmosphere">
+                <Ellipse originX="0.5" originY="0.5" width="332.32" height="322.4" name="Path"/>
+                <Fill name="Fill">
+                    <RadialGradient startX="0" startY="0" endX="166.16" endY="0" name="Gradient">
+                        <GradientStop colorValue="3854118B" position="0"/>
+                        <GradientStop colorValue="2146156B" position="0.61"/>
+                        <GradientStop colorValue="0046156B" position="1"/>
+                    </RadialGradient>
+                </Fill>
+            </Shape>
+        </Node>
+        <Shape x="195" y="422" name="Backdrop">
+            <Rectangle originX="0.5" originY="0.5" width="390" height="844" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF030304" name="Color"/>
+            </Fill>
+        </Shape>
+    </Artboard>
+</Rive>
