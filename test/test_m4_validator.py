@@ -821,14 +821,14 @@ class Stage6RecoveryValidationTests(unittest.TestCase):
         self.rejected()
 
     def test_recovery_broadcast_accepts_approved_next_order_three(self):
-        approved = read('deployments/m4e2.stage6.recovery.pending.json')
+        approved = read('test/fixtures/m4e2.stage6.recovery.order3-approved.json')
         out = io.StringIO()
         with redirect_stdout(out):
             v.validate_stage6_recovery(approved, 'broadcast')
         self.assertIn('recovery broadcast validation passed', out.getvalue())
 
     def test_recovery_broadcast_rejects_altered_order_three_preflight(self):
-        approved = read('deployments/m4e2.stage6.recovery.pending.json')
+        approved = read('test/fixtures/m4e2.stage6.recovery.order3-approved.json')
         approved['authorization']['order3Preflight']['target'] = '0x' + '11' * 20
         with self.assertRaises((ValueError, KeyError, TypeError)):
             v.validate_stage6_recovery(approved, 'broadcast')

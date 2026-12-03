@@ -1,11 +1,11 @@
 {
   "stageId": "stage6-recovery",
-  "status": "stage6-recovery-authorized-preflight-passed",
-  "milestoneVerdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 3 READY FOR OPERATOR EXECUTION",
+  "status": "stage6-recovery-authorized-preflight-held",
+  "milestoneVerdict": null,
   "authorized": true,
   "commandsIncluded": false,
   "recoveryId": "M4E2-STAGE6-REPLACEMENT-AGREEMENT-RECOVERY-20261201",
-  "verdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 3 READY FOR OPERATOR EXECUTION",
+  "verdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 3 VERIFIED \u2014 TRANSACTION 4 SIGNATURE PREPARATION READY",
   "purpose": "Alternative C only: preserve deployed contracts, Stage 5, lender liquidity, token balances, original collateral and completed receipts; close the expired original Draft and register a new bilateral agreement against an independently derived collateral lot. Explicitly approved for sequential manual operator execution only; this manifest does not sign or broadcast transactions.",
   "blockedLegacyAuthorization": {
     "manifest": "deployments/m4e2.stage6.pending.json",
@@ -32,7 +32,13 @@
     ],
     "originalSigningTerms": "deployments/m4e2.stage6.tx8.signing.terms.json",
     "originalCollateralEvidence": "deployments/m4e2.stage6.tx11.reconciliation.json",
-    "unexecutedOriginalOrders": [12, 13, 14, 15, 16],
+    "unexecutedOriginalOrders": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
     "unexecutedOrdersRemainUnreceipted": true
   },
   "liveSnapshot": {
@@ -625,7 +631,19 @@
       "amendmentId": "M4E2-STAGE6-RECOVERY-EXPENDITURE-20261202",
       "status": "operator-approved",
       "approvalEvidence": "Explicit operator approval of recovery expenditure amendment, 2026-12-02. Orders 2-12 and revised root, lender, borrower and Lasna ceilings recorded.",
-      "appliesToOrders": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "appliesToOrders": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
       "individualCeilingsWei": {
         "2": 25000000000000,
         "3": 1024000000000000,
@@ -651,9 +669,23 @@
     "unichainRootCeilingWei": 1048000000000000,
     "lasnaRootCeilingWei": 0,
     "participantSubAllocationsWei": {
-      "rootOrders": [3, 6, 8, 9, 10, 11, 12],
-      "lenderOrders": [2, 4, 5],
-      "borrowerOrders": [7],
+      "rootOrders": [
+        3,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "lenderOrders": [
+        2,
+        4,
+        5
+      ],
+      "borrowerOrders": [
+        7
+      ],
       "baseLenderOrders2_4_5": 77000000000000,
       "unichainBorrowerLockAndFeeCeiling": 1024000000000000,
       "borrowerFeeAllowanceWithinThatCeilingWei": 24000000000000,
@@ -685,9 +717,18 @@
         "executionWei": 259512000000,
         "l1FeeWei": 547221829330,
         "totalWei": 806733829330
+      },
+      {
+        "order": 3,
+        "transactionHash": "0x5a255b75e0b0294d4de59cc6564adbedd123765dc06241c71cd2dd94a11276f5",
+        "valueWei": 1000000000000000,
+        "executionWei": 31500000000,
+        "l1FeeWei": 21526,
+        "operatorFeeWei": 0,
+        "totalWei": 1000031500021526
       }
     ],
-    "historicalAccountingNote": "Gross sender cashflows add the borrower’s original 1e15 lock after the root-funded transfer. The non-duplicated aggregate is root outlay plus participant-paid fees; collateral principal is disclosed separately and is not added to root expenditure or funded twice.",
+    "historicalAccountingNote": "Gross sender cashflows add the borrower\u2019s original 1e15 lock after the root-funded transfer. The non-duplicated aggregate is root outlay plus participant-paid fees; collateral principal is disclosed separately and is not added to root expenditure or funded twice.",
     "projectedClosingBalancesAtCeilingsWei": {
       "baseRootSigner": 29234938410266513,
       "unichainRootSigner": 7816606648770920,
@@ -696,7 +737,15 @@
       "baseLenderFreeLiquidity": 700000000,
       "baseLenderReservedLiquidity": 300000000
     },
-    "ceilingsArePlanningOnly": true
+    "ceilingsArePlanningOnly": true,
+    "remainingAfterOrder3": {
+      "unichainRootWei": 47968499978474,
+      "baseRootWei": 131000000000000,
+      "rootAggregateWei": 178968499978474,
+      "baseLenderWei": 76193266170670,
+      "unichainBorrowerWei": 1024000000000000,
+      "note": "Transfer counted once in root expenditure; borrower lock value is a separate participant allowance, not an additional root outlay."
+    }
   },
   "expectedFinalState": {
     "originalAgreement": "Closed",
@@ -756,7 +805,30 @@
         "l1FeeWei": 547221829330,
         "actualExpenditureWei": 806733829330
       },
-      null,
+      {
+        "order": 3,
+        "transactionHash": "0x5a255b75e0b0294d4de59cc6564adbedd123765dc06241c71cd2dd94a11276f5",
+        "status": "0x1",
+        "chainId": 1301,
+        "blockNumber": 69426905,
+        "blockHash": "0x809898004b06eff45cdb73f332342645fe5de455c09ef635fd1759b44a368624",
+        "from": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+        "to": "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295",
+        "nonce": 7,
+        "valueWei": 1000000000000000,
+        "calldata": "0x",
+        "gasUsed": 21000,
+        "effectiveGasPriceWei": 1500000,
+        "l1FeeWei": 21526,
+        "operatorFeeWei": 0,
+        "actualExpenditureWei": 1000031500021526,
+        "borrowerBalanceAfterWei": 1049790025499885,
+        "rootBalanceAfterWei": 7864575148749394,
+        "rootLatestPendingNonce": [
+          8,
+          8
+        ]
+      },
       null,
       null,
       null,
@@ -767,16 +839,20 @@
       null,
       null
     ],
-    "nextOrder": 3,
+    "nextOrder": 4,
     "finalStateVerified": false,
-    "liveWindowCheck": null,
+    "liveWindowCheck": {
+      "latestBaseTimestamp": 1796279399,
+      "consentDeadline": 1796300999,
+      "drawDeadline": 1796884199
+    },
     "receiptGatePolicy": "Only the next unreceipted action can be released; verify chain, signer, target, calldata/arguments, value, status, event/state and fee ceiling after every receipt."
   },
   "authorization": {
     "authorized": true,
     "approvalEvidence": "Explicit operator authorization: Covenant Stage 6 Replacement Agreement Recovery Authorization, 2026-12-01, and separate recovery expenditure amendment approval, 2026-12-02. Orders 2-12 ceilings and participant allocations are explicitly approved; execution remains sequential and manual.",
-    "preflightStatus": "passed",
-    "preflightBlocker": null,
+    "preflightStatus": "held",
+    "preflightBlocker": "Order 4 requires both operator-created signatures, fresh window and nonce checks, exact calldata and signer-specific simulation with a current fee assessment.",
     "order2Preflight": {
       "readOnly": true,
       "signatureOrBroadcastGenerated": false,
@@ -867,7 +943,19 @@
     "callbackProxyRuntimeHash": "0xe9180319ff981b2d5933544a0ae074e451a6e82a7e1da45c1452539e15338f52",
     "callbackProxyHistoricalStage5Evidence": "Matches the historical Base callback proxy/runtime hash recorded in docs/M4_FUNDING_REQUIREMENTS.md and docs/M4E2_STAGE5_PRECONFIG_GATE.md.",
     "mutualExclusion": "The original Stage 6 manifest is formally blocked; only a separate, explicitly approved recovery manifest may be used. Never enable both.",
-    "transactionsAuthorized": true
+    "transactionsAuthorized": true,
+    "order4SigningEvidence": {
+      "typedData": "deployments/m4e2.stage6.recovery.tx4.typed-data.json",
+      "derivation": "deployments/m4e2.stage6.recovery.tx4.signing-preparation.json",
+      "baseAnchorBlock": 66787652,
+      "baseAnchorBlockHash": "0x95736a17fb13befb46d74ebf72b9052acdbbb51b7edb6c2c534b6867b89ea787",
+      "baseAnchorTimestamp": 1796279399,
+      "borrowerRoleNonce": 1,
+      "lenderRoleNonce": 1,
+      "signaturesGenerated": false,
+      "transactionSimulationCompleted": false,
+      "broadcastAuthorizedByPreparation": false
+    }
   },
   "stopConditions": [
     "Assistant must not sign or broadcast. Operator execution is manual, sequential, and limited to the next authorized order after all fresh gates pass.",

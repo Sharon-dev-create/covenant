@@ -1,0 +1,880 @@
+{
+  "stageId": "stage6-recovery",
+  "status": "stage6-recovery-authorized-preflight-passed",
+  "milestoneVerdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 3 READY FOR OPERATOR EXECUTION",
+  "authorized": true,
+  "commandsIncluded": false,
+  "recoveryId": "M4E2-STAGE6-REPLACEMENT-AGREEMENT-RECOVERY-20261201",
+  "verdict": "M4-E.2 STAGE 6 RECOVERY TRANSACTION 3 READY FOR OPERATOR EXECUTION",
+  "purpose": "Alternative C only: preserve deployed contracts, Stage 5, lender liquidity, token balances, original collateral and completed receipts; close the expired original Draft and register a new bilateral agreement against an independently derived collateral lot. Explicitly approved for sequential manual operator execution only; this manifest does not sign or broadcast transactions.",
+  "blockedLegacyAuthorization": {
+    "manifest": "deployments/m4e2.stage6.pending.json",
+    "status": "stage6-formally-blocked-superseded-by-recovery",
+    "outerAuthorizationRevoked": true,
+    "historicalApprovalEvidencePreserved": true,
+    "originalExpenditureAmendmentPreserved": "deployments/m4e2.stage6.expenditure.amendment.json"
+  },
+  "preservedArtifacts": {
+    "originalStage6Manifest": "deployments/m4e2.stage6.pending.json",
+    "originalExpenditureAuthorization": "deployments/m4e2.stage6.expenditure.amendment.json",
+    "completedReceipts": [
+      "deployments/m4e2.stage6.tx1.reconciliation.json",
+      "deployments/m4e2.stage6.tx2.reconciliation.json",
+      "deployments/m4e2.stage6.tx3.reconciliation.json",
+      "deployments/m4e2.stage6.tx4.reconciliation.json",
+      "deployments/m4e2.stage6.tx5.reconciliation.json",
+      "deployments/m4e2.stage6.tx6.reconciliation.json",
+      "deployments/m4e2.stage6.tx7.reconciliation.json",
+      "deployments/m4e2.stage6.tx8.reconciliation.json",
+      "deployments/m4e2.stage6.tx9.reconciliation.json",
+      "deployments/m4e2.stage6.tx10.reconciliation.json",
+      "deployments/m4e2.stage6.tx11.reconciliation.json"
+    ],
+    "originalSigningTerms": "deployments/m4e2.stage6.tx8.signing.terms.json",
+    "originalCollateralEvidence": "deployments/m4e2.stage6.tx11.reconciliation.json",
+    "unexecutedOriginalOrders": [12, 13, 14, 15, 16],
+    "unexecutedOrdersRemainUnreceipted": true
+  },
+  "liveSnapshot": {
+    "observedAtUTC": "2026-12-01T08:13:34Z",
+    "method": "Read-only JSON-RPC against Base Sepolia publicnode, Unichain Sepolia and Lasna endpoints; no signer credentials accessed.",
+    "blockTimestampWarning": "Latest Base and Unichain block timestamps were about 34 minutes ahead of the session wall clock at observation. Use the live chain timestamp for contract deadline checks and independently reconcile clock drift before any future authorization.",
+    "base": {
+      "rpc": "https://base-sepolia-rpc.publicnode.com",
+      "chainId": 84532,
+      "blockNumber": 65954708,
+      "timestamp": 1796112810,
+      "gasPriceWei": 6000000,
+      "baseFeePerGasWei": 5000000,
+      "signer": {
+        "address": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "balanceWei": 29366282367155494,
+        "nonceLatest": 26,
+        "noncePending": 26
+      },
+      "lender": {
+        "address": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+        "balanceWei": 152612506566067,
+        "nonceLatest": 4,
+        "noncePending": 4
+      },
+      "borrower": {
+        "address": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "balanceWei": 50000000000000,
+        "nonceLatest": 0,
+        "noncePending": 0
+      },
+      "managerBorrowerNonce1Used": false,
+      "managerLenderNonce1Used": false
+    },
+    "unichain": {
+      "rpc": "https://sepolia.unichain.org",
+      "chainId": 1301,
+      "blockNumber": 69260383,
+      "timestamp": 1796112811,
+      "gasPriceWei": 1500000,
+      "baseFeePerGasWei": 500000,
+      "signer": {
+        "address": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "balanceWei": 8864606648770920,
+        "nonceLatest": 7,
+        "noncePending": 7
+      },
+      "borrower": {
+        "address": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "balanceWei": 49790025499885,
+        "nonceLatest": 1,
+        "noncePending": 1
+      }
+    },
+    "lasna": {
+      "rpc": "https://lasna-rpc.rnk.dev/",
+      "chainId": 5318007,
+      "blockNumber": 9680884,
+      "timestamp": 1796112814,
+      "signer": {
+        "address": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "balanceWei": 2858943234415605033,
+        "nonceLatest": 10,
+        "noncePending": 10
+      },
+      "stage5ReactiveCodePresent": true,
+      "stage5ReactiveCodeBytes": 5460,
+      "stage5RouteStateCurrentVerification": "not claimed; preserve the Stage 5 verified artifact and recheck all bindings before future execution"
+    },
+    "originalAgreementState": {
+      "agreementId": "0x4d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a8239",
+      "state": "Draft",
+      "drawDeadline": 1796100726,
+      "drawDeadlinePassed": true,
+      "reservationId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "commitmentWei": 300000000,
+      "lenderFreeLiquidity": 1000000000,
+      "lenderReservedLiquidity": 0,
+      "collateralTotalLockedWei": 1000000000000000,
+      "originalCollateralPositionLocked": true
+    },
+    "historicalReceipts": {
+      "count": 11,
+      "allStatusSuccess": true,
+      "allTransactionHashesFetchedFromRpc": true,
+      "readOnly": true
+    },
+    "runtimeAndBindingEvidence": {
+      "BaseManager": {
+        "address": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "runtimeHash": "0xb15816636f880a02935e8cf806b624778646d67346a77c233a86d9e39f2eedb0",
+        "matches": "deployments/m4e2.stage3b.verified.json and Stage 6 historical reconciliation"
+      },
+      "BaseTestnetCreditFactory": {
+        "address": "0x525d7D8a4856008dbc7C56C2380F5D9cBC3B1bC2",
+        "runtimeHash": "0xb6ebfad0925b141f6e09406eded75af8d994fdae4267c5a54ad84ca90a5f12e8",
+        "matches": "deployments/m4e2.stage3b.verified.json"
+      },
+      "BaseDemoDeploymentFactory": {
+        "address": "0x7636Ef980CAcf50A85FD0544294A25c9E022a1f6",
+        "runtimeHash": "0xe8eefbb00dd1dd335136e7dcc36755a6acd93d0c47f3f723c3e609e32348782a",
+        "matches": "deployments/m4e2.stage3b.verified.json"
+      },
+      "BaseLiquidityVault": {
+        "address": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+        "runtimeHash": "0x6ff13cdb7d603060ccd21c0d75de1ea7e01636a1cbb6cb39dc96876bf64cffc4",
+        "matches": "deployments/m4e2.stage3b.verified.json and Stage 6 historical reconciliation"
+      },
+      "BaseDemoToken": {
+        "address": "0xC8013185D548990956b9b0CF4bee55C3BE3DF3e9",
+        "runtimeHash": "0xc07a8af57b1ab30f5903e1348b2712f035d2cf3e18fbe808252d5cf0f1f09ba9",
+        "matches": "deployments/m4e2.stage3a.verified.json and Stage 6 historical reconciliation"
+      },
+      "UnichainCollateralVault": {
+        "address": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+        "runtimeHash": "0x5403b0445d1270d125ae86c25f4a6ca4daefd9ff1169a559e1aeb20c10f943c0",
+        "matches": "deployments/m4e2.stage3b.verified.json and transaction 11 reconciliation"
+      },
+      "BaseVerifier": {
+        "address": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+        "runtimeHash": "0x2177b31f48a4094a183d4415517188e5694580226f50bcdebe7305024ba1d375",
+        "matches": "deployments/m4e2.stage3b.verified.json"
+      },
+      "BaseOracle": {
+        "address": "0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680",
+        "runtimeHash": "0x6c06c05b4b117a146140b74ef9678100653172d7b8546606ee9a5a31d429e52e",
+        "matches": "deployments/m4e2.stage1.verified.json"
+      },
+      "BaseMarket": {
+        "address": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+        "runtimeHash": "0x8eedb99eb7ed89d9b77469ab149c4a8ca8dd671df541801aa9c13454b50eb836",
+        "matches": "deployments/m4e2.stage3a.verified.json"
+      },
+      "BaseAdapter": {
+        "address": "0x4505Adc907a4706B46502f2a2120320eeA45D214",
+        "runtimeHash": "0x8159ae3bf694d3d99ede273b53938e0487eb304d7a030731adfab87c5f454998",
+        "matches": "deployments/m4e2.stage3b.verified.json"
+      },
+      "BaseRiskSignalRegistry": {
+        "address": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+        "runtimeHash": "0xf7f8b9604e4bf16f3230a0fc229d28e53ff6d961fcd15c88baa47907401c20e0",
+        "matches": "deployments/m4e2.stage4.verified.json"
+      },
+      "BaseFinancialCallbackReceiver": {
+        "address": "0x857B0Cc84742B24458FA7632fc70af7c478e54ae",
+        "runtimeHash": "0xa8ea8204a8b162d634eb03097ebe341fa2b2d12759292561f44f834f73eb9ee2",
+        "matches": "deployments/m4e2.stage4.verified.json"
+      },
+      "BaseCallbackProxy": {
+        "address": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+        "runtimeHash": "0xe9180319ff981b2d5933544a0ae074e451a6e82a7e1da45c1452539e15338f52",
+        "matches": "Live RPC code hash observed; address and provider implementation binding reconciled to Stage 5 and Stage 1 artifacts. No authoritative artifact runtime hash is recorded."
+      },
+      "LasnaFinancialReactive": {
+        "address": "0x50F06f109762F5100678F3Ee48b01bd08fCef167",
+        "runtimeHash": "0xb503d92558c75f5a5a0a23fcb4e620b4ae5bfa28e607296640a063a52d135f89",
+        "matches": "deployments/m4e2.stage4.verified.json"
+      },
+      "liveBindingChecks": {
+        "reactiveActive": true,
+        "reactiveOperator": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "reactiveRegistry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+        "reactiveManager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "reactiveReceiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+        "reactiveCallbackGas": 1000000,
+        "registryManager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "registryMarket": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+        "receiverManager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "receiverRegistry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8"
+      }
+    }
+  },
+  "originalAgreement": {
+    "agreementId": "0x4d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a8239",
+    "lotId": "0x22d29754c9f9436249f3b38f4f1029ccba79283f5745b090db839b3510a1b6c3",
+    "stateAtSnapshot": "Draft",
+    "drawDeadlinePassedAtSnapshot": true,
+    "requiredAction": "expireUnused(bytes32) before proceeding; caller is permissionless once block.timestamp >= drawDeadline",
+    "lenderCommitmentWei": 300000000,
+    "reservedWei": 0,
+    "requiredRevocation": "setCommitment(bytes32,uint256) with original agreementId and amount 0, after expiration",
+    "collateralPermanentlyLockedWei": 1000000000000000,
+    "originalCollateralMustRemainLocked": true,
+    "noOriginalReleaseTransaction": true
+  },
+  "replacementTerms": {
+    "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+    "lender": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+    "collateralVault": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+    "collateralChainId": 1301,
+    "debtor": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+    "market": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+    "policy": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "collateralAmountWei": 1000000000000000,
+    "commitmentCap": 300000000,
+    "autonomousRepayment": 200000000,
+    "maxHealth": "1100000000000000000",
+    "graceSeconds": 86400,
+    "ltvBps": 5000,
+    "borrowerNonce": 1,
+    "lenderNonce": 1,
+    "nonceSnapshot": "Nonce 1 for both manager role mappings was read unused; re-read immediately before signing and registration. Nonce 0 is consumed for both roles by the original agreement.",
+    "consentDeadlineRule": "fresh Base signing anchor + 21600",
+    "drawDeadlineRule": "fresh Base signing anchor + 604800",
+    "maturityRule": "drawDeadline + 31536000",
+    "maximumTermSeconds": 31536000,
+    "termSeconds": 31536000,
+    "relationships": {
+      "consentDeadline >= registration block.timestamp": true,
+      "drawDeadline > registration block.timestamp": true,
+      "maturity > drawDeadline": true,
+      "maturity - drawDeadline <= MAX_TERM": true
+    },
+    "implementationSource": "src/CreditManagerCore.sol:224-226; MAX_TERM is 365 days",
+    "financialParametersUnchanged": true,
+    "absoluteDeadlinesIncluded": false,
+    "liveSignaturesIncluded": false,
+    "agreementIdDerivation": "keccak256(abi.encode(\"AGREEMENT_V1\",84532,manager,borrower,lender,borrowerNonce,termsHash)); derive from exact fresh signed terms",
+    "lotIdDerivation": "keccak256(abi.encode(\"LOT_V1\",1301,collateralVault,newAgreementId)); independently verify against Unichain positionId",
+    "signingLotId": "zero during EIP-712 signing; submit the derived lotId",
+    "termsHash": "keccak256(abi.encode(TERMS_TYPEHASH, terms with lotId normalized to zero))",
+    "signaturePolicy": "No live signatures or signing deadlines are created by this preparation. Obtain both signatures only after separate authorization and fresh nonce/deadline checks."
+  },
+  "deadlineSafety": {
+    "minimumConsentRemainingAtRegistrationSeconds": 14400,
+    "minimumDrawRemainingAtRegistrationSeconds": 518400,
+    "minimumDrawRemainingAtLockSeconds": 259200,
+    "recheckAtAttestation": true,
+    "recheckAtActivation": true,
+    "stopIfInsufficient": true,
+    "rule": "Use fresh Base block timestamps for all gates; stop if signing/registration falls below the stated minimums, if less than 72 hours remain before lock, or if the draw deadline has passed before attestation or activation."
+  },
+  "transactions": [
+    {
+      "order": 1,
+      "chain": "base",
+      "chainId": 84532,
+      "signerRole": "root",
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "signature": "expireUnused(bytes32)",
+      "arguments": {
+        "agreementId": "0x4d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a8239"
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 57788,
+      "gasEstimateBasis": "read-only eth_estimateGas from the current expired Draft state",
+      "gasLimit": 80000,
+      "executionGasPriceCapWei": 15000000,
+      "l1CalldataSizeBytes": 36,
+      "l1FeeUpperBoundWei": 223064220541,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 2510708258597,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Original unused Draft must be Closed; live drawDeadline has passed.",
+      "precondition": "Fresh read still shows original agreement Draft and current Base timestamp >= stored drawDeadline.",
+      "receiptGate": "status 0x1; exact signer, chain, target, ID, AgreementClosed; read back Closed."
+    },
+    {
+      "order": 2,
+      "chain": "base",
+      "chainId": 84532,
+      "signerRole": "lender",
+      "signer": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+      "target": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+      "signature": "setCommitment(bytes32,uint256)",
+      "arguments": {
+        "agreementId": "0x4d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a8239",
+        "amount": 0
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 56383,
+      "gasEstimateBasis": "read-only eth_estimateGas from the current unreserved commitment",
+      "gasLimit": 80000,
+      "executionGasPriceCapWei": 15000000,
+      "l1CalldataSizeBytes": 68,
+      "l1FeeUpperBoundWei": 437250222339,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 25000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Remove the old 300000000 lender consent after order 1; old consent does not reserve liquidity.",
+      "precondition": "Order 1 receipt and old agreement Closed; old commitment remains 300000000 and reservation remains zero.",
+      "receiptGate": "status 0x1; exact lender, chain, target, old ID, amount zero; read back old commitment zero."
+    },
+    {
+      "order": 3,
+      "chain": "unichain",
+      "chainId": 1301,
+      "signerRole": "root",
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+      "signature": "native transfer",
+      "arguments": {
+        "recipient": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295"
+      },
+      "nativeValueWei": 1000000000000000,
+      "valueWei": 1000000000000000,
+      "gasEstimate": 21000,
+      "gasEstimateBasis": "native EOA transfer planning estimate",
+      "gasLimit": 30000,
+      "executionGasPriceCapWei": 3000000,
+      "l1CalldataSizeBytes": 36,
+      "l1FeeUpperBoundWei": 596384941615,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 1024000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Supply exactly the additional 1e15 wei needed for the independent replacement lock. Existing borrower balance is reserved for fees; do not fund root or provider accounts again.",
+      "precondition": "Refresh borrower balance; transfer only if the replacement lock plus its gas allowance is not already covered.",
+      "receiptGate": "status 0x1; exact signer, recipient and value; no extra transfer."
+    },
+    {
+      "order": 4,
+      "chain": "base",
+      "chainId": 84532,
+      "signerRole": "lender",
+      "signer": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+      "target": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "signature": "register((address,address,address,uint256,bytes32,uint256,address,address,bytes32,uint256,uint256,uint256,uint256,uint256,uint64,uint64,uint64,uint64,uint16),bytes,bytes)",
+      "arguments": {
+        "terms": "Fresh terms in replacementTerms; borrowerNonce=1, lenderNonce=1; lotId zero while signing, derived lotId submitted.",
+        "borrowerSignature": "fresh bilateral EIP-712 v3 signature; not generated in this package",
+        "lenderSignature": "fresh bilateral EIP-712 v3 signature; not generated in this package"
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 465588,
+      "gasEstimateBasis": "planning estimate anchored to the exact prior register receipt gasUsed 465588; 650000 gas limit provides 39.6% headroom",
+      "gasLimit": 650000,
+      "executionGasPriceCapWei": 15000000,
+      "l1CalldataSizeBytes": 932,
+      "l1FeeUpperBoundWei": 1806391680014,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 26000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Create a fresh Draft with new nonces and a distinct agreement ID before binding a second collateral lot.",
+      "precondition": "Orders 1-3 verified; original Closed; old commitment zero; live nonce 1 unused for each role; fresh signing and registration window gates pass.",
+      "receiptGate": "status 0x1; recovered parties exact; new ID and lot derivations match; state Draft; nonces consumed."
+    },
+    {
+      "order": 5,
+      "chain": "base",
+      "chainId": 84532,
+      "signerRole": "lender",
+      "signer": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+      "target": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+      "signature": "setCommitment(bytes32,uint256)",
+      "arguments": {
+        "agreementId": "derived from order 4 receipt",
+        "amount": 300000000
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 73187,
+      "gasEstimateBasis": "read-only eth_estimateGas for equivalent new-ID consent call",
+      "gasLimit": 100000,
+      "executionGasPriceCapWei": 15000000,
+      "l1CalldataSizeBytes": 68,
+      "l1FeeUpperBoundWei": 223064220541,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 26000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Record replacement bilateral commitment; setting commitment does not reserve tokens.",
+      "precondition": "Order 4 receipt; lender free liquidity remains at least 300000000.",
+      "receiptGate": "status 0x1; exact replacement ID/amount; free unchanged; reserved unchanged."
+    },
+    {
+      "order": 6,
+      "chain": "unichain",
+      "chainId": 1301,
+      "signerRole": "root",
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+      "signature": "bind(bytes32,address,uint256)",
+      "arguments": {
+        "agreementId": "derived from order 4 receipt",
+        "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "amount": 1000000000000000
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 69563,
+      "gasEstimateBasis": "read-only Unichain eth_estimateGas for equivalent binding",
+      "gasLimit": 100000,
+      "executionGasPriceCapWei": 3000000,
+      "l1CalldataSizeBytes": 100,
+      "l1FeeUpperBoundWei": 247419309353,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 24000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Bind a new agreement ID and borrower to an independent replacement lot.",
+      "precondition": "Order 4 ID/lot reconciliation; binder role unchanged.",
+      "receiptGate": "status 0x1; exact agreement, borrower and amount."
+    },
+    {
+      "order": 7,
+      "chain": "unichain",
+      "chainId": 1301,
+      "signerRole": "borrower",
+      "signer": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+      "target": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+      "signature": "lock(bytes32)",
+      "arguments": {
+        "agreementId": "derived from order 4 receipt",
+        "exactMsgValueWei": 1000000000000000
+      },
+      "nativeValueWei": 1000000000000000,
+      "valueWei": 1000000000000000,
+      "gasEstimate": 139983,
+      "gasEstimateBasis": "planning estimate anchored to the original lock receipt gasUsed 139983; 200000 gas limit provides 42.9% headroom",
+      "gasLimit": 200000,
+      "executionGasPriceCapWei": 3000000,
+      "l1CalldataSizeBytes": 36,
+      "l1FeeUpperBoundWei": 222238767985,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 1024000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Permanently lock exactly one additional 1e15 wei collateral lot.",
+      "precondition": "Order 6 receipt; borrower funded; before release require at least 72 hours before replacement drawDeadline.",
+      "receiptGate": "status 0x1; exact msg.value; CollateralLocked log and derived lot match; totalLocked increases by exactly 1e15."
+    },
+    {
+      "order": 8,
+      "chain": "base",
+      "chainId": 84532,
+      "signerRole": "root",
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+      "signature": "acceptLock((uint256,address,uint256,address,address,uint256,bytes32,bytes32,uint256,bytes32,bytes32,address,uint256,bytes32,uint64,uint64,uint64),bytes[])",
+      "arguments": {
+        "evidence": "Exact finalized Unichain lock receipt, canonical block/hash, global log index, replacement agreement and lot, terms hash, current epoch and policy.",
+        "attestations": "Three distinct fresh authorized EIP-712 attestations, signed only after finality verification; none are included here."
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 400000,
+      "gasEstimateBasis": "conservative planning estimate; exact signer-specific estimate requires finalized evidence and three fresh attestations",
+      "gasLimit": 550000,
+      "executionGasPriceCapWei": 15000000,
+      "l1CalldataSizeBytes": 1124,
+      "l1FeeUpperBoundWei": 2166516595546,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 26000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Provide verifier-accepted evidence before activation; three distinct signers satisfy the 3-of-4 threshold.",
+      "precondition": "Order 7 finalized; source event and evidence reconciled; fresh draw-window recheck passes.",
+      "receiptGate": "status 0x1; three distinct recovered authorized signers; exact EvidenceAccepted event and tuple."
+    },
+    {
+      "order": 9,
+      "chain": "base",
+      "chainId": 84532,
+      "signerRole": "root",
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0xeBC6B76b9cA1dA2934D89e43bd72Ef0ba9258680",
+      "signature": "update(uint256)",
+      "arguments": {
+        "valuePerEther": 1000000000000
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 67885,
+      "gasEstimateBasis": "read-only eth_estimateGas at the live oracle operator",
+      "gasLimit": 90000,
+      "executionGasPriceCapWei": 15000000,
+      "l1CalldataSizeBytes": 36,
+      "l1FeeUpperBoundWei": 223064220541,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 25000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Activation requires a nonzero, at-most-one-hour-old oracle valuation satisfying the unchanged 50% LTV.",
+      "precondition": "Order 8 receipt; oracle operator unchanged.",
+      "receiptGate": "status 0x1; exact value; read back updatedAt and valuation."
+    },
+    {
+      "order": 10,
+      "chain": "base",
+      "chainId": 84532,
+      "signerRole": "root",
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+      "signature": "activate(bytes32)",
+      "arguments": {
+        "agreementId": "derived from order 4 receipt"
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 200000,
+      "gasEstimateBasis": "planning estimate based on reviewed Stage 6 activation limit; live exact estimate requires registered replacement state",
+      "gasLimit": 300000,
+      "executionGasPriceCapWei": 15000000,
+      "l1CalldataSizeBytes": 36,
+      "l1FeeUpperBoundWei": 223064220541,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 30000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Make the replacement Active; the 300000000 reservation is created only here.",
+      "precondition": "Orders 8 and 9 verified; state Draft; live draw-window recheck still passes; evidence and oracle valid.",
+      "receiptGate": "status 0x1; AgreementActivated; exact 300000000 reserved from the existing 1000000000 free lender liquidity."
+    },
+    {
+      "order": 11,
+      "chain": "base",
+      "chainId": 84532,
+      "signerRole": "root",
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+      "signature": "setPosition(address,uint256,uint256)",
+      "arguments": {
+        "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "debt": 800000000,
+        "collateral": 1000000000,
+        "fixture": "healthy precheck"
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 67441,
+      "gasEstimateBasis": "read-only eth_estimateGas for exact healthy fixture",
+      "gasLimit": 90000,
+      "executionGasPriceCapWei": 15000000,
+      "l1CalldataSizeBytes": 100,
+      "l1FeeUpperBoundWei": 248338288985,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 25000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Establish the healthy market fixture before the distressed boundary.",
+      "precondition": "Order 10 activation verified; operator unchanged.",
+      "receiptGate": "status 0x1; exact arguments; isDistressed is false."
+    },
+    {
+      "order": 12,
+      "chain": "base",
+      "chainId": 84532,
+      "signerRole": "root",
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+      "signature": "setPosition(address,uint256,uint256)",
+      "arguments": {
+        "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+        "debt": 800000000,
+        "collateral": 840000000,
+        "fixture": "distressed boundary"
+      },
+      "nativeValueWei": 0,
+      "valueWei": 0,
+      "gasEstimate": 67441,
+      "gasEstimateBasis": "read-only eth_estimateGas for exact distressed fixture",
+      "gasLimit": 90000,
+      "executionGasPriceCapWei": 15000000,
+      "l1CalldataSizeBytes": 100,
+      "l1FeeUpperBoundWei": 248338288985,
+      "l1FeeMultiplier": 4,
+      "operatorFeeWei": 0,
+      "individualCeilingWei": 25000000000000,
+      "ceilingFormula": "value + 1.20 * (gasLimit * priceCap + 4 * current L1 upper bound)",
+      "necessity": "Set final external mock market debt and distressed state.",
+      "precondition": "Order 11 healthy fixture verified; no risk signal or callback is permitted.",
+      "receiptGate": "status 0x1; exact arguments; health 1050000000000000000 and distressed true; principal remains zero."
+    }
+  ],
+  "feePolicy": {
+    "feeObservation": "2026-12-02 Base Sepolia order 2 exact-transaction fee quote at matching block 66482297; order 3 exact unsigned EIP-1559 RLP quote at matching Unichain block 69367238.",
+    "baseExecutionGasPriceWei": 6000000,
+    "baseExecutionGasPriceCapWei": 15000000,
+    "baseExecutionPriceHeadroom": "2.5x current gasPrice",
+    "unichainExecutionGasPriceWei": 1500000,
+    "unichainExecutionGasPriceCapWei": 3000000,
+    "unichainExecutionPriceHeadroom": "2x current gasPrice",
+    "l1FeeUpperBoundSource": "Orders 2 and 3 use exact unsigned EIP-1559 RLP getL1Fee(bytes), independently quoted at matching Base and Unichain blocks respectively; dynamic later calls retain planning estimates until refreshed.",
+    "l1FeeMultiplier": 4,
+    "postFeeHeadroom": "20% above gasLimit * priceCap + 4x current L1 upper bound",
+    "operatorFeeWei": 0,
+    "operatorFeeBasis": "No protocol operator fee in the reviewed calls; recheck every live transaction quote.",
+    "gasLimitsNeverReducedToFitCeilings": true
+  },
+  "expenditure": {
+    "authorizedAmendment": {
+      "amendmentId": "M4E2-STAGE6-RECOVERY-EXPENDITURE-20261202",
+      "status": "operator-approved",
+      "approvalEvidence": "Explicit operator approval of recovery expenditure amendment, 2026-12-02. Orders 2-12 and revised root, lender, borrower and Lasna ceilings recorded.",
+      "appliesToOrders": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "individualCeilingsWei": {
+        "2": 25000000000000,
+        "3": 1024000000000000,
+        "4": 26000000000000,
+        "5": 26000000000000,
+        "6": 24000000000000,
+        "7": 1024000000000000,
+        "8": 26000000000000,
+        "9": 25000000000000,
+        "10": 30000000000000,
+        "11": 25000000000000,
+        "12": 25000000000000
+      },
+      "baseRootCeilingWei": 131000000000000,
+      "unichainRootCeilingWei": 1048000000000000,
+      "rootAggregateWei": 1179000000000000,
+      "lenderCeilingWei": 77000000000000,
+      "borrowerCeilingWei": 1024000000000000,
+      "lasnaCeilingWei": 0
+    },
+    "additionalRootExpenditureCeilingWei": 1179000000000000,
+    "baseRootCeilingWei": 131000000000000,
+    "unichainRootCeilingWei": 1048000000000000,
+    "lasnaRootCeilingWei": 0,
+    "participantSubAllocationsWei": {
+      "rootOrders": [3, 6, 8, 9, 10, 11, 12],
+      "lenderOrders": [2, 4, 5],
+      "borrowerOrders": [7],
+      "baseLenderOrders2_4_5": 77000000000000,
+      "unichainBorrowerLockAndFeeCeiling": 1024000000000000,
+      "borrowerFeeAllowanceWithinThatCeilingWei": 24000000000000,
+      "rootTransferToBorrowerWei": 1000000000000000,
+      "rootTransferIsIncludedInRootCeiling": true,
+      "participantTransfersAddedToRootAgain": false,
+      "existingLenderDepositReusedWei": 1000000000,
+      "existingLenderLiquidityNotRefundedOrDepositedAgain": true
+    },
+    "historicalRootExpenditureWei": 1262582396125928,
+    "historicalBaseRootExpenditureWei": 212126679658676,
+    "historicalUnichainRootExpenditureWei": 1050455716467252,
+    "historicalLenderFeeExpenditureWei": 7387493433933,
+    "historicalBorrowerFeeExpenditureWei": 209974500115,
+    "historicalAggregateExternalAndFeesWei": 1270179864059976,
+    "originalPermanentCollateralWei": 1000000000000000,
+    "historicalGrossTransactionsIncludingPermanentCollateralWei": 2270179864059976,
+    "recoveryActualTransactions": [
+      {
+        "order": 1,
+        "transactionHash": "0xba92703428f6220f964f2df6670dc2e2ab5346c9c0e2ca753951fb04df6229f4",
+        "executionWei": 266244000000,
+        "l1FeeWei": 77712888981,
+        "totalWei": 343956888981
+      },
+      {
+        "order": 2,
+        "transactionHash": "0x5dda71d3770c4f456561567b329c2b6920d4a478f8bd1a8f36e3d071af7f6cc6",
+        "executionWei": 259512000000,
+        "l1FeeWei": 547221829330,
+        "totalWei": 806733829330
+      }
+    ],
+    "historicalAccountingNote": "Gross sender cashflows add the borrower’s original 1e15 lock after the root-funded transfer. The non-duplicated aggregate is root outlay plus participant-paid fees; collateral principal is disclosed separately and is not added to root expenditure or funded twice.",
+    "projectedClosingBalancesAtCeilingsWei": {
+      "baseRootSigner": 29234938410266513,
+      "unichainRootSigner": 7816606648770920,
+      "baseLender": 75612506566067,
+      "unichainBorrower": 25790025499885,
+      "baseLenderFreeLiquidity": 700000000,
+      "baseLenderReservedLiquidity": 300000000
+    },
+    "ceilingsArePlanningOnly": true
+  },
+  "expectedFinalState": {
+    "originalAgreement": "Closed",
+    "originalCollateralStillPermanentlyLockedWei": 1000000000000000,
+    "replacementAgreement": "Active",
+    "replacementCollateralLotIndependent": true,
+    "totalCollateralLockedWei": 2000000000000000,
+    "lenderFreeLiquidity": 700000000,
+    "lenderReservedLiquidity": 300000000,
+    "externalMockMarketDebt": 800000000,
+    "marketHealth": "1050000000000000000",
+    "marketDistressed": true,
+    "borrowerTokenBalance": 200027398,
+    "lifetimePrincipalCreatedWei": 0,
+    "lifetimePrincipalCapacityWei": 300000000,
+    "riskSignal": false,
+    "callback": false,
+    "stage5RouteUnchanged": true
+  },
+  "stage5Preservation": {
+    "artifact": "deployments/m4e2.stage5.verified.json",
+    "noRecoveryActionsTouchStage5": true,
+    "noProviderFundingOrRouteConfiguration": true,
+    "noRiskSignalOrCallback": true,
+    "freshStateRecheckStillRequired": true
+  },
+  "verification": {
+    "mode": "plan",
+    "receipts": [
+      {
+        "order": 1,
+        "transactionHash": "0xba92703428f6220f964f2df6670dc2e2ab5346c9c0e2ca753951fb04df6229f4",
+        "status": "0x1",
+        "chainId": 84532,
+        "blockNumber": 65975432,
+        "blockHash": "0x45c2e421e54ba9593b395c0896e7ee420c0fdc8ac2ebfcca3e2e3901ce4140ff",
+        "from": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "to": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "gasUsed": 44374,
+        "effectiveGasPriceWei": 6000000,
+        "l1FeeWei": 77712888981
+      },
+      {
+        "order": 2,
+        "transactionHash": "0x5dda71d3770c4f456561567b329c2b6920d4a478f8bd1a8f36e3d071af7f6cc6",
+        "status": "0x1",
+        "chainId": 84532,
+        "blockNumber": 66483783,
+        "blockHash": "0x71d0a7814fc3eb4d89213cc8709678132b8922d97d23c3c75226cb720698f1cf",
+        "from": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+        "to": "0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865",
+        "nonce": 4,
+        "calldata": "0xb98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000",
+        "valueWei": 0,
+        "gasUsed": 43252,
+        "effectiveGasPriceWei": 6000000,
+        "l1FeeWei": 547221829330,
+        "actualExpenditureWei": 806733829330
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "nextOrder": 3,
+    "finalStateVerified": false,
+    "liveWindowCheck": null,
+    "receiptGatePolicy": "Only the next unreceipted action can be released; verify chain, signer, target, calldata/arguments, value, status, event/state and fee ceiling after every receipt."
+  },
+  "authorization": {
+    "authorized": true,
+    "approvalEvidence": "Explicit operator authorization: Covenant Stage 6 Replacement Agreement Recovery Authorization, 2026-12-01, and separate recovery expenditure amendment approval, 2026-12-02. Orders 2-12 ceilings and participant allocations are explicitly approved; execution remains sequential and manual.",
+    "preflightStatus": "passed",
+    "preflightBlocker": null,
+    "order2Preflight": {
+      "readOnly": true,
+      "signatureOrBroadcastGenerated": false,
+      "observedAtUTC": "2026-12-02T13:33:44Z",
+      "chainId": 84532,
+      "signer": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+      "latestNonce": 4,
+      "pendingNonce": 4,
+      "originalCommitmentWei": 300000000,
+      "lenderFreeLiquidityWei": 1000000000,
+      "lenderReservedLiquidityWei": 0,
+      "currentBalancesWei": {
+        "baseRootSigner": 29365938410266513,
+        "unichainRootSigner": 8864606648770920,
+        "baseLender": 152612506566067,
+        "unichainBorrower": 49790025499885
+      },
+      "simulationEstimateGas": 56383,
+      "simulationEthCallSucceeded": true,
+      "gasLimit": 80000,
+      "maxPriorityFeePerGasWei": 1000000,
+      "maxFeePerGasWei": 15000000,
+      "operatorFeeWei": 0,
+      "feeBlockNumber": 66482297,
+      "feeBlockHash": "0x8f3e4131cae13f06536b26558462fb2b010a76e25c4685b0dbd6ca58543f61ae",
+      "feeBlockTimestamp": 1796218328,
+      "independentL1FeeQuotes": [
+        {
+          "rpc": "https://base-sepolia-rpc.publicnode.com",
+          "wei": 437250222339
+        },
+        {
+          "rpc": "https://sepolia.base.org",
+          "wei": 437250222339
+        }
+      ],
+      "unsignedRlp": "0x02f86e83014a3404830f424083e4e1c0830138809487b3e5ca30c3ccdd6182539ffff004dba47f386580b844b98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000c0",
+      "calldata": "0xb98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000",
+      "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 3538801067228,
+      "approvedIndividualCeilingWei": 25000000000000
+    },
+    "order3Preflight": {
+      "readOnly": true,
+      "signatureOrBroadcastGenerated": false,
+      "chainId": 1301,
+      "signer": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+      "target": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+      "method": "native transfer",
+      "nonceLatest": 7,
+      "noncePending": 7,
+      "valueWei": 1000000000000000,
+      "gasEstimate": 21000,
+      "gasLimit": 30000,
+      "maxPriorityFeePerGasWei": 1000000,
+      "maxFeePerGasWei": 3000000,
+      "operatorFeeWei": 0,
+      "senderBalanceWei": 8864606648770920,
+      "recipientBalanceWei": 49790025499885,
+      "feeBlockNumber": 69367238,
+      "feeBlockHash": "0x00572d3421f32501943014e0faafa1666372e2e4671d616907745f4f636952ae",
+      "feeBlockTimestamp": 1796219666,
+      "independentL1FeeQuotes": [
+        {
+          "rpc": "https://sepolia.unichain.org",
+          "wei": 596384941615
+        },
+        {
+          "rpc": "https://unichain-sepolia-rpc.publicnode.com",
+          "wei": 596384941615
+        }
+      ],
+      "unsignedRlp": "0x02ee82051507830f4240832dc6c08275309418cd37c55cdc0f4e948aaaefc68b23f4a327a29587038d7ea4c6800080c0",
+      "projectedExpenditureWithFourTimesL1AndTwentyPercentHeadroomWei": 1002970647719752,
+      "approvedIndividualCeilingWei": 1024000000000000
+    },
+    "providerAccounting": {
+      "lasnaReactiveReserveWei": 750000000000000000,
+      "lasnaReactiveDebtWei": 0,
+      "baseReceiverReserveWei": 120000000000000,
+      "baseReceiverDebtWei": 0,
+      "lasnaReserveMethod": "Lasna system reserves(address) for the FinancialReactive beneficiary",
+      "baseReserveMethod": "Base callback proxy reserves(address) for the FinancialCallbackReceiver beneficiary",
+      "nativeBalancesNotUsedAsReserveEvidence": true,
+      "activeSubscriptionUid": "0x457a59d917b5614ca94aa8c8f891e20d",
+      "activeSubscriptionCount": 1
+    },
+    "timestampReconciliation": "Independent approved RPC timestamp checks differed by 63 seconds on Base and 47 seconds on Unichain; use fresh latest chain timestamps for execution, not session wall-clock timestamps.",
+    "callbackProxyRuntimeHash": "0xe9180319ff981b2d5933544a0ae074e451a6e82a7e1da45c1452539e15338f52",
+    "callbackProxyHistoricalStage5Evidence": "Matches the historical Base callback proxy/runtime hash recorded in docs/M4_FUNDING_REQUIREMENTS.md and docs/M4E2_STAGE5_PRECONFIG_GATE.md.",
+    "mutualExclusion": "The original Stage 6 manifest is formally blocked; only a separate, explicitly approved recovery manifest may be used. Never enable both.",
+    "transactionsAuthorized": true
+  },
+  "stopConditions": [
+    "Assistant must not sign or broadcast. Operator execution is manual, sequential, and limited to the next authorized order after all fresh gates pass.",
+    "Stop if latest block time, account balances/nonces, original state, roles, runtime hashes, bindings, fees, L1 quote, Stage 5 route or participant liquidity differ from fresh checks.",
+    "Stop if either replacement nonce is used, or consent/draw deadline windows fail their gates.",
+    "Stop if less than 72 hours remain before drawDeadline at lock time, or drawDeadline has passed before attestation or activation.",
+    "Stop if any receipt is missing, unsuccessful, reordered, exceeds its ceiling, or has unexpected state/logs.",
+    "Do not mint tokens, redeposit lender liquidity, repeat approvals, redeploy, fund providers, change Stage 5, trigger risk, execute a callback, draw principal, repay, settle or release collateral."
+  ]
+}

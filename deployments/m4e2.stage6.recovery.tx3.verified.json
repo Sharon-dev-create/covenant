@@ -1,0 +1,24 @@
+{
+  "order": 3,
+  "transactionHash": "0x5a255b75e0b0294d4de59cc6564adbedd123765dc06241c71cd2dd94a11276f5",
+  "status": "0x1",
+  "chainId": 1301,
+  "blockNumber": 69426905,
+  "blockHash": "0x809898004b06eff45cdb73f332342645fe5de455c09ef635fd1759b44a368624",
+  "from": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+  "to": "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295",
+  "nonce": 7,
+  "valueWei": 1000000000000000,
+  "calldata": "0x",
+  "gasUsed": 21000,
+  "effectiveGasPriceWei": 1500000,
+  "l1FeeWei": 21526,
+  "operatorFeeWei": 0,
+  "actualExpenditureWei": 1000031500021526,
+  "borrowerBalanceAfterWei": 1049790025499885,
+  "rootBalanceAfterWei": 7864575148749394,
+  "rootLatestPendingNonce": [
+    8,
+    8
+  ]
+}
