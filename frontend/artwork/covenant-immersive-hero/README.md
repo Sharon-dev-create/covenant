@@ -40,4 +40,35 @@ rive . --artboard='Covenant Immersive Hero' --viewport=1920x1080 --data=reducedM
 
 `fallback.svg` remains the standalone approved static background. When imported, the CLI approximated two stretched orbital gradients with circular gradients.
 
-The intended runtime path is `frontend/public/animations/covenant-immersive-hero.riv`. The signed export requires separate approval for the official CLI's external signing request. Browser playback, exported file size, and any plan watermark can only be confirmed after that export. Homepage integration is a separate approval step.
+## Homepage playback
+
+The homepage uses responsive WebP stills rendered from the two artboards. Install the official runtime export at `frontend/public/animations/covenant-immersive-hero.riv` before building the frontend to enable playback. If the file is absent at build time, the homepage renders only the stills. If playback fails after deployment, the still remains visible.
+
+The Canvas runtime loads when the artwork enters the viewport. It uses same-origin WebAssembly and caps the backing scale at 1.5×. It stops rendering offscreen or in hidden tabs. A pause button selects the artwork’s resting pose. Visitors who prefer reduced motion see the still without loading the animation. A mouse enters or leaves the artwork to drive its separate pointer layer, while touch can scroll normally.
+
+## Production freeze and resuming playback
+
+The static homepage is approved for production. The isolated Rive CLI export stopped at `Not logged in` before uploading any artwork. The signed export is deferred until an authenticated Rive CLI session is available. The frontend build omits the playback component when the file is absent, so browsers request neither the missing animation nor its WebAssembly runtime.
+
+When an authorized Rive operator is ready to resume, run the following from the repository root with the official Rive CLI available on PATH. Complete the browser sign-in in the isolated profile. Only the desktop and mobile artwork and project configuration are copied into the signing directory.
+
+```sh
+rive_cli="$(command -v rive)"
+rive_export="$(mktemp -d)"
+mkdir "$rive_export/home" "$rive_export/out"
+cp frontend/artwork/covenant-immersive-hero/{scene.rml,mobile.rml,rive.yaml} "$rive_export/"
+(
+  cd "$rive_export" &&
+  env -i HOME="$rive_export/home" PATH=/usr/bin:/bin "$rive_cli" analytics off &&
+  env -i HOME="$rive_export/home" PATH=/usr/bin:/bin "$rive_cli" login &&
+  env -i HOME="$rive_export/home" PATH=/usr/bin:/bin "$rive_cli" . --publish=local --output-dir=out
+) &&
+install -m 0644 "$rive_export/out/covenant-immersive-hero.riv" frontend/public/animations/covenant-immersive-hero.riv &&
+pnpm --dir frontend typecheck &&
+pnpm --dir frontend lint &&
+pnpm --dir frontend test &&
+pnpm --dir frontend build &&
+git diff --check
+```
+
+Serve the resulting build with `pnpm --dir frontend start`. Before deploying it, verify both artboards in a real browser, including the 20-second loop seam, mouse enter and leave, keyboard-operable pause and resume, reduced motion, and suspension offscreen and in hidden tabs. Check for layout shift, overflow, console errors and excessive CPU usage during playback. Block the animation or WebAssembly request in DevTools and verify that the poster stays visible. Sign out of the isolated CLI profile after export and keep its credentials outside the repository.

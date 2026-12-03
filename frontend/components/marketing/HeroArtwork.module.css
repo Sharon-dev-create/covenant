@@ -7,6 +7,7 @@
 }
 
 .frame {
+  aspect-ratio: 8 / 9;
   position: relative;
   overflow: clip;
   border: 1px solid var(--mkt-border);
@@ -40,112 +41,61 @@
   border-bottom: 1px solid var(--mkt-border-strong);
 }
 
-.halo {
+.poster,
+.canvas {
   position: absolute;
-  z-index: -1;
-  inset: 16% 8% 6%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 32, 222, 0.18), transparent 68%);
-  filter: blur(52px);
-  pointer-events: none;
-}
-
-.svg {
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
-.grid path {
-  fill: none;
-  stroke: var(--mkt-grid-line);
-  stroke-width: 1;
+.poster img {
+  object-fit: contain;
 }
 
-.orbits circle,
-.orbits path {
-  fill: none;
-  stroke: rgba(244, 240, 234, 0.1);
-  stroke-width: 1;
+.canvas {
+  opacity: 0;
+  touch-action: pan-y;
 }
 
-.orbits circle {
-  stroke-dasharray: 1 7;
+.canvas[data-ready="true"] {
+  opacity: 1;
 }
 
-.markers path,
-.accentMarks path {
-  fill: none;
-  stroke: rgba(244, 240, 234, 0.28);
-  stroke-width: 1;
+.frame:has(.canvas[data-ready="true"]) .poster {
+  visibility: hidden;
 }
 
-.connectors path {
-  fill: none;
-  stroke: rgba(168, 85, 247, 0.62);
-  stroke-width: 1;
-  stroke-dasharray: 2 7;
+.playback {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0.625rem 0.625rem auto;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  background: rgb(11 9 13 / 85%);
+  color: white;
+  cursor: pointer;
 }
 
-.connectors circle {
-  fill: var(--mkt-bg);
-  stroke: rgba(168, 85, 247, 0.7);
-  stroke-width: 1;
+.playback:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
 }
 
-.nodeGlow {
-  fill: url(#mkt-hero-node);
-}
+@media (prefers-reduced-motion: reduce) {
+  .frame:has(.canvas[data-ready="true"]) .poster {
+    visibility: visible;
+  }
 
-.warmGlow {
-  fill: url(#mkt-hero-warm-node);
-}
-
-.nodeCore {
-  fill: var(--mkt-text);
-}
-
-.warmCore {
-  fill: var(--mkt-orange);
-}
-
-.nodeRing {
-  fill: none;
-  stroke: rgba(230, 139, 85, 0.58);
-  stroke-width: 1;
-}
-
-.bars rect {
-  shape-rendering: geometricPrecision;
-}
-
-.baseline path {
-  fill: none;
-  stroke: rgba(244, 240, 234, 0.18);
-  stroke-width: 1;
-}
-
-.baseline path:last-child {
-  stroke: rgba(244, 240, 234, 0.1);
-}
-
-.particles circle {
-  fill: var(--mkt-text);
-  opacity: 0.45;
-}
-
-.particles circle:nth-child(3n) {
-  fill: var(--mkt-purple-soft);
-  opacity: 0.62;
-}
-
-.particles circle:nth-child(4n) {
-  fill: var(--mkt-orange);
-  opacity: 0.55;
-}
-
-.accentMarks path:last-child {
-  stroke: rgba(139, 32, 222, 0.42);
+  .canvas,
+  .playback {
+    visibility: hidden;
+  }
 }
 
 .caption {
