@@ -883,5 +883,45 @@ class Stage6RecoveryValidationTests(unittest.TestCase):
                 v.validate_recovery_deadlines(100000, 100000, 100000, action)
 
 
+
+
+class Stage6Order4PreflightTests(unittest.TestCase):
+    """Fixed public fixtures; no signature bytes or signed transactions are stored here."""
+    def setUp(self):
+        self.m=read('test/fixtures/m4e2.stage6.recovery.order4-ready.json')
+        self.preparation=read('test/fixtures/m4e2.stage6.recovery.order4-preparation.json')
+        self.typed=read('test/fixtures/m4e2.stage6.recovery.order4-typed.json')
+    def validate(self): v.validate_stage6_recovery(self.m,'broadcast',self.preparation,self.typed)
+    def reject(self):
+        with self.assertRaises((ValueError,KeyError,TypeError)): self.validate()
+    def test_preflight_passes(self): self.validate()
+    def test_missing_signature_verification(self): self.m['authorization']['order4Preflight']['signaturesVerifiedLocally']=False;self.reject()
+    def test_signature_transmission_prohibited(self): self.m['authorization']['order4Preflight']['signatureFilesTransmitted']=True;self.reject()
+    def test_used_nonce_rejected(self): self.m['authorization']['order4Preflight']['borrowerNonceUnused']=False;self.reject()
+    def test_pending_transaction_rejected(self): self.m['authorization']['order4Preflight']['lenderNoncePending']=6;self.reject()
+    def test_changed_signed_term_rejected(self): self.typed['message']['cap']=1;self.reject()
+    def test_nonzero_signed_lot_rejected(self): self.typed['message']['lotId']='0x'+'11'*32;self.reject()
+    def test_changed_identifier_rejected(self): self.m['authorization']['order4Preflight']['agreementId']='0x'+'11'*32;self.reject()
+    def test_mismatched_independent_fee_rejected(self): self.m['authorization']['order4Preflight']['independentL1UpperBoundWei']+=1;self.reject()
+    def test_simulation_required(self): self.m['authorization']['order4Preflight']['localForkSucceeded']=False;self.reject()
+    def test_gas_limit_not_exceeded(self): self.m['authorization']['order4Preflight']['localForkMeasuredGas']=650000;self.reject()
+    def test_fee_over_ceiling_rejected(self): self.m['authorization']['order4Preflight']['l1UpperBoundWei']=10**16;self.m['authorization']['order4Preflight']['independentL1UpperBoundWei']=10**16;self.reject()
+
+
+class Stage6Order8AmendmentTests(Stage6Order4PreflightTests):
+    def setUp(self):
+        super().setUp()
+        a={"status":"operator-approved","approvalEvidence":"User explicitly authorized recovery order 8 expenditure amendment in conversation.","order":8,"previousIndividualCeilingWei":26_000_000_000_000,"revisedIndividualCeilingWei":150_000_000_000_000,"additionalAuthorizationWei":124_000_000_000_000,"previousBaseRootCeilingWei":131_000_000_000_000,"revisedBaseRootCeilingWei":255_000_000_000_000,"previousRootAggregateWei":1_179_000_000_000_000,"revisedRootAggregateWei":1_303_000_000_000_000}
+        self.m['expenditure']['order8AuthorizedAmendment']=a
+        self.m['expenditure']['baseRootCeilingWei']=255_000_000_000_000
+        self.m['expenditure']['additionalRootExpenditureCeilingWei']=1_303_000_000_000_000
+        self.m['transactions'][7]['individualCeilingWei']=150_000_000_000_000
+    def test_authorized_amendment_passes(self): self.validate()
+    def test_amendment_increase_must_match(self): self.m['expenditure']['order8AuthorizedAmendment']['additionalAuthorizationWei']+=1;self.reject()
+    def test_other_transaction_ceiling_unchanged(self): self.m['transactions'][8]['individualCeilingWei']+=1;self.reject()
+    def test_amendment_approval_required(self): self.m['expenditure']['order8AuthorizedAmendment']['status']='pending';self.reject()
+    def test_aggregate_must_match(self): self.m['expenditure']['additionalRootExpenditureCeilingWei']+=1;self.reject()
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,128 @@
+{
+  "types": {
+    "EIP712Domain": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "version",
+        "type": "string"
+      },
+      {
+        "name": "chainId",
+        "type": "uint256"
+      },
+      {
+        "name": "verifyingContract",
+        "type": "address"
+      }
+    ],
+    "Terms": [
+      {
+        "name": "borrower",
+        "type": "address"
+      },
+      {
+        "name": "lender",
+        "type": "address"
+      },
+      {
+        "name": "collateralVault",
+        "type": "address"
+      },
+      {
+        "name": "collateralChainId",
+        "type": "uint256"
+      },
+      {
+        "name": "lotId",
+        "type": "bytes32"
+      },
+      {
+        "name": "collateralAmount",
+        "type": "uint256"
+      },
+      {
+        "name": "market",
+        "type": "address"
+      },
+      {
+        "name": "debtor",
+        "type": "address"
+      },
+      {
+        "name": "policy",
+        "type": "bytes32"
+      },
+      {
+        "name": "cap",
+        "type": "uint256"
+      },
+      {
+        "name": "autonomousRepayment",
+        "type": "uint256"
+      },
+      {
+        "name": "maxHealth",
+        "type": "uint256"
+      },
+      {
+        "name": "borrowerNonce",
+        "type": "uint256"
+      },
+      {
+        "name": "lenderNonce",
+        "type": "uint256"
+      },
+      {
+        "name": "consentDeadline",
+        "type": "uint64"
+      },
+      {
+        "name": "drawDeadline",
+        "type": "uint64"
+      },
+      {
+        "name": "maturity",
+        "type": "uint64"
+      },
+      {
+        "name": "grace",
+        "type": "uint64"
+      },
+      {
+        "name": "ltvBps",
+        "type": "uint16"
+      }
+    ]
+  },
+  "primaryType": "Terms",
+  "domain": {
+    "name": "Covenant",
+    "version": "3",
+    "chainId": 84532,
+    "verifyingContract": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81"
+  },
+  "message": {
+    "borrower": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+    "lender": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+    "collateralVault": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+    "collateralChainId": 1301,
+    "lotId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "collateralAmount": 1000000000000000,
+    "market": "0x2e1DF1C633972B4C8e2d9148484f592A5b48e244",
+    "debtor": "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295",
+    "policy": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "cap": 300000000,
+    "autonomousRepayment": 200000000,
+    "maxHealth": 1100000000000000000,
+    "borrowerNonce": 1,
+    "lenderNonce": 1,
+    "consentDeadline": 1796300999,
+    "drawDeadline": 1796884199,
+    "maturity": 1828420199,
+    "grace": 86400,
+    "ltvBps": 5000
+  }
+}

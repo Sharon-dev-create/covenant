@@ -1,0 +1,74 @@
+{
+  "sourceFinality": [
+    {
+      "rpc": "https://unichain-sepolia-rpc.publicnode.com",
+      "canonicalHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+      "finalizedBlock": 69455693,
+      "finalizedHash": "0x064fe645f0e3f72dbf5071668bbd12da719519fbb9ce53778463bec182f05084",
+      "lockFinalized": true
+    },
+    {
+      "rpc": "https://sepolia.unichain.org",
+      "canonicalHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+      "finalizedBlock": 69455693,
+      "finalizedHash": "0x064fe645f0e3f72dbf5071668bbd12da719519fbb9ce53778463bec182f05084",
+      "lockFinalized": true
+    }
+  ],
+  "receipt": {
+    "order": 7,
+    "transactionHash": "0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec",
+    "status": "0x1",
+    "chainId": 1301,
+    "blockNumber": 69446849,
+    "blockHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+    "logIndex": 0,
+    "from": "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295",
+    "to": "0x21ab80a429b48cc4dfbe35308096930472f56954",
+    "nonce": 1,
+    "valueWei": 1000000000000000,
+    "gasUsed": 122883,
+    "effectiveGasPriceWei": 1500000,
+    "l1FeeWei": 62194030,
+    "operatorFeeWei": 0,
+    "actualExpenditureWei": 1000184386694030,
+    "agreementId": "0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be",
+    "lotId": "0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d"
+  },
+  "verifier": {
+    "signerEpoch": 1,
+    "policyVersion": 1,
+    "paused": false,
+    "conflict": false,
+    "signers": [
+      "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "0x6f4ae62fee718db67652500807886052e98ea422",
+      "0xac1a3b8c98883e8f1d5e014e547cc0e109ead4c9",
+      "0x1243b643c14e8a916f3cef5474b0e047af0757a0"
+    ],
+    "baseBlock": 66939931,
+    "baseTimestamp": 1796309855,
+    "drawRemainingSeconds": 592466
+  },
+  "domainSeparator": "0x25e8de63d00636de0cfa7bde35c4678a10bc6b1875033a69ed8ca1b89b66a9fb",
+  "structHash": "0x289a37176b29ad2e8511d9cdec89650c00bd5d4947e71a127b14da6983ff77ef",
+  "digest": "0x1f1c5784198cb67a663911f28d83fd27397999df9d002613295901f3d9b22082",
+  "baseAnchorBlock": 66940654,
+  "baseAnchorBlockHash": "0xf52d0e12f5b827d42c20941fcd1d909e616ffd28c626b15a69face47b53fb599",
+  "baseAnchorTimestamp": 1796309999,
+  "expiresAt": 1796311499,
+  "expiresUTC": "2026-12-03T15:24:59+00:00",
+  "expirySecondsFromAnchor": 1500,
+  "threeSignaturesRequired": true,
+  "signaturesGenerated": false,
+  "submissionHeldPendingSignatureAndSimulation": true,
+  "developerControlledSingleTrustDomain": true,
+  "finalityIsProviderAssertionNotConsensusProof": true,
+  "typedDataTuple": "(1301,0x21AB80a429b48Cc4dFBE35308096930472f56954,84532,0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb,0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81,69446849,0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e,0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec,0,0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be,0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d,0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295,1000000000000000,0x8b7fda2a05e2610b281ff65cb4ab2765449261d1be362c53175dc4733e6bed40,1,1,1796311499)",
+  "tupleTypes": "uint256,address,uint256,address,address,uint256,bytes32,bytes32,uint256,bytes32,bytes32,address,uint256,bytes32,uint64,uint64,uint64",
+  "historicalSourceStateChecks": {
+    "https://unichain-sepolia-rpc.publicnode.com": "pruned at source block; receipt, canonical hash and finalized head verified",
+    "https://sepolia.unichain.org": "historical position verified at source block",
+    "bothHistoricalChecksPassedPreviously": true
+  }
+}

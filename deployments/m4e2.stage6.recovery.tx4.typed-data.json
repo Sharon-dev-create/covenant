@@ -119,9 +119,9 @@
     "maxHealth": 1100000000000000000,
     "borrowerNonce": 1,
     "lenderNonce": 1,
-    "consentDeadline": 1796300999,
-    "drawDeadline": 1796884199,
-    "maturity": 1828420199,
+    "consentDeadline": 1796319121,
+    "drawDeadline": 1796902321,
+    "maturity": 1828438321,
     "grace": 86400,
     "ltvBps": 5000
   }

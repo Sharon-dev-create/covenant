@@ -1,0 +1,40 @@
+{
+  "baseAnchorTimestamp": 1796279399,
+  "baseAnchorUTC": "2026-12-03T06:29:59+00:00",
+  "consentDeadline": 1796300999,
+  "consentUTC": "2026-12-03T12:29:59+00:00",
+  "drawDeadline": 1796884199,
+  "drawUTC": "2026-12-10T06:29:59+00:00",
+  "maturity": 1828420199,
+  "termsHash": "0x7e45a18beea67faf86e44b08955c437adb0db67b989a437c20676a8724b215bd",
+  "agreementId": "0xe1f49da48821b6618a6e1be74169d5d161be5fb34f6178336b2366da6415f272",
+  "lotId": "0xf00c4256151526e224a2200f31ac5c6c72280f3519740d701029486e6da180ef",
+  "digest": "0xf68389622f74b55204f656344e9228e76270fe087e1d4da03be6b6c1b9d9e776",
+  "tupleTypes": "address,address,address,uint256,bytes32,uint256,address,address,bytes32,uint256,uint256,uint256,uint256,uint256,uint64,uint64,uint64,uint64,uint16",
+  "normalizedTuple": "(0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295,0x7345d4b839b6567525268dc89d12301eb86ef6f6,0x21AB80a429b48Cc4dFBE35308096930472f56954,1301,0x0000000000000000000000000000000000000000000000000000000000000000,1000000000000000,0x2e1DF1C633972B4C8e2d9148484f592A5b48e244,0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295,0x0000000000000000000000000000000000000000000000000000000000000001,300000000,200000000,1100000000000000000,1,1,1796300999,1796884199,1828420199,86400,5000)",
+  "submittedTuple": "(0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295,0x7345d4b839b6567525268dc89d12301eb86ef6f6,0x21AB80a429b48Cc4dFBE35308096930472f56954,1301,0xf00c4256151526e224a2200f31ac5c6c72280f3519740d701029486e6da180ef,1000000000000000,0x2e1DF1C633972B4C8e2d9148484f592A5b48e244,0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295,0x0000000000000000000000000000000000000000000000000000000000000001,300000000,200000000,1100000000000000000,1,1,1796300999,1796884199,1828420199,86400,5000)",
+  "status": "signature-preparation-only-not-signed",
+  "baseBlock": 66787652,
+  "baseBlockHash": "0x95736a17fb13befb46d74ebf72b9052acdbbb51b7edb6c2c534b6867b89ea787",
+  "borrowerRoleNonceUnused": true,
+  "lenderRoleNonceUnused": true,
+  "agreementAbsent": true,
+  "lotBindingEmpty": true,
+  "sourcePositionEmpty": true,
+  "independentEncodingAndDigestVerified": true,
+  "planningFeeQuote": {
+    "block": 66788217,
+    "blockHash": "0x409e6c3bc0fa3cbafe1e8929154ccca3e3e73014f73882b15090c410303f54f0",
+    "timestamp": 1796279512,
+    "upperBoundsWei": [
+      128049
+    ],
+    "operatorWei": 0,
+    "gasLimit": 650000,
+    "gasPriceCapWei": 15000000,
+    "estimatedCeilingWei": 11700000614636
+  },
+  "feeQuoteCaveat": "Single Base RPC; second official endpoint returned HTTP 403. Exact signed calldata simulation and fresh fee assessment remain required.",
+  "registrationHeld": true,
+  "signaturesGenerated": false
+}

@@ -1476,7 +1476,7 @@ def validate_recovery_deadlines(now_timestamp, consent_deadline, draw_deadline, 
         fail("recovery: unsupported deadline gate")
 
 
-def validate_stage6_recovery(m, mode):
+def validate_stage6_recovery(m, mode, order4_preparation=None, order4_typed=None):
     """Validate a recovery plan without producing transactions or signatures."""
     if mode not in ("plan", "broadcast", "verify"):
         fail("recovery: unsupported mode")
@@ -1723,6 +1723,41 @@ def validate_stage6_recovery(m, mode):
         str(item["order"]): item["individualCeilingWei"]
         for item in m["transactions"][1:]
     }
+    renewal_amendment = expenditure.get("collateralRenewalAuthorizedAmendment")
+    renewal_allowance = 0
+    if renewal_amendment is not None:
+        if renewal_amendment != {
+            "status": "operator-approved-conditional",
+            "approvalEvidence": "User explicitly authorized one collateral attestation renewal conditional on source verification and exact preflight.",
+            "maxTransactions": 1,
+            "individualCeilingWei": 80_000_000_000_000,
+            "previousBaseRootCeilingWei": 255_000_000_000_000,
+            "revisedBaseRootCeilingWei": 335_000_000_000_000,
+            "previousRootAggregateWei": 1_303_000_000_000_000,
+            "revisedRootAggregateWei": 1_383_000_000_000_000,
+        }:
+            fail("recovery: collateral renewal amendment differs from operator authorization")
+        renewal_allowance = 80_000_000_000_000
+    order8_amendment = expenditure.get("order8AuthorizedAmendment")
+    if order8_amendment is not None:
+        if order8_amendment != {
+            "status": "operator-approved",
+            "approvalEvidence": "User explicitly authorized recovery order 8 expenditure amendment in conversation.",
+            "order": 8,
+            "previousIndividualCeilingWei": 26_000_000_000_000,
+            "revisedIndividualCeilingWei": 150_000_000_000_000,
+            "additionalAuthorizationWei": 124_000_000_000_000,
+            "previousBaseRootCeilingWei": 131_000_000_000_000,
+            "revisedBaseRootCeilingWei": 255_000_000_000_000,
+            "previousRootAggregateWei": 1_179_000_000_000_000,
+            "revisedRootAggregateWei": 1_303_000_000_000_000,
+        }:
+            fail("recovery: order 8 amendment differs from explicit operator authorization")
+        if (m["transactions"][7]["individualCeilingWei"] != 150_000_000_000_000
+            or expenditure["baseRootCeilingWei"] != 255_000_000_000_000 + renewal_allowance
+            or root != 1_303_000_000_000_000 + renewal_allowance):
+            fail("recovery: order 8 amendment expenditure totals mismatch")
+        expected_amendment_ceilings["8"] = 26_000_000_000_000
     if (
         not isinstance(approved_amendment, dict)
         or approved_amendment.get("amendmentId") != "M4E2-STAGE6-RECOVERY-EXPENDITURE-20261202"
@@ -1742,12 +1777,12 @@ def validate_stage6_recovery(m, mode):
     if root != expenditure["baseRootCeilingWei"] + expenditure["unichainRootCeilingWei"]:
         fail("recovery: root aggregate does not reconcile")
     explicit_root_orders = allocations["rootOrders"]
-    if root != sum(t["individualCeilingWei"] for t in m["transactions"]
+    if root != renewal_allowance + sum(t["individualCeilingWei"] for t in m["transactions"]
                    if t["order"] in explicit_root_orders and t["signerRole"] == "root"):
         fail("recovery: remaining root transaction ceilings do not sum to root aggregate")
-    if root != sum(m["transactions"][i - 1]["individualCeilingWei"] for i in explicit_root_orders):
+    if root != renewal_allowance + sum(m["transactions"][i - 1]["individualCeilingWei"] for i in explicit_root_orders):
         fail("recovery: explicit root-order allocation does not reconcile")
-    if expenditure["baseRootCeilingWei"] != sum(
+    if expenditure["baseRootCeilingWei"] != renewal_allowance + sum(
         m["transactions"][i - 1]["individualCeilingWei"]
         for i in explicit_root_orders
         if m["transactions"][i - 1]["chain"] == "base"
@@ -1924,6 +1959,68 @@ def validate_stage6_recovery(m, mode):
                 or order3_preflight["senderBalanceWei"] < projected
             ):
                 fail("recovery: order 3 expenditure or balance exceeds its authorized ceiling")
+        if verification.get("nextOrder") == 4:
+            p = authorization.get("order4Preflight")
+            if not isinstance(p, dict):
+                fail("recovery: order 4 preflight missing")
+            required_true = ("readOnly", "signaturesVerifiedLocally", "typedDataVerifiedLocally", "normalizedLotZero", "submittedLotDerived", "borrowerNonceUnused", "lenderNonceUnused", "agreementAbsent", "lotUnbound", "sourcePositionEmpty", "localForkSucceeded")
+            if any(p.get(k) is not True for k in required_true) or p.get("signatureFilesTransmitted") is not False:
+                fail("recovery: order 4 signature, state or simulation evidence missing")
+            tx4 = m["transactions"][3]
+            if p.get("chainId") != 84532 or address(p.get("signer"), "order 4 signer") != address(tx4["signer"], "authorized lender") or address(p.get("target"), "order 4 target") != address(tx4["target"], "authorized manager"):
+                fail("recovery: order 4 chain, signer or target mismatch")
+            if p.get("lenderNonceLatest") != p.get("lenderNoncePending") or p.get("lenderNonceLatest") != 5:
+                fail("recovery: order 4 lender nonce mismatch")
+            if p.get("gasLimit") != tx4["gasLimit"] or p.get("maxFeePerGasWei") != tx4["executionGasPriceCapWei"] or p.get("maxPriorityFeePerGasWei") != 1_000_000 or p.get("calldataBytes") != 932 or p.get("unsignedEip1559Bytes") != 979:
+                fail("recovery: order 4 transaction shape mismatch")
+            if uint(p.get("localForkMeasuredGas"), "fork gas") + uint(p.get("intrinsicGas"), "intrinsic gas") > p["gasLimit"] or p.get("localForkCallGasCap") != 600_000:
+                fail("recovery: order 4 gas simulation exceeds limit")
+            preparation = order4_preparation if order4_preparation is not None else load_public(ROOT / "deployments/m4e2.stage6.recovery.tx4.signing-preparation.json")
+            typed = order4_typed if order4_typed is not None else load_public(ROOT / "deployments/m4e2.stage6.recovery.tx4.typed-data.json")
+            if any(p.get(k) != preparation.get(k) for k in ("agreementId", "termsHash", "lotId", "digest")) or typed["message"].get("lotId") != "0x" + "00" * 32:
+                fail("recovery: order 4 typed data or identifier mismatch")
+            domain = typed.get("domain", {})
+            message = typed.get("message", {})
+            terms = m["replacementTerms"]
+            if domain != {"name": "Covenant", "version": "3", "chainId": 84532, "verifyingContract": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81"} or typed.get("primaryType") != "Terms":
+                fail("recovery: order 4 EIP-712 domain mismatch")
+            for field in ("borrower", "lender", "collateralVault", "market", "debtor", "policy"):
+                if str(message.get(field, "")).lower() != str(terms[field]).lower():
+                    fail("recovery: order 4 signed party or policy mismatch")
+            for field, source in (("collateralChainId", "collateralChainId"), ("collateralAmount", "collateralAmountWei"), ("cap", "commitmentCap"), ("autonomousRepayment", "autonomousRepayment"), ("maxHealth", "maxHealth"), ("borrowerNonce", "borrowerNonce"), ("lenderNonce", "lenderNonce"), ("grace", "graceSeconds"), ("ltvBps", "ltvBps")):
+                if int(message.get(field, -1)) != int(terms[source]):
+                    fail("recovery: order 4 signed financial term mismatch")
+            if message.get("consentDeadline") != preparation.get("consentDeadline") or message.get("drawDeadline") != preparation.get("drawDeadline") or message.get("maturity") != preparation.get("maturity") or message["maturity"] - message["drawDeadline"] != 31_536_000:
+                fail("recovery: order 4 signed deadline mismatch")
+            if p.get("baseTimestamp") != verification.get("liveWindowCheck", {}).get("latestBaseTimestamp") or p.get("localForkBlock") != p.get("baseBlock") or not re.fullmatch(r"0x[0-9a-fA-F]{64}", p.get("baseBlockHash", "")):
+                fail("recovery: order 4 block or time evidence mismatch")
+            if p.get("independentRpc") != "https://base-sepolia.gateway.tenderly.co" or p.get("independentL1UpperBoundWei") != p.get("l1UpperBoundWei"):
+                fail("recovery: order 4 independent L1 quote mismatch")
+            fee = (6 * (p["gasLimit"] * p["maxFeePerGasWei"] + 4 * uint(p.get("l1UpperBoundWei"), "L1 bound") + uint(p.get("operatorFeeWei"), "operator fee")) + 4) // 5
+            if fee != p.get("projectedFeeWei") or p.get("approvedIndividualCeilingWei") != tx4["individualCeilingWei"] or fee > tx4["individualCeilingWei"] or fee > uint(p.get("lenderAllowanceRemainingWei"), "lender allowance") or fee > uint(p.get("lenderBalanceWei"), "lender balance") or p["lenderAllowanceRemainingWei"] != expenditure["remainingAfterOrder3"]["baseLenderWei"]:
+                fail("recovery: order 4 fee or lender allowance invalid")
+        if verification.get("nextOrder") == 8:
+            p = authorization.get("order8Preflight")
+            if not isinstance(p, dict) or any(p.get(k) is not True for k in ("signaturesVerifiedLocally", "distinctAuthorizedSigners", "sourceFinalityReconciled", "localForkSucceeded", "independentFeeQuotesMatch", "verifierReady")):
+                fail("recovery: order 8 finality, signatures or simulation missing")
+            if p.get("chainId") != 84532 or p.get("nonceLatest") != p.get("noncePending") or p.get("nonceLatest") != 27 or p.get("gasLimit") != 550_000 or p.get("maxFeePerGasWei") != 15_000_000:
+                fail("recovery: order 8 transaction parameters mismatch")
+            if not (0 < p.get("expiresAt", 0) - p.get("baseTimestamp", 0) <= 1800) or p.get("localForkBlock") != p.get("baseBlock"):
+                fail("recovery: order 8 attestation expiry or fork block mismatch")
+            fee = (6 * (p["gasLimit"] * p["maxFeePerGasWei"] + 4 * uint(p.get("l1UpperBoundWei"), "order 8 L1 upper bound") + uint(p.get("operatorFeeWei"), "order 8 operator fee")) + 4) // 5
+            if fee != p.get("projectedExpenditureWei") or fee > m["transactions"][7]["individualCeilingWei"] or fee > p.get("rootBalanceWei", 0) or fee > expenditure["baseRootCeilingWei"]:
+                fail("recovery: order 8 expenditure exceeds authorization")
+            if not re.fullmatch(r"[0-9a-f]{64}", p.get("calldataSha256", "")) or p.get("exactUnsignedBytes") != 1139:
+                fail("recovery: order 8 calldata or unsigned transaction evidence missing")
+        if verification.get("nextOrder") == 9:
+            p = authorization.get("order9Preflight")
+            if not isinstance(p, dict) or any(p.get(k) is not True for k in ("acceptedEvidenceVerified", "agreementDraft", "oracleRuntimeVerified", "oracleOperatorVerified", "simulationSucceeded", "independentFeeQuotesMatch")):
+                fail("recovery: order 9 evidence or oracle simulation missing")
+            if p.get("price") != 1_000_000_000_000 or p.get("chainId") != 84532 or p.get("nonceLatest") != p.get("noncePending") or p.get("nonceLatest") != 28 or p.get("gasLimit") != 90_000 or p.get("maxFeePerGasWei") != 15_000_000:
+                fail("recovery: order 9 price or transaction parameters mismatch")
+            fee = (6 * (p["gasLimit"] * p["maxFeePerGasWei"] + 4 * uint(p.get("l1UpperBoundWei"), "order 9 L1 upper bound") + uint(p.get("operatorFeeWei"), "order 9 operator fee")) + 4) // 5
+            if fee != p.get("projectedExpenditureWei") or fee > m["transactions"][8]["individualCeilingWei"] or fee > p.get("rootBalanceWei", 0) or fee > p.get("remainingBaseRootWei", 0):
+                fail("recovery: order 9 expenditure exceeds authorization")
         window = verification.get("liveWindowCheck")
         action = {4: "register", 7: "lock", 8: "attest", 10: "activate"}.get(count + 1)
         if action:
