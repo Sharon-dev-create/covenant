@@ -1,6 +1,4 @@
 import { EditorialHeading } from './EditorialHeading';
-import { GrainOverlay } from './GrainOverlay';
-import { GridBackdrop } from './GridBackdrop';
 import { HeroArtwork } from './HeroArtwork';
 import { MarketingButton } from './MarketingButton';
 import { MarketingContainer } from './MarketingContainer';
@@ -11,9 +9,8 @@ const chains = ['Base Sepolia', 'Unichain Sepolia', 'Reactive Lasna'];
 export function HeroCinematic() {
   return (
     <section id="protocol" className={styles.hero} aria-labelledby="hero-title">
-      <GridBackdrop className={styles.grid} />
-      <GrainOverlay className={styles.grain} />
-      <div className={styles.glow} aria-hidden="true" />
+      <HeroArtwork />
+      <div className={styles.scrim} aria-hidden="true" />
 
       <MarketingContainer className={styles.inner}>
         <div className={styles.copy}>
@@ -43,10 +40,6 @@ export function HeroCinematic() {
             <MarketingButton href="/dashboard">Open dashboard</MarketingButton>
             <MarketingButton href="/dashboard/demo" variant="secondary">Guided demonstration</MarketingButton>
           </div>
-        </div>
-
-        <div className={styles.visual}>
-          <HeroArtwork />
         </div>
       </MarketingContainer>
 

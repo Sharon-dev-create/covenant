@@ -2,15 +2,15 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--mkt-bg);
-  border-bottom: 1px solid var(--mkt-border);
+  margin-bottom: calc(-1 * var(--mkt-nav-height));
+  background: transparent;
 }
 
 .inner {
   display: flex;
   align-items: center;
   gap: clamp(1.25rem, 3vw, 3.5rem);
-  min-height: 4.75rem;
+  min-height: var(--mkt-nav-height);
 }
 
 .brand {
@@ -163,10 +163,6 @@
 }
 
 @media (max-width: 860px) {
-  .inner {
-    min-height: 4.25rem;
-  }
-
   .desktopNav,
   .launch {
     display: none;

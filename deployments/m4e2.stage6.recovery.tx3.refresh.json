@@ -1,0 +1,146 @@
+{
+  "receipts": [
+    {
+      "hash": "0xba92703428f6220f964f2df6670dc2e2ab5346c9c0e2ca753951fb04df6229f4",
+      "status": 1,
+      "block": 65975432,
+      "from": "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "to": "0xf3eb9c4bdd0cb5b538c8b9ccb6b81a7898798e81",
+      "nonce": 26,
+      "input": "0x5f9be81b4d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a8239",
+      "value": 0,
+      "gas": 44374,
+      "price": 6000000,
+      "l1": 77712888981
+    },
+    {
+      "hash": "0x5dda71d3770c4f456561567b329c2b6920d4a478f8bd1a8f36e3d071af7f6cc6",
+      "status": 1,
+      "block": 66483783,
+      "from": "0x7345d4b839b6567525268dc89d12301eb86ef6f6",
+      "to": "0x87b3e5ca30c3ccdd6182539ffff004dba47f3865",
+      "nonce": 4,
+      "input": "0xb98289b34d42b6ea113f77cfea4520a01b7cc0481c9ee542bbaaa4c2efd67ad7cd4a82390000000000000000000000000000000000000000000000000000000000000000",
+      "value": 0,
+      "gas": 43252,
+      "price": 6000000,
+      "l1": 547221829330
+    }
+  ],
+  "transfer": {
+    "gasEstimate": 21000,
+    "callResult": "0x",
+    "l1": [
+      {
+        "endpoint": "https://unichain-sepolia-rpc.publicnode.com",
+        "upperWei": 27290
+      },
+      {
+        "endpoint": "https://sepolia.unichain.org",
+        "upperWei": 28299
+      }
+    ],
+    "operatorFee": 0,
+    "value": 1000000000000000
+  },
+  "lasna": {
+    "chain": 5318007,
+    "block": 9833747,
+    "hash": "0x0f508f3605ace31386e50064005a4ea8d5c0aa2c6e2f011a7010b4dcfa7bb75d",
+    "timestamp": 1796278899,
+    "baseFee": 100000000000,
+    "gasPrice": 112000000000,
+    "accounts": {
+      "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F": {
+        "balance": 2858943234415605033,
+        "latest": 10,
+        "pending": 10
+      }
+    }
+  },
+  "unichain": {
+    "chain": 1301,
+    "block": 69426472,
+    "hash": "0xb02d7ef2146f578357bfb890b24dec4755ae23a5ad593a429f93d3cd82de8871",
+    "timestamp": 1796278900,
+    "baseFee": 500000,
+    "gasPrice": 1500000,
+    "accounts": {
+      "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F": {
+        "balance": 8864606648770920,
+        "latest": 7,
+        "pending": 7
+      },
+      "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295": {
+        "balance": 49790025499885,
+        "latest": 1,
+        "pending": 1
+      }
+    }
+  },
+  "base": {
+    "chain": 84532,
+    "block": 66785160,
+    "hash": "0xb5a9b6c6e34e66038725617c19523ec62cb1977f1941f36d9196be79c5dc17fe",
+    "timestamp": 1796278900,
+    "baseFee": 5000000,
+    "gasPrice": 6000000,
+    "accounts": {
+      "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F": {
+        "balance": 29365938410266513,
+        "latest": 27,
+        "pending": 27
+      },
+      "0x7345d4b839b6567525268dc89d12301eb86ef6f6": {
+        "balance": 151805772736737,
+        "latest": 5,
+        "pending": 5
+      },
+      "0x18cd37C55cDc0F4e948AAaEFC68B23F4a327a295": {
+        "balance": 50000000000000,
+        "latest": 0,
+        "pending": 0
+      }
+    }
+  },
+  "state": {
+    "free": 1000000000,
+    "reserved": 0,
+    "lenderFree": 1000000000,
+    "lenderReserved": 0,
+    "oldCommitment": 0,
+    "principalCreated": 0,
+    "sourceLocked": 1000000000000000,
+    "originalAgreementRaw": "omitted: decoded state Closed (3), reservationId zero",
+    "receiverReserve": 120000000000000,
+    "receiverDebt": 0,
+    "reactiveActive": 1,
+    "reactiveGas": 1000000,
+    "reactiveReserve": 750000000000000000,
+    "reactiveDebt": 0
+  },
+  "status": "recovery-order-3-readonly-preflight-passed-not-broadcast",
+  "scope": "Only exact authorized root-to-borrower transfer; operator must execute manually.",
+  "reconciledOriginalAgreement": "Closed",
+  "l1PinnedBlock": 69426528,
+  "l1PinnedBlockHash": "0x3ff37aceca8bd96a76a402e62e5cb887739d6cdc5bf6e7ac88ee7c256da15309",
+  "l1UpperBoundQuotesWei": [
+    24003,
+    24003
+  ],
+  "l1UpperBoundCalldataBytes": 36,
+  "maxFeePerGasWei": 3000000,
+  "maxPriorityFeePerGasWei": 1000000,
+  "gasLimit": 30000,
+  "projectedValuePlusBufferedFeesWei": 1000108000115215,
+  "individualCeilingWei": 1024000000000000,
+  "headroomWei": 23891999884785,
+  "borrowerRoleNonceOneUnused": true,
+  "lenderRoleNonceOneUnused": true,
+  "notes": [
+    "The exact transfer has not been observed; signer latest/pending nonce 7/7 and borrower balance remains below required lock plus fees. Pending data are provider-local and do not prove absence in every mempool.",
+    "L1 upper bound applies at quoted block and fees vary; gas price cap does not hard-cap L1 fees.",
+    "Previously completed recovery order 1 predates the amended order 2-12 allowance.",
+    "No signature, broadcast, funding or financial state change was made by the assistant."
+  ]
+}

@@ -1,44 +1,8 @@
-.figure {
-  position: relative;
-  width: 100%;
-  max-width: 37rem;
-  margin: 0 0 0 auto;
-  isolation: isolate;
-}
-
-.frame {
-  aspect-ratio: 8 / 9;
-  position: relative;
-  overflow: clip;
-  border: 1px solid var(--mkt-border);
-  background:
-    linear-gradient(180deg, rgba(20, 16, 23, 0.66), rgba(11, 9, 13, 0.94)),
-    radial-gradient(circle at 50% 36%, rgba(139, 32, 222, 0.09), transparent 62%);
-  box-shadow: 0 0 6rem rgba(139, 32, 222, 0.08);
-}
-
-.frame::before,
-.frame::after {
-  content: "";
+.background {
   position: absolute;
-  z-index: 1;
-  width: 2.25rem;
-  height: 2.25rem;
-  pointer-events: none;
-}
-
-.frame::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid var(--mkt-border-strong);
-  border-left: 1px solid var(--mkt-border-strong);
-}
-
-.frame::after {
-  right: -1px;
-  bottom: -1px;
-  border-right: 1px solid var(--mkt-border-strong);
-  border-bottom: 1px solid var(--mkt-border-strong);
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
 }
 
 .poster,
@@ -51,7 +15,8 @@
 }
 
 .poster img {
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 .canvas {
@@ -63,7 +28,7 @@
   opacity: 1;
 }
 
-.frame:has(.canvas[data-ready="true"]) .poster {
+.background:has(.canvas[data-ready="true"]) .poster {
   visibility: hidden;
 }
 
@@ -88,49 +53,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .frame:has(.canvas[data-ready="true"]) .poster {
+  .background:has(.canvas[data-ready="true"]) .poster {
     visibility: visible;
   }
 
   .canvas,
   .playback {
     visibility: hidden;
-  }
-}
-
-.caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.35rem 1rem;
-  margin-top: 0.7rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--mkt-border);
-  color: var(--mkt-text-muted);
-  font-family: var(--mkt-font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.09em;
-  line-height: 1.6;
-  text-transform: uppercase;
-}
-
-.caption span:last-child {
-  color: rgba(230, 139, 85, 0.82);
-}
-
-@media (max-width: 1024px) {
-  .figure {
-    max-width: 32rem;
-    margin-inline: auto;
-  }
-}
-
-@media (max-width: 600px) {
-  .figure {
-    max-width: 100%;
-  }
-
-  .caption {
-    font-size: 0.56rem;
   }
 }

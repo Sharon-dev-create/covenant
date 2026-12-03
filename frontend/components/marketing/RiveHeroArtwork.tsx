@@ -5,7 +5,7 @@ import type { Rive, ViewModelInstanceBoolean } from '@rive-app/canvas';
 import { Pause, Play } from 'lucide-react';
 import styles from './HeroArtwork.module.css';
 
-export function RiveHeroArtwork({ src }: { src: string }) {
+export function RiveHeroArtwork({ src, portraitMedia }: { src: string; portraitMedia: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bindings = useRef<{ pause: ViewModelInstanceBoolean; pointer: ViewModelInstanceBoolean } | null>(null);
   const pointerInside = useRef(false);
@@ -18,7 +18,7 @@ export function RiveHeroArtwork({ src }: { src: string }) {
     if (!canvas) return;
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const mobile = matchMedia('(max-width: 640px)');
+    const mobile = matchMedia(portraitMedia);
     let instance: Rive | undefined;
     let visible = false;
     let generation = 0;
@@ -63,7 +63,7 @@ export function RiveHeroArtwork({ src }: { src: string }) {
           canvas,
           artboard: portrait ? 'Covenant Immersive Hero · Mobile' : 'Covenant Immersive Hero',
           stateMachines: portrait ? 'Covenant Immersive Hero Mobile' : 'Covenant Immersive Hero Desktop',
-          layout: new Layout({ fit: Fit.Contain, alignment: Alignment.Center }),
+          layout: new Layout({ fit: Fit.Cover, alignment: Alignment.Center }),
           autoplay: false,
           autoBind: true,
           enableSettling: true,
@@ -141,7 +141,7 @@ export function RiveHeroArtwork({ src }: { src: string }) {
       mobile.removeEventListener('change', reset);
       clear();
     };
-  }, [src]);
+  }, [src, portraitMedia]);
 
   function setPointer(inside: boolean) {
     pointerInside.current = inside;

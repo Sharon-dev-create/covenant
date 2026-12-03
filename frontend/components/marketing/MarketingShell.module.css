@@ -1,4 +1,11 @@
 .shell {
+  --mkt-nav-height: 4.75rem;
   min-height: 100vh;
   overflow-x: clip;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    --mkt-nav-height: 4.25rem;
+  }
 }
