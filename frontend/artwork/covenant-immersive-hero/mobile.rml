@@ -7270,250 +7270,250 @@
             </KeyedObject>
             <KeyedObject objectId="0:20308">
                 <KeyedProperty propertyKey="13">
-                    <KeyFrameDouble frame="0" value="158.73" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.3726679" y2="158.0745016" />
+                    <KeyFrameDouble frame="0" value="158.7300000" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.6228004" y2="158.5333505" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="30" value="157.8446379" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="157.6147742" y2="157.4531379" />
+                    <KeyFrameDouble frame="30" value="158.4643914" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.3954323" y2="158.3469414" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="60" value="157.3640701" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="157.2750023" y2="157.2584667" />
+                    <KeyFrameDouble frame="60" value="158.3202210" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.2935007" y2="158.2885400" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="90" value="157.3148821" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="157.3712975" y2="157.5006874" />
+                    <KeyFrameDouble frame="90" value="158.3054646" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.3223892" y2="158.3612062" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="120" value="157.6996487" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="157.89861" y2="158.1672126" />
+                    <KeyFrameDouble frame="120" value="158.4208946" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.4805830" y2="158.5611638" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="150" value="158.4975009" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.8277891" y2="159.2198355" />
+                    <KeyFrameDouble frame="150" value="158.6602503" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.7593367" y2="158.8769506" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="180" value="159.6600093" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.1001832" y2="160.5885014" />
+                    <KeyFrameDouble frame="180" value="159.0090028" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.1410550" y2="159.2875504" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="210" value="161.1049295" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.6213576" y2="162.1658066" />
+                    <KeyFrameDouble frame="210" value="159.4424788" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.5974073" y2="159.7607420" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="240" value="162.7123416" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="163.2588766" y2="163.8072844" />
+                    <KeyFrameDouble frame="240" value="159.9247025" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.0886630" y2="160.2531853" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="270" value="164.3279981" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="164.8487117" y2="165.3414221" />
+                    <KeyFrameDouble frame="270" value="160.4093994" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.5656135" y2="160.7134266" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="300" value="165.7768965" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="166.212371" y2="166.5902764" />
+                    <KeyFrameDouble frame="300" value="160.8440689" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.9747113" y2="161.0880829" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="330" value="166.8866158" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="167.1829552" y2="167.3974649" />
+                    <KeyFrameDouble frame="330" value="161.1769847" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.2658866" y2="161.3302395" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="360" value="167.5159503" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="167.6344356" y2="167.656783" />
+                    <KeyFrameDouble frame="360" value="161.3657851" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.4013307" y2="161.4080349" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="390" value="167.5814905" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="167.506198" y2="167.3333384" />
+                    <KeyFrameDouble frame="390" value="161.3854472" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.3628594" y2="161.3110015" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="420" value="167.0744158" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="166.8154931" y2="166.4707433" />
+                    <KeyFrameDouble frame="420" value="161.2333247" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.1556479" y2="161.0522230" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="450" value="166.0623127" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="165.6538821" y2="165.1820965" />
+                    <KeyFrameDouble frame="450" value="160.9296938" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.8071646" y2="160.6656289" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="480" value="164.675447" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="164.1687974" y2="163.6276059" />
+                    <KeyFrameDouble frame="480" value="160.5136341" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.3616392" y2="160.1992818" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="510" value="163.0817602" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="162.5359145" y2="161.9856537" />
+                    <KeyFrameDouble frame="510" value="160.0355281" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.8717743" y2="159.7066961" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="540" value="161.4579958" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.9303379" y2="160.4253998" />
+                    <KeyFrameDouble frame="540" value="159.5483987" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.3901014" y2="159.2386199" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="570" value="159.9646475" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.5038952" y2="159.0873321" />
+                    <KeyFrameDouble frame="570" value="159.1003942" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.9621686" y2="158.8371996" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="600" value="158.73" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.3726679" y2="158.0745016" />
+                    <KeyFrameDouble frame="600" value="158.7300000" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.6228004" y2="158.5333505" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="630" value="157.8446379" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="157.6147742" y2="157.4531379" />
+                    <KeyFrameDouble frame="630" value="158.4643914" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.3954323" y2="158.3469414" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="660" value="157.3640701" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="157.2750023" y2="157.2584667" />
+                    <KeyFrameDouble frame="660" value="158.3202210" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.2935007" y2="158.2885400" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="690" value="157.3148821" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="157.3712975" y2="157.5006874" />
+                    <KeyFrameDouble frame="690" value="158.3054646" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.3223892" y2="158.3612062" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="720" value="157.6996487" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="157.89861" y2="158.1672126" />
+                    <KeyFrameDouble frame="720" value="158.4208946" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.4805830" y2="158.5611638" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="750" value="158.4975009" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.8277891" y2="159.2198355" />
+                    <KeyFrameDouble frame="750" value="158.6602503" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.7593367" y2="158.8769506" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="780" value="159.6600093" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.1001832" y2="160.5885014" />
+                    <KeyFrameDouble frame="780" value="159.0090028" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.1410550" y2="159.2875504" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="810" value="161.1049295" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.6213576" y2="162.1658066" />
+                    <KeyFrameDouble frame="810" value="159.4424788" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.5974073" y2="159.7607420" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="840" value="162.7123416" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="163.2588766" y2="163.8072844" />
+                    <KeyFrameDouble frame="840" value="159.9247025" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.0886630" y2="160.2531853" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="870" value="164.3279981" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="164.8487117" y2="165.3414221" />
+                    <KeyFrameDouble frame="870" value="160.4093994" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.5656135" y2="160.7134266" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="900" value="165.7768965" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="166.212371" y2="166.5902764" />
+                    <KeyFrameDouble frame="900" value="160.8440689" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.9747113" y2="161.0880829" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="930" value="166.8866158" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="167.1829552" y2="167.3974649" />
+                    <KeyFrameDouble frame="930" value="161.1769847" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.2658866" y2="161.3302395" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="960" value="167.5159503" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="167.6344356" y2="167.656783" />
+                    <KeyFrameDouble frame="960" value="161.3657851" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.4013307" y2="161.4080349" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="990" value="167.5814905" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="167.506198" y2="167.3333384" />
+                    <KeyFrameDouble frame="990" value="161.3854472" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.3628594" y2="161.3110015" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1020" value="167.0744158" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="166.8154931" y2="166.4707433" />
+                    <KeyFrameDouble frame="1020" value="161.2333247" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="161.1556479" y2="161.0522230" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1050" value="166.0623127" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="165.6538821" y2="165.1820965" />
+                    <KeyFrameDouble frame="1050" value="160.9296938" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.8071646" y2="160.6656289" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1080" value="164.675447" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="164.1687974" y2="163.6276059" />
+                    <KeyFrameDouble frame="1080" value="160.5136341" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.3616392" y2="160.1992818" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1110" value="163.0817602" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="162.5359145" y2="161.9856537" />
+                    <KeyFrameDouble frame="1110" value="160.0355281" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.8717743" y2="159.7066961" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1140" value="161.4579958" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="160.9303379" y2="160.4253998" />
+                    <KeyFrameDouble frame="1140" value="159.5483987" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.3901014" y2="159.2386199" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1170" value="159.9646475" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="159.5038952" y2="159.0873321" />
+                    <KeyFrameDouble frame="1170" value="159.1003942" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="158.9621686" y2="158.8371996" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1200" value="158.73" />
+                    <KeyFrameDouble frame="1200" value="158.7300000" />
                 </KeyedProperty>
                 <KeyedProperty propertyKey="14">
-                    <KeyFrameDouble frame="0" value="716.56" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="714.4332923" y2="712.6141918" />
+                    <KeyFrameDouble frame="0" value="716.5600000" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="715.9219877" y2="715.3762575" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="30" value="711.1966448" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="709.7790978" y2="708.7637013" />
+                    <KeyFrameDouble frame="30" value="714.9509934" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="714.5257293" y2="714.2211104" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="60" value="708.2033378" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="707.6429742" y2="707.5378828" />
+                    <KeyFrameDouble frame="60" value="714.0530013" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="713.8848923" y2="713.8533648" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="90" value="707.8935537" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="708.2492247" y2="709.0655061" />
+                    <KeyFrameDouble frame="90" value="713.9600661" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="714.0667674" y2="714.3116518" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="120" value="710.2998365" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="711.5341669" y2="713.1860242" />
+                    <KeyFrameDouble frame="120" value="714.6819509" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="715.0522501" y2="715.5478073" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="150" value="715.1698963" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="717.1537683" y2="719.4688376" />
+                    <KeyFrameDouble frame="150" value="716.1429689" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="716.7381305" y2="717.4326513" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="180" value="721.9967841" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="724.5247306" y2="727.2645637" />
+                    <KeyFrameDouble frame="180" value="718.1910352" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="718.9494192" y2="719.7713691" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="210" value="730.0788532" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="732.8931426" y2="735.780875" />
+                    <KeyFrameDouble frame="210" value="720.6156560" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="721.4599428" y2="722.3262625" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="240" value="738.6006879" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="741.4205008" y2="744.1715009" />
+                    <KeyFrameDouble frame="240" value="723.1722064" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="724.0181502" y2="724.8434503" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="270" value="746.7228156" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="749.2741303" y2="751.6250817" />
+                    <KeyFrameDouble frame="270" value="725.6088447" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="726.3742391" y2="727.0795245" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="300" value="753.6671329" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="755.7091841" y2="757.4418982" />
+                    <KeyFrameDouble frame="300" value="727.6921399" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="728.3047552" y2="728.8245695" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="330" value="758.7874279" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="760.1329576" y2="761.0910731" />
+                    <KeyFrameDouble frame="330" value="729.2282284" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="729.6318873" y2="729.9193219" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="360" value="761.6195668" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="762.1480605" y2="762.2468557" />
+                    <KeyFrameDouble frame="360" value="730.0778700" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="730.2364181" y2="730.2660567" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="390" value="761.9116354" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="761.5764152" y2="760.8072272" />
+                    <KeyFrameDouble frame="390" value="730.1654906" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="730.0649246" y2="729.8341682" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="420" value="759.6378567" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="758.4684862" y2="756.8991239" />
+                    <KeyFrameDouble frame="420" value="729.4833570" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="729.1325459" y2="728.6617372" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="450" value="754.9999084" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="753.1006929" y2="750.87201" />
+                    <KeyFrameDouble frame="450" value="728.0919725" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="727.5222079" y2="726.8536030" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="480" value="748.4160808" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="745.9601515" y2="743.2775994" />
+                    <KeyFrameDouble frame="480" value="726.1168242" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="725.3800455" y2="724.5752798" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="510" value="740.4951798" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="737.7127603" y2="734.8313241" />
+                    <KeyFrameDouble frame="510" value="723.7405539" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="722.9058281" y2="722.0413972" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="540" value="731.9910605" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="729.1507969" y2="726.3527034" />
+                    <KeyFrameDouble frame="540" value="721.1893181" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="720.3372391" y2="719.4978110" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="570" value="723.7364288" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="721.1201542" y2="718.6867077" />
+                    <KeyFrameDouble frame="570" value="718.7129286" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="717.9280463" y2="717.1980123" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="600" value="716.56" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="714.4332923" y2="712.6141918" />
+                    <KeyFrameDouble frame="600" value="716.5600000" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="715.9219877" y2="715.3762575" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="630" value="711.1966448" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="709.7790978" y2="708.7637013" />
+                    <KeyFrameDouble frame="630" value="714.9509934" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="714.5257293" y2="714.2211104" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="660" value="708.2033378" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="707.6429742" y2="707.5378828" />
+                    <KeyFrameDouble frame="660" value="714.0530013" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="713.8848923" y2="713.8533648" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="690" value="707.8935537" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="708.2492247" y2="709.0655061" />
+                    <KeyFrameDouble frame="690" value="713.9600661" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="714.0667674" y2="714.3116518" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="720" value="710.2998365" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="711.5341669" y2="713.1860242" />
+                    <KeyFrameDouble frame="720" value="714.6819509" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="715.0522501" y2="715.5478073" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="750" value="715.1698963" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="717.1537683" y2="719.4688376" />
+                    <KeyFrameDouble frame="750" value="716.1429689" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="716.7381305" y2="717.4326513" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="780" value="721.9967841" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="724.5247306" y2="727.2645637" />
+                    <KeyFrameDouble frame="780" value="718.1910352" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="718.9494192" y2="719.7713691" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="810" value="730.0788532" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="732.8931426" y2="735.780875" />
+                    <KeyFrameDouble frame="810" value="720.6156560" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="721.4599428" y2="722.3262625" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="840" value="738.6006879" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="741.4205008" y2="744.1715009" />
+                    <KeyFrameDouble frame="840" value="723.1722064" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="724.0181502" y2="724.8434503" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="870" value="746.7228156" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="749.2741303" y2="751.6250817" />
+                    <KeyFrameDouble frame="870" value="725.6088447" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="726.3742391" y2="727.0795245" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="900" value="753.6671329" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="755.7091841" y2="757.4418982" />
+                    <KeyFrameDouble frame="900" value="727.6921399" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="728.3047552" y2="728.8245695" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="930" value="758.7874279" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="760.1329576" y2="761.0910731" />
+                    <KeyFrameDouble frame="930" value="729.2282284" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="729.6318873" y2="729.9193219" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="960" value="761.6195668" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="762.1480605" y2="762.2468557" />
+                    <KeyFrameDouble frame="960" value="730.0778700" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="730.2364181" y2="730.2660567" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="990" value="761.9116354" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="761.5764152" y2="760.8072272" />
+                    <KeyFrameDouble frame="990" value="730.1654906" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="730.0649246" y2="729.8341682" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1020" value="759.6378567" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="758.4684862" y2="756.8991239" />
+                    <KeyFrameDouble frame="1020" value="729.4833570" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="729.1325459" y2="728.6617372" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1050" value="754.9999084" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="753.1006929" y2="750.87201" />
+                    <KeyFrameDouble frame="1050" value="728.0919725" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="727.5222079" y2="726.8536030" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1080" value="748.4160808" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="745.9601515" y2="743.2775994" />
+                    <KeyFrameDouble frame="1080" value="726.1168242" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="725.3800455" y2="724.5752798" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1110" value="740.4951798" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="737.7127603" y2="734.8313241" />
+                    <KeyFrameDouble frame="1110" value="723.7405539" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="722.9058281" y2="722.0413972" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1140" value="731.9910605" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="729.1507969" y2="726.3527034" />
+                    <KeyFrameDouble frame="1140" value="721.1893181" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="720.3372391" y2="719.4978110" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1170" value="723.7364288" interpolationType="cubicValue">
-                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="721.1201542" y2="718.6867077" />
+                    <KeyFrameDouble frame="1170" value="718.7129286" interpolationType="cubicValue">
+                        <CubicValueInterpolator x1="0.3333333" x2="0.6666667" y1="717.9280463" y2="717.1980123" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble frame="1200" value="716.56" />
+                    <KeyFrameDouble frame="1200" value="716.5600000" />
                 </KeyedProperty>
                 <KeyedProperty propertyKey="18">
                     <KeyFrameDouble frame="0" value="1" interpolationType="cubicValue">

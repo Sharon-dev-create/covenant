@@ -166,6 +166,9 @@ importers:
 
   .:
     dependencies:
+      '@rive-app/canvas':
+        specifier: ^2.56.0
+        version: 2.56.0
       lucide-react:
         specifier: 1.70.0
         version: 1.70.0(@types/react@19.3.3)(react@19.3.0)
@@ -609,6 +612,9 @@ packages:
   '@nolyfill/is-core-module@1.0.39':
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
+
+  '@rive-app/canvas@2.56.0':
+    resolution: {integrity: sha512-0csCEHfCKAMF7u0q513rKtJ5/jnMYD3KX6nEwiKi9jsJGJQaJrxG3AXr3uTBhOauYGUzpwjg9bU6jh/sAjsnQQ==}
 
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
@@ -2432,6 +2438,8 @@ snapshots:
       fastq: 1.20.3
 
   '@nolyfill/is-core-module@1.0.39': {}
+
+  '@rive-app/canvas@2.56.0': {}
 
   '@rtsao/scc@1.1.0': {}
 
