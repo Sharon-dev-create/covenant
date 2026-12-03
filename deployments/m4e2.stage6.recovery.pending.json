@@ -1,7 +1,7 @@
 {
   "stageId": "stage6-recovery",
   "status": "stage6-recovery-authorized-preflight-held",
-  "milestoneVerdict": "M4-E.2 COORDINATED FINANCIAL EXECUTION \u2014 BLOCKED ON SOURCE EVIDENCE AND FINANCIAL AUTHORIZATION",
+  "milestoneVerdict": "M4-E.2 COORDINATED EXECUTION TIMING \u2014 HELD",
   "authorized": true,
   "commandsIncluded": false,
   "recoveryId": "M4E2-STAGE6-REPLACEMENT-AGREEMENT-RECOVERY-20261201",
@@ -664,8 +664,8 @@
       "borrowerCeilingWei": 1024000000000000,
       "lasnaCeilingWei": 0
     },
-    "additionalRootExpenditureCeilingWei": 1383000000000000,
-    "baseRootCeilingWei": 335000000000000,
+    "additionalRootExpenditureCeilingWei": 1553000000000000,
+    "baseRootCeilingWei": 505000000000000,
     "unichainRootCeilingWei": 1048000000000000,
     "lasnaRootCeilingWei": 0,
     "participantSubAllocationsWei": {
@@ -846,6 +846,31 @@
       "revisedBaseRootCeilingWei": 335000000000000,
       "previousRootAggregateWei": 1303000000000000,
       "revisedRootAggregateWei": 1383000000000000
+    },
+    "coordinatedFinancialAuthorizedAmendment": {
+      "status": "operator-approved-conditional",
+      "approvalEvidence": "User explicitly authorized one oracle refresh and one risk signal, conditional on source qualification and preflight.",
+      "oracleRefreshMaxTransactions": 1,
+      "oraclePrice": 1000000000000,
+      "oracleIndividualCeilingWei": 25000000000000,
+      "signalMaxTransactions": 1,
+      "signalIndividualCeilingWei": 25000000000000,
+      "previousBaseRootCeilingWei": 335000000000000,
+      "revisedBaseRootCeilingWei": 385000000000000,
+      "previousRootAggregateWei": 1383000000000000,
+      "revisedRootAggregateWei": 1433000000000000
+    },
+    "collateralRenewalFinalAuthorizedAmendment": {
+      "status": "operator-approved-conditional",
+      "approvalEvidence": "User explicitly authorized the final single-renewal expenditure amendment.",
+      "maxTransactions": 1,
+      "previousIndividualCeilingWei": 80000000000000,
+      "revisedIndividualCeilingWei": 200000000000000,
+      "additionalAuthorizationWei": 120000000000000,
+      "previousBaseRootCeilingWei": 385000000000000,
+      "revisedBaseRootCeilingWei": 505000000000000,
+      "previousRootAggregateWei": 1433000000000000,
+      "revisedRootAggregateWei": 1553000000000000
     }
   },
   "expectedFinalState": {
@@ -1068,8 +1093,8 @@
   "authorization": {
     "authorized": true,
     "approvalEvidence": "Explicit operator authorization: Covenant Stage 6 Replacement Agreement Recovery Authorization, 2026-12-01, and separate recovery expenditure amendment approval, 2026-12-02. Orders 2-12 ceilings and participant allocations are explicitly approved; execution remains sequential and manual.",
-    "preflightStatus": "held-source-receipt-and-financial-execution-authorization",
-    "preflightBlocker": "PublicNode cannot return required historical source receipt; risk signal and financial draw require separate authorization.",
+    "preflightStatus": "held-coordinated-timing-and-fee-gates",
+    "preflightBlocker": "Market setup planning estimates exceed individual caps; reordered setup, signer availability and live timing gates remain unresolved.",
     "order2Preflight": {
       "readOnly": true,
       "signatureOrBroadcastGenerated": false,
@@ -1582,17 +1607,18 @@
       "sourceReceiptUnavailableOnPublicnode": true,
       "signaturesGenerated": false,
       "broadcastAuthorized": true,
-      "approvalConditions": "Source receipt and finality gate resolved and exact preflight passed; no command before those gates."
+      "approvalConditions": "Source receipt and finality gate resolved and exact preflight passed; no command before those gates.",
+      "finalAmendedIndividualCeilingWei": 200000000000000
     },
     "coordinatedFinancialExecutionPreparation": {
-      "status": "preparation-only-financial-execution-not-authorized",
+      "status": "operator-approved-conditional",
       "documentation": "docs/M4E2_COORDINATED_FINANCIAL_EXECUTION.md",
       "pinnedForkBlock": 66950570,
       "pinnedForkPassed": true,
       "syntheticCommitteeAndImpersonatedCallback": true,
       "realReactiveCallbackProven": false,
       "sourceReceiptPublicnodeAvailable": false,
-      "separateSignalAndDrawAuthorizationRequired": true,
+      "separateSignalAndDrawAuthorizationRequired": false,
       "noAttestationGenerated": true,
       "financialProviderReserves": {
         "baseReserve": "120000000000000 [1.2e14]",
@@ -1619,7 +1645,437 @@
           "operator": 0
         },
         "projectedWei": 9189282618207
+      },
+      "archiveQualification": {
+        "status": "operator-assisted-qualified",
+        "provider": "Alchemy",
+        "providerIndependence": "operator identifies Alchemy separately from Unichain official; underlying node infrastructure independence not demonstrated",
+        "operatorReported": {
+          "archiveFinalizedBlock": 69462353,
+          "officialFinalizedBlock": 69461703,
+          "sourceBlock": 69446849,
+          "blockHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+          "transactionHash": "0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec",
+          "receiptStatus": "success on both",
+          "logIndex": 0,
+          "historicalPosition": "locked on both",
+          "allChecksPassed": true
+        },
+        "officialIndependentlyRechecked": true,
+        "archiveEndpointAccessibleToAssistant": false,
+        "officialIndependentlyRecheckedFinalizedBlock": 69462353,
+        "freshOperatorRecheck": "passed; finalized block 69462968 and identical hash on both providers",
+        "freshObservations": [
+          {
+            "source": "Alchemy",
+            "chainId": 1301,
+            "finalizedBlock": 69462968,
+            "finalizedHash": "0x98f0d07927d6165e5cc3eaf1c8879ae040b34fa3dd38ee577b16e5a91601c5ca",
+            "canonicalHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+            "receiptStatus": "success",
+            "transactionHash": "0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec",
+            "logIndex": 0,
+            "historicalPosition": "locked",
+            "allChecksPassed": true
+          },
+          {
+            "source": "official Unichain",
+            "chainId": 1301,
+            "finalizedBlock": 69462968,
+            "finalizedHash": "0x98f0d07927d6165e5cc3eaf1c8879ae040b34fa3dd38ee577b16e5a91601c5ca",
+            "canonicalHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+            "receiptStatus": "success",
+            "transactionHash": "0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec",
+            "logIndex": 0,
+            "historicalPosition": "locked",
+            "allChecksPassed": true
+          }
+        ],
+        "independenceAssessment": "Operator identifies Alchemy and official Unichain as distinct providers; shared upstream infrastructure is not ruled out; RPC finality is not consensus proof."
+      },
+      "latestPublicFinanceSnapshot": {
+        "oraclePrice": "1000000000000 [1e12]",
+        "oracleUpdatedAt": "1796311390 [1.796e9]",
+        "baseReserve": "120000000000000 [1.2e14]",
+        "baseDebt": "0",
+        "lasnaReserve": "750000000000000000 [7.5e17]",
+        "lasnaDebt": "0",
+        "active": "true",
+        "callbackGas": "1000000 [1e6]",
+        "free": "1000000000 [1e9]",
+        "reserved": "0",
+        "principal": "0",
+        "baseBlock": 66971578,
+        "baseTimestamp": 1796316184,
+        "rootLatest": 29,
+        "rootPending": 29,
+        "rootBalance": 29353924903844884
+      },
+      "latestSyntheticSignalFeeQuote": {
+        "block": 66969070,
+        "blockHash": "0x2341edcc9addbbd98aa85ae50463bc45a510a9e9c4e455e8b99333c2b6c69fa8",
+        "timestamp": 1796315682,
+        "nonceAssumption": 33,
+        "gasLimit": 250000,
+        "calldata": "0xf78d5e15eb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be",
+        "unsignedBytes": 80,
+        "quotes": {
+          "exact": 2291458488184,
+          "upper": 2291458488184,
+          "operator": 0
+        },
+        "projectedWei": 15499000743284
+      },
+      "proposedFinancialLimits": {
+        "signalTransactionWei": 25000000000000,
+        "lasnaReserveConsumptionWei": 300000000000000000,
+        "baseCallbackReserveConsumptionWei": 100000000000000,
+        "requestedCallbacks": 1,
+        "manualRetries": 0,
+        "monitoredDeliveryAttempts": 1,
+        "automaticRedeliveryOnChainCap": false,
+        "conditionalOracleRefreshWei": 25000000000000,
+        "approved": false
+      },
+      "oracleRefreshRequiredAtSnapshot": true,
+      "operatorFinancialAuthorization": {
+        "oneSignal": true,
+        "signalCeilingWei": 25000000000000,
+        "oracleRefreshMaxOne": true,
+        "oraclePrice": 1000000000000,
+        "oracleCeilingWei": 25000000000000,
+        "oneInitialCallbackRequest": true,
+        "monitoredDeliveryTarget": 1,
+        "drawAmount": 200000000,
+        "lasnaReserveMonitoringWei": 300000000000000000,
+        "baseReserveMonitoringWei": 100000000000000,
+        "manualRetryAuthorized": false,
+        "resignalAuthorized": false,
+        "extraDrawAuthorized": false,
+        "additionalProviderFundingAuthorized": false,
+        "providerChargeCapsAreOperationalOnly": true
+      },
+      "latestRenewalPlanningQuote": {
+        "block": 66972263,
+        "hash": "0xa0e50fb5df2ed4a7f53aae4a8fc7846826ab2c856a4ee754a9ba8a74508366d2",
+        "timestamp": 1796316321,
+        "syntheticUnsignedBytes": 1139,
+        "calldataBytes": 1092,
+        "quotes": {
+          "syntheticExactL1": 8663805407270,
+          "upperUnsignedSize": 22291900680339,
+          "upperCalldataSize": 21401051615201,
+          "operator": 0
+        }
+      },
+      "latestSignalPlanningQuote": {
+        "block": 66971354,
+        "blockHash": "0x3a0f61f1b01ad87d8c81efc295a9e0645f9f2e99f72674123e8c633c9efb34db",
+        "timestamp": 1796316139,
+        "nonceAssumption": 33,
+        "gasLimit": 250000,
+        "calldata": "0xf78d5e15eb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be",
+        "unsignedBytes": 80,
+        "quotes": {
+          "exact": 2450992635918,
+          "upper": 2450992635918,
+          "operator": 0
+        },
+        "projectedWei": 16264764652407
+      },
+      "renewalProjectedWei": 116901123265628,
+      "latestSequencePlanning": {
+        "block": 66976895,
+        "blockHash": "0xba1c8ad6d3a53d86c8b6dace75715914707b551b92b29151657d4c606b1d4d3d",
+        "timestamp": 1796317247,
+        "rootNonceLatest": 29,
+        "rootNoncePending": 29,
+        "rootBalanceWei": 29353924903844884,
+        "state": {
+          "baseReserve": 120000000000000,
+          "baseDebt": 0,
+          "lasnaReserve": 750000000000000000,
+          "lasnaDebt": 0,
+          "active": 1,
+          "callbackGas": 1000000,
+          "free": 1000000000,
+          "reserved": 0,
+          "oraclePrice": 1000000000000,
+          "oracleUpdatedAt": 1796311390,
+          "principal": 0
+        },
+        "transactions": [
+          {
+            "name": "renewal",
+            "nonceAssumption": 29,
+            "gasLimit": 550000,
+            "unsignedBytes": 1139,
+            "l1UpperBoundWei": 21313777338095,
+            "operatorFeeWei": 0,
+            "projectedWei": 112206131222856,
+            "ceilingWei": 200000000000000,
+            "withinCeiling": true
+          },
+          {
+            "name": "oracle",
+            "nonceAssumption": 30,
+            "gasLimit": 90000,
+            "unsignedBytes": 80,
+            "l1UpperBoundWei": 2166474842912,
+            "operatorFeeWei": 0,
+            "projectedWei": 12019079245978,
+            "ceilingWei": 25000000000000,
+            "withinCeiling": true
+          },
+          {
+            "name": "activate",
+            "nonceAssumption": 31,
+            "gasLimit": 300000,
+            "unsignedBytes": 80,
+            "l1UpperBoundWei": 2166474842912,
+            "operatorFeeWei": 0,
+            "projectedWei": 15799079245978,
+            "ceilingWei": 30000000000000,
+            "withinCeiling": true
+          },
+          {
+            "name": "healthy",
+            "nonceAssumption": 32,
+            "gasLimit": 90000,
+            "unsignedBytes": 145,
+            "l1UpperBoundWei": 3227460401256,
+            "operatorFeeWei": 0,
+            "projectedWei": 17111809926029,
+            "ceilingWei": 25000000000000,
+            "withinCeiling": true
+          },
+          {
+            "name": "distressed",
+            "nonceAssumption": 33,
+            "gasLimit": 90000,
+            "unsignedBytes": 145,
+            "l1UpperBoundWei": 3227460401256,
+            "operatorFeeWei": 0,
+            "projectedWei": 17111809926029,
+            "ceilingWei": 25000000000000,
+            "withinCeiling": true
+          },
+          {
+            "name": "signal",
+            "nonceAssumption": 34,
+            "gasLimit": 250000,
+            "unsignedBytes": 80,
+            "l1UpperBoundWei": 2166474842912,
+            "operatorFeeWei": 0,
+            "projectedWei": 14899079245978,
+            "ceilingWei": 25000000000000,
+            "withinCeiling": true
+          }
+        ],
+        "note": "Only renewal size and other synthetic unsigned fees estimated; future state-dependent simulations and exact signed calldata required."
+      },
+      "latestPublicBindings": {
+        "epoch": "1",
+        "policy": "1",
+        "paused": "false",
+        "conflict": "false",
+        "sourceVault": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+        "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "commitment": "300000000 [3e8]",
+        "generation": "0",
+        "outstanding": "false",
+        "totalLocked": "2000000000000000 [2e15]",
+        "routeRegistry": "0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8",
+        "routeManager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+        "routeReceiver": "0x857B0Cc84742B24458FA7632FC70AF7C478e54AE",
+        "signer0": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "signer1": "0x6F4AE62FeE718db67652500807886052e98eA422",
+        "signer2": "0xAc1a3B8c98883e8F1D5e014e547cc0E109Ead4c9",
+        "signer3": "0x1243b643C14E8A916f3Cef5474B0E047Af0757A0"
+      },
+      "latestOfficialSourceAndAgreement": {
+        "agreementState": 1,
+        "baseTimestamp": 1796317155,
+        "drawDeadline": 1796902321,
+        "drawRemainingSeconds": 585166,
+        "sourceFinalizedBlock": 69462968,
+        "canonicalHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+        "receiptStatus": "success"
+      },
+      "subscriptionCheck": {
+        "version": 24696,
+        "uid": "0x457a59d917b5614ca94aa8c8f891e20d",
+        "activeMatchingRoutes": 1
+      },
+      "renewalSigningDataGenerated": true
+    },
+    "collateralRenewalSigningPreparation": {
+      "status": "unsigned-awaiting-three-committee-signatures",
+      "typedData": "deployments/m4e2.stage6.renewal.attestation.json",
+      "evidence": "deployments/m4e2.stage6.renewal.evidence.json",
+      "digest": "0xc40e5e64b4b0c9060bb4c31be2e1676c48f0845c09535c54000b39e42c9ca698",
+      "expiresAt": 1796319115,
+      "signaturesVerified": false,
+      "broadcastReady": false,
+      "expectedNonce": 29,
+      "sourceFinalityOperatorAssisted": true
+    },
+    "collateralRenewalPreflight": {
+      "signaturesVerifiedLocally": true,
+      "distinctSigners": 3,
+      "source": "operator-assisted archive qualification recorded",
+      "baseBlock": 66978605,
+      "baseBlockHash": "0x9ae691639673596ebece98e71078d0e2e3a56940513e2e62eb92764cb1c16806",
+      "baseTimestamp": 1796317589,
+      "expiresAt": 1796319115,
+      "latestNonce": 29,
+      "pendingNonce": 29,
+      "rootBalanceWei": 29353924903844884,
+      "verifier": {
+        "epoch": "1",
+        "policy": "1",
+        "paused": "false",
+        "conflict": "false",
+        "signer0": "0xb108b6F40E5Aefdc8475b053BE4248C53eF07B0F",
+        "signer1": "0x6F4AE62FeE718db67652500807886052e98eA422",
+        "signer2": "0xAc1a3B8c98883e8F1D5e014e547cc0E109Ead4c9",
+        "signer3": "0x1243b643C14E8A916f3Cef5474B0E047Af0757A0"
+      },
+      "localForkPassed": true,
+      "localForkCallGas": 149122,
+      "unsignedBytes": 1139,
+      "l1UpperBoundWei": 21076027460882,
+      "operatorFeeWei": 0,
+      "projectedExpenditureWei": 111064931812234,
+      "individualCeilingWei": 200000000000000,
+      "calldataSha256": "3c4826a8e3925448beda1b902534b8eed7700688a71c4ef01c1b18e6ef97630c",
+      "exactUnsignedFeeQuoteAvailable": false,
+      "status": "held-exact-unsigned-transaction-fee-quote",
+      "latestTimingObservation": {
+        "baseBlock": 66980989,
+        "baseTimestamp": 1796318066,
+        "expiresAt": 1796319115,
+        "remainingSeconds": 1049,
+        "latestNonce": 29,
+        "pendingNonce": 29,
+        "epoch": 1,
+        "policy": 1,
+        "paused": false,
+        "conflict": false,
+        "alreadyAcceptedAndValid": false,
+        "fullSequenceTimingBudgetSeconds": 1800
       }
+    },
+    "coordinatedTimingPreparation": {
+      "status": "held-not-ready",
+      "runbook": "docs/M4E2_COORDINATED_TIMING_RUNBOOK.md",
+      "reorderedOracleAndHealthySetupAuthorized": false,
+      "attestorAvailabilityConfirmed": false,
+      "liveAttestationGenerated": false,
+      "pinnedForkBlock": 66950570,
+      "syntheticForkPassed": true,
+      "localProcessWallSeconds": 3.79,
+      "foundrySuiteSeconds": 0.01716,
+      "callbackSimulation": "impersonated local proxy, not actual live delivery",
+      "targetSeconds": 1200,
+      "contingencySeconds": 600,
+      "liveTimingGuaranteeEstablished": false,
+      "latestSyntheticFeePlan": {
+        "block": 66982493,
+        "blockHash": "0x42781278655a3c1a975b3c59e998f6434db7d6fae824e47ceffa320420730411",
+        "timestamp": 1796318367,
+        "rootNonceLatest": 29,
+        "rootNoncePending": 29,
+        "rootBalanceWei": 29353924903844884,
+        "state": {
+          "baseReserve": 120000000000000,
+          "baseDebt": 0,
+          "lasnaReserve": 750000000000000000,
+          "lasnaDebt": 0,
+          "active": 1,
+          "callbackGas": 1000000,
+          "free": 1000000000,
+          "reserved": 0,
+          "oraclePrice": 1000000000000,
+          "oracleUpdatedAt": 1796311390,
+          "principal": 0
+        },
+        "transactions": [
+          {
+            "name": "renewal",
+            "nonceAssumption": 29,
+            "gasLimit": 550000,
+            "unsignedBytes": 1139,
+            "l1UpperBoundWei": 36110113605740,
+            "operatorFeeWei": 0,
+            "projectedWei": 183228545307552,
+            "ceilingWei": 200000000000000,
+            "withinCeiling": true
+          },
+          {
+            "name": "oracle",
+            "nonceAssumption": 30,
+            "gasLimit": 90000,
+            "unsignedBytes": 80,
+            "l1UpperBoundWei": 3670473396647,
+            "operatorFeeWei": 0,
+            "projectedWei": 19238272303906,
+            "ceilingWei": 25000000000000,
+            "withinCeiling": true
+          },
+          {
+            "name": "activate",
+            "nonceAssumption": 31,
+            "gasLimit": 300000,
+            "unsignedBytes": 80,
+            "l1UpperBoundWei": 3670473396647,
+            "operatorFeeWei": 0,
+            "projectedWei": 23018272303906,
+            "ceilingWei": 30000000000000,
+            "withinCeiling": true
+          },
+          {
+            "name": "healthy",
+            "nonceAssumption": 32,
+            "gasLimit": 90000,
+            "unsignedBytes": 145,
+            "l1UpperBoundWei": 5468010662713,
+            "operatorFeeWei": 0,
+            "projectedWei": 27866451181023,
+            "ceilingWei": 25000000000000,
+            "withinCeiling": false
+          },
+          {
+            "name": "distressed",
+            "nonceAssumption": 33,
+            "gasLimit": 90000,
+            "unsignedBytes": 145,
+            "l1UpperBoundWei": 5468010662713,
+            "operatorFeeWei": 0,
+            "projectedWei": 27866451181023,
+            "ceilingWei": 25000000000000,
+            "withinCeiling": false
+          },
+          {
+            "name": "signal",
+            "nonceAssumption": 34,
+            "gasLimit": 250000,
+            "unsignedBytes": 80,
+            "l1UpperBoundWei": 3670473396647,
+            "operatorFeeWei": 0,
+            "projectedWei": 22118272303906,
+            "ceilingWei": 25000000000000,
+            "withinCeiling": true
+          }
+        ],
+        "note": "Only renewal size and other synthetic unsigned fees estimated; future state-dependent simulations and exact signed calldata required."
+      },
+      "blockingConditions": [
+        "healthy and distressed synthetic projections exceed existing individual ceilings",
+        "reordered oracle and healthy setup require explicit authorization",
+        "committee availability and practical human/provider timing unconfirmed",
+        "exact unsigned renewal fee quotation remains subject to automatic approval review"
+      ]
     }
   },
   "stopConditions": [

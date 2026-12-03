@@ -935,5 +935,29 @@ class Stage6RenewalAmendmentTests(Stage6Order8AmendmentTests):
     def test_renewal_requires_explicit_approval(self): self.m['expenditure']['collateralRenewalAuthorizedAmendment']['status']='pending'; self.reject()
 
 
+class Stage6CoordinatedAmendmentTests(Stage6RenewalAmendmentTests):
+    def setUp(self):
+        super().setUp()
+        self.m['expenditure']['coordinatedFinancialAuthorizedAmendment']={'status':'operator-approved-conditional','approvalEvidence':'User explicitly authorized one oracle refresh and one risk signal, conditional on source qualification and preflight.','oracleRefreshMaxTransactions':1,'oraclePrice':1_000_000_000_000,'oracleIndividualCeilingWei':25_000_000_000_000,'signalMaxTransactions':1,'signalIndividualCeilingWei':25_000_000_000_000,'previousBaseRootCeilingWei':335_000_000_000_000,'revisedBaseRootCeilingWei':385_000_000_000_000,'previousRootAggregateWei':1_383_000_000_000_000,'revisedRootAggregateWei':1_433_000_000_000_000}
+        self.m['expenditure']['baseRootCeilingWei']=385_000_000_000_000
+        self.m['expenditure']['additionalRootExpenditureCeilingWei']=1_433_000_000_000_000
+    def test_coordinated_scope_passes(self): self.validate()
+    def test_coordinated_extra_signal_rejected(self): self.m['expenditure']['coordinatedFinancialAuthorizedAmendment']['signalMaxTransactions']=2; self.reject()
+    def test_coordinated_price_change_rejected(self): self.m['expenditure']['coordinatedFinancialAuthorizedAmendment']['oraclePrice']+=1; self.reject()
+    def test_coordinated_ceiling_change_rejected(self): self.m['expenditure']['coordinatedFinancialAuthorizedAmendment']['signalIndividualCeilingWei']+=1; self.reject()
+
+
+class Stage6FinalRenewalAmendmentTests(Stage6CoordinatedAmendmentTests):
+    def setUp(self):
+        super().setUp()
+        self.m['expenditure']['collateralRenewalFinalAuthorizedAmendment']={'status':'operator-approved-conditional','approvalEvidence':'User explicitly authorized the final single-renewal expenditure amendment.','maxTransactions':1,'previousIndividualCeilingWei':80_000_000_000_000,'revisedIndividualCeilingWei':200_000_000_000_000,'additionalAuthorizationWei':120_000_000_000_000,'previousBaseRootCeilingWei':385_000_000_000_000,'revisedBaseRootCeilingWei':505_000_000_000_000,'previousRootAggregateWei':1_433_000_000_000_000,'revisedRootAggregateWei':1_553_000_000_000_000}
+        self.m['expenditure']['baseRootCeilingWei']=505_000_000_000_000
+        self.m['expenditure']['additionalRootExpenditureCeilingWei']=1_553_000_000_000_000
+    def test_final_renewal_scope_passes(self): self.validate()
+    def test_final_renewal_ceiling_change_rejected(self): self.m['expenditure']['collateralRenewalFinalAuthorizedAmendment']['revisedIndividualCeilingWei']+=1; self.reject()
+    def test_final_renewal_second_transaction_rejected(self): self.m['expenditure']['collateralRenewalFinalAuthorizedAmendment']['maxTransactions']=2; self.reject()
+    def test_final_renewal_aggregate_change_rejected(self): self.m['expenditure']['additionalRootExpenditureCeilingWei']+=1; self.reject()
+
+
 if __name__ == '__main__':
     unittest.main()

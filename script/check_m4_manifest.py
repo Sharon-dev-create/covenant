@@ -1738,6 +1738,42 @@ def validate_stage6_recovery(m, mode, order4_preparation=None, order4_typed=None
         }:
             fail("recovery: collateral renewal amendment differs from operator authorization")
         renewal_allowance = 80_000_000_000_000
+    renewal_final = expenditure.get("collateralRenewalFinalAuthorizedAmendment")
+    if renewal_final is not None:
+        if renewal_amendment is None or renewal_final != {
+            "status": "operator-approved-conditional",
+            "approvalEvidence": "User explicitly authorized the final single-renewal expenditure amendment.",
+            "maxTransactions": 1,
+            "previousIndividualCeilingWei": 80_000_000_000_000,
+            "revisedIndividualCeilingWei": 200_000_000_000_000,
+            "additionalAuthorizationWei": 120_000_000_000_000,
+            "previousBaseRootCeilingWei": 385_000_000_000_000,
+            "revisedBaseRootCeilingWei": 505_000_000_000_000,
+            "previousRootAggregateWei": 1_433_000_000_000_000,
+            "revisedRootAggregateWei": 1_553_000_000_000_000,
+        }:
+            fail("recovery: final renewal amendment differs from operator authorization")
+        renewal_allowance += 120_000_000_000_000
+    coordinated = expenditure.get("coordinatedFinancialAuthorizedAmendment")
+    coordinated_allowance = 0
+    if coordinated is not None:
+        if renewal_amendment is None or coordinated != {
+            "status": "operator-approved-conditional",
+            "approvalEvidence": "User explicitly authorized one oracle refresh and one risk signal, conditional on source qualification and preflight.",
+            "oracleRefreshMaxTransactions": 1,
+            "oraclePrice": 1_000_000_000_000,
+            "oracleIndividualCeilingWei": 25_000_000_000_000,
+            "signalMaxTransactions": 1,
+            "signalIndividualCeilingWei": 25_000_000_000_000,
+            "previousBaseRootCeilingWei": 335_000_000_000_000,
+            "revisedBaseRootCeilingWei": 385_000_000_000_000,
+            "previousRootAggregateWei": 1_383_000_000_000_000,
+            "revisedRootAggregateWei": 1_433_000_000_000_000,
+        }:
+            fail("recovery: coordinated financial amendment differs from operator authorization")
+        coordinated_allowance = 50_000_000_000_000
+    if renewal_final is not None and coordinated is None:
+        fail("recovery: final renewal amendment requires coordinated authorization")
     order8_amendment = expenditure.get("order8AuthorizedAmendment")
     if order8_amendment is not None:
         if order8_amendment != {
@@ -1754,8 +1790,8 @@ def validate_stage6_recovery(m, mode, order4_preparation=None, order4_typed=None
         }:
             fail("recovery: order 8 amendment differs from explicit operator authorization")
         if (m["transactions"][7]["individualCeilingWei"] != 150_000_000_000_000
-            or expenditure["baseRootCeilingWei"] != 255_000_000_000_000 + renewal_allowance
-            or root != 1_303_000_000_000_000 + renewal_allowance):
+            or expenditure["baseRootCeilingWei"] != 255_000_000_000_000 + renewal_allowance + coordinated_allowance
+            or root != 1_303_000_000_000_000 + renewal_allowance + coordinated_allowance):
             fail("recovery: order 8 amendment expenditure totals mismatch")
         expected_amendment_ceilings["8"] = 26_000_000_000_000
     if (
@@ -1777,12 +1813,12 @@ def validate_stage6_recovery(m, mode, order4_preparation=None, order4_typed=None
     if root != expenditure["baseRootCeilingWei"] + expenditure["unichainRootCeilingWei"]:
         fail("recovery: root aggregate does not reconcile")
     explicit_root_orders = allocations["rootOrders"]
-    if root != renewal_allowance + sum(t["individualCeilingWei"] for t in m["transactions"]
+    if root != renewal_allowance + coordinated_allowance + sum(t["individualCeilingWei"] for t in m["transactions"]
                    if t["order"] in explicit_root_orders and t["signerRole"] == "root"):
         fail("recovery: remaining root transaction ceilings do not sum to root aggregate")
-    if root != renewal_allowance + sum(m["transactions"][i - 1]["individualCeilingWei"] for i in explicit_root_orders):
+    if root != renewal_allowance + coordinated_allowance + sum(m["transactions"][i - 1]["individualCeilingWei"] for i in explicit_root_orders):
         fail("recovery: explicit root-order allocation does not reconcile")
-    if expenditure["baseRootCeilingWei"] != renewal_allowance + sum(
+    if expenditure["baseRootCeilingWei"] != renewal_allowance + coordinated_allowance + sum(
         m["transactions"][i - 1]["individualCeilingWei"]
         for i in explicit_root_orders
         if m["transactions"][i - 1]["chain"] == "base"

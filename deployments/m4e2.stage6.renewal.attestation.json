@@ -1,0 +1,118 @@
+{
+  "types": {
+    "EIP712Domain": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "version",
+        "type": "string"
+      },
+      {
+        "name": "chainId",
+        "type": "uint256"
+      },
+      {
+        "name": "verifyingContract",
+        "type": "address"
+      }
+    ],
+    "CollateralLockAttestationV1": [
+      {
+        "name": "sourceChainId",
+        "type": "uint256"
+      },
+      {
+        "name": "sourceVault",
+        "type": "address"
+      },
+      {
+        "name": "destinationChainId",
+        "type": "uint256"
+      },
+      {
+        "name": "destinationVerifier",
+        "type": "address"
+      },
+      {
+        "name": "destinationManager",
+        "type": "address"
+      },
+      {
+        "name": "sourceBlockNumber",
+        "type": "uint256"
+      },
+      {
+        "name": "sourceBlockHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "sourceTxHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "sourceLogIndex",
+        "type": "uint256"
+      },
+      {
+        "name": "agreementId",
+        "type": "bytes32"
+      },
+      {
+        "name": "lotId",
+        "type": "bytes32"
+      },
+      {
+        "name": "borrower",
+        "type": "address"
+      },
+      {
+        "name": "collateralAmount",
+        "type": "uint256"
+      },
+      {
+        "name": "termsHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "signerEpoch",
+        "type": "uint64"
+      },
+      {
+        "name": "policyVersion",
+        "type": "uint64"
+      },
+      {
+        "name": "expiresAt",
+        "type": "uint64"
+      }
+    ]
+  },
+  "primaryType": "CollateralLockAttestationV1",
+  "domain": {
+    "name": "CovenantCollateralAttestation",
+    "version": "1",
+    "chainId": 84532,
+    "verifyingContract": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb"
+  },
+  "message": {
+    "sourceChainId": 1301,
+    "sourceVault": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+    "destinationChainId": 84532,
+    "destinationVerifier": "0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb",
+    "destinationManager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+    "sourceBlockNumber": 69446849,
+    "sourceBlockHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+    "sourceTxHash": "0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec",
+    "sourceLogIndex": 0,
+    "agreementId": "0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be",
+    "lotId": "0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d",
+    "borrower": "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295",
+    "collateralAmount": 1000000000000000,
+    "termsHash": "0x8b7fda2a05e2610b281ff65cb4ab2765449261d1be362c53175dc4733e6bed40",
+    "signerEpoch": 1,
+    "policyVersion": 1,
+    "expiresAt": 1796319115
+  }
+}
