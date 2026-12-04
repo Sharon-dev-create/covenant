@@ -23,3 +23,9 @@ Fresh production screenshots: `screenshots/production-home-375.png`, `screenshot
 Real-wallet extension verification is pending operator observation; the previous wallet test used a mock provider. Operator procedure: connect an installed wallet without signing; confirm the displayed account; select an unsupported network and confirm the warning; switch to Base Sepolia; use Disconnect and verify the in-app account is cleared. Disconnect does not revoke the extension's site permissions; revoke them in the wallet separately if desired. Do not enter recovery phrases or submit a transaction.
 
 Final checks: lint, typecheck, 13 frontend tests, production build and `git diff --check` passed. Build emits a multiple-lockfile workspace-root inference warning. A limited tracked/index filename and credential-pattern scan found no candidate sensitive paths or matching secret strings; it is not a comprehensive security audit.
+
+## Final release evidence
+
+The public production captures named `m8-production-*` show the current dark-violet interface, including the desktop guided demonstration and mobile overview. Earlier captures in this directory document prior development, production and before-redesign states; they are historical records and must not be used to represent the current release. The historical execution guide is reachable from the homepage and dashboard without a wallet. Live reads, the historical record and the pre-execution simulated scenario remain labeled separately.
+
+The real-wallet extension check and manual BaseScan browser access remain pending operator observations; no pass is claimed. Automated public checks and the mock-wallet test are recorded above. A previous attempt to associate the production alias directly with a Git SHA could not access authenticated Vercel deployment metadata; verify the alias assignment in the existing Vercel project after deployment.
