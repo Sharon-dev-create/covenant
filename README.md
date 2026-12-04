@@ -2,9 +2,9 @@
 
 Covenant is a cross-chain liquidity backstop for the Reactive Omni Buildathon’s Every Second Counts track. Borrowers lock ETH on Unichain Sepolia. Lenders commit mock cMOCK on Base Sepolia in the testnet demonstration. Reactive Lasna coordinates activation and can trigger a bounded repayment of a distressed Base position. Base records Covenant debt only after that repayment succeeds.
 
-**M4-E.2 LIVE AUTONOMOUS FINANCIAL DRAW VERIFIED**
+**M4-E.2 LIVE FINANCIAL LIFECYCLE VERIFIED — AUTONOMOUS DRAW AND FULL BORROWER REPAYMENT COMPLETE**
 
-A Base Sepolia risk signal was observed by Reactive Lasna and delivered through an authenticated Base callback. The callback repaid 200 cMOCK of a simulated external position and recorded Covenant debt. See [live financial execution evidence](docs/M4E2_LIVE_FINANCIAL_EXECUTION.md) and the [public deployment handoff](docs/M4_PUBLIC_DEPLOYMENT_HANDOFF.md). The market and oracle are simulated; the attestors share one developer trust domain. Repayment has not been completed, and the testnet collateral vault has no release path.
+A Base Sepolia risk signal was observed by Reactive Lasna and delivered through an authenticated Base callback. The callback repaid 200 cMOCK of a simulated external position and recorded Covenant debt. See [live financial execution evidence](docs/M4E2_LIVE_FINANCIAL_EXECUTION.md) and the [public deployment handoff](docs/M4_PUBLIC_DEPLOYMENT_HANDOFF.md). The market and oracle are simulated; the attestors share one developer trust domain. The borrower fully repaid the resulting debt in two testnet transactions, and the testnet collateral vault has no release path.
 
 | Specification | Documents |
 |---|---|

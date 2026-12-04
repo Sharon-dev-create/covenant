@@ -11,4 +11,14 @@ Snapshot: Base Sepolia block 67191312. This is a restricted testnet demonstratio
 - Lasna reserve decreased from 0.75 to 0.727244 lREACT; Base receiver reserve decreased from 0.00012 to 0.0001152534978 ETH. Both provider debts were zero at the snapshot. These differences are observed reserve movements, not independent fee breakdowns.
 - Signal and callback Base block timestamps were 1796360110 and 1796360113. Their three-second difference is not measured wall-clock latency and is not a finality guarantee.
 
-Repayment has not yet been executed. Debt accrues interest, so read `debtPreview` immediately before repayment. Approve the liquidity vault, not the manager, and re-simulate following approval. See [frontend integration](FRONTEND_INTEGRATION.md) for the read and event model.
+The borrower fully repaid through two transactions; see below. Debt accrues interest, so read `debtPreview` immediately before repayment. Approve the liquidity vault, not the manager, and re-simulate following approval. See [frontend integration](FRONTEND_INTEGRATION.md) for the read and event model.
+
+Borrower approval [transaction](https://sepolia.basescan.org/tx/0xcfbfd1b5bc9a62997df17f36c5416ca7ec5d172c9414fbb1d8a7f78fc97db755) succeeded at Base block 67206503, approving exactly 200027398 base units to the liquidity vault. Sender nonce was 0; execution plus L1 fee was 277050139890 wei. The repayment below followed this approval.
+
+## Borrower partial repayment
+
+[Repayment transaction](https://sepolia.basescan.org/tx/0x1eb0ae8fe5a2bb41b1df70dd41e2ef5ec7d13b137e904393d85a33069c8b7572) succeeded at Base block 67209210: 200001139 base units paid, allocating 1140 to interest and 199999999 to principal. At block 67209472, one principal base unit and one rounded interest base unit remained; agreement was Drawn. Lender free is 1000001139, reserved zero, lifetime principal created 200000000, borrower token balance and allowance both 26259 base units. No additional draw occurred. Collateral stays locked. The separately authorized corrective repayment below subsequently closed the agreement.
+
+## Full repayment and closure
+
+[Corrective repayment](https://sepolia.basescan.org/tx/0x2c197c8004f7fb9a9a77e4f22179cb446e71db28c26d7e90e8347d628074f578) succeeded at Base block 67220315, nonce 2, transferring two base units: one principal and one rounded interest. Execution and L1 fee totaled 900675359610 wei. AgreementClosed was emitted. Across both receipts, borrower repaid 200000000 principal and 1141 interest base units. At Base block 67220594 the agreement is Closed, principal and interest are zero, lender free is 1000001141, reserved zero, lifetime principal created 200000000; borrower balance and remaining vault allowance are 26257 base units. Provider debts were zero and one DrawExecuted event existed through the checked block. Source collateral remained locked; release is unsupported. Remaining allowance persists and was not revoked.
