@@ -6,9 +6,9 @@
   --line: #282828;
   --text: #f5f5f5;
   --muted: #b6b6b6;
-  --accent: #d4fc79;
+  --accent: #a855f7;
   --brand-mark: #fff;
-  --accent-ink: #162015;
+  --accent-ink: #fff;
   --accent-text: var(--accent);
   --danger: #ffb1b0;
   --pending: #ffe0a4;
@@ -26,7 +26,7 @@
   --line: #c8cec3;
   --text: #151c13;
   --muted: #4e594a;
-  --accent-text: #365616;
+  --accent-text: #67209c;
   --danger: #9c2926;
   --pending: #684900;
   --network-blue: #335eb6;
@@ -55,7 +55,7 @@ p, small { color: var(--muted); }
 .button:hover { border-color: var(--accent-text); }
 .button:disabled { cursor: wait; }
 .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-text); padding-inline: 1.2rem; }
-.primary:hover { background: #e6ffa7; }
+.primary:hover { background: #7421b2; }
 .text-link { color: var(--accent-text); font-size: .875rem; font-weight: 650; }
 .text-link:hover { text-decoration: underline; }
 .shell { min-height: 100vh; }
@@ -269,3 +269,45 @@ thead th { color: var(--muted); font-weight: 550; }
 .dashboard .evidence-steps li { padding: 1.2rem; }
 .dashboard .evidence-intro h2 { font-family: var(--font-marketing-serif), Georgia, serif; font-weight: 400; }
 .dashboard .evidence-kicker, .dashboard .evidence-chain { font-family: var(--font-marketing-mono), monospace; }
+
+/* Historical overview: testnet evidence, kept distinct from simulated and live state. */
+.historical-overview { display: grid; gap: 1.4rem; min-width: 0; }
+.historical-hero { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(15rem, .75fr); border: 1px solid var(--line); background: var(--surface); border-radius: 4px; overflow: hidden; }
+.historical-hero-copy { display: grid; align-content: center; gap: 1rem; padding: clamp(1.3rem, 3.4vw, 3rem); }
+.historical-eyebrow, .historical-section-heading span, .historical-status-label { color: var(--accent-text); font-family: var(--font-marketing-mono), monospace; font-size: .68rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+.historical-eyebrow i, .historical-status-line i { display: inline-block; width: .42rem; height: .42rem; margin-right: .45rem; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+.historical-hero h2 { font-family: var(--font-marketing-serif), Georgia, serif; font-size: clamp(2.8rem, 5.2vw, 4.8rem); line-height: .99; letter-spacing: -.04em; font-weight: 400; }
+.historical-hero h2 em { color: var(--muted); font-weight: 400; }
+.historical-hero-copy > p { max-width: 55ch; font-size: .93rem; line-height: 1.7; }
+.historical-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; margin-top: .5rem; }
+.historical-primary, .historical-secondary { display: inline-flex; align-items: center; gap: .8rem; font-size: .81rem; font-weight: 650; }
+.historical-primary { padding: .8rem 1rem; border-radius: 4px; background: #8b20de; color: #fff; }
+.historical-primary:hover { background: #7421b2; }
+.historical-secondary { color: var(--accent-text); }
+.historical-status { display: flex; flex-direction: column; justify-content: center; gap: .65rem; padding: clamp(1.3rem, 3vw, 2.5rem); background: var(--surface-raised); border-left: 1px solid var(--line); }
+.historical-status strong { font-family: var(--font-marketing-serif), Georgia, serif; font-weight: 400; font-size: 3rem; line-height: 1; }
+.historical-status-line { color: var(--text); font-size: .8rem; margin-bottom: .7rem; }
+.historical-status div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: .65rem; font-size: .78rem; color: var(--muted); }
+.historical-status div b { color: var(--text); white-space: nowrap; }
+.historical-section-heading { display: flex; justify-content: space-between; align-items: end; gap: .8rem; flex-wrap: wrap; padding-top: .6rem; }
+.historical-section-heading h2 { font-size: 1.15rem; margin-top: .25rem; }
+.historical-section-heading p { font-size: .78rem; }
+.historical-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.historical-metrics article { display: grid; align-content: start; gap: .55rem; padding: 1.2rem; min-width: 0; min-height: 9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+.historical-metrics article p, .historical-metrics article span { font-size: .78rem; }
+.historical-metrics strong { font-size: clamp(1.45rem, 2vw, 2rem); letter-spacing: -.045em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.historical-metrics strong small { color: var(--muted); font-size: .7rem; letter-spacing: 0; }
+.historical-metrics article span { color: var(--muted); }
+.historical-route { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: clamp(1.2rem, 2.5vw, 2rem); }
+.historical-route h2 { font-size: 1.2rem; margin: .45rem 0; }
+.historical-route p { max-width: 45ch; font-size: .82rem; }
+.historical-route ol { display: grid; gap: .6rem; list-style: none; padding: 0; margin: 0; }
+.historical-route li { display: flex; gap: .9rem; align-items: start; border-bottom: 1px solid var(--line); padding: .3rem 0 .75rem; }
+.historical-route li > span { color: var(--accent-text); font-family: var(--font-marketing-mono), monospace; font-size: .7rem; }
+.historical-route li div { display: grid; gap: .15rem; font-size: .85rem; }
+.historical-route small { font-size: .75rem; }
+.historical-footnote { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem 1.5rem; font-size: .76rem; }
+.historical-footnote p { max-width: 75ch; }
+.historical-footnote a { color: var(--accent-text); font-weight: 650; }
+@media (max-width: 900px) { .historical-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .historical-hero, .historical-route { grid-template-columns: minmax(0, 1fr); } .historical-status { border-left: 0; border-top: 1px solid var(--line); } .historical-metrics article { padding: 1rem; min-height: 8rem; } }

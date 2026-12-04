@@ -9,6 +9,7 @@ import { WalletControl, WalletProvider } from '../../../components/wallet';
 import { DashboardContent, pageCopy, resolveView } from '../../../components/dashboard';
 import { demoProvider } from '../../../lib/demo';
 import { marketingFontVariables } from '../../../lib/marketing/fonts';
+import { HistoricalOverview } from '../../../components/HistoricalOverview';
 
 type Props = {
   params: Promise<{ section?: string[] }>;
@@ -25,6 +26,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
   const view = resolveView(section);
   if (!view) notFound();
   const live = mode === 'live' && view !== 'demo';
+  const historicalOverview = view === 'overview' && mode !== 'live' && mode !== 'simulated';
   const copy = pageCopy[view];
   const demo = live ? null : (await demoProvider.read()).data;
   if (view === 'detail' && demo && !demo.agreements.some(agreement => agreement.id === section[1])) notFound();
@@ -45,7 +47,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
       <div className="console-masthead">
         <Brand />
         <div className="console-context">
-          <div className="topbar-mode">{view === 'demo' ? <span className="mode">Historical evidence</span> : <ModeIndicator live={live} />}<Link className="text-link" href={modePath + (live ? '' : '?mode=live')}>{live ? 'View demonstration' : 'View live testnet'}</Link></div>
+          <div className="topbar-mode">{view === 'demo' || historicalOverview ? <span className="mode">Historical evidence</span> : <ModeIndicator live={live} />}<Link className="text-link" href={modePath + (live ? '' : '?mode=live')}>{live ? 'View demonstration' : 'View live testnet'}</Link></div>
           <div className="console-actions"><ThemeToggle /><WalletControl /></div>
         </div>
       </div>
@@ -54,18 +56,18 @@ export default async function Dashboard({ params, searchParams }: Props) {
     <div className="workspace">
       <main id="main" className={view === 'overview' ? 'dashboard dashboard-overview' : 'dashboard'} tabIndex={-1}>
         <PageHeader title={copy.title}>{live ? liveDescriptions[view] : copy.description}</PageHeader>
-        {view === 'overview' && <section className="overview-proof" aria-labelledby="overview-proof-title">
+        {view === 'overview' && !historicalOverview && <section className="overview-proof" aria-labelledby="overview-proof-title">
           <div><p className="overview-proof-kicker">Verified historical execution · Testnet</p>
             <h2 id="overview-proof-title">A complete financial lifecycle</h2>
             <p>Follow the authenticated Reactive callback, 200 cMOCK draw and borrower repayment across three networks.</p></div>
           <Link className="overview-proof-link" href="/dashboard/demo">Explore execution evidence <span aria-hidden="true">↗</span></Link>
         </section>}
-        {!live && view !== 'demo' && <div className="demo-note"><strong>Simulated data</strong><span>Pre-execution snapshot</span></div>}
+        {!live && view !== 'demo' && !historicalOverview && <div className="demo-note"><strong>Simulated data</strong><span>Pre-execution snapshot</span></div>}
         {!live && view === 'create' && <Panel title="Agreement creation">
           <p>Review sample terms in demonstration mode, or switch to the live testnet to prepare an unsigned agreement draft.</p>
           <Link className="text-link" href="/dashboard/agreements/create?mode=live">Prepare unsigned testnet terms</Link>
         </Panel>}
-        {demo ? <DashboardContent view={view} agreementId={section[1]} overview={demo} /> : <LiveFinancial view={view} agreementId={section[1]} />}
+        {historicalOverview ? <HistoricalOverview /> : demo ? <DashboardContent view={view} agreementId={section[1]} overview={demo} /> : <LiveFinancial view={view} agreementId={section[1]} />}
       </main>
       <footer className="brand-footer console-footer"><Brand size={24} /></footer>
     </div>
