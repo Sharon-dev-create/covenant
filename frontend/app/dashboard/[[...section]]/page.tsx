@@ -8,6 +8,7 @@ import { LiveFinancial } from '../../../components/live-financial';
 import { WalletControl, WalletProvider } from '../../../components/wallet';
 import { DashboardContent, pageCopy, resolveView } from '../../../components/dashboard';
 import { demoProvider } from '../../../lib/demo';
+import { marketingFontVariables } from '../../../lib/marketing/fonts';
 
 type Props = {
   params: Promise<{ section?: string[] }>;
@@ -39,7 +40,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
     activity: 'Inspect source-chain logs, financial execution events and transaction receipts.',
   };
 
-  return <WalletProvider><div className="shell">
+  return <WalletProvider><div className={`shell ${marketingFontVariables}`}>
     <header className="console-header">
       <div className="console-masthead">
         <Brand />
@@ -51,8 +52,14 @@ export default async function Dashboard({ params, searchParams }: Props) {
       <Navigation live={live} />
     </header>
     <div className="workspace">
-      <main id="main" className="dashboard" tabIndex={-1}>
+      <main id="main" className={view === 'overview' ? 'dashboard dashboard-overview' : 'dashboard'} tabIndex={-1}>
         <PageHeader title={copy.title}>{live ? liveDescriptions[view] : copy.description}</PageHeader>
+        {view === 'overview' && <section className="overview-proof" aria-labelledby="overview-proof-title">
+          <div><p className="overview-proof-kicker">Verified historical execution · Testnet</p>
+            <h2 id="overview-proof-title">A complete financial lifecycle</h2>
+            <p>Follow the authenticated Reactive callback, 200 cMOCK draw and borrower repayment across three networks.</p></div>
+          <Link className="overview-proof-link" href="/dashboard/demo">Explore execution evidence <span aria-hidden="true">↗</span></Link>
+        </section>}
         {!live && view !== 'demo' && <div className="demo-note"><strong>Simulated data</strong><span>Pre-execution snapshot</span></div>}
         {!live && view === 'create' && <Panel title="Agreement creation">
           <p>Review sample terms in demonstration mode, or switch to the live testnet to prepare an unsigned agreement draft.</p>
