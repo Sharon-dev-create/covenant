@@ -17,7 +17,7 @@ export function HeroCinematic() {
           <div className={styles.eyebrowRow}>
             <p className={styles.eyebrow}>
               <span className={styles.eyebrowRule} aria-hidden="true" />
-              Covenant / Cross-chain financial infrastructure
+              Covenant / Cross-Chain Liquidity Backstop Protocol
             </p>
             <p className={styles.testnet}>
               <span className={styles.testnetMark} aria-hidden="true" />
@@ -33,7 +33,7 @@ export function HeroCinematic() {
 
           <p className={styles.lead}>
             Covenant lets lenders reserve capital in advance so an eligible position can receive a bounded,
-            purpose-specific debt repayment across Base Sepolia, Unichain Sepolia and Reactive Lasna.
+            purpose-specific debt repayment across Base Sepolia, Unichain Sepolia and Reactive Lasna. A verified testnet callback repaid 200 cMOCK of simulated market debt; the borrower subsequently repaid Covenant.
           </p>
 
           <div className={styles.actions}>

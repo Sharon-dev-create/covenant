@@ -10,6 +10,7 @@ import styles from './MarketingNav.module.css';
 const links = [
   { label: 'Protocol', href: '#protocol' },
   { label: 'Architecture', href: '#architecture' },
+  { label: 'Execution evidence', href: '/dashboard/demo' },
 ] as const;
 
 export function MarketingNav() {

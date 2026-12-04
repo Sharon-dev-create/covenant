@@ -22,6 +22,7 @@ type WalletSession = {
   pending: boolean;
   message: string;
   connect: () => Promise<void>;
+  disconnect: () => void;
   switchChain: (key: ChainChoice) => Promise<void>;
 };
 
@@ -82,6 +83,12 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  function disconnect() {
+    setAccount(null);
+    setChainId(null);
+    setMessage('Disconnected from this app. Wallet permissions can be revoked in your wallet.');
+  }
+
   async function switchChain(key: ChainChoice) {
     const wallet = provider();
     if (!wallet || !account || pending) return;
@@ -111,11 +118,11 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  return <WalletContext.Provider value={{ account, chainId, pending, message, connect, switchChain }}>{children}</WalletContext.Provider>;
+  return <WalletContext.Provider value={{ account, chainId, pending, message, connect, disconnect, switchChain }}>{children}</WalletContext.Provider>;
 }
 
 export function WalletControl() {
-  const { account, chainId, pending, message, connect, switchChain } = useWallet();
+  const { account, chainId, pending, message, connect, disconnect, switchChain } = useWallet();
   const network = walletNetwork(chainId);
   return <div className="wallet">
     {account ? <div className="wallet-actions">
@@ -128,6 +135,7 @@ export function WalletControl() {
         <option value="base">Base Sepolia</option>
         <option value="unichain">Unichain Sepolia</option>
       </select>
+      <button className="button" type="button" disabled={pending} onClick={disconnect}>Disconnect</button>
     </div> : <button className="button wallet-button" type="button" onClick={connect} disabled={pending}><Wallet size={16} aria-hidden />{pending ? 'Connecting…' : 'Connect wallet'}</button>}
     <div role="status" className="wallet-status">{message || (pending && account ? 'Switching wallet network…' : account ? network?.name ?? 'Unsupported wallet network' : '')}</div>
   </div>;

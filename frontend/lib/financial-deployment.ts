@@ -27,4 +27,4 @@ export const financial = {
 } as const;
 
 export const financialWriteNotice =
-  'Financial submission and wallet signing are disabled pending operational approval. The deployed callback route requires verified configuration, gas, subscription, and reserves before a financial demonstration.';
+  'Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.';

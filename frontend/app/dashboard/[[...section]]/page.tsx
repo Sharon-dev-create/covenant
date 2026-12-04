@@ -44,7 +44,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
       <div className="console-masthead">
         <Brand />
         <div className="console-context">
-          <div className="topbar-mode"><ModeIndicator live={live} /><Link className="text-link" href={modePath + (live ? '' : '?mode=live')}>{live ? 'View demonstration' : 'View live testnet'}</Link></div>
+          <div className="topbar-mode">{view === 'demo' ? <span className="mode">Historical evidence</span> : <ModeIndicator live={live} />}<Link className="text-link" href={modePath + (live ? '' : '?mode=live')}>{live ? 'View demonstration' : 'View live testnet'}</Link></div>
           <div className="console-actions"><ThemeToggle /><WalletControl /></div>
         </div>
       </div>
@@ -53,7 +53,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
     <div className="workspace">
       <main id="main" className="dashboard" tabIndex={-1}>
         <PageHeader title={copy.title}>{live ? liveDescriptions[view] : copy.description}</PageHeader>
-        {!live && <div className="demo-note"><strong>Simulated data</strong><span>Pre-execution snapshot</span></div>}
+        {!live && view !== 'demo' && <div className="demo-note"><strong>Simulated data</strong><span>Pre-execution snapshot</span></div>}
         {!live && view === 'create' && <Panel title="Agreement creation">
           <p>Review sample terms in demonstration mode, or switch to the live testnet to prepare an unsigned agreement draft.</p>
           <Link className="text-link" href="/dashboard/agreements/create?mode=live">Prepare unsigned testnet terms</Link>

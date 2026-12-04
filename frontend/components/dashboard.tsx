@@ -1,3 +1,4 @@
+import { ExecutionEvidence } from './ExecutionEvidence';
 import Link from 'next/link';
 import { chains, type ChainKey } from '../lib/chains';
 import type { Agreement, Overview } from '../lib/data';
@@ -12,7 +13,7 @@ export const pageCopy = {
   liquidity: { title: 'Liquidity', description: 'Track free cash, reserved commitments, and outstanding principal.' },
   collateral: { title: 'Collateral', description: 'Review the demonstration lock on Unichain Sepolia.' },
   activity: { title: 'Reactive activity', description: 'Follow the illustrated signal, callback request, and financial lifecycle.' },
-  demo: { title: 'Guided demonstration', description: 'Walk through the pre-execution snapshot and the expected repayment outcome.' },
+  demo: { title: 'Guided demonstration', description: 'Explore the verified testnet lifecycle, without a wallet or transactions.' },
 };
 
 type View = keyof typeof pageCopy;
@@ -106,24 +107,7 @@ export function DashboardContent({ view, overview, agreementId }: { view: View; 
     case 'activity':
       return <Panel title="Financial and Reactive timeline"><Timeline entries={activity} /></Panel>;
     case 'demo':
-      return <Panel title="Scenario walkthrough" action={<ViewLink path="agreements/demo-001">Review agreement terms</ViewLink>}>
-        <ol className="demo-steps">
-          <li>Deposit 1,000 cMOCK, then reserve 300 cMOCK for the agreement. This leaves 700 cMOCK free.</li>
-          <li>Lock 0.001 test ETH on Unichain. After independent finality review and attestation, the agreement can activate.</li>
-          <li>Emit a signal for the simulated position with 800 cMOCK in external debt. Lasna observes it and requests a Base callback.</li>
-          <li>In a successful outcome, Base applies 200 cMOCK to the designated debt. Base then records 200 cMOCK principal, frees the unused reserve, and leaves 800 cMOCK free.</li>
-        </ol>
-        <h3>Expected accounting after execution</h3>
-        <dl className="detail-list">
-          <div><dt>External market debt</dt><dd>600 cMOCK</dd></div>
-          <div><dt>Covenant principal</dt><dd>200 cMOCK</dd></div>
-          <div><dt>Free lender liquidity</dt><dd>800 cMOCK</dd></div>
-          <div><dt>Locked collateral</dt><dd>0.001 Unichain test ETH</dd></div>
-        </dl>
-        <p>Reactive observes the Base risk signal and requests the callback that lets the manager evaluate and execute the authorized draw. Only the manager DrawExecuted event is the evidence of execution.</p>
-        <p>The token, market, balances and outcomes above are illustrative. The live view reads deployed testnet infrastructure. Collateral acceptance uses trusted attestors, and the demonstration vault permanently locks collateral.</p>
-        <Link className="text-link" href="/dashboard/activity?mode=live">Inspect live route readiness and activity</Link>
-      </Panel>;
+      return <ExecutionEvidence />;
     case 'create':
       return null;
   }

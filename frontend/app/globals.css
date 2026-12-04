@@ -186,3 +186,22 @@ thead th { color: var(--muted); font-weight: 550; }
 .live-envelope pre { overflow: auto; padding: .75rem; background: var(--surface); }
 .live-events { padding-left: 1.25rem; }
 .live-hash, .detail-list dd { overflow-wrap: anywhere; min-width: 0; }
+
+/* Historical evidence is deliberately separate from live reads and simulated scenarios. */
+.evidence { display: grid; gap: 1.4rem; min-width: 0; }
+.evidence-intro { display: grid; gap: .7rem; max-width: 52rem; }
+.evidence-intro h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -.04em; }
+.evidence-kicker, .evidence-chain { color: var(--accent-text); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.evidence-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+.evidence-facts div { padding: 1rem; border: 1px solid var(--line); min-width: 0; }
+.evidence-facts dt { font-size: .8rem; color: var(--muted); }
+.evidence-facts dd { margin-top: .3rem; font-weight: 700; overflow-wrap: anywhere; }
+.evidence-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.evidence-steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; }
+.evidence-steps h4 { margin: .2rem 0; font-size: 1rem; }
+.evidence-steps p { margin-bottom: .4rem; }
+.evidence-steps a { color: var(--accent-text); font-size: .8rem; overflow-wrap: anywhere; }
+.evidence-steps a:hover { text-decoration: underline; }
+.evidence-number { color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.evidence-disclosure { border-left: 2px solid var(--accent-text); padding: .5rem 1rem; display: grid; gap: .4rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
