@@ -1,0 +1,14 @@
+# M4-E.2 live financial execution evidence
+
+Snapshot: Base Sepolia block 67191312. This is a restricted testnet demonstration using cMOCK, a simulated lending market and simulated oracle valuation. Four attestors operate in one developer trust domain; their 3-of-4 attestations are not independent consensus proofs. Collateral remains locked in the lock-only Unichain vault; release and production recovery are not supported.
+
+- Agreement: `0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be`; trigger: `0x47c7a68aafbc864277ecd7df497afee522095d7af2987065f9b88f9ef8cd8cf6`; operation: `0xf483dbcf263adb34de24c6d58c77fffc91c7f6904644dcb68df8f9e3ae802521`.
+- [Base risk signal, generation 1](https://sepolia.basescan.org/tx/0x8c6f12f005ceb6213b938855bb145485c8323baf157ae04ca226ae06f3728340), block 67191210, log 1; registry `0xDdAc9a747Cbd7108709Ca23445d3aF175eeDF5e8`.
+- [Lasna observation and one callback request](https://lasna.reactscan.net/tx/0x86c5f1da15a7117260bf1b85a19ccb06d405ec7ea768a944820c9f62bf48ab80), FinancialReactive `0x50F06f109762F5100678F3Ee48b01bd08fCef167`, chain 5318007. Its observation identifies the same Base block hash, transaction and log.
+- [Successful Base callback and draw](https://sepolia.basescan.org/tx/0x6160a0534215343850665d207eb75931b2f39825e49ca625173ef8b6ae1bc621), block 67191221, via callback proxy `0x476F44b11F5C942c58f4c8E3d0300E5710743585` to receiver `0x857B0Cc84742B24458FA7632FC70AF7C478e54AE`. Receiver `Disposition` is Executed, and manager `DrawExecuted` records 200000000 token base units for the matching agreement and operation.
+- The receipt records 200000000 cMOCK from vault `0x87B3E5Ca30C3CCdD6182539Ffff004dbA47F3865` to manager `0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81`, then to adapter `0x4505Adc907a4706B46502f2a2120320eeA45D214`, then simulated market `0x2e1DF1C633972B4C8e2d9148484f592A5b48e244`. Token: `0xC8013185D548990956B9b0CF4bee55C3BE3DF3e9`, six decimals.
+- Market debt: 800 to 600 cMOCK; market health: 1.05 to 1.40. Covenant principal: 200 cMOCK; lender free: 800 cMOCK; reserved: zero. One matching DrawExecuted event was found from the signal block through the checked latest block, and lifetime created principal was 200 cMOCK.
+- Lasna reserve decreased from 0.75 to 0.727244 lREACT; Base receiver reserve decreased from 0.00012 to 0.0001152534978 ETH. Both provider debts were zero at the snapshot. These differences are observed reserve movements, not independent fee breakdowns.
+- Signal and callback Base block timestamps were 1796360110 and 1796360113. Their three-second difference is not measured wall-clock latency and is not a finality guarantee.
+
+Repayment has not yet been executed. Debt accrues interest, so read `debtPreview` immediately before repayment. Approve the liquidity vault, not the manager, and re-simulate following approval. See [frontend integration](FRONTEND_INTEGRATION.md) for the read and event model.
