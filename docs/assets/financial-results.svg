@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" role="img" aria-labelledby="title desc">
+<title id="title">Simulated external market debt falls from 800 to 600 cMOCK</title><desc id="desc">Two horizontal bars show a 25 percent debt reduction following the autonomous 200 cMOCK draw.</desc>
+<rect width="1120" height="330" rx="8" fill="#0b090d"/><text x="48" y="54" fill="#f4f0ea" font-family="Arial, sans-serif" font-size="25" font-weight="700">Simulated external market debt</text><text x="48" y="87" fill="#b8b1be" font-family="Arial, sans-serif" font-size="16">Historical testnet result · cMOCK</text>
+<text x="48" y="156" fill="#f4f0ea" font-family="Arial, sans-serif" font-size="18">Before draw</text><rect x="240" y="130" width="710" height="34" rx="4" fill="#675671"/><text x="970" y="154" fill="#f4f0ea" font-family="Arial, sans-serif" font-size="19" font-weight="700">800</text>
+<text x="48" y="228" fill="#f4f0ea" font-family="Arial, sans-serif" font-size="18">After draw</text><rect x="240" y="202" width="532.5" height="34" rx="4" fill="#a855f7"/><text x="793" y="226" fill="#f4f0ea" font-family="Arial, sans-serif" font-size="19" font-weight="700">600</text>
+<text x="48" y="292" fill="#c9b4d7" font-family="Arial, sans-serif" font-size="17">200 cMOCK repaid · 25% reduction · market and token simulated</text>
+</svg>

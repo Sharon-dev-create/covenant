@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" role="img" aria-labelledby="title desc">
+<title id="title">Covenant — Cross-chain liquidity backstop protocol</title><desc id="desc">Covenant's white geometric mark and wordmark on a dark violet background</desc>
+<rect width="1440" height="360" fill="#0b090d"/><path d="M0 317H1440M0 322H1440" stroke="#f4f0ea" stroke-opacity=".07"/><circle cx="1330" cy="55" r="300" fill="none" stroke="#a855f7" stroke-opacity=".18"/><circle cx="1330" cy="55" r="240" fill="none" stroke="#a855f7" stroke-opacity=".11"/><circle cx="1330" cy="55" r="180" fill="none" stroke="#a855f7" stroke-opacity=".08"/>
+<g transform="translate(80 70) scale(.7)" fill="none" stroke="#f4f0ea" stroke-width="10" stroke-linejoin="round"><path d="M111 45 L75 24 L28 51 L28 109 L75 137 L112 115"/><path d="M91 62 L119 94 L151 32"/></g>
+<text x="215" y="143" fill="#f4f0ea" font-family="Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Covenant</text><text x="80" y="225" fill="#c9b4d7" font-family="Arial, sans-serif" font-size="27">Cross-chain liquidity backstop protocol</text><text x="80" y="271" fill="#b8b1be" font-family="Arial, sans-serif" font-size="20">Capital committed. Liquidity when it matters.</text><path d="M80 297h82" stroke="#a855f7" stroke-width="3"/>
+</svg>
