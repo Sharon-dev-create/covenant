@@ -1478,7 +1478,7 @@ def validate_recovery_deadlines(now_timestamp, consent_deadline, draw_deadline, 
 
 def validate_stage6_recovery(m, mode, order4_preparation=None, order4_typed=None):
     """Validate a recovery plan without producing transactions or signatures."""
-    if mode not in ("plan", "broadcast", "verify"):
+    if mode not in ("plan", "broadcast", "verify", "preattest-oracle", "preattest-healthy", "preattest-signing", "additional-oracle"):
         fail("recovery: unsupported mode")
     if m.get("stageId") != "stage6-recovery":
         fail("recovery: wrong stage")
@@ -1774,6 +1774,22 @@ def validate_stage6_recovery(m, mode, order4_preparation=None, order4_typed=None
         coordinated_allowance = 50_000_000_000_000
     if renewal_final is not None and coordinated is None:
         fail("recovery: final renewal amendment requires coordinated authorization")
+    additional_oracle = expenditure.get("additionalOracleAuthorizedAmendment")
+    additional_oracle_allowance = 0
+    if additional_oracle is not None:
+        if renewal_final is None or coordinated is None or additional_oracle != {
+            "status": "operator-approved-conditional",
+            "approvalEvidence": "User explicitly authorized one additional oracle refresh at the unchanged price.",
+            "maxTransactions": 1,
+            "price": 1_000_000_000_000,
+            "individualCeilingWei": 25_000_000_000_000,
+            "previousBaseRootCeilingWei": 505_000_000_000_000,
+            "revisedBaseRootCeilingWei": 530_000_000_000_000,
+            "previousRootAggregateWei": 1_553_000_000_000_000,
+            "revisedRootAggregateWei": 1_578_000_000_000_000,
+        }:
+            fail("recovery: additional oracle amendment differs from operator authorization")
+        additional_oracle_allowance = 25_000_000_000_000
     order8_amendment = expenditure.get("order8AuthorizedAmendment")
     if order8_amendment is not None:
         if order8_amendment != {
@@ -1790,8 +1806,8 @@ def validate_stage6_recovery(m, mode, order4_preparation=None, order4_typed=None
         }:
             fail("recovery: order 8 amendment differs from explicit operator authorization")
         if (m["transactions"][7]["individualCeilingWei"] != 150_000_000_000_000
-            or expenditure["baseRootCeilingWei"] != 255_000_000_000_000 + renewal_allowance + coordinated_allowance
-            or root != 1_303_000_000_000_000 + renewal_allowance + coordinated_allowance):
+            or expenditure["baseRootCeilingWei"] != 255_000_000_000_000 + renewal_allowance + coordinated_allowance + additional_oracle_allowance
+            or root != 1_303_000_000_000_000 + renewal_allowance + coordinated_allowance + additional_oracle_allowance):
             fail("recovery: order 8 amendment expenditure totals mismatch")
         expected_amendment_ceilings["8"] = 26_000_000_000_000
     if (
@@ -1813,12 +1829,12 @@ def validate_stage6_recovery(m, mode, order4_preparation=None, order4_typed=None
     if root != expenditure["baseRootCeilingWei"] + expenditure["unichainRootCeilingWei"]:
         fail("recovery: root aggregate does not reconcile")
     explicit_root_orders = allocations["rootOrders"]
-    if root != renewal_allowance + coordinated_allowance + sum(t["individualCeilingWei"] for t in m["transactions"]
+    if root != renewal_allowance + coordinated_allowance + additional_oracle_allowance + sum(t["individualCeilingWei"] for t in m["transactions"]
                    if t["order"] in explicit_root_orders and t["signerRole"] == "root"):
         fail("recovery: remaining root transaction ceilings do not sum to root aggregate")
-    if root != renewal_allowance + coordinated_allowance + sum(m["transactions"][i - 1]["individualCeilingWei"] for i in explicit_root_orders):
+    if root != renewal_allowance + coordinated_allowance + additional_oracle_allowance + sum(m["transactions"][i - 1]["individualCeilingWei"] for i in explicit_root_orders):
         fail("recovery: explicit root-order allocation does not reconcile")
-    if expenditure["baseRootCeilingWei"] != renewal_allowance + coordinated_allowance + sum(
+    if expenditure["baseRootCeilingWei"] != renewal_allowance + coordinated_allowance + additional_oracle_allowance + sum(
         m["transactions"][i - 1]["individualCeilingWei"]
         for i in explicit_root_orders
         if m["transactions"][i - 1]["chain"] == "base"
@@ -2068,6 +2084,115 @@ def validate_stage6_recovery(m, mode, order4_preparation=None, order4_typed=None
                 window.get("drawDeadline"),
                 action,
             )
+    elif mode == "preattest-oracle":
+        auth = authorization.get("preAttestationSetup")
+        p = auth.get("oraclePreflight") if isinstance(auth, dict) else None
+        if authorization.get("authorized") is not True or not authorization.get("approvalEvidence") or count != 9 or verification.get("nextOrder") != 10:
+            fail("recovery: pre-attestation oracle requires authorized first nine receipts")
+        if not isinstance(auth, dict) or auth.get("operatorAvailabilityConfirmed") is not True or auth.get("attestorsAvailable") != 3 or auth.get("singleTrustDomainAcknowledged") is not True or auth.get("timingRiskAccepted") is not True or auth.get("reorderAuthorized") is not True:
+            fail("recovery: revised ordering and timing authorization missing")
+        if auth.get("oracleReceipt") is not None or auth.get("healthyReceipt") is not None:
+            fail("recovery: pre-attestation transaction already recorded")
+        if not isinstance(p, dict) or any(p.get(k) is not True for k in ("readOnly", "sourceFinalityReconciled", "oracleRuntimeVerified", "oracleOperatorVerified", "draftAgreement", "simulationSucceeded", "independentFeeQuotesMatch", "providerBindingsVerified", "noPrematureSignalCallbackOrDraw")):
+            fail("recovery: pre-attestation oracle state or simulation missing")
+        if p.get("chainId") != 84532 or p.get("signer", "").lower() != "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f" or p.get("target", "").lower() != "0xebc6b76b9ca1da2934d89e43bd72ef0ba9258680" or p.get("price") != 1_000_000_000_000 or p.get("valueWei") != 0:
+            fail("recovery: pre-attestation oracle target or price mismatch")
+        if p.get("calldata") != "0x82ab890a000000000000000000000000000000000000000000000000000000e8d4a51000" or not isinstance(p.get("baseTimestamp"), int) or not isinstance(p.get("oracleUpdatedAt"), int) or p["baseTimestamp"] - p["oracleUpdatedAt"] <= 3600 or p.get("drawDeadline", 0) <= p["baseTimestamp"]:
+            fail("recovery: oracle calldata, stale valuation or agreement deadline mismatch")
+        if p.get("nonceLatest") != p.get("noncePending") or p.get("nonceLatest") != 29 or p.get("gasLimit") != 90_000 or p.get("maxFeePerGasWei") != 15_000_000 or p.get("maxPriorityFeePerGasWei") != 1_000_000 or p.get("estimateGas", 90_001) > 90_000:
+            fail("recovery: pre-attestation oracle nonce or gas mismatch")
+        if p.get("lasnaDebtWei") != 0 or p.get("baseDebtWei") != 0 or p.get("lasnaReserveWei", 0) < 300_000_000_000_000_000 or p.get("baseReserveWei", 0) < 100_000_000_000_000 or p.get("rootBalanceWei", 0) < 330_000_000_000_000:
+            fail("recovery: pre-attestation provider debt, reserves or balance insufficient")
+        fee = (6 * (90_000 * 15_000_000 + 4 * uint(p.get("l1UpperBoundWei"), "pre-attestation oracle L1") + uint(p.get("operatorFeeWei"), "pre-attestation oracle operator fee")) + 4) // 5
+        if fee != p.get("projectedExpenditureWei") or fee > 25_000_000_000_000 or fee > p.get("remainingBaseRootWei", 0):
+            fail("recovery: pre-attestation oracle exceeds approved ceiling")
+        source = auth.get("sourceQualification")
+        if not isinstance(source, dict) or source.get("operatorReportedBothProvidersPassed") is not True or source.get("archiveProvider") != "Alchemy" or source.get("lockBlock") != 69_446_849 or source.get("finalizedBlock") < 69_446_849 or source.get("canonicalHash") != "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e" or source.get("lockTransaction") != "0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec" or source.get("agreementId") != "0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be" or source.get("lotId") != "0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d" or source.get("amountWei") != 1_000_000_000_000_000 or source.get("logIndex") != 0:
+            fail("recovery: pre-attestation source finality evidence incomplete")
+    elif mode == "preattest-healthy":
+        auth = authorization.get("preAttestationSetup")
+        p = auth.get("healthyPreflight") if isinstance(auth, dict) else None
+        r = auth.get("oracleReceipt") if isinstance(auth, dict) else None
+        if authorization.get("authorized") is not True or not authorization.get("approvalEvidence") or count != 9 or verification.get("nextOrder") != 10:
+            fail("recovery: pre-attestation healthy setup requires authorized first nine receipts")
+        if not isinstance(auth, dict) or auth.get("reorderAuthorized") is not True or auth.get("operatorAvailabilityConfirmed") is not True or auth.get("attestorsAvailable") != 3 or auth.get("timingRiskAccepted") is not True or auth.get("healthyReceipt") is not None:
+            fail("recovery: pre-attestation healthy ordering not authorized or already executed")
+        source = auth.get("sourceQualification")
+        if not isinstance(source, dict) or source.get("operatorReportedBothProvidersPassed") is not True or source.get("archiveProvider") != "Alchemy" or source.get("lockBlock") != 69_446_849 or source.get("finalizedBlock", 0) < 69_446_849 or source.get("canonicalHash") != "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e" or source.get("agreementId") != "0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be" or source.get("lotId") != "0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d" or source.get("amountWei") != 1_000_000_000_000_000:
+            fail("recovery: healthy setup source finality evidence incomplete")
+        if not isinstance(r, dict) or not re.fullmatch(r"0x[0-9a-fA-F]{64}", r.get("transactionHash", "")) or r.get("status") != "0x1" or r.get("chainId") != 84532 or r.get("nonce") != 29 or r.get("from", "").lower() != "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f" or r.get("to", "").lower() != "0xebc6b76b9ca1da2934d89e43bd72ef0ba9258680" or r.get("oracleValue") != 1_000_000_000_000 or r.get("actualExpenditureWei", 25_000_000_000_001) > 25_000_000_000_000:
+            fail("recovery: pre-attestation oracle receipt missing or mismatched")
+        if not isinstance(p, dict) or any(p.get(k) is not True for k in ("readOnly", "sourceFinalityReconciled", "marketRuntimeVerified", "marketOperatorVerified", "draftAgreement", "simulationSucceeded", "independentFeeQuotesMatch", "noPrematureSignalCallbackOrDraw")):
+            fail("recovery: pre-attestation healthy state or simulation missing")
+        if p.get("chainId") != 84532 or p.get("signer", "").lower() != "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f" or p.get("target", "").lower() != "0x2e1df1c633972b4c8e2d9148484f592a5b48e244" or p.get("borrower", "").lower() != "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295" or p.get("debt") != 800_000_000 or p.get("collateral") != 1_000_000_000 or p.get("valueWei") != 0:
+            fail("recovery: pre-attestation healthy parameters mismatch")
+        if p.get("calldata") != "0x6d8ae74100000000000000000000000018cd37c55cdc0f4e948aaaefc68b23f4a327a295000000000000000000000000000000000000000000000000000000002faf0800000000000000000000000000000000000000000000000000000000003b9aca00" or p.get("nonceLatest") != p.get("noncePending") or p.get("nonceLatest") != 30 or p.get("gasLimit") != 90_000 or p.get("maxFeePerGasWei") != 15_000_000 or p.get("maxPriorityFeePerGasWei") != 1_000_000 or p.get("estimateGas", 90_001) > 90_000:
+            fail("recovery: pre-attestation healthy calldata, nonce or gas mismatch")
+        if not isinstance(p.get("baseTimestamp"), int) or not isinstance(p.get("oracleUpdatedAt"), int) or not 0 <= p["baseTimestamp"] - p["oracleUpdatedAt"] <= 3600 or p.get("drawDeadline", 0) <= p["baseTimestamp"]:
+            fail("recovery: pre-attestation healthy oracle or draw deadline invalid")
+        if p.get("lasnaDebtWei") != 0 or p.get("baseDebtWei") != 0 or p.get("lasnaReserveWei", 0) < 300_000_000_000_000_000 or p.get("baseReserveWei", 0) < 100_000_000_000_000:
+            fail("recovery: pre-attestation healthy provider debt or reserve invalid")
+        fee = (6 * (90_000 * 15_000_000 + 4 * uint(p.get("l1UpperBoundWei"), "healthy L1") + uint(p.get("operatorFeeWei"), "healthy operator fee")) + 4) // 5
+        if fee != p.get("projectedExpenditureWei") or fee > 25_000_000_000_000 or fee > p.get("remainingBaseRootWei", 0) or fee > p.get("rootBalanceWei", 0):
+            fail("recovery: pre-attestation healthy expenditure exceeds authorization")
+    elif mode == "preattest-signing":
+        auth = authorization.get("preAttestationSetup")
+        p = authorization.get("renewalSigningReadiness")
+        if authorization.get("authorized") is not True or not authorization.get("approvalEvidence") or count != 9 or verification.get("nextOrder") != 10:
+            fail("recovery: signing readiness requires authorized first nine receipts")
+        if not isinstance(auth, dict) or auth.get("reorderAuthorized") is not True or auth.get("operatorAvailabilityConfirmed") is not True or auth.get("attestorsAvailable") != 3 or auth.get("timingRiskAccepted") is not True or auth.get("singleTrustDomainAcknowledged") is not True:
+            fail("recovery: signing coordination or timing authorization missing")
+        source = auth.get("sourceQualification")
+        if not isinstance(source, dict) or source.get("operatorReportedBothProvidersPassed") is not True or source.get("archiveProvider") != "Alchemy" or source.get("lockBlock") != 69_446_849 or source.get("finalizedBlock", 0) < 69_446_849 or source.get("canonicalHash") != "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e" or source.get("agreementId") != "0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be" or source.get("lotId") != "0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d":
+            fail("recovery: signing source finality evidence incomplete")
+        r1, r2 = auth.get("oracleReceipt"), auth.get("healthyReceipt")
+        if not isinstance(r1, dict) or r1.get("transactionHash") != "0x1772fbf0d072b6167d46d83422901056fb4c47bc6ebfa27762a89930fabe6273" or r1.get("chainId") != 84532 or r1.get("status") != "0x1" or r1.get("nonce") != 29 or r1.get("oracleValue") != 1_000_000_000_000 or r1.get("actualExpenditureWei", 25_000_000_000_001) > 25_000_000_000_000:
+            fail("recovery: confirmed oracle setup missing")
+        if not isinstance(r2, dict) or r2.get("transactionHash") != "0x5aec020ee0774717acfea7b49ca080d85e16ab7fa8a93772a85e2c19d8296b23" or r2.get("chainId") != 84532 or r2.get("status") != "0x1" or r2.get("nonce") != 30 or r2.get("debt") != 800_000_000 or r2.get("collateral") != 1_000_000_000 or r2.get("actualExpenditureWei", 25_000_000_000_001) > 25_000_000_000_000:
+            fail("recovery: confirmed healthy setup missing")
+        if not isinstance(p, dict) or any(p.get(k) is not True for k in ("sourceFinalityReconciled", "verifierAndCommitteeVerified", "draftAgreement", "healthyPositionVerified", "noPrematureSignalCallbackOrDraw", "uniqueFinancialSubscription", "syntheticPostSetupForkPassed", "operatorAcceptedUnverifiedLiveTiming")):
+            fail("recovery: signing source, timing or financial state gate incomplete")
+        if p.get("rootNonceLatest") != 31 or p.get("rootNoncePending") != 31 or p.get("rootBalanceWei", 0) < 280_000_000_000_000 or p.get("remainingBaseRootWei", 0) < 280_000_000_000_000:
+            fail("recovery: signing root nonce or remaining balance insufficient")
+        if p.get("baseReserveWei", 0) < 100_000_000_000_000 or p.get("lasnaReserveWei", 0) < 300_000_000_000_000_000 or p.get("baseDebtWei") != 0 or p.get("lasnaDebtWei") != 0:
+            fail("recovery: signing provider reserve or debt gate failed")
+        if p.get("free") != 1_000_000_000 or p.get("reserved") != 0 or p.get("principal") != 0 or p.get("marketDebt") != 800_000_000 or p.get("marketCollateral") != 1_000_000_000 or p.get("generation") != 0 or p.get("observed") != 0:
+            fail("recovery: signing accounting or risk state mismatch")
+        if not isinstance(p.get("baseTimestamp"), int) or not isinstance(p.get("oracleUpdatedAt"), int) or not 0 <= p["baseTimestamp"] - p["oracleUpdatedAt"] <= 1800 or p.get("drawDeadline", 0) - p["baseTimestamp"] < 1800 or p.get("signalGasLimit") != 250_000:
+            fail("recovery: signing oracle or draw timing window insufficient")
+        expected = [("renewal", 31, 550_000, 200_000_000_000_000), ("activate", 32, 300_000, 30_000_000_000_000), ("distressed", 33, 90_000, 25_000_000_000_000), ("signal", 34, 250_000, 25_000_000_000_000)]
+        plan = p.get("remainingFeePlan")
+        if not isinstance(plan, list) or len(plan) != len(expected): fail("recovery: signing fee plan missing")
+        for item, (name, nonce, gas, limit) in zip(plan, expected):
+            fee = (6 * (gas * 15_000_000 + 4 * uint(item.get("l1UpperBoundWei"), "signing L1 upper bound") + uint(item.get("operatorFeeWei"), "signing operator fee")) + 4) // 5
+            if item.get("name") != name or item.get("nonceAssumption") != nonce or item.get("gasLimit") != gas or item.get("ceilingWei") != limit or item.get("projectedWei") != fee or fee > limit or item.get("withinCeiling") is not True:
+                fail("recovery: signing remaining transaction exceeds approved scope")
+    elif mode == "additional-oracle":
+        action = authorization.get("additionalOracleRefresh")
+        p = action.get("preflight") if isinstance(action, dict) else None
+        session = authorization.get("streamlinedFinalPreparation")
+        if authorization.get("authorized") is not True or not authorization.get("approvalEvidence") or count != 9 or verification.get("nextOrder") != 10:
+            fail("recovery: additional oracle requires the authorized nine-receipt prefix")
+        if not isinstance(action, dict) or action.get("status") != "preflight-ready" or action.get("receipt") is not None or action.get("price") != 1_000_000_000_000 or action.get("individualCeilingWei") != 25_000_000_000_000:
+            fail("recovery: additional oracle not authorized, already used or mismatched")
+        if not isinstance(session, dict) or any(session.get(k) is not True for k in ("operatorAndAttestorsReady", "sourceQualificationFresh", "distinctProvidersConfirmed", "generatorReviewed", "timingPolicyApproved", "feeDisclosureApproved", "noLiveAttestationGenerated")):
+            fail("recovery: streamlined session preparation incomplete")
+        source = session.get("sourceEvidence")
+        if not isinstance(source, dict) or source.get("archiveProvider") != "Alchemy" or source.get("bothProvidersPassed") is not True or source.get("lockBlock") != 69_446_849 or source.get("finalizedBlock", 0) < 69_446_849 or source.get("canonicalHash") != "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e" or source.get("transactionHash") != "0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec" or source.get("lotId") != "0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d" or source.get("amountWei") != 1_000_000_000_000_000:
+            fail("recovery: additional oracle source evidence mismatch")
+        if not isinstance(p, dict) or any(p.get(k) is not True for k in ("readOnly", "simulationSucceeded", "independentFeeQuotesMatch", "oracleRuntimeVerified", "oracleOperatorVerified", "agreementDraft", "healthyPositionVerified", "noPrematureSignalCallbackOrDraw", "providerStateVerified", "financialSubscriptionVerified")):
+            fail("recovery: additional oracle preflight evidence missing")
+        if p.get("chainId") != 84532 or p.get("signer", "").lower() != "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f" or p.get("target", "").lower() != "0xebc6b76b9ca1da2934d89e43bd72ef0ba9258680" or p.get("price") != 1_000_000_000_000 or p.get("valueWei") != 0:
+            fail("recovery: additional oracle target or price mismatch")
+        if p.get("calldata") != "0x82ab890a000000000000000000000000000000000000000000000000000000e8d4a51000" or p.get("nonceLatest") != 31 or p.get("noncePending") != 31 or p.get("gasLimit") != 90_000 or p.get("maxFeePerGasWei") != 15_000_000 or p.get("maxPriorityFeePerGasWei") != 1_000_000 or p.get("estimateGas", 90_001) > 90_000:
+            fail("recovery: additional oracle calldata, nonce or gas mismatch")
+        if not isinstance(p.get("baseTimestamp"), int) or not isinstance(p.get("oracleUpdatedAt"), int) or p["baseTimestamp"] - p["oracleUpdatedAt"] <= 3600 or p.get("drawDeadline", 0) <= p["baseTimestamp"]:
+            fail("recovery: additional oracle stale-price or draw window gate failed")
+        if p.get("baseDebtWei") != 0 or p.get("lasnaDebtWei") != 0 or p.get("baseReserveWei", 0) < 100_000_000_000_000 or p.get("lasnaReserveWei", 0) < 300_000_000_000_000_000:
+            fail("recovery: additional oracle provider reserves or debt invalid")
+        fee = (6 * (90_000 * 15_000_000 + 4 * uint(p.get("l1UpperBoundWei"), "additional oracle L1") + uint(p.get("operatorFeeWei"), "additional oracle operator fee")) + 4) // 5
+        if fee != p.get("projectedExpenditureWei") or fee > 25_000_000_000_000 or fee > p.get("rootBalanceWei", 0) or p.get("rootBalanceWei", 0) < 305_000_000_000_000 or p.get("remainingBaseRootWei", 0) < 305_000_000_000_000:
+            fail("recovery: additional oracle expenditure or remaining balance invalid")
     elif mode == "verify" and count != 12:
         fail("recovery: incomplete recovery receipt sequence")
 
@@ -2081,7 +2206,7 @@ STAGE6_STAGE5_STATE_RESERVES = {
 
 
 def main():
-    modes = ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast", "stage4-plan", "stage4-broadcast", "stage5-plan", "stage5-broadcast", "stage5-verify", "stage6-plan", "stage6-broadcast", "stage6-verify", "recovery-plan", "recovery-broadcast", "recovery-verify")
+    modes = ("plan", "wired", "stage3a", "stage3b-plan", "stage3b-broadcast", "stage4-plan", "stage4-broadcast", "stage5-plan", "stage5-broadcast", "stage5-verify", "stage6-plan", "stage6-broadcast", "stage6-verify", "recovery-plan", "recovery-broadcast", "recovery-verify", "recovery-preattest-oracle", "recovery-preattest-healthy", "recovery-preattest-signing", "recovery-additional-oracle")
     if len(sys.argv) != 3 or sys.argv[2] not in modes:
         fail("usage: check_m4_manifest.py MANIFEST " + "|".join(modes))
     with open(sys.argv[1], encoding="utf-8") as stream:
@@ -2119,7 +2244,7 @@ def main():
             amendment=amendment,
         )
         return
-    if sys.argv[2] in ("recovery-plan", "recovery-broadcast", "recovery-verify"):
+    if sys.argv[2] in ("recovery-plan", "recovery-broadcast", "recovery-verify", "recovery-preattest-oracle", "recovery-preattest-healthy", "recovery-preattest-signing", "recovery-additional-oracle"):
         validate_stage6_recovery(m, sys.argv[2].removeprefix("recovery-"))
         return
     n, roles = m["networks"], m["roles"]

@@ -1,0 +1,72 @@
+{
+  "sourceFinality": [
+    {
+      "rpc": "operator-reported Alchemy",
+      "canonicalHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+      "finalizedBlock": 69475601,
+      "finalizedHash": "0x2fccf7e9f0ecb4d6bdc40d1d692409811d07db906dbd2fff078737bd2bb75fe6",
+      "lockFinalized": true
+    },
+    {
+      "rpc": "operator-reported official Unichain",
+      "canonicalHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+      "finalizedBlock": 69475601,
+      "finalizedHash": "0x2fccf7e9f0ecb4d6bdc40d1d692409811d07db906dbd2fff078737bd2bb75fe6",
+      "lockFinalized": true
+    }
+  ],
+  "receipt": {
+    "order": 7,
+    "transactionHash": "0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec",
+    "status": "0x1",
+    "chainId": 1301,
+    "blockNumber": 69446849,
+    "blockHash": "0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e",
+    "logIndex": 0,
+    "from": "0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295",
+    "to": "0x21ab80a429b48cc4dfbe35308096930472f56954",
+    "nonce": 1,
+    "valueWei": 1000000000000000,
+    "gasUsed": 122883,
+    "effectiveGasPriceWei": 1500000,
+    "l1FeeWei": 62194030,
+    "operatorFeeWei": 0,
+    "actualExpenditureWei": 1000184386694030,
+    "agreementId": "0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be",
+    "lotId": "0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d"
+  },
+  "verifier": {
+    "paused": false,
+    "conflict": false,
+    "signerEpoch": 1,
+    "policyVersion": 1,
+    "signers": [
+      "0xb108b6f40e5aefdc8475b053be4248c53ef07b0f",
+      "0x6f4ae62fee718db67652500807886052e98ea422",
+      "0xac1a3b8c98883e8f1d5e014e547cc0e109ead4c9",
+      "0x1243b643c14e8a916f3cef5474b0e047af0757a0"
+    ],
+    "baseBlock": 67049397,
+    "baseTimestamp": 1796331748,
+    "drawRemainingSeconds": 570573
+  },
+  "domainSeparator": "0x25e8de63d00636de0cfa7bde35c4678a10bc6b1875033a69ed8ca1b89b66a9fb",
+  "structHash": "0xfec5f350fcac6fcbca68870436cc35a5b5a84495eb9ac714c0bcb44285a20884",
+  "digest": "0x6fdc9fdd332e44f42b550b824e400d04f972a5d37bbd9b56f39b556a8adc76af",
+  "baseAnchorBlock": 67053185,
+  "baseAnchorBlockHash": "0xcd0593f9b3442b8da997332eaa5d565b9b716f2817bb3c95fb1bd6bd36fc34db",
+  "baseAnchorTimestamp": 1796332505,
+  "expiresAt": 1796334305,
+  "expiresUTC": "2026-12-03T21:45:05+00:00",
+  "expirySecondsFromAnchor": 1800,
+  "threeSignaturesRequired": true,
+  "signaturesGenerated": false,
+  "submissionHeldPendingSignatureAndSimulation": true,
+  "developerControlledSingleTrustDomain": true,
+  "finalityIsProviderAssertionNotConsensusProof": true,
+  "typedDataTuple": "(1301,0x21AB80a429b48Cc4dFBE35308096930472f56954,84532,0x62932522aD51c7674EfdC6eEEd9ff34d2cC9c8bb,0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81,69446849,0xcb4951baf648f58caee51f17eb9a4c1ee63a9cf42a7b10312f632449c8bcaf8e,0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec,0,0xeb989f85b80f2e0edf99d8535d8df2ad0a670711422c8182ef0b2d626bd6c4be,0x200d9563d336eab4253d1ff05e11e08dfadb70d62760b7b106f1fba84a8b8c1d,0x18cd37c55cdc0f4e948aaaefc68b23f4a327a295,1000000000000000,0x8b7fda2a05e2610b281ff65cb4ab2765449261d1be362c53175dc4733e6bed40,1,1,1796334305)",
+  "tupleTypes": "uint256,address,uint256,address,address,uint256,bytes32,bytes32,uint256,bytes32,bytes32,address,uint256,bytes32,uint64,uint64,uint64",
+  "sourceEvidenceProvenance": "Operator supplied fresh qualification output for Alchemy and official Unichain; assistant separately checked official evidence; provider infrastructure independence is not proven.",
+  "renewalSameEventAsAccepted": true,
+  "acceptedEvidenceHistoricalFilesPreserved": true
+}

@@ -959,5 +959,98 @@ class Stage6FinalRenewalAmendmentTests(Stage6CoordinatedAmendmentTests):
     def test_final_renewal_aggregate_change_rejected(self): self.m['expenditure']['additionalRootExpenditureCeilingWei']+=1; self.reject()
 
 
+class Stage6PreAttestationOracleTests(unittest.TestCase):
+    def setUp(self): self.m=read('test/fixtures/m4e2.stage6.preattest.oracle-ready.json')
+    def validate(self): v.validate_stage6_recovery(self.m,'preattest-oracle')
+    def reject(self):
+        with self.assertRaises((ValueError,KeyError,TypeError)): self.validate()
+    def test_exact_authorization_passes(self): self.validate()
+    def test_reorder_authorization_required(self): self.m['authorization']['preAttestationSetup']['reorderAuthorized']=False;self.reject()
+    def test_timing_risk_acceptance_required(self): self.m['authorization']['preAttestationSetup']['timingRiskAccepted']=False;self.reject()
+    def test_source_verification_required(self): self.m['authorization']['preAttestationSetup']['oraclePreflight']['sourceFinalityReconciled']=False;self.reject()
+    def test_prior_oracle_receipt_blocks_duplicate(self): self.m['authorization']['preAttestationSetup']['oracleReceipt']={'status':'0x1'};self.reject()
+    def test_pending_nonce_rejected(self): self.m['authorization']['preAttestationSetup']['oraclePreflight']['noncePending']=30;self.reject()
+    def test_wrong_oracle_price_rejected(self): self.m['authorization']['preAttestationSetup']['oraclePreflight']['price']+=1;self.reject()
+    def test_wrong_oracle_calldata_rejected(self): self.m['authorization']['preAttestationSetup']['oraclePreflight']['calldata']='0x';self.reject()
+    def test_still_fresh_oracle_rejected(self):
+        p=self.m['authorization']['preAttestationSetup']['oraclePreflight'];p['oracleUpdatedAt']=p['baseTimestamp'];self.reject()
+    def test_wrong_source_lot_rejected(self): self.m['authorization']['preAttestationSetup']['sourceQualification']['lotId']='0x'+'00'*32;self.reject()
+    def test_provider_debt_rejected(self): self.m['authorization']['preAttestationSetup']['oraclePreflight']['lasnaDebtWei']=1;self.reject()
+    def test_fee_ceiling_enforced(self): self.m['authorization']['preAttestationSetup']['oraclePreflight']['l1UpperBoundWei']=10**16;self.reject()
+    def test_ordinary_activation_remains_held(self):
+        with self.assertRaises((ValueError,KeyError,TypeError)): v.validate_stage6_recovery(self.m,'broadcast')
+
+
+class Stage6PreAttestationHealthyTests(unittest.TestCase):
+    def setUp(self): self.m=read('test/fixtures/m4e2.stage6.preattest.healthy-ready.json')
+    def validate(self): v.validate_stage6_recovery(self.m,'preattest-healthy')
+    def reject(self):
+        with self.assertRaises((ValueError,KeyError,TypeError)): self.validate()
+    def test_exact_authorization_passes(self): self.validate()
+    def test_verified_oracle_receipt_required(self): self.m['authorization']['preAttestationSetup']['oracleReceipt']=None;self.reject()
+    def test_oracle_receipt_signer_required(self): self.m['authorization']['preAttestationSetup']['oracleReceipt']['from']='0x'+'00'*20;self.reject()
+    def test_reorder_authorization_required(self): self.m['authorization']['preAttestationSetup']['reorderAuthorized']=False;self.reject()
+    def test_duplicate_healthy_rejected(self): self.m['authorization']['preAttestationSetup']['healthyReceipt']={'status':'0x1'};self.reject()
+    def test_healthy_amount_fixed(self): self.m['authorization']['preAttestationSetup']['healthyPreflight']['collateral']+=1;self.reject()
+    def test_healthy_calldata_fixed(self): self.m['authorization']['preAttestationSetup']['healthyPreflight']['calldata']='0x';self.reject()
+    def test_pending_nonce_rejected(self): self.m['authorization']['preAttestationSetup']['healthyPreflight']['noncePending']=31;self.reject()
+    def test_fresh_oracle_required(self): self.m['authorization']['preAttestationSetup']['healthyPreflight']['oracleUpdatedAt']=1;self.reject()
+    def test_source_finality_required(self): self.m['authorization']['preAttestationSetup']['sourceQualification']['operatorReportedBothProvidersPassed']=False;self.reject()
+    def test_provider_debt_rejected(self): self.m['authorization']['preAttestationSetup']['healthyPreflight']['baseDebtWei']=1;self.reject()
+    def test_fee_ceiling_enforced(self): self.m['authorization']['preAttestationSetup']['healthyPreflight']['l1UpperBoundWei']=10**16;self.reject()
+    def test_ordinary_activation_remains_held(self):
+        with self.assertRaises((ValueError,KeyError,TypeError)): v.validate_stage6_recovery(self.m,'broadcast')
+
+
+class Stage6PreAttestationSigningTests(unittest.TestCase):
+    def setUp(self): self.m=read('test/fixtures/m4e2.stage6.preattest.signing-ready.json')
+    def validate(self): v.validate_stage6_recovery(self.m,'preattest-signing')
+    def reject(self):
+        with self.assertRaises((ValueError,KeyError,TypeError)): self.validate()
+    def test_setup_receipts_and_plan_pass(self): self.validate()
+    def test_healthy_receipt_required(self): self.m['authorization']['preAttestationSetup']['healthyReceipt']=None;self.reject()
+    def test_source_finality_required(self): self.m['authorization']['preAttestationSetup']['sourceQualification']['operatorReportedBothProvidersPassed']=False;self.reject()
+    def test_callback_subscription_required(self): self.m['authorization']['renewalSigningReadiness']['uniqueFinancialSubscription']=False;self.reject()
+    def test_committee_availability_required(self): self.m['authorization']['preAttestationSetup']['attestorsAvailable']=2;self.reject()
+    def test_pending_nonce_rejected(self): self.m['authorization']['renewalSigningReadiness']['rootNoncePending']=32;self.reject()
+    def test_evidence_reserve_required(self): self.m['authorization']['renewalSigningReadiness']['baseReserveWei']=0;self.reject()
+    def test_oracle_must_cover_full_window(self): self.m['authorization']['renewalSigningReadiness']['oracleUpdatedAt']=1;self.reject()
+    def test_no_prior_signal_allowed(self): self.m['authorization']['renewalSigningReadiness']['generation']=1;self.reject()
+    def test_fee_plan_ceiling_enforced(self): self.m['authorization']['renewalSigningReadiness']['remainingFeePlan'][0]['l1UpperBoundWei']=10**17;self.reject()
+    def test_ordinary_activation_remains_held(self):
+        with self.assertRaises((ValueError,KeyError,TypeError)): v.validate_stage6_recovery(self.m,'broadcast')
+
+
+class Stage6AdditionalOracleAmendmentTests(Stage6FinalRenewalAmendmentTests):
+    def setUp(self):
+        super().setUp()
+        self.m['expenditure']['additionalOracleAuthorizedAmendment']={'status':'operator-approved-conditional','approvalEvidence':'User explicitly authorized one additional oracle refresh at the unchanged price.','maxTransactions':1,'price':1_000_000_000_000,'individualCeilingWei':25_000_000_000_000,'previousBaseRootCeilingWei':505_000_000_000_000,'revisedBaseRootCeilingWei':530_000_000_000_000,'previousRootAggregateWei':1_553_000_000_000_000,'revisedRootAggregateWei':1_578_000_000_000_000}
+        self.m['expenditure']['baseRootCeilingWei']=530_000_000_000_000
+        self.m['expenditure']['additionalRootExpenditureCeilingWei']=1_578_000_000_000_000
+    def test_additional_oracle_scope_passes(self): self.validate()
+    def test_extra_oracle_not_permitted(self): self.m['expenditure']['additionalOracleAuthorizedAmendment']['maxTransactions']=2; self.reject()
+    def test_extra_oracle_price_fixed(self): self.m['expenditure']['additionalOracleAuthorizedAmendment']['price']+=1; self.reject()
+    def test_extra_oracle_ceiling_fixed(self): self.m['expenditure']['additionalOracleAuthorizedAmendment']['individualCeilingWei']+=1; self.reject()
+
+
+class Stage6AdditionalOraclePreflightTests(unittest.TestCase):
+    def setUp(self): self.m=read('test/fixtures/m4e2.stage6.additional-oracle-ready.json')
+    def validate(self): v.validate_stage6_recovery(self.m,'additional-oracle')
+    def reject(self):
+        with self.assertRaises((ValueError,KeyError,TypeError)): self.validate()
+    def test_exact_gate_passes(self): self.validate()
+    def test_source_recheck_required(self): self.m['authorization']['streamlinedFinalPreparation']['sourceQualificationFresh']=False;self.reject()
+    def test_distinct_provider_confirmation_required(self): self.m['authorization']['streamlinedFinalPreparation']['distinctProvidersConfirmed']=False;self.reject()
+    def test_operator_session_required(self): self.m['authorization']['streamlinedFinalPreparation']['operatorAndAttestorsReady']=False;self.reject()
+    def test_fee_disclosure_approval_required(self): self.m['authorization']['streamlinedFinalPreparation']['feeDisclosureApproved']=False;self.reject()
+    def test_no_duplicate_refresh(self): self.m['authorization']['additionalOracleRefresh']['receipt']={'status':'0x1'};self.reject()
+    def test_pending_nonce_rejected(self): self.m['authorization']['additionalOracleRefresh']['preflight']['noncePending']=32;self.reject()
+    def test_price_immutable(self): self.m['authorization']['additionalOracleRefresh']['preflight']['price']+=1;self.reject()
+    def test_provider_debt_rejected(self): self.m['authorization']['additionalOracleRefresh']['preflight']['baseDebtWei']=1;self.reject()
+    def test_ceiling_enforced(self): self.m['authorization']['additionalOracleRefresh']['preflight']['l1UpperBoundWei']=10**17;self.reject()
+    def test_activation_remains_held(self):
+        with self.assertRaises((ValueError,KeyError,TypeError)): v.validate_stage6_recovery(self.m,'broadcast')
+
+
 if __name__ == '__main__':
     unittest.main()
