@@ -51,8 +51,9 @@ export default async function Dashboard({ params, searchParams }: Props) {
           <div className="console-actions"><ThemeToggle /><WalletControl /></div>
         </div>
       </div>
-      <Navigation live={live} />
     </header>
+    <div className="console-layout">
+      <Navigation live={live} />
     <div className="workspace">
       <main id="main" className={view === 'overview' ? 'dashboard dashboard-overview' : 'dashboard'} tabIndex={-1}>
         <PageHeader title={copy.title}>{live ? liveDescriptions[view] : copy.description}</PageHeader>
@@ -70,6 +71,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
         {historicalOverview ? <HistoricalOverview /> : demo ? <DashboardContent view={view} agreementId={section[1]} overview={demo} /> : <LiveFinancial view={view} agreementId={section[1]} />}
       </main>
       <footer className="brand-footer console-footer"><Brand size={24} /></footer>
+    </div>
     </div>
   </div></WalletProvider>;
 }

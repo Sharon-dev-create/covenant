@@ -27,8 +27,8 @@
   --mkt-container: var(--cv-content);
   --mkt-container-narrow: 52rem;
   --mkt-gutter: var(--cv-page-padding);
-  --mkt-section-y: clamp(4.5rem, 8vw, 8rem);
-  --mkt-section-y-tight: clamp(3rem, 5vw, 5rem);
+  --mkt-section-y: 96px;
+  --mkt-section-y-tight: 64px;
 
   --mkt-transition: 180ms ease;
   color-scheme: dark;
@@ -84,3 +84,5 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-width: 600px) { .marketing-shell { --mkt-section-y: 72px; --mkt-section-y-tight: 48px; } }

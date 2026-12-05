@@ -5,7 +5,7 @@
   --cv-base: #0B090D; --cv-text: #F4F0EA; --cv-accent: #A855F7;
   --cv-surface: #1A151F; --cv-support: #B8B1BE;
   --cv-display: clamp(40px, 4.45vw, 64px); --cv-heading: clamp(24px, 2.23vw, 32px);
-  --cv-body: 16px; --cv-small: 14px; --cv-content: 1200px;
+  --cv-body: 16px; --cv-small: 14px; --cv-content: 1200px; --cv-nav-width: 220px;
   --cv-page-padding: 48px; --cv-radius: 2px; --cv-control-height: 48px;
   --cv-space-1: 4px; --cv-space-2: 8px; --cv-space-3: 12px; --cv-space-4: 16px;
   --cv-space-6: 24px; --cv-space-8: 32px; --cv-space-12: 48px; --cv-space-16: 64px;

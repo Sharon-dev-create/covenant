@@ -1,0 +1,98 @@
+[
+  {
+    "name": "homepage",
+    "path": "/",
+    "width": 375,
+    "height": 2493
+  },
+  {
+    "name": "homepage",
+    "path": "/",
+    "width": 1440,
+    "height": 1973
+  },
+  {
+    "name": "dashboard",
+    "path": "/dashboard",
+    "width": 375,
+    "height": 2281
+  },
+  {
+    "name": "dashboard",
+    "path": "/dashboard",
+    "width": 1440,
+    "height": 1489
+  },
+  {
+    "name": "agreements",
+    "path": "/dashboard/agreements",
+    "width": 375,
+    "height": 944
+  },
+  {
+    "name": "agreements",
+    "path": "/dashboard/agreements",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "name": "create",
+    "path": "/dashboard/agreements/create?mode=live",
+    "width": 375,
+    "height": 2185
+  },
+  {
+    "name": "create",
+    "path": "/dashboard/agreements/create?mode=live",
+    "width": 1440,
+    "height": 1069
+  },
+  {
+    "name": "liquidity",
+    "path": "/dashboard/liquidity",
+    "width": 375,
+    "height": 1097
+  },
+  {
+    "name": "liquidity",
+    "path": "/dashboard/liquidity",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "name": "collateral",
+    "path": "/dashboard/collateral",
+    "width": 375,
+    "height": 934
+  },
+  {
+    "name": "collateral",
+    "path": "/dashboard/collateral",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "name": "activity",
+    "path": "/dashboard/activity",
+    "width": 375,
+    "height": 1149
+  },
+  {
+    "name": "activity",
+    "path": "/dashboard/activity",
+    "width": 1440,
+    "height": 962
+  },
+  {
+    "name": "demo",
+    "path": "/dashboard/demo",
+    "width": 375,
+    "height": 4578
+  },
+  {
+    "name": "demo",
+    "path": "/dashboard/demo",
+    "width": 1440,
+    "height": 2356
+  }
+]

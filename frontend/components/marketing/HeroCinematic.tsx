@@ -13,11 +13,9 @@ export function HeroCinematic() {
         <div className={styles.copy}>
           <div className={styles.eyebrowRow}>
             <p className={styles.eyebrow}>
-              <span className={styles.eyebrowRule} aria-hidden="true" />
               Covenant / Cross-Chain Liquidity Backstop Protocol
             </p>
             <p className={styles.testnet}>
-              <span className={styles.testnetMark} aria-hidden="true" />
               Testnet demonstration · Writes disabled
             </p>
           </div>

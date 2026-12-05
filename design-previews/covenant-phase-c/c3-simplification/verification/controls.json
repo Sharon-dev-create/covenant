@@ -1,0 +1,3866 @@
+[
+  {
+    "url": "/",
+    "width": 320,
+    "documentWidth": 305,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Open navigation",
+        "height": 48,
+        "width": 79.171875
+      }
+    ]
+  },
+  {
+    "url": "/",
+    "width": 375,
+    "documentWidth": 360,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Open navigation",
+        "height": 48,
+        "width": 79.171875
+      }
+    ]
+  },
+  {
+    "url": "/",
+    "width": 425,
+    "documentWidth": 410,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Open navigation",
+        "height": 48,
+        "width": 79.171875
+      }
+    ]
+  },
+  {
+    "url": "/",
+    "width": 768,
+    "documentWidth": 753,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Open navigation",
+        "height": 48,
+        "width": 79.171875
+      }
+    ]
+  },
+  {
+    "url": "/",
+    "width": 1024,
+    "documentWidth": 1009,
+    "controls": []
+  },
+  {
+    "url": "/",
+    "width": 1440,
+    "documentWidth": 1425,
+    "controls": []
+  },
+  {
+    "url": "/",
+    "width": 1920,
+    "documentWidth": 1905,
+    "controls": []
+  },
+  {
+    "url": "/dashboard",
+    "width": 320,
+    "documentWidth": 305,
+    "railWidth": 265,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Explore the execution ↗",
+        "height": 48,
+        "width": 200.796875
+      }
+    ]
+  },
+  {
+    "url": "/dashboard",
+    "width": 375,
+    "documentWidth": 360,
+    "railWidth": 320,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Explore the execution ↗",
+        "height": 48,
+        "width": 200.796875
+      }
+    ]
+  },
+  {
+    "url": "/dashboard",
+    "width": 425,
+    "documentWidth": 410,
+    "railWidth": 370,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Explore the execution ↗",
+        "height": 48,
+        "width": 200.796875
+      }
+    ]
+  },
+  {
+    "url": "/dashboard",
+    "width": 768,
+    "documentWidth": 753,
+    "railWidth": 657,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 67.234375
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 129.28125
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 62.65625
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 69.9375
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 114.65625
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 152.703125
+      },
+      {
+        "tag": "A",
+        "label": "Explore the execution ↗",
+        "height": 48,
+        "width": 200.796875
+      }
+    ]
+  },
+  {
+    "url": "/dashboard",
+    "width": 1024,
+    "documentWidth": 1009,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Explore the execution ↗",
+        "height": 48,
+        "width": 200.796875
+      }
+    ]
+  },
+  {
+    "url": "/dashboard",
+    "width": 1440,
+    "documentWidth": 1425,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Explore the execution ↗",
+        "height": 48,
+        "width": 200.796875
+      }
+    ]
+  },
+  {
+    "url": "/dashboard",
+    "width": 1920,
+    "documentWidth": 1905,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Explore the execution ↗",
+        "height": 48,
+        "width": 200.796875
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 320,
+    "documentWidth": 305,
+    "railWidth": 265,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 120.5
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 375,
+    "documentWidth": 360,
+    "railWidth": 320,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 148
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 425,
+    "documentWidth": 410,
+    "railWidth": 370,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 48,
+        "width": 173
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 768,
+    "documentWidth": 768,
+    "railWidth": 672,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 67.234375
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 129.28125
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 62.65625
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 69.9375
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 114.65625
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 152.703125
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 1024,
+    "documentWidth": 1024,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 1440,
+    "documentWidth": 1440,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 1920,
+    "documentWidth": 1920,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements/create?mode=live",
+    "width": 320,
+    "documentWidth": 305,
+    "railWidth": 265,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "height": 48,
+        "width": 216.1875
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "height": 48,
+        "width": 265
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "height": 48,
+        "width": 215.28125
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "height": 48,
+        "width": 240.65625
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "height": 48,
+        "width": 139.421875
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "height": 48,
+        "width": 121.203125
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "height": 48,
+        "width": 158.90625
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements/create?mode=live",
+    "width": 375,
+    "documentWidth": 360,
+    "railWidth": 320,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 148
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "height": 48,
+        "width": 216.1875
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "height": 48,
+        "width": 275.015625
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "height": 48,
+        "width": 215.28125
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "height": 48,
+        "width": 240.65625
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "height": 48,
+        "width": 139.421875
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "height": 48,
+        "width": 121.203125
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "height": 48,
+        "width": 158.90625
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements/create?mode=live",
+    "width": 425,
+    "documentWidth": 410,
+    "railWidth": 370,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "height": 48,
+        "width": 216.1875
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "height": 48,
+        "width": 275.015625
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "height": 48,
+        "width": 215.28125
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "height": 48,
+        "width": 240.65625
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "height": 48,
+        "width": 139.421875
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "height": 48,
+        "width": 121.203125
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "height": 48,
+        "width": 158.90625
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements/create?mode=live",
+    "width": 768,
+    "documentWidth": 753,
+    "railWidth": 657,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 67.234375
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 129.28125
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 62.65625
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 69.9375
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 114.65625
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 152.703125
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "height": 48,
+        "width": 216.1875
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "height": 48,
+        "width": 275.015625
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "height": 48,
+        "width": 215.28125
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "height": 48,
+        "width": 240.65625
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "height": 48,
+        "width": 139.421875
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "height": 48,
+        "width": 121.203125
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "height": 48,
+        "width": 158.90625
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements/create?mode=live",
+    "width": 1024,
+    "documentWidth": 1009,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "height": 48,
+        "width": 216.1875
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "height": 48,
+        "width": 275.015625
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "height": 48,
+        "width": 215.28125
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "height": 48,
+        "width": 240.65625
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "height": 48,
+        "width": 139.421875
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "height": 48,
+        "width": 121.203125
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "height": 48,
+        "width": 158.90625
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements/create?mode=live",
+    "width": 1440,
+    "documentWidth": 1425,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "height": 48,
+        "width": 216.1875
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "height": 48,
+        "width": 275.015625
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "height": 48,
+        "width": 215.28125
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "height": 48,
+        "width": 240.65625
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "height": 48,
+        "width": 139.421875
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "height": 48,
+        "width": 121.203125
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "height": 48,
+        "width": 158.90625
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements/create?mode=live",
+    "width": 1920,
+    "documentWidth": 1905,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "height": 48,
+        "width": 216.1875
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "height": 48,
+        "width": 275.015625
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "height": 48,
+        "width": 215.28125
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "height": 48,
+        "width": 202
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "height": 48,
+        "width": 240.65625
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "height": 48,
+        "width": 139.421875
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "height": 48,
+        "width": 121.203125
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "height": 48,
+        "width": 158.90625
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 320,
+    "documentWidth": 305,
+    "railWidth": 265,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 120.5
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 375,
+    "documentWidth": 360,
+    "railWidth": 320,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 148
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 425,
+    "documentWidth": 410,
+    "railWidth": 370,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 48,
+        "width": 173
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 768,
+    "documentWidth": 768,
+    "railWidth": 672,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 67.234375
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 129.28125
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 62.65625
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 69.9375
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 114.65625
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 152.703125
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 1024,
+    "documentWidth": 1024,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 1440,
+    "documentWidth": 1440,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 1920,
+    "documentWidth": 1920,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 320,
+    "documentWidth": 305,
+    "railWidth": 265,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 120.5
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 375,
+    "documentWidth": 360,
+    "railWidth": 320,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 148
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 425,
+    "documentWidth": 410,
+    "railWidth": 370,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 48,
+        "width": 173
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 768,
+    "documentWidth": 768,
+    "railWidth": 672,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 67.234375
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 129.28125
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 62.65625
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 69.9375
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 114.65625
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 152.703125
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 1024,
+    "documentWidth": 1024,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 1440,
+    "documentWidth": 1440,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 1920,
+    "documentWidth": 1920,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 320,
+    "documentWidth": 305,
+    "railWidth": 265,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 120.5
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 375,
+    "documentWidth": 360,
+    "railWidth": 320,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 148
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 425,
+    "documentWidth": 410,
+    "railWidth": 370,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 48,
+        "width": 173
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 768,
+    "documentWidth": 753,
+    "railWidth": 657,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 67.234375
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 129.28125
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 62.65625
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 69.9375
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 114.65625
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 152.703125
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 1024,
+    "documentWidth": 1024,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 1440,
+    "documentWidth": 1440,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 1920,
+    "documentWidth": 1920,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 320,
+    "documentWidth": 305,
+    "railWidth": 265,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 120.5
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 120.5
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 375,
+    "documentWidth": 360,
+    "railWidth": 320,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 58.59375,
+        "width": 148
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 58.59375,
+        "width": 148
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 425,
+    "documentWidth": 410,
+    "railWidth": 370,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 48,
+        "width": 173
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 48,
+        "width": 173
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 768,
+    "documentWidth": 753,
+    "railWidth": 657,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 67.234375
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 129.28125
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 62.65625
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 69.9375
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 114.65625
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 152.703125
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 1024,
+    "documentWidth": 1009,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 1440,
+    "documentWidth": 1425,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 1920,
+    "documentWidth": 1905,
+    "railWidth": 220,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "height": 48,
+        "width": 42.390625
+      },
+      {
+        "tag": "SELECT",
+        "label": "Wallet network",
+        "height": 48,
+        "width": 169
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Disconnect",
+        "height": 48,
+        "width": 103.765625
+      },
+      {
+        "tag": "A",
+        "label": "Overview",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Credit agreements",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Liquidity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Collateral",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Reactive activity",
+        "height": 54.390625,
+        "width": 220
+      },
+      {
+        "tag": "A",
+        "label": "Guided demonstration",
+        "height": 54.390625,
+        "width": 220
+      }
+    ]
+  }
+]

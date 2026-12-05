@@ -26,3 +26,8 @@ Working tree based on `cd6f7b7`. This report describes the current uncommitted w
 ## Phase C2 color follow-up
 
 See [C2 color audit](c2-color/COLOR-AUDIT.md), its source findings, computed-color and contrast evidence, and the browser captures. The sampled dark palette uses the approved colors; the existing light palette remains a separate approval decision. Phase C3 and the overall Phase C requirements are not closed by this color milestone.
+
+
+## Phase C3 simplification follow-up
+
+See [C3 simplification audit](c3-simplification/SIMPLIFICATION-AUDIT.md) and its before/after and computed evidence. C3 is not ready for approval: the immediate-C2 unsigned-draft baseline remains unavailable.

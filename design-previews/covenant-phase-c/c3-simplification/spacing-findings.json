@@ -1,0 +1,1658 @@
+[
+  {
+    "file": "app/globals.css",
+    "line_before": 23,
+    "original": ".6rem 1rem",
+    "replacement": "8px 16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 32,
+    "original": ".6rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 34,
+    "original": ".6rem 1.2rem",
+    "replacement": "8px 20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 34,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 37,
+    "original": ".55rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 37,
+    "original": ".42rem .85rem",
+    "replacement": "8px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 40,
+    "original": "1.2rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 45,
+    "original": "clamp(1rem, 4vw, 3rem)",
+    "replacement": "clamp(16px, 4vw, 48px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 46,
+    "original": ".8rem 1.5rem",
+    "replacement": "12px 24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 46,
+    "original": "1.15rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 47,
+    "original": ".65rem 1.35rem",
+    "replacement": "12px 20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 48,
+    "original": ".5rem .8rem",
+    "replacement": "8px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 49,
+    "original": "clamp(.7rem, 2.4vw, 2.2rem)",
+    "replacement": "clamp(12px, 2.4vw, 36px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 50,
+    "original": ".45rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 50,
+    "original": ".45rem .1rem",
+    "replacement": "8px 4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 54,
+    "original": ".4rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 62,
+    "original": ".4rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 63,
+    "original": "1.35rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 63,
+    "original": "clamp(1.4rem, 3vw, 2.25rem) 3rem",
+    "replacement": "clamp(24px, 3vw, 36px) 48px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 64,
+    "original": ".6rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 67,
+    "original": ".3rem .75rem",
+    "replacement": "4px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 67,
+    "original": ".55rem .8rem",
+    "replacement": "8px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 69,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 71,
+    "original": "clamp(1rem, 3vw, 2rem)",
+    "replacement": "clamp(16px, 3vw, 32px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 73,
+    "original": ".4rem 1rem",
+    "replacement": "8px 16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 73,
+    "original": ".85rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 76,
+    "original": ".9rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 80,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 81,
+    "original": ".4rem .75rem",
+    "replacement": "8px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 81,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 82,
+    "original": ".45rem 0",
+    "replacement": "8px 0",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 85,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 88,
+    "original": ".25rem .8rem",
+    "replacement": "4px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 88,
+    "original": ".5rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 89,
+    "original": ".5rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 91,
+    "original": "0 0 1rem",
+    "replacement": "0 0 16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 93,
+    "original": "0 .35rem",
+    "replacement": "0 4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 94,
+    "original": "0 .25rem 1.15rem 1rem",
+    "replacement": "0 4px 20px 16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 96,
+    "original": ".3rem",
+    "replacement": "4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 97,
+    "original": ".35rem .75rem",
+    "replacement": "4px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 97,
+    "original": ".45rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 98,
+    "original": ".2rem",
+    "replacement": "4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 99,
+    "original": ".5rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 103,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 104,
+    "original": ".8rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 105,
+    "original": ".25rem 0",
+    "replacement": "4px 0",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 108,
+    "original": ".6rem .4rem",
+    "replacement": "8px 8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 111,
+    "original": "1.3rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 112,
+    "original": ".35rem 0 .55rem .25rem",
+    "replacement": "4px 0 8px 4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 113,
+    "original": ".75rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 118,
+    "original": "0 clamp(1rem, 4vw, 3rem)",
+    "replacement": "0 clamp(16px, 4vw, 48px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 124,
+    "original": ".75rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 124,
+    "original": "1.35rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 125,
+    "original": "clamp(1rem, 2.5vw, 2rem)",
+    "replacement": "clamp(16px, 2.5vw, 32px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 125,
+    "original": "clamp(1.5rem, 3vw, 2.5rem)",
+    "replacement": "clamp(24px, 3vw, 40px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 127,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 128,
+    "original": "1.15rem 0",
+    "replacement": "20px 0",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 129,
+    "original": ".85rem 0 0",
+    "replacement": "12px 0 0",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 129,
+    "original": ".65rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 130,
+    "original": ".75rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 131,
+    "original": ".25rem",
+    "replacement": "4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 132,
+    "original": "1.2rem 1.5rem",
+    "replacement": "20px 24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 135,
+    "original": "0 .7rem",
+    "replacement": "0 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 147,
+    "original": ".55rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 152,
+    "original": ".55rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 157,
+    "original": ".45rem .65rem",
+    "replacement": "8px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 166,
+    "original": "2rem",
+    "replacement": "32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 167,
+    "original": ".65rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 167,
+    "original": ".85rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 168,
+    "original": ".3rem",
+    "replacement": "4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 169,
+    "original": ".65rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 169,
+    "original": ".65rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 171,
+    "original": ".8rem 0",
+    "replacement": "12px 0",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 172,
+    "original": ".75rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 173,
+    "original": "1.25rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 177,
+    "original": "1.4rem",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 178,
+    "original": ".7rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 184,
+    "original": ".3rem",
+    "replacement": "4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 185,
+    "original": ".7rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 186,
+    "original": ".8rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 186,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 187,
+    "original": ".2rem 0",
+    "replacement": "4px 0",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 188,
+    "original": ".4rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 192,
+    "original": ".4rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 208,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 209,
+    "original": ".85rem 1.6rem",
+    "replacement": "12px 24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 214,
+    "original": "clamp(.75rem, 2.5vw, 2.5rem)",
+    "replacement": "clamp(12px, 2.5vw, 40px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 219,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 220,
+    "original": "1.3rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 221,
+    "original": ".4rem .25rem",
+    "replacement": "8px 4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 224,
+    "original": "1.3rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 224,
+    "original": "clamp(1.1rem, 2.4vw, 1.65rem)",
+    "replacement": "clamp(16px, 2.4vw, 28px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 225,
+    "original": ".35rem",
+    "replacement": "4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 229,
+    "original": ".65rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 229,
+    "original": ".7rem .85rem",
+    "replacement": "12px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 238,
+    "original": ".25rem .8rem",
+    "replacement": "4px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 248,
+    "original": ".8rem .75rem",
+    "replacement": "12px 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 249,
+    "original": ".85rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 251,
+    "original": ".8rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 260,
+    "original": "1.4rem",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 262,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 262,
+    "original": "clamp(1.3rem, 3.4vw, 3rem)",
+    "replacement": "clamp(20px, 3.4vw, 48px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 264,
+    "original": ".45rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 268,
+    "original": ".8rem 1.3rem",
+    "replacement": "12px 20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 268,
+    "original": ".5rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 269,
+    "original": ".8rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 270,
+    "original": ".8rem 1rem",
+    "replacement": "12px 16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 273,
+    "original": ".65rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 273,
+    "original": "clamp(1.3rem, 3vw, 2.5rem)",
+    "replacement": "clamp(20px, 3vw, 40px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 275,
+    "original": ".7rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 276,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 276,
+    "original": ".65rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 278,
+    "original": ".8rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 278,
+    "original": ".6rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 279,
+    "original": ".25rem",
+    "replacement": "4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 282,
+    "original": ".55rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 287,
+    "original": "1.5rem",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 288,
+    "original": ".45rem 0",
+    "replacement": "8px 0",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 290,
+    "original": ".6rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 291,
+    "original": ".9rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 291,
+    "original": ".3rem 0 .75rem",
+    "replacement": "4px 0 12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 293,
+    "original": ".15rem",
+    "replacement": "4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 295,
+    "original": ".8rem 1.5rem",
+    "replacement": "12px 24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 7,
+    "original": "1.25rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 9,
+    "original": "clamp(2.5rem, 5vw, 4.5rem)",
+    "replacement": "clamp(40px, 5vw, 72px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 38,
+    "original": "1.15rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 53,
+    "original": "0.6rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 100,
+    "original": "0.55rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 102,
+    "original": "1.1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 112,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 131,
+    "original": "1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 144,
+    "original": "0.5rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingFooter.module.css",
+    "line_before": 10,
+    "original": "1.25rem 2rem",
+    "replacement": "20px 32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingFooter.module.css",
+    "line_before": 11,
+    "original": "2rem",
+    "replacement": "32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingFooter.module.css",
+    "line_before": 16,
+    "original": "0.55rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingFooter.module.css",
+    "line_before": 51,
+    "original": "1.25rem",
+    "replacement": "20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingFooter.module.css",
+    "line_before": 67,
+    "original": "1.6rem",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 12,
+    "original": "clamp(1.25rem, 3vw, 3.5rem)",
+    "replacement": "clamp(20px, 3vw, 56px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 35,
+    "original": "clamp(1.5rem, 3vw, 2.9rem)",
+    "replacement": "clamp(24px, 3vw, 48px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 41,
+    "original": "0.4rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 80,
+    "original": "0.75rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 85,
+    "original": "1.1rem",
+    "replacement": "16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 93,
+    "original": "0.65rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 95,
+    "original": "0.45rem 0.1rem",
+    "replacement": "8px 4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 107,
+    "original": "0.28rem",
+    "replacement": "4px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 132,
+    "original": "0.35rem 1rem",
+    "replacement": "4px 16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 25,
+    "original": "clamp(3.25rem, 7vh, 6rem) clamp(2.5rem, 5vh, 4rem)",
+    "replacement": "clamp(52px, 7vh, 96px) clamp(40px, 5vh, 64px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 40,
+    "original": "0.6rem 1.4rem",
+    "replacement": "8px 24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 41,
+    "original": "clamp(1.6rem, 3vw, 2.4rem)",
+    "replacement": "clamp(24px, 3vw, 40px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 48,
+    "original": "0.55rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 95,
+    "original": "clamp(1rem, 2vw, 1.75rem)",
+    "replacement": "clamp(16px, 2vw, 28px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 103,
+    "original": "0.8rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 104,
+    "original": "clamp(1.6rem, 3vw, 2.25rem)",
+    "replacement": "clamp(24px, 3vw, 36px)",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 114,
+    "original": "1rem 2rem",
+    "replacement": "16px 32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 115,
+    "original": "1.1rem 1.35rem",
+    "replacement": "16px 20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 121,
+    "original": "0.55rem 1.75rem",
+    "replacement": "8px 28px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 132,
+    "original": "0.55rem",
+    "replacement": "8px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 142,
+    "original": "0.65rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 185,
+    "original": "clamp(2.5rem, 7vh, 4rem) 2.5rem",
+    "replacement": "clamp(40px, 7vh, 64px) 40px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 196,
+    "original": "0.75rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 214,
+    "original": "1rem 1.25rem",
+    "replacement": "16px 20px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 224,
+    "original": "0.45rem 1rem",
+    "replacement": "8px 16px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/SectionLabel.module.css",
+    "line_before": 4,
+    "original": "0.75rem",
+    "replacement": "12px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 45,
+    "original": "clamp(16px, 4vw, 48px)",
+    "replacement": "32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 49,
+    "original": "clamp(12px, 2.4vw, 36px)",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 63,
+    "original": "clamp(24px, 3vw, 36px) 48px",
+    "replacement": "32px 48px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 71,
+    "original": "clamp(16px, 3vw, 32px)",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 118,
+    "original": "0 clamp(16px, 4vw, 48px)",
+    "replacement": "0 32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 125,
+    "original": "clamp(16px, 2.5vw, 32px)",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 125,
+    "original": "clamp(24px, 3vw, 40px)",
+    "replacement": "32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 214,
+    "original": "clamp(12px, 2.5vw, 40px)",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 224,
+    "original": "clamp(16px, 2.4vw, 28px)",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 262,
+    "original": "clamp(20px, 3.4vw, 48px)",
+    "replacement": "32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 273,
+    "original": "clamp(20px, 3vw, 40px)",
+    "replacement": "32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 9,
+    "original": "clamp(40px, 5vw, 72px)",
+    "replacement": "56px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 12,
+    "original": "clamp(20px, 3vw, 56px)",
+    "replacement": "40px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 35,
+    "original": "clamp(24px, 3vw, 48px)",
+    "replacement": "36px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 25,
+    "original": "clamp(52px, 7vh, 96px) clamp(40px, 5vh, 64px)",
+    "replacement": "72px 52px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 41,
+    "original": "clamp(24px, 3vw, 40px)",
+    "replacement": "32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 95,
+    "original": "clamp(16px, 2vw, 28px)",
+    "replacement": "24px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 104,
+    "original": "clamp(24px, 3vw, 36px)",
+    "replacement": "32px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 185,
+    "original": "clamp(40px, 7vh, 64px) 40px",
+    "replacement": "52px 40px",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/marketing-tokens.css",
+    "line_before": 30,
+    "original": "clamp(4.5rem, 8vw, 8rem)",
+    "replacement": "96px; 72px on narrow screens",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/marketing-tokens.css",
+    "line_before": 31,
+    "original": "clamp(3rem, 5vw, 5rem)",
+    "replacement": "64px; 48px on narrow screens",
+    "component": "active stylesheet spacing",
+    "functional": "Spacing supports grouping",
+    "classification": "Simplify"
+  }
+]

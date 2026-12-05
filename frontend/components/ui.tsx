@@ -18,12 +18,12 @@ export function TokenAmount({ value, asset = 'cMOCK' }: { value: bigint; asset?:
 }
 
 export function Network({ network }: { network: ChainKey }) {
-  const { name, color } = chains[network];
-  return <span className="network"><i className={color} aria-hidden />{name}</span>;
+  const { name } = chains[network];
+  return <span className="network">{name}</span>;
 }
 
 export function ModeIndicator({ live }: { live: boolean }) {
-  return <span className="mode"><i aria-hidden />{live ? 'Live testnet mode' : 'Demonstration mode'}</span>;
+  return <span className="mode">{live ? 'Live testnet mode' : 'Demonstration mode'}</span>;
 }
 
 export function AgreementStatus({ status }: { status: Agreement['status'] }) {

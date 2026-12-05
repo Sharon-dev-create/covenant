@@ -31,7 +31,6 @@ export function ArchitectureSection() {
             <li key={key} className={styles.item}>
               <span className={styles.index}>{String(index + 1).padStart(2, '0')}</span>
               <div className={styles.chain}>
-                <span className={styles.dot} data-chain={key} aria-hidden="true" />
                 {chain.name}
               </div>
               <h3 className={styles.role}>{chain.role}</h3>

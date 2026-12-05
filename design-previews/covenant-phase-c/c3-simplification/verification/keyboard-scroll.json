@@ -1,0 +1,17 @@
+{
+  "table": {
+    "before": 0,
+    "after": 240
+  },
+  "draft": {
+    "before": 0,
+    "after": 240
+  },
+  "input": {
+    "length": 78,
+    "caret": 78,
+    "scrollLeft": 249,
+    "scrollWidth": 426,
+    "clientWidth": 176
+  }
+}

@@ -1,0 +1,613 @@
+[
+  {
+    "file": "app/globals.css",
+    "line_before": 36,
+    "component": ".console-footer",
+    "existing": "border-top: 1px solid var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 46,
+    "component": ".console-masthead",
+    "existing": "display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .8rem 1.5rem; padding-block: 1.15rem; border-bottom: 1px solid var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 49,
+    "component": ".nav",
+    "existing": "display: flex; flex-wrap: wrap; column-gap: clamp(.7rem, 2.4vw, 2.2rem); border-bottom: 1px solid var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 69,
+    "component": ".panel",
+    "existing": "min-width: 0; border-top: 1px solid var(--line); padding-block: 1rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 72,
+    "component": ".ledger-exposure",
+    "existing": "border-left: 1px solid var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 138,
+    "component": ".ledger-exposure",
+    "existing": "border-left: 0; border-top: 1px solid var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 73,
+    "component": ".ledger-exposure dl > div",
+    "existing": "display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; border-bottom: 1px solid var(--line); padding-block: .85rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 88,
+    "component": ".allocation-legend > div, .detail-list > div",
+    "existing": "display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .8rem; border-top: 1px solid var(--line); padding-block: .5rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 104,
+    "component": ".network-grid article",
+    "existing": "border-left: 1px solid var(--line); padding-left: .8rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 108,
+    "component": "th, td",
+    "existing": "padding: .6rem .4rem; border-top: 1px solid var(--line); vertical-align: top;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 181,
+    "component": ".evidence-facts",
+    "existing": "display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 182,
+    "component": ".evidence-facts div",
+    "existing": "padding: 1rem; border: 1px solid var(--line); min-width: 0;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 186,
+    "component": ".evidence-steps li",
+    "existing": "display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: .75rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 245,
+    "component": ".dashboard .table-wrap",
+    "existing": "border: 1px solid var(--line); border-radius: 4px;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 249,
+    "component": ".dashboard .live-envelope",
+    "existing": "border-left: 2px solid var(--accent); padding-left: .85rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 250,
+    "component": ".dashboard .live-envelope pre",
+    "existing": "border: 1px solid var(--line); border-radius: 4px;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 276,
+    "component": ".historical-status div",
+    "existing": "display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: .65rem; font-size: var(--cv-small); line-height: 1.45; color: var(--muted);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 291,
+    "component": ".historical-route li",
+    "existing": "display: flex; gap: .9rem; align-items: start; border-bottom: 1px solid var(--line); padding: .3rem 0 .75rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 70,
+    "component": ".liquidity-ledger",
+    "existing": "display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); border: 1px solid var(--line); background: var(--surface);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 232,
+    "component": ".liquidity-ledger",
+    "existing": "background: var(--surface); border: 1px solid var(--line); border-radius: 4px;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 93,
+    "component": ".timeline",
+    "existing": "padding: 0; margin: 0 .35rem; list-style: none; border-left: 1px solid var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 95,
+    "component": ".timeline li::before",
+    "existing": "content: \"\"; position: absolute; left: -.27rem; top: .48rem; width: .48rem; height: .48rem; background: var(--bg); border: 1px solid var(--accent); border-radius: 50%;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 54,
+    "component": ".mode, .badge",
+    "existing": "display: inline-flex; align-items: center; gap: .4rem; width: fit-content; border-radius: .35rem; border: 1px solid var(--line); background: var(--surface-raised); color: var(--accent-text); padding: .2rem .48rem; font-size: var(--cv-small); line-height: 1.45; font-weight: 700; white-space: nowrap;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 56,
+    "component": ".badge[data-status=\"illustrative\"]",
+    "existing": "color: var(--muted); background: var(--surface-raised); border-color: var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 57,
+    "component": ".badge[data-status=\"failed\"]",
+    "existing": "color: var(--danger); border-color: var(--muted);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 58,
+    "component": ".badge[data-status=\"pending\"], .badge[data-status=\"Pending\"]",
+    "existing": "color: var(--pending); border-color: var(--muted);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 232,
+    "component": ".dashboard .panel, .dashboard .liquidity-ledger",
+    "existing": "background: var(--surface);  border-radius: 4px;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 233,
+    "component": ".dashboard .panel",
+    "existing": "padding: clamp(1rem, 2.2vw, 1.6rem);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 254,
+    "component": ".dashboard .evidence-facts",
+    "existing": "background: var(--surface);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 181,
+    "component": ".evidence-facts",
+    "existing": "display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));  border-radius: .75rem; overflow: hidden;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 254,
+    "component": ".evidence-facts",
+    "existing": "",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 182,
+    "component": ".evidence-facts div",
+    "existing": "padding: 1rem;  min-width: 0;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 186,
+    "component": ".evidence-steps li",
+    "existing": "display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; padding: 1rem; background: var(--surface);  border-radius: .75rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 253,
+    "component": ".evidence-steps li",
+    "existing": "border-radius: 4px;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 253,
+    "component": ".dashboard .evidence-steps li",
+    "existing": "",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 255,
+    "component": ".dashboard .evidence-steps li",
+    "existing": "padding: 1.2rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 261,
+    "component": ".historical-hero",
+    "existing": "display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(15rem, .75fr); border: 1px solid var(--line); background: var(--surface); border-radius: 4px; overflow: hidden;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 273,
+    "component": ".historical-status",
+    "existing": "display: flex; flex-direction: column; justify-content: center; gap: .65rem; padding: clamp(1.3rem, 3vw, 2.5rem); background: var(--surface-raised); border-left: 1px solid var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 299,
+    "component": ".historical-status",
+    "existing": "border-left: 0; border-top: 1px solid var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 282,
+    "component": ".historical-metrics article",
+    "existing": "display: grid; align-content: start; gap: .55rem; padding: 1.2rem; min-width: 0; min-height: 9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 299,
+    "component": ".historical-metrics article",
+    "existing": "padding: 1rem; min-height: 8rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 287,
+    "component": ".historical-route",
+    "existing": "display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: clamp(1.2rem, 2.5vw, 2rem);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 299,
+    "component": ".historical-route",
+    "existing": "grid-template-columns: minmax(0, 1fr);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 224,
+    "component": ".overview-proof",
+    "existing": "display: flex; align-items: center; justify-content: space-between; gap: 1.3rem; padding: clamp(1.1rem, 2.4vw, 1.65rem); background: var(--surface-raised); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 251,
+    "component": ".dashboard .live-error",
+    "existing": "padding: .8rem; border: 1px solid var(--line); border-left: 2px solid var(--danger); background: var(--surface-raised); border-radius: 4px;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 210,
+    "component": ".shell .button",
+    "existing": "border-radius: 4px; background: var(--surface);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 217,
+    "component": ".shell .mode, .shell .badge",
+    "existing": "border-radius: 4px; font-size: var(--cv-small); line-height: 1.45;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 243,
+    "component": ".dashboard .live-form input, .dashboard .live-form select, .shell .wallet-actions select",
+    "existing": "border-radius: 4px; background: var(--surface-raised); border-color: var(--line);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 270,
+    "component": ".historical-primary",
+    "existing": "padding: .8rem 1rem; border-radius: 4px; background: var(--cv-accent); color: var(--cv-base);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 229,
+    "component": ".overview-proof-link",
+    "existing": "flex: none; display: inline-flex; gap: .65rem; padding: .7rem .85rem; border: 1px solid var(--accent); border-radius: 4px; color: var(--text); font-size: var(--cv-small); line-height: 1.45; font-weight: 700;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 22,
+    "component": ".grid",
+    "existing": "display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 1px;\n  margin: 0;\n  padding: 0;\n  border-top: 1px solid var(--mkt-border);\n  border-bottom: 1px solid var(--mkt-border);\n  background: var(--mkt-border);\n  list-style: none;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 98,
+    "component": ".meta",
+    "existing": "display: grid;\n  gap: 0.55rem;\n  margin: auto 0 0;\n  padding-top: 1.1rem;\n  border-top: 1px solid var(--mkt-border);\n  font-family: var(--mkt-font-mono);\n  font-size: var(--cv-small); line-height: 1.45;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 22,
+    "component": ".grid",
+    "existing": "display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 1px;\n  margin: 0;\n  padding: 0;\n  \n  \n  \n  list-style: none;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 126,
+    "component": ".grid",
+    "existing": "grid-template-columns: minmax(0, 1fr);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 34,
+    "component": ".item",
+    "existing": "display: flex;\n  flex-direction: column;\n  min-width: 0;\n  gap: 1.15rem;\n  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem);\n  background: var(--mkt-bg);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.module.css",
+    "line_before": 130,
+    "component": ".item",
+    "existing": "gap: 1rem;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Simplify"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 127,
+    "component": ".mobilePanel",
+    "existing": "position: absolute;\n  top: 100%;\n  right: 0;\n  left: 0;\n  padding-block: 0.35rem 1rem;\n  border-bottom: 1px solid var(--mkt-border);\n  background: var(--mkt-bg);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/marketing/MarketingNav.module.css",
+    "line_before": 142,
+    "component": ".mobileLink",
+    "existing": "display: flex;\n  align-items: center;\n  min-height: 3.25rem;\n  border-bottom: 1px solid var(--mkt-border);\n  color: var(--mkt-text);\n  font-family: var(--mkt-font-mono);\n  font-size: var(--cv-small); line-height: 1.45;",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/marketing/MarketingFooter.module.css",
+    "line_before": 1,
+    "component": ".footer",
+    "existing": "border-top: 1px solid var(--mkt-border);",
+    "functional": "No, decorative grouping or separator; labels and semantics retained",
+    "action": "Simplify",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/ui.tsx",
+    "line_before": 20,
+    "component": "network and mode labels",
+    "existing": "Decorative dots duplicated written labels",
+    "functional": "No or superseded",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/navigation.tsx",
+    "line_before": 4,
+    "component": "dashboard navigation",
+    "existing": "Decorative icons duplicated link labels",
+    "functional": "No or superseded",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/marketing/ArchitectureSection.tsx",
+    "line_before": 34,
+    "component": "network list",
+    "existing": "Decorative network dots duplicated names",
+    "functional": "No or superseded",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.tsx",
+    "line_before": 16,
+    "component": "hero metadata",
+    "existing": "Decorative rule and dot",
+    "functional": "No or superseded",
+    "classification": "Remove"
+  },
+  {
+    "file": "components/HistoricalOverview.tsx",
+    "line_before": 12,
+    "component": "historical summary",
+    "existing": "Decorative status dots and uppercase label",
+    "functional": "No or superseded",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/dashboard/[[...section]]/page.tsx",
+    "line_before": 46,
+    "component": "dashboard shell",
+    "existing": "Horizontal navigation despite approved 220px rail",
+    "functional": "No or superseded",
+    "classification": "Simplify"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 37,
+    "component": "buttons",
+    "existing": "Visible boundary distinguishes secondary action",
+    "functional": "Yes",
+    "classification": "Retain for functionality or accessibility"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 152,
+    "component": "financial form inputs",
+    "existing": "Visible field boundary and focus outline",
+    "functional": "Yes",
+    "classification": "Retain for functionality or accessibility"
+  },
+  {
+    "file": "app/globals.css",
+    "line_before": 50,
+    "component": "active navigation",
+    "existing": "Active-page underline and aria-current",
+    "functional": "Yes",
+    "classification": "Retain for functionality or accessibility"
+  },
+  {
+    "file": "components/ui.tsx",
+    "line_before": 63,
+    "component": "financial tables",
+    "existing": "Focusable horizontal scrolling region",
+    "functional": "Yes",
+    "classification": "Retain for functionality or accessibility"
+  }
+]

@@ -22,7 +22,7 @@
   display: flex;
   flex: 1;
   align-items: center;
-  padding-block: clamp(3.25rem, 7vh, 6rem) clamp(2.5rem, 5vh, 4rem);
+  padding-block: 72px 52px;
   pointer-events: none;
 }
 
@@ -37,15 +37,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1.4rem;
-  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+  gap: 8px 24px;
+  margin-bottom: 32px;
 }
 
 .eyebrow,
 .testnet {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 8px;
   font-family: var(--mkt-font-mono);
   font-size: var(--cv-small); line-height: 1.45;
   font-weight: 400;
@@ -92,7 +92,7 @@
 
 .copy .lead {
   max-width: 37rem;
-  margin-top: clamp(1rem, 2vw, 1.75rem);
+  margin-top: 24px;
   color: var(--mkt-text-muted);
   font-size: var(--cv-body); line-height: 1.5;
 }
@@ -100,8 +100,8 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: clamp(1.6rem, 3vw, 2.25rem);
+  gap: 12px;
+  margin-top: 32px;
 }
 
 .footer {
@@ -111,14 +111,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
-  padding-block: 1.1rem 1.35rem;
+  gap: 16px 32px;
+  padding-block: 16px 20px;
 }
 
 .chainList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem 1.75rem;
+  gap: 8px 28px;
   color: var(--mkt-text-muted);
   font-family: var(--mkt-font-mono);
   font-size: var(--cv-small); line-height: 1.45;
@@ -129,7 +129,7 @@
 .chainList > span {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 8px;
 }
 
 .chainIndex {
@@ -139,7 +139,7 @@
 .scroll {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 12px;
   color: var(--mkt-text-muted);
   font-family: var(--mkt-font-mono);
   font-size: var(--cv-small); line-height: 1.45;
@@ -182,7 +182,7 @@
   }
 
   .inner {
-    padding-block: clamp(2.5rem, 7vh, 4rem) 2.5rem;
+    padding-block: 52px 40px;
   }
 
   .hero .title {
@@ -193,7 +193,7 @@
   .eyebrowRow {
     align-items: flex-start;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 12px;
   }
 
   .copy .lead {
@@ -211,7 +211,7 @@
   .footer {
     align-items: flex-start;
     flex-direction: column;
-    padding-block: 1rem 1.25rem;
+    padding-block: 16px 20px;
   }
 }
 
@@ -221,6 +221,6 @@
   }
 
   .chainList {
-    gap: 0.45rem 1rem;
+    gap: 8px 16px;
   }
 }
