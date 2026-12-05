@@ -1,0 +1,36 @@
+/* Covenant Phase C foundation. Font files are distributed under the SIL OFL. */
+@font-face { font-family: CovenantManrope; src: url('/fonts/Manrope-400.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: CovenantManrope; src: url('/fonts/Manrope-700.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
+:root {
+  --cv-base: #0B090D; --cv-text: #F4F0EA; --cv-accent: #A855F7;
+  --cv-surface: #1A151F; --cv-support: #B8B1BE;
+  --cv-display: clamp(40px, 4.45vw, 64px); --cv-heading: clamp(24px, 2.23vw, 32px);
+  --cv-body: 16px; --cv-small: 14px; --cv-content: 1200px;
+  --cv-page-padding: 48px; --cv-radius: 2px; --cv-control-height: 48px;
+  --cv-space-1: 4px; --cv-space-2: 8px; --cv-space-3: 12px; --cv-space-4: 16px;
+  --cv-space-6: 24px; --cv-space-8: 32px; --cv-space-12: 48px; --cv-space-16: 64px;
+  --bg: var(--cv-base); --surface: var(--cv-surface); --surface-raised: var(--cv-surface);
+  --text: var(--cv-text); --muted: var(--cv-support); --accent: var(--cv-accent);
+  --accent-ink: var(--cv-base); --brand-mark: var(--cv-text); --line: var(--cv-support);
+}
+:root[data-theme="light"] { --accent-ink: var(--cv-base); }
+@media (max-width: 600px) { :root { --cv-page-padding: 20px; } }
+body { font-family: CovenantManrope, sans-serif; }
+body { font-size: var(--cv-body); line-height: 1.5; }
+body :where(.token, td, dd, input, .wallet-account) { font-variant-numeric: tabular-nums; }
+body :where(button, input, select, textarea) { font: inherit; }
+body :where(.button, input, select, textarea) { min-height: var(--cv-control-height); border-radius: var(--cv-radius); }
+body :where(.primary, .historical-primary) { background: var(--cv-accent); color: var(--cv-base); border-color: var(--cv-accent); }
+body :where(.primary, .historical-primary):hover { background: var(--cv-text); color: var(--cv-base); }
+body :where(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--cv-accent); outline-offset: 3px; }
+body :where(button:disabled, input:disabled, select:disabled) { opacity: 1; color: var(--muted); cursor: not-allowed; }
+body :where(.badge, .mode) { border-radius: var(--cv-radius); }
+body :where(.console-header, .workspace) { max-width: var(--cv-content); padding-inline: var(--cv-page-padding); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto; animation-duration: 0.01ms; transition-duration: 0.01ms; } }
+
+/* Native inline and form text inherit the same four approved scales. */
+small { font-size: var(--cv-small); line-height: 1.45; }
+strong, b, th { font-weight: 700; }
+input, select, textarea, button { font-family: inherit; }
+/* User agents otherwise apply a monospace font to unsigned transaction drafts. */
+pre, code, kbd, samp { font-family: inherit; font-size: inherit; }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './design-system.css';
 import { initializeTheme } from '../lib/theme';
 
 export const metadata: Metadata = {

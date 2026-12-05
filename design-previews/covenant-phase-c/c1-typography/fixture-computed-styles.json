@@ -1,0 +1,1502 @@
+[
+  {
+    "url": "/dashboard",
+    "width": 375,
+    "documentWidth": 375,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Loading dashboard data…",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ],
+    "fixture": "loading"
+  },
+  {
+    "url": "/dashboard",
+    "width": 1440,
+    "documentWidth": 1440,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Loading dashboard data…",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ],
+    "fixture": "loading"
+  },
+  {
+    "url": "/dashboard",
+    "width": 375,
+    "documentWidth": 375,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "H2",
+        "className": "",
+        "text": "No records",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "P",
+        "className": "",
+        "text": "There are no records for this view.",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ],
+    "fixture": "empty"
+  },
+  {
+    "url": "/dashboard",
+    "width": 1440,
+    "documentWidth": 1440,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "H2",
+        "className": "",
+        "text": "No records",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "P",
+        "className": "",
+        "text": "There are no records for this view.",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ],
+    "fixture": "empty"
+  },
+  {
+    "url": "/dashboard",
+    "width": 375,
+    "documentWidth": 375,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "H2",
+        "className": "",
+        "text": "Request failed",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "P",
+        "className": "",
+        "text": "The data request could not be completed. Reload the pag",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ],
+    "fixture": "error"
+  },
+  {
+    "url": "/dashboard",
+    "width": 1440,
+    "documentWidth": 1440,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "H2",
+        "className": "",
+        "text": "Request failed",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "P",
+        "className": "",
+        "text": "The data request could not be completed. Reload the pag",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ],
+    "fixture": "error"
+  },
+  {
+    "url": "/dashboard",
+    "width": 375,
+    "documentWidth": 375,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "badge",
+        "text": "pending",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ],
+    "fixture": "pending"
+  },
+  {
+    "url": "/dashboard",
+    "width": 1440,
+    "documentWidth": 1440,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "badge",
+        "text": "pending",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ],
+    "fixture": "pending"
+  }
+]

@@ -68,7 +68,7 @@ function Envelope({ value }: { value: FinancialResponses['prepareLiquidity'] }) 
   return <div className="live-envelope">
     <p>Draft checked at block {value.blockNumber}. Refresh before relying on these checks.</p>
     {value.blockers.length ? <ul aria-label="Preflight blockers">{value.blockers.map(blocker => <li key={blocker}>{blocker}</li>)}</ul> : <p>Unsigned gas estimate succeeded. It excludes any additional rollup fees.</p>}
-    <details><summary>Inspect unsigned transaction draft</summary><pre>{JSON.stringify(value, null, 2)}</pre></details>
+    <details><summary>Inspect unsigned transaction draft</summary><pre tabIndex={0} aria-label="Unsigned transaction draft">{JSON.stringify(value, null, 2)}</pre></details>
   </div>;
 }
 

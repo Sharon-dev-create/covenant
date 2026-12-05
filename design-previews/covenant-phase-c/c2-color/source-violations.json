@@ -1,0 +1,114 @@
+[
+  {
+    "file": "frontend/components/marketing/marketing-tokens.css",
+    "line_before": 74,
+    "original": "rgba(139, 32, 222, 0.35)",
+    "replacement": "var(--cv-accent) selection background with var(--cv-base) foreground",
+    "reason": "opacity-derived selection color"
+  },
+  {
+    "file": "frontend/components/marketing/marketing-tokens.css",
+    "line_before": 60,
+    "original": "color: inherit on marketing anchors",
+    "replacement": "remove inherited color; allow primary button foreground",
+    "reason": "overrides button foreground in cascade"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 1,
+    "original": "--network-blue: var(--cv-accent), --network-pink: var(--cv-support), --network-mint: var(--cv-text)",
+    "replacement": "all network markers use supporting foreground",
+    "reason": "decorative network-specific colors"
+  },
+  {
+    "file": "frontend/components/marketing/ArchitectureSection.module.css",
+    "line_before": 44,
+    "original": "decorative index and network markers use accent",
+    "replacement": "supporting foreground",
+    "reason": "accent reserved for interaction"
+  },
+  {
+    "file": "frontend/components/marketing/HeroCinematic.module.css",
+    "line_before": 136,
+    "original": "decorative chain index uses accent",
+    "replacement": "supporting foreground",
+    "reason": "accent reserved for interaction"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 152,
+    "original": "placeholder color inherited from browser defaults",
+    "replacement": "var(--muted), opacity 1",
+    "reason": "uncontrolled placeholder contrast"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 67,
+    "original": "color: var(--accent-text)",
+    "replacement": "color: var(--muted)",
+    "reason": "noninteractive label"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 126,
+    "original": "color: var(--accent-text)",
+    "replacement": "color: var(--muted)",
+    "reason": "noninteractive label"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 179,
+    "original": "color: var(--accent-text)",
+    "replacement": "color: var(--muted)",
+    "reason": "noninteractive label"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 190,
+    "original": "color: var(--accent-text)",
+    "replacement": "color: var(--muted)",
+    "reason": "noninteractive label"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 225,
+    "original": "color: var(--accent-text)",
+    "replacement": "color: var(--muted)",
+    "reason": "noninteractive label"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 262,
+    "original": "color: var(--accent-text)",
+    "replacement": "color: var(--muted)",
+    "reason": "noninteractive label"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 291,
+    "original": "color: var(--accent-text)",
+    "replacement": "color: var(--muted)",
+    "reason": "noninteractive label"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 202,
+    "original": "rgba(35, 20, 40, .16) control boundary",
+    "replacement": "existing light-theme var(--muted) on controls",
+    "reason": "light input boundary measured 1.36:1"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 152,
+    "original": "native option colors left to browser defaults",
+    "replacement": "current theme text and surface",
+    "reason": "native option palette not explicitly themed"
+  },
+  {
+    "file": "frontend/app/globals.css",
+    "line_before": 29,
+    "original": "p, small use supporting text",
+    "replacement": "body paragraphs use primary text; small remains supporting",
+    "reason": "ordinary body copy inherited supporting color"
+  }
+]

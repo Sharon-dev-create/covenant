@@ -47,11 +47,9 @@
   align-items: center;
   gap: 0.55rem;
   font-family: var(--mkt-font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
-  text-transform: uppercase;
+  font-size: var(--cv-small); line-height: 1.45;
+  font-weight: 400;
+
 }
 
 .eyebrow {
@@ -62,26 +60,25 @@
   display: block;
   width: 1.6rem;
   height: 1px;
-  background: var(--mkt-purple-soft);
+  background: var(--mkt-text-muted);
   flex: none;
 }
 
 .testnet {
-  color: rgba(244, 240, 234, 0.72);
+  color: var(--cv-support);
 }
 
 .testnetMark {
   width: 0.35rem;
   height: 0.35rem;
-  background: var(--mkt-orange);
+  background: var(--mkt-text-muted);
   flex: none;
 }
 
 .hero .title {
   max-width: 16ch;
-  font-size: clamp(3rem, 5.7vw, 5.9rem);
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  font-size: var(--cv-display); line-height: 1.08;
+
 }
 
 .titleLine {
@@ -90,15 +87,14 @@
 
 .hero .title em {
   font-style: italic;
-  color: rgba(244, 240, 234, 0.78);
+  color: var(--cv-support);
 }
 
 .copy .lead {
   max-width: 37rem;
   margin-top: clamp(1rem, 2vw, 1.75rem);
   color: var(--mkt-text-muted);
-  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
-  line-height: 1.82;
+  font-size: var(--cv-body); line-height: 1.5;
 }
 
 .actions {
@@ -125,9 +121,9 @@
   gap: 0.55rem 1.75rem;
   color: var(--mkt-text-muted);
   font-family: var(--mkt-font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--cv-small); line-height: 1.45;
+
+
 }
 
 .chainList > span {
@@ -137,7 +133,7 @@
 }
 
 .chainIndex {
-  color: var(--mkt-purple-soft);
+  color: var(--mkt-text-muted);
 }
 
 .scroll {
@@ -146,10 +142,10 @@
   gap: 0.65rem;
   color: var(--mkt-text-muted);
   font-family: var(--mkt-font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: color var(--mkt-transition);
+  font-size: var(--cv-small); line-height: 1.45;
+
+
+
 }
 
 .footer .scroll {
@@ -191,7 +187,7 @@
 
   .hero .title {
     max-width: 100%;
-    font-size: clamp(2.75rem, 13vw, 4.25rem);
+    font-size: var(--cv-display); line-height: 1.08;
   }
 
   .eyebrowRow {
@@ -201,7 +197,6 @@
   }
 
   .copy .lead {
-    line-height: 1.75;
   }
 
   .actions {
@@ -222,7 +217,7 @@
 
 @media (max-width: 380px) {
   .hero .title {
-    font-size: clamp(2.35rem, 11.8vw, 3.4rem);
+    font-size: var(--cv-display); line-height: 1.08;
   }
 
   .chainList {

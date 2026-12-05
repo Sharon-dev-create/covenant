@@ -1,0 +1,1101 @@
+[
+  {
+    "width": 320,
+    "items": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "items": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      }
+    ]
+  },
+  {
+    "width": 425,
+    "items": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "items": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "items": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "items": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "items": [
+      {
+        "tag": "BUTTON",
+        "label": "Light theme",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "collateralAmount",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "cap",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "autonomousRepayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maxHealth",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "borrowerNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "lenderNonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "consentDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "drawDeadline",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "maturity",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "grace",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "INPUT",
+        "label": "ltvBps",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate and prepare typed data",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sign as lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Submit registration",
+        "family": "CovenantManrope, sans-serif",
+        "size": "14px",
+        "weight": "700",
+        "lineHeight": "20.3px"
+      }
+    ]
+  }
+]

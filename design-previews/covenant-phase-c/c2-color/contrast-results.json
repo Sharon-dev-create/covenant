@@ -1,0 +1,37 @@
+{
+  "dark_routes": {
+    "sampled_text_elements": 2865,
+    "minimum_ratio": 4.533,
+    "text_failures": []
+  },
+  "light_routes": {
+    "sampled_text_elements": 222,
+    "minimum_ratio": 5.011,
+    "text_failures": []
+  },
+  "connected_wallet_and_status": {
+    "sampled_text_elements": 595,
+    "minimum_ratio": 4.533,
+    "text_failures": []
+  },
+  "read_state_fixtures": {
+    "sampled_text_elements": 588,
+    "minimum_ratio": 4.533,
+    "text_failures": []
+  },
+  "expanded_mobile_navigation": {
+    "sampled_text_elements": 216,
+    "minimum_ratio": 5.011,
+    "text_failures": []
+  },
+  "non_text_samples": {
+    "dark_focus_accent_on_surface": 4.533,
+    "dark_focus_accent_on_base": 5.011,
+    "light_input_border_on_field": 5.689,
+    "light_input_before_correction": 1.36,
+    "light_accent_on_field": 3.348,
+    "dark_placeholder_on_surface": 8.6,
+    "light_placeholder_on_field": 5.689,
+    "method": "computed styles and WCAG relative luminance; native OS popup rendering may vary"
+  }
+}

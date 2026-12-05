@@ -1,0 +1,3593 @@
+[
+  {
+    "width": 320,
+    "wallet": {
+      "address": "0x1111…1111",
+      "fullAddress": "Wallet address 0x1111111111111111111111111111111111111111",
+      "tabIndex": 0,
+      "title": "0x1111111111111111111111111111111111111111",
+      "network": "base",
+      "disconnect": true,
+      "styles": [
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "20.3px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "24px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "20.3px"
+        }
+      ]
+    },
+    "switched": "unichain",
+    "disconnected": true,
+    "geometry": {
+      "documentWidth": 305,
+      "viewport": 320,
+      "items": [
+        {
+          "id": "collateral",
+          "left": 33,
+          "right": 271.078125,
+          "parentLeft": 33,
+          "parentRight": 272,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "repayment",
+          "left": 33,
+          "right": 271.078125,
+          "parentLeft": 33,
+          "parentRight": 272,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "interest",
+          "left": 33,
+          "right": 271.078125,
+          "parentLeft": 33,
+          "parentRight": 272,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "position",
+          "left": 33,
+          "right": 272,
+          "parentLeft": 33,
+          "parentRight": 272,
+          "scrollWidth": 239,
+          "clientWidth": 239,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "hash",
+          "left": 33,
+          "right": 272,
+          "parentLeft": 33,
+          "parentRight": 272,
+          "scrollWidth": 239,
+          "clientWidth": 239,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "table",
+          "left": 121.40625,
+          "right": 802,
+          "parentLeft": 109.40625,
+          "parentRight": 814,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "normal",
+          "clipped": false
+        }
+      ],
+      "table": {
+        "scrollWidth": 780,
+        "clientWidth": 237,
+        "tabIndex": 0,
+        "overflowX": "auto"
+      },
+      "draftFont": "CovenantManrope, sans-serif",
+      "draftTabIndex": 0,
+      "draftScrollWidth": 830,
+      "draftClientWidth": 221
+    },
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnected from this app. Wallet permi",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Isolated financial display fixture",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "700",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Representative synthetic values, no tran",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amounts and identifiers",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Outstanding credit and repayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Interest and token balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Position identifier",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Transaction hash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Item",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Inspect unsigned transaction draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "{ \"value\": \"1157920892373161954235709850",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "wallet": {
+      "address": "0x1111…1111",
+      "fullAddress": "Wallet address 0x1111111111111111111111111111111111111111",
+      "tabIndex": 0,
+      "title": "0x1111111111111111111111111111111111111111",
+      "network": "base",
+      "disconnect": true,
+      "styles": [
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "20.3px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "24px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "20.3px"
+        }
+      ]
+    },
+    "switched": "unichain",
+    "disconnected": true,
+    "geometry": {
+      "documentWidth": 360,
+      "viewport": 375,
+      "items": [
+        {
+          "id": "collateral",
+          "left": 33,
+          "right": 320.6875,
+          "parentLeft": 33,
+          "parentRight": 327,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "repayment",
+          "left": 33,
+          "right": 320.6875,
+          "parentLeft": 33,
+          "parentRight": 327,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "interest",
+          "left": 33,
+          "right": 320.6875,
+          "parentLeft": 33,
+          "parentRight": 327,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "position",
+          "left": 33,
+          "right": 327,
+          "parentLeft": 33,
+          "parentRight": 327,
+          "scrollWidth": 294,
+          "clientWidth": 294,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "hash",
+          "left": 33,
+          "right": 327,
+          "parentLeft": 33,
+          "parentRight": 327,
+          "scrollWidth": 294,
+          "clientWidth": 294,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "table",
+          "left": 121.40625,
+          "right": 802,
+          "parentLeft": 109.40625,
+          "parentRight": 814,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "normal",
+          "clipped": false
+        }
+      ],
+      "table": {
+        "scrollWidth": 780,
+        "clientWidth": 292,
+        "tabIndex": 0,
+        "overflowX": "auto"
+      },
+      "draftFont": "CovenantManrope, sans-serif",
+      "draftTabIndex": 0,
+      "draftScrollWidth": 830,
+      "draftClientWidth": 276
+    },
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnected from this app. Wallet permi",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Isolated financial display fixture",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "700",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Representative synthetic values, no tran",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amounts and identifiers",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Outstanding credit and repayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Interest and token balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Position identifier",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Transaction hash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Item",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Inspect unsigned transaction draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "{ \"value\": \"1157920892373161954235709850",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 425,
+    "wallet": {
+      "address": "0x1111…1111",
+      "fullAddress": "Wallet address 0x1111111111111111111111111111111111111111",
+      "tabIndex": 0,
+      "title": "0x1111111111111111111111111111111111111111",
+      "network": "base",
+      "disconnect": true,
+      "styles": [
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "20.3px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "24px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "20.3px"
+        }
+      ]
+    },
+    "switched": "unichain",
+    "disconnected": true,
+    "geometry": {
+      "documentWidth": 410,
+      "viewport": 425,
+      "items": [
+        {
+          "id": "collateral",
+          "left": 34,
+          "right": 371.28125,
+          "parentLeft": 34,
+          "parentRight": 376,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "repayment",
+          "left": 34,
+          "right": 371.28125,
+          "parentLeft": 34,
+          "parentRight": 376,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "interest",
+          "left": 34,
+          "right": 371.28125,
+          "parentLeft": 34,
+          "parentRight": 376,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "position",
+          "left": 34,
+          "right": 376,
+          "parentLeft": 34,
+          "parentRight": 376,
+          "scrollWidth": 342,
+          "clientWidth": 342,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "hash",
+          "left": 34,
+          "right": 376,
+          "parentLeft": 34,
+          "parentRight": 376,
+          "scrollWidth": 342,
+          "clientWidth": 342,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "table",
+          "left": 122.40625,
+          "right": 803,
+          "parentLeft": 110.40625,
+          "parentRight": 815,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "normal",
+          "clipped": false
+        }
+      ],
+      "table": {
+        "scrollWidth": 780,
+        "clientWidth": 340,
+        "tabIndex": 0,
+        "overflowX": "auto"
+      },
+      "draftFont": "CovenantManrope, sans-serif",
+      "draftTabIndex": 0,
+      "draftScrollWidth": 830,
+      "draftClientWidth": 324
+    },
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnected from this app. Wallet permi",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Isolated financial display fixture",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "700",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Representative synthetic values, no tran",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amounts and identifiers",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Outstanding credit and repayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Interest and token balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Position identifier",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Transaction hash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Item",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Inspect unsigned transaction draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "{ \"value\": \"1157920892373161954235709850",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "wallet": {
+      "address": "0x1111…1111",
+      "fullAddress": "Wallet address 0x1111111111111111111111111111111111111111",
+      "tabIndex": 0,
+      "title": "0x1111111111111111111111111111111111111111",
+      "network": "base",
+      "disconnect": true,
+      "styles": [
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "20.3px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "24px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "20.3px"
+        }
+      ]
+    },
+    "switched": "unichain",
+    "disconnected": true,
+    "geometry": {
+      "documentWidth": 753,
+      "viewport": 768,
+      "items": [
+        {
+          "id": "collateral",
+          "left": 48.609375,
+          "right": 703.328125,
+          "parentLeft": 48.609375,
+          "parentRight": 704.390625,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "repayment",
+          "left": 48.609375,
+          "right": 703.328125,
+          "parentLeft": 48.609375,
+          "parentRight": 704.390625,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "interest",
+          "left": 48.609375,
+          "right": 703.328125,
+          "parentLeft": 48.609375,
+          "parentRight": 704.390625,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "position",
+          "left": 48.609375,
+          "right": 677.375,
+          "parentLeft": 48.609375,
+          "parentRight": 704.390625,
+          "scrollWidth": 629,
+          "clientWidth": 629,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "hash",
+          "left": 48.609375,
+          "right": 677.375,
+          "parentLeft": 48.609375,
+          "parentRight": 704.390625,
+          "scrollWidth": 629,
+          "clientWidth": 629,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "table",
+          "left": 137.015625,
+          "right": 817.609375,
+          "parentLeft": 125.015625,
+          "parentRight": 829.609375,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "normal",
+          "clipped": false
+        }
+      ],
+      "table": {
+        "scrollWidth": 780,
+        "clientWidth": 654,
+        "tabIndex": 0,
+        "overflowX": "auto"
+      },
+      "draftFont": "CovenantManrope, sans-serif",
+      "draftTabIndex": 0,
+      "draftScrollWidth": 830,
+      "draftClientWidth": 638
+    },
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnected from this app. Wallet permi",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Isolated financial display fixture",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "700",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Representative synthetic values, no tran",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amounts and identifiers",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Outstanding credit and repayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Interest and token balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Position identifier",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Transaction hash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Item",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Inspect unsigned transaction draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "{ \"value\": \"1157920892373161954235709850",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "wallet": {
+      "address": "0x1111…1111",
+      "fullAddress": "Wallet address 0x1111111111111111111111111111111111111111",
+      "tabIndex": 0,
+      "title": "0x1111111111111111111111111111111111111111",
+      "network": "base",
+      "disconnect": true,
+      "styles": [
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "20.3px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "24px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "20.3px"
+        }
+      ]
+    },
+    "switched": "unichain",
+    "disconnected": true,
+    "geometry": {
+      "documentWidth": 1009,
+      "viewport": 1024,
+      "items": [
+        {
+          "id": "collateral",
+          "left": 64.46875,
+          "right": 896.203125,
+          "parentLeft": 64.46875,
+          "parentRight": 896.203125,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "repayment",
+          "left": 64.46875,
+          "right": 896.203125,
+          "parentLeft": 64.46875,
+          "parentRight": 896.203125,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "interest",
+          "left": 64.46875,
+          "right": 896.203125,
+          "parentLeft": 64.46875,
+          "parentRight": 896.203125,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "position",
+          "left": 315.765625,
+          "right": 944.53125,
+          "parentLeft": 64.46875,
+          "parentRight": 944.53125,
+          "scrollWidth": 629,
+          "clientWidth": 629,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "hash",
+          "left": 315.765625,
+          "right": 944.53125,
+          "parentLeft": 64.46875,
+          "parentRight": 944.53125,
+          "scrollWidth": 629,
+          "clientWidth": 629,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "table",
+          "left": 162.34375,
+          "right": 842.9375,
+          "parentLeft": 150.34375,
+          "parentRight": 943.53125,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "normal",
+          "clipped": false
+        }
+      ],
+      "table": {
+        "scrollWidth": 878,
+        "clientWidth": 878,
+        "tabIndex": 0,
+        "overflowX": "auto"
+      },
+      "draftFont": "CovenantManrope, sans-serif",
+      "draftTabIndex": 0,
+      "draftScrollWidth": 862,
+      "draftClientWidth": 862
+    },
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnected from this app. Wallet permi",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Isolated financial display fixture",
+        "family": "CovenantManrope, sans-serif",
+        "size": 45.568,
+        "weight": "700",
+        "lineHeight": "49.2134px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Representative synthetic values, no tran",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amounts and identifiers",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Outstanding credit and repayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Interest and token balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Position identifier",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Transaction hash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Item",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Inspect unsigned transaction draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "{ \"value\": \"1157920892373161954235709850",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "wallet": {
+      "address": "0x1111…1111",
+      "fullAddress": "Wallet address 0x1111111111111111111111111111111111111111",
+      "tabIndex": 0,
+      "title": "0x1111111111111111111111111111111111111111",
+      "network": "base",
+      "disconnect": true,
+      "styles": [
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "20.3px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "24px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "20.3px"
+        }
+      ]
+    },
+    "switched": "unichain",
+    "disconnected": true,
+    "geometry": {
+      "documentWidth": 1425,
+      "viewport": 1440,
+      "items": [
+        {
+          "id": "collateral",
+          "left": 406.171875,
+          "right": 1237.90625,
+          "parentLeft": 406.171875,
+          "parentRight": 1237.90625,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "repayment",
+          "left": 187.09375,
+          "right": 1018.828125,
+          "parentLeft": 187.09375,
+          "parentRight": 1018.828125,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "interest",
+          "left": 406.171875,
+          "right": 1237.90625,
+          "parentLeft": 406.171875,
+          "parentRight": 1237.90625,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "position",
+          "left": 609.140625,
+          "right": 1237.90625,
+          "parentLeft": 187.09375,
+          "parentRight": 1237.90625,
+          "scrollWidth": 629,
+          "clientWidth": 629,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "hash",
+          "left": 609.140625,
+          "right": 1237.90625,
+          "parentLeft": 187.09375,
+          "parentRight": 1237.90625,
+          "scrollWidth": 629,
+          "clientWidth": 629,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "table",
+          "left": 301.484375,
+          "right": 982.078125,
+          "parentLeft": 289.484375,
+          "parentRight": 1236.90625,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "normal",
+          "clipped": false
+        }
+      ],
+      "table": {
+        "scrollWidth": 1049,
+        "clientWidth": 1049,
+        "tabIndex": 0,
+        "overflowX": "auto"
+      },
+      "draftFont": "CovenantManrope, sans-serif",
+      "draftTabIndex": 0,
+      "draftScrollWidth": 1033,
+      "draftClientWidth": 1033
+    },
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnected from this app. Wallet permi",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Isolated financial display fixture",
+        "family": "CovenantManrope, sans-serif",
+        "size": 64,
+        "weight": "700",
+        "lineHeight": "69.12px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Representative synthetic values, no tran",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amounts and identifiers",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Outstanding credit and repayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Interest and token balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Position identifier",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Transaction hash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Item",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Inspect unsigned transaction draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "{ \"value\": \"1157920892373161954235709850",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "wallet": {
+      "address": "0x1111…1111",
+      "fullAddress": "Wallet address 0x1111111111111111111111111111111111111111",
+      "tabIndex": 0,
+      "title": "0x1111111111111111111111111111111111111111",
+      "network": "base",
+      "disconnect": true,
+      "styles": [
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "20.3px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "24px"
+        },
+        {
+          "family": "CovenantManrope, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "20.3px"
+        }
+      ]
+    },
+    "switched": "unichain",
+    "disconnected": true,
+    "geometry": {
+      "documentWidth": 1905,
+      "viewport": 1920,
+      "items": [
+        {
+          "id": "collateral",
+          "left": 646.171875,
+          "right": 1477.90625,
+          "parentLeft": 646.171875,
+          "parentRight": 1477.90625,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "repayment",
+          "left": 427.09375,
+          "right": 1258.828125,
+          "parentLeft": 427.09375,
+          "parentRight": 1258.828125,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "interest",
+          "left": 646.171875,
+          "right": 1477.90625,
+          "parentLeft": 646.171875,
+          "parentRight": 1477.90625,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "position",
+          "left": 849.140625,
+          "right": 1477.90625,
+          "parentLeft": 427.09375,
+          "parentRight": 1477.90625,
+          "scrollWidth": 629,
+          "clientWidth": 629,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "hash",
+          "left": 849.140625,
+          "right": 1477.90625,
+          "parentLeft": 427.09375,
+          "parentRight": 1477.90625,
+          "scrollWidth": 629,
+          "clientWidth": 629,
+          "overflowWrap": "anywhere",
+          "clipped": false
+        },
+        {
+          "id": "table",
+          "left": 541.484375,
+          "right": 1222.078125,
+          "parentLeft": 529.484375,
+          "parentRight": 1476.90625,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowWrap": "normal",
+          "clipped": false
+        }
+      ],
+      "table": {
+        "scrollWidth": 1049,
+        "clientWidth": 1049,
+        "tabIndex": 0,
+        "overflowX": "auto"
+      },
+      "draftFont": "CovenantManrope, sans-serif",
+      "draftTabIndex": 0,
+      "draftScrollWidth": 1033,
+      "draftClientWidth": 1033
+    },
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Historical evidence",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View live testnet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnected from this app. Wallet permi",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Isolated financial display fixture",
+        "family": "CovenantManrope, sans-serif",
+        "size": 64,
+        "weight": "700",
+        "lineHeight": "69.12px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Representative synthetic values, no tran",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amounts and identifiers",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Outstanding credit and repayment",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Interest and token balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Position identifier",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Transaction hash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0xababababababababababababababababababab",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Item",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1157920892373161954235709850086879078532",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Inspect unsigned transaction draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "{ \"value\": \"1157920892373161954235709850",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  }
+]

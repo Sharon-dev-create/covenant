@@ -1,5 +1,4 @@
 import { EditorialHeading } from './EditorialHeading';
-import { HeroArtwork } from './HeroArtwork';
 import { MarketingButton } from './MarketingButton';
 import { MarketingContainer } from './MarketingContainer';
 import styles from './HeroCinematic.module.css';
@@ -9,8 +8,6 @@ const chains = ['Base Sepolia', 'Unichain Sepolia', 'Reactive Lasna'];
 export function HeroCinematic() {
   return (
     <section id="protocol" className={styles.hero} aria-labelledby="hero-title">
-      <HeroArtwork />
-      <div className={styles.scrim} aria-hidden="true" />
 
       <MarketingContainer className={styles.inner}>
         <div className={styles.copy}>

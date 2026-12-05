@@ -23,8 +23,8 @@
 }
 
 .brand :global(.covenant-logo) {
-  font-size: 1rem;
-  letter-spacing: -0.03em;
+  font-size: var(--cv-body); line-height: 1.5;
+
 }
 
 .brand :global(.covenant-logo svg) {
@@ -37,14 +37,12 @@
 .links {
   color: var(--mkt-text-muted);
   font-family: var(--mkt-font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.07em;
-  line-height: 1.6;
-  text-transform: uppercase;
+  font-size: var(--cv-small); line-height: 1.45;
+
 }
 
 .notice {
-  color: rgba(230, 139, 85, 0.78);
+  color: var(--cv-support);
 }
 
 .links {
@@ -55,7 +53,7 @@
 
 .links a {
   color: var(--mkt-text-muted);
-  transition: color var(--mkt-transition);
+
 }
 
 .links a:hover {

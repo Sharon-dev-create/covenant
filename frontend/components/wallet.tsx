@@ -126,15 +126,15 @@ export function WalletControl() {
   const network = walletNetwork(chainId);
   return <div className="wallet">
     {account ? <div className="wallet-actions">
-      <span className="wallet-account" title={account}><Wallet size={16} aria-hidden />{account.slice(0, 6)}…{account.slice(-4)}</span>
-      <select aria-label="Wallet network" value={chainId === chains.base.id ? 'base' : chainId === chains.unichain.id ? 'unichain' : ''} disabled={pending} onChange={event => {
+      <span className="wallet-account" tabIndex={0} aria-label={`Wallet address ${account}`} title={account}><Wallet size={16} aria-hidden />{account.slice(0, 6)}…{account.slice(-4)}</span>
+      <span className="wallet-network-select"><select aria-label="Wallet network" value={chainId === chains.base.id ? 'base' : chainId === chains.unichain.id ? 'unichain' : ''} disabled={pending} onChange={event => {
         const key = event.target.value;
         if (key === 'base' || key === 'unichain') void switchChain(key);
       }}>
         <option value="" disabled>Choose testnet</option>
         <option value="base">Base Sepolia</option>
         <option value="unichain">Unichain Sepolia</option>
-      </select>
+      </select></span>
       <button className="button" type="button" disabled={pending} onClick={disconnect}>Disconnect</button>
     </div> : <button className="button wallet-button" type="button" onClick={connect} disabled={pending}><Wallet size={16} aria-hidden />{pending ? 'Connecting…' : 'Connect wallet'}</button>}
     <div role="status" className="wallet-status">{message || (pending && account ? 'Switching wallet network…' : account ? network?.name ?? 'Unsupported wallet network' : '')}</div>

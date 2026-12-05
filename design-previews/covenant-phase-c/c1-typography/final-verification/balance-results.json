@@ -1,0 +1,4608 @@
+[
+  {
+    "width": 320,
+    "documentWidth": 305,
+    "viewport": 320,
+    "hasBalance": true,
+    "amounts": [
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 33,
+        "elementRight": 272,
+        "parentLeft": 33,
+        "parentRight": 272,
+        "scrollWidth": 239,
+        "clientWidth": 239
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 33,
+        "elementRight": 128.125,
+        "parentLeft": 33,
+        "parentRight": 174.796875,
+        "scrollWidth": 95,
+        "clientWidth": 95
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 33,
+        "elementRight": 94.109375,
+        "parentLeft": 33,
+        "parentRight": 123.421875,
+        "scrollWidth": 61,
+        "clientWidth": 61
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 33,
+        "elementRight": 130.671875,
+        "parentLeft": 33,
+        "parentRight": 130.671875,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 33,
+        "elementRight": 96.046875,
+        "parentLeft": 33,
+        "parentRight": 96.046875,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,687,907,853,269,984,665,640,564,039,457,584,007,913,129.639935 cMOCK",
+        "elementLeft": 33,
+        "elementRight": 270.453125,
+        "parentLeft": 33,
+        "parentRight": 272,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      }
+    ],
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet mode",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0x1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "…",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnect",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Read vault totals and connected lender b",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet reads",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK and the market are simulated contr",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Financial submission and wallet signing ",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base vault accounting",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Refresh balances",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Managed cash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "100",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia block",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connected lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Wallet cMOCK balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Deposits, withdrawals, and commitments a",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Lender transaction preflight",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "The cMOCK spender for deposits and repay",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Action",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Check unsigned draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "documentWidth": 360,
+    "viewport": 375,
+    "hasBalance": true,
+    "amounts": [
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 33,
+        "elementRight": 327,
+        "parentLeft": 33,
+        "parentRight": 327,
+        "scrollWidth": 294,
+        "clientWidth": 294
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 185.203125,
+        "elementRight": 280.328125,
+        "parentLeft": 185.203125,
+        "parentRight": 327,
+        "scrollWidth": 95,
+        "clientWidth": 95
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 236.578125,
+        "elementRight": 297.6875,
+        "parentLeft": 236.578125,
+        "parentRight": 327,
+        "scrollWidth": 61,
+        "clientWidth": 61
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 229.328125,
+        "elementRight": 327,
+        "parentLeft": 229.328125,
+        "parentRight": 327,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 263.953125,
+        "elementRight": 327,
+        "parentLeft": 263.953125,
+        "parentRight": 327,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,687,907,853,269,984,665,640,564,039,457,584,007,913,129.639935 cMOCK",
+        "elementLeft": 33,
+        "elementRight": 319.859375,
+        "parentLeft": 33,
+        "parentRight": 327,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      }
+    ],
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet mode",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0x1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "…",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnect",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Read vault totals and connected lender b",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet reads",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK and the market are simulated contr",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Financial submission and wallet signing ",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base vault accounting",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Refresh balances",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Managed cash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "100",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia block",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connected lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Wallet cMOCK balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Deposits, withdrawals, and commitments a",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Lender transaction preflight",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "The cMOCK spender for deposits and repay",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Action",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Check unsigned draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 425,
+    "documentWidth": 410,
+    "viewport": 425,
+    "hasBalance": true,
+    "amounts": [
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 34,
+        "elementRight": 376,
+        "parentLeft": 34,
+        "parentRight": 376,
+        "scrollWidth": 342,
+        "clientWidth": 342
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 234.203125,
+        "elementRight": 329.328125,
+        "parentLeft": 234.203125,
+        "parentRight": 376,
+        "scrollWidth": 95,
+        "clientWidth": 95
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 285.578125,
+        "elementRight": 346.6875,
+        "parentLeft": 285.578125,
+        "parentRight": 376,
+        "scrollWidth": 61,
+        "clientWidth": 61
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 278.328125,
+        "elementRight": 376,
+        "parentLeft": 278.328125,
+        "parentRight": 376,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 312.953125,
+        "elementRight": 376,
+        "parentLeft": 312.953125,
+        "parentRight": 376,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,687,907,853,269,984,665,640,564,039,457,584,007,913,129.639935 cMOCK",
+        "elementLeft": 34,
+        "elementRight": 375.3125,
+        "parentLeft": 34,
+        "parentRight": 376,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      }
+    ],
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet mode",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0x1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "…",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnect",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Read vault totals and connected lender b",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet reads",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK and the market are simulated contr",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Financial submission and wallet signing ",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base vault accounting",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Refresh balances",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Managed cash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "100",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia block",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connected lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Wallet cMOCK balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Deposits, withdrawals, and commitments a",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Lender transaction preflight",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "The cMOCK spender for deposits and repay",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Action",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Check unsigned draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "documentWidth": 753,
+    "viewport": 768,
+    "hasBalance": true,
+    "amounts": [
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 48.609375,
+        "elementRight": 410.21875,
+        "parentLeft": 48.609375,
+        "parentRight": 410.21875,
+        "scrollWidth": 362,
+        "clientWidth": 362
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 268.421875,
+        "elementRight": 363.546875,
+        "parentLeft": 268.421875,
+        "parentRight": 410.21875,
+        "scrollWidth": 95,
+        "clientWidth": 95
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 319.796875,
+        "elementRight": 380.90625,
+        "parentLeft": 319.796875,
+        "parentRight": 410.21875,
+        "scrollWidth": 61,
+        "clientWidth": 61
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 606.71875,
+        "elementRight": 704.390625,
+        "parentLeft": 606.71875,
+        "parentRight": 704.390625,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 641.34375,
+        "elementRight": 704.390625,
+        "parentLeft": 641.34375,
+        "parentRight": 704.390625,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,687,907,853,269,984,665,640,564,039,457,584,007,913,129.639935 cMOCK",
+        "elementLeft": 426.21875,
+        "elementRight": 703.15625,
+        "parentLeft": 426.21875,
+        "parentRight": 704.390625,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      }
+    ],
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet mode",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0x1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "…",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnect",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Read vault totals and connected lender b",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet reads",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK and the market are simulated contr",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Financial submission and wallet signing ",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base vault accounting",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Refresh balances",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Managed cash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "100",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia block",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connected lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Wallet cMOCK balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Deposits, withdrawals, and commitments a",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Lender transaction preflight",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "The cMOCK spender for deposits and repay",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Action",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Check unsigned draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "documentWidth": 1009,
+    "viewport": 1024,
+    "hasBalance": true,
+    "amounts": [
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 64.46875,
+        "elementRight": 552.84375,
+        "parentLeft": 64.46875,
+        "parentRight": 552.84375,
+        "scrollWidth": 488,
+        "clientWidth": 488
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 411.046875,
+        "elementRight": 506.171875,
+        "parentLeft": 411.046875,
+        "parentRight": 552.84375,
+        "scrollWidth": 95,
+        "clientWidth": 95
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 462.421875,
+        "elementRight": 523.53125,
+        "parentLeft": 462.421875,
+        "parentRight": 552.84375,
+        "scrollWidth": 61,
+        "clientWidth": 61
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 846.859375,
+        "elementRight": 944.53125,
+        "parentLeft": 846.859375,
+        "parentRight": 944.53125,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 881.484375,
+        "elementRight": 944.53125,
+        "parentLeft": 881.484375,
+        "parentRight": 944.53125,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,687,907,853,269,984,665,640,564,039,457,584,007,913,129.639935 cMOCK",
+        "elementLeft": 568.84375,
+        "elementRight": 939.703125,
+        "parentLeft": 568.84375,
+        "parentRight": 944.53125,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      }
+    ],
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet mode",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0x1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "…",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnect",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 45.568,
+        "weight": "400",
+        "lineHeight": "49.2134px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Read vault totals and connected lender b",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet reads",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK and the market are simulated contr",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Financial submission and wallet signing ",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base vault accounting",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Refresh balances",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 45.568,
+        "weight": "400",
+        "lineHeight": "49.2134px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Managed cash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "100",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia block",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connected lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Wallet cMOCK balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Deposits, withdrawals, and commitments a",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Lender transaction preflight",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "The cMOCK spender for deposits and repay",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Action",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Check unsigned draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "documentWidth": 1425,
+    "viewport": 1440,
+    "hasBalance": true,
+    "amounts": [
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 187.09375,
+        "elementRight": 771.984375,
+        "parentLeft": 187.09375,
+        "parentRight": 771.984375,
+        "scrollWidth": 585,
+        "clientWidth": 585
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 630.1875,
+        "elementRight": 725.3125,
+        "parentLeft": 630.1875,
+        "parentRight": 771.984375,
+        "scrollWidth": 95,
+        "clientWidth": 95
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 681.5625,
+        "elementRight": 742.671875,
+        "parentLeft": 681.5625,
+        "parentRight": 771.984375,
+        "scrollWidth": 61,
+        "clientWidth": 61
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 1140.21875,
+        "elementRight": 1237.890625,
+        "parentLeft": 1140.21875,
+        "parentRight": 1237.890625,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 1174.84375,
+        "elementRight": 1237.890625,
+        "parentLeft": 1174.84375,
+        "parentRight": 1237.890625,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,687,907,853,269,984,665,640,564,039,457,584,007,913,129.639935 cMOCK",
+        "elementLeft": 787.984375,
+        "elementRight": 1233.140625,
+        "parentLeft": 787.984375,
+        "parentRight": 1237.890625,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      }
+    ],
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet mode",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0x1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "…",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnect",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 64,
+        "weight": "400",
+        "lineHeight": "69.12px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Read vault totals and connected lender b",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet reads",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK and the market are simulated contr",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Financial submission and wallet signing ",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base vault accounting",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Refresh balances",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 64,
+        "weight": "400",
+        "lineHeight": "69.12px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Managed cash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "100",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia block",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connected lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Wallet cMOCK balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Deposits, withdrawals, and commitments a",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Lender transaction preflight",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "The cMOCK spender for deposits and repay",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Action",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Check unsigned draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "documentWidth": 1905,
+    "viewport": 1920,
+    "hasBalance": true,
+    "amounts": [
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 427.09375,
+        "elementRight": 1011.984375,
+        "parentLeft": 427.09375,
+        "parentRight": 1011.984375,
+        "scrollWidth": 585,
+        "clientWidth": 585
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 870.1875,
+        "elementRight": 965.3125,
+        "parentLeft": 870.1875,
+        "parentRight": 1011.984375,
+        "scrollWidth": 95,
+        "clientWidth": 95
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 921.5625,
+        "elementRight": 982.671875,
+        "parentLeft": 921.5625,
+        "parentRight": 1011.984375,
+        "scrollWidth": 61,
+        "clientWidth": 61
+      },
+      {
+        "text": "1,000 cMOCK",
+        "elementLeft": 1380.21875,
+        "elementRight": 1477.890625,
+        "parentLeft": 1380.21875,
+        "parentRight": 1477.890625,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "0 cMOCK",
+        "elementLeft": 1414.84375,
+        "elementRight": 1477.890625,
+        "parentLeft": 1414.84375,
+        "parentRight": 1477.890625,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,687,907,853,269,984,665,640,564,039,457,584,007,913,129.639935 cMOCK",
+        "elementLeft": 1027.984375,
+        "elementRight": 1473.140625,
+        "parentLeft": 1027.984375,
+        "parentRight": 1477.890625,
+        "scrollWidth": 0,
+        "clientWidth": 0
+      }
+    ],
+    "typography": [
+      {
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet mode",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "View demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0x1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "…",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1111",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Disconnect",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 64,
+        "weight": "400",
+        "lineHeight": "69.12px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Read vault totals and connected lender b",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Live testnet reads",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK and the market are simulated contr",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Financial submission and wallet signing ",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base vault accounting",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Refresh balances",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 64,
+        "weight": "400",
+        "lineHeight": "69.12px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Managed cash",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "100",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "%",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Base Sepolia block",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Connected lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Free vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "1,000",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Reserved vault liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "0",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Wallet cMOCK balance",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "115,792,089,237,316,195,423,570,985,008,",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "cMOCK",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Deposits, withdrawals, and commitments a",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Lender transaction preflight",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "The cMOCK spender for deposits and repay",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Action",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Amount (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Check unsigned draft",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  }
+]

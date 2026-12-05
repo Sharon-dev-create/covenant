@@ -1,0 +1,122 @@
+[
+  {
+    "file": "app/globals.css",
+    "line_before": 219,
+    "declaration": "line-height: 1.65;",
+    "replacement": "remove; inherit approved line height"
+  },
+  {
+    "file": "components/marketing/marketing-tokens.css",
+    "line_before": 38,
+    "declaration": "line-height: 1.6;",
+    "replacement": "remove; inherit approved line height"
+  },
+  {
+    "file": "components/marketing/HeroCinematic.module.css",
+    "line_before": 200,
+    "declaration": "line-height: 1.75;",
+    "replacement": "remove; inherit approved line height"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 57,
+    "declaration": "font-size: 0.67rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 65,
+    "declaration": "font-size: 0.7rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 86,
+    "declaration": "font-size: clamp(1rem, 1.7vw, 1.2rem);",
+    "replacement": "font-size: var(--cv-body);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 107,
+    "declaration": "font-size: 1rem;",
+    "replacement": "font-size: var(--cv-body);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 134,
+    "declaration": "font-size: 0.95rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 142,
+    "declaration": "font-size: 0.72rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 171,
+    "declaration": "font-size: 0.68rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 179,
+    "declaration": "font-size: clamp(2.5rem, 5vw, 4.75rem);",
+    "replacement": "font-size: var(--cv-display);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 186,
+    "declaration": "font-size: clamp(1.8rem, 3.2vw, 3rem);",
+    "replacement": "font-size: var(--cv-display);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 193,
+    "declaration": "font-size: 1rem;",
+    "replacement": "font-size: var(--cv-body);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 200,
+    "declaration": "font-size: 0.82rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 228,
+    "declaration": "font-size: 0.92rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 273,
+    "declaration": "font-size: 1.7rem;",
+    "replacement": "font-size: var(--cv-heading);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 296,
+    "declaration": "font-size: 0.9rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 301,
+    "declaration": "font-size: 0.75rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 328,
+    "declaration": "font-size: 0.74rem;",
+    "replacement": "font-size: var(--cv-small);"
+  },
+  {
+    "file": "components/marketing/DesignFoundationPreview.module.css",
+    "line_before": 285,
+    "declaration": "line-height: 1.75;",
+    "replacement": "remove; inherit approved line height"
+  }
+]

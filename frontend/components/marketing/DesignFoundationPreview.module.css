@@ -54,7 +54,7 @@
   border: 1px solid rgba(168, 85, 247, 0.35);
   color: var(--mkt-purple-soft);
   font-family: var(--mkt-font-mono);
-  font-size: 0.67rem;
+  font-size: var(--cv-small); line-height: 1.45;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -62,8 +62,7 @@
 .heroMeta {
   max-width: 18rem;
   font-family: var(--mkt-font-mono);
-  font-size: 0.7rem;
-  line-height: 1.6;
+  font-size: var(--cv-small); line-height: 1.45;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--mkt-text-muted);
@@ -83,8 +82,7 @@
 .heroLead {
   max-width: 42rem;
   margin-top: 2rem;
-  font-size: clamp(1rem, 1.7vw, 1.2rem);
-  line-height: 1.75;
+  font-size: var(--cv-body); line-height: 1.5;
   color: var(--mkt-text-muted);
 }
 
@@ -104,8 +102,7 @@
 
 .sectionBody {
   max-width: 38rem;
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: var(--cv-body); line-height: 1.5;
   color: var(--mkt-text-muted);
 }
 
@@ -131,7 +128,7 @@
 }
 
 .swatchName {
-  font-size: 0.95rem;
+  font-size: var(--cv-small); line-height: 1.45;
   color: var(--mkt-text);
 }
 
@@ -139,8 +136,7 @@
 .swatchToken {
   margin-top: 0.35rem;
   font-family: var(--mkt-font-mono);
-  font-size: 0.72rem;
-  line-height: 1.6;
+  font-size: var(--cv-small); line-height: 1.45;
   color: var(--mkt-text-muted);
 }
 
@@ -168,7 +164,7 @@
 .sampleLabel {
   margin-bottom: 0.85rem;
   font-family: var(--mkt-font-mono);
-  font-size: 0.68rem;
+  font-size: var(--cv-small); line-height: 1.45;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--mkt-text-muted);
@@ -176,29 +172,25 @@
 
 .displaySample {
   font-family: var(--mkt-font-serif);
-  font-size: clamp(2.5rem, 5vw, 4.75rem);
-  line-height: 0.95;
+  font-size: var(--cv-display); line-height: 1.08;
   letter-spacing: -0.04em;
 }
 
 .headingSample {
   font-family: var(--mkt-font-serif);
-  font-size: clamp(1.8rem, 3.2vw, 3rem);
-  line-height: 1.02;
+  font-size: var(--cv-display); line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
 .bodySample {
   max-width: 36rem;
-  font-size: 1rem;
-  line-height: 1.85;
+  font-size: var(--cv-body); line-height: 1.5;
   color: var(--mkt-text-muted);
 }
 
 .monoSample {
   font-family: var(--mkt-font-mono);
-  font-size: 0.82rem;
-  line-height: 1.8;
+  font-size: var(--cv-small); line-height: 1.45;
   letter-spacing: 0.02em;
   color: #D6CBE3;
   overflow-wrap: anywhere;
@@ -225,8 +217,7 @@
 
 .componentNote {
   margin-top: 1.25rem;
-  font-size: 0.92rem;
-  line-height: 1.75;
+  font-size: var(--cv-small); line-height: 1.45;
   color: var(--mkt-text-muted);
 }
 
@@ -270,15 +261,13 @@
 
 .layoutBlockTitle {
   font-family: var(--mkt-font-serif);
-  font-size: 1.7rem;
-  line-height: 1;
+  font-size: var(--cv-heading); line-height: 1.22;
   letter-spacing: -0.03em;
 }
 
 .layoutBlockBody {
   margin-top: 0.85rem;
   color: var(--mkt-text-muted);
-  line-height: 1.75;
 }
 
 .containerSpec {
@@ -293,12 +282,12 @@
   gap: 1rem;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--mkt-border);
-  font-size: 0.9rem;
+  font-size: var(--cv-small); line-height: 1.45;
 }
 
 .specRow span:last-child {
   font-family: var(--mkt-font-mono);
-  font-size: 0.75rem;
+  font-size: var(--cv-small); line-height: 1.45;
   color: var(--mkt-text-muted);
   text-align: right;
 }
@@ -325,7 +314,7 @@
   align-items: center;
   gap: 0.7rem;
   font-family: var(--mkt-font-mono);
-  font-size: 0.74rem;
+  font-size: var(--cv-small); line-height: 1.45;
   letter-spacing: 0.04em;
   color: #F0C4AB;
 }

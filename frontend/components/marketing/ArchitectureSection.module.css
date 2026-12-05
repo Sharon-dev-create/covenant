@@ -16,8 +16,7 @@
 .introBody {
   max-width: 43rem;
   color: var(--mkt-text-muted);
-  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
-  line-height: 1.82;
+  font-size: var(--cv-body); line-height: 1.5;
 }
 
 .grid {
@@ -42,10 +41,10 @@
 }
 
 .index {
-  color: var(--mkt-purple-soft);
+  color: var(--mkt-text-muted);
   font-family: var(--mkt-font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
+  font-size: var(--cv-small); line-height: 1.45;
+
 }
 
 .chain {
@@ -54,10 +53,10 @@
   gap: 0.6rem;
   color: var(--mkt-text);
   font-family: var(--mkt-font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: var(--cv-small); line-height: 1.45;
+  font-weight: 400;
+
+
 }
 
 .dot {
@@ -68,35 +67,32 @@
 }
 
 .dot[data-chain="base"] {
-  background: var(--mkt-purple);
-  box-shadow: 0 0 0 4px rgba(139, 32, 222, 0.12);
+  background: var(--mkt-text-muted);
+
 }
 
 .dot[data-chain="unichain"] {
-  background: var(--mkt-orange);
-  box-shadow: 0 0 0 4px rgba(230, 139, 85, 0.1);
+  background: var(--mkt-text-muted);
+
 }
 
 .dot[data-chain="lasna"] {
-  background: var(--mkt-purple-soft);
-  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.1);
+  background: var(--mkt-text-muted);
+
 }
 
 .role {
   max-width: 12ch;
   color: var(--mkt-text);
   font-family: var(--mkt-font-serif);
-  font-size: clamp(1.75rem, 2.5vw, 2.4rem);
+  font-size: var(--cv-heading); line-height: 1.22;
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
 }
 
 .body {
   max-width: 31ch;
   color: var(--mkt-text-muted);
-  font-size: 0.94rem;
-  line-height: 1.78;
+  font-size: var(--cv-small); line-height: 1.45;
 }
 
 .meta {
@@ -106,10 +102,8 @@
   padding-top: 1.1rem;
   border-top: 1px solid var(--mkt-border);
   font-family: var(--mkt-font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.07em;
-  line-height: 1.5;
-  text-transform: uppercase;
+  font-size: var(--cv-small); line-height: 1.45;
+
 }
 
 .meta > div {
@@ -124,7 +118,7 @@
 
 .meta dd {
   margin: 0;
-  color: rgba(244, 240, 234, 0.8);
+  color: var(--cv-support);
   text-align: right;
 }
 
@@ -139,7 +133,7 @@
 
   .role {
     max-width: none;
-    font-size: clamp(1.9rem, 5vw, 2.5rem);
+    font-size: var(--cv-heading); line-height: 1.22;
   }
 
   .body {

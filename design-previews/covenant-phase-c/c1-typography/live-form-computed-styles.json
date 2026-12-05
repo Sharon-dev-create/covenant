@@ -1,0 +1,934 @@
+[
+  {
+    "url": "/dashboard/agreements/create?mode=live",
+    "width": 375,
+    "documentWidth": 360,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Live testnet mode",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "H1",
+        "className": "",
+        "text": "Create agreement",
+        "family": "CovenantManrope, sans-serif",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "43.2px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "P",
+        "className": "",
+        "text": "Prepare and validate unsigned agreement terms against t",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "STRONG",
+        "className": "",
+        "text": "Live testnet reads",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "cMOCK and the market are simulated contracts.",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "H2",
+        "className": "",
+        "text": "Prepare EIP-712 agreement terms",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "P",
+        "className": "",
+        "text": "Both borrower and lender must sign identical normalized",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Borrower address",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Lender address",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Collateral amount (wei)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Commitment (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Authorized repayment (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Maximum health (1e18 units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Borrower nonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Lender nonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Consent deadline (Unix seconds)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Draw deadline (Unix seconds)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Maturity (Unix seconds)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Grace period (seconds)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Maximum LTV (basis points)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button",
+        "text": "Validate and prepare typed data",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button",
+        "text": "Sign as borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button",
+        "text": "Sign as lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button",
+        "text": "Submit registration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/agreements/create?mode=live",
+    "width": 1440,
+    "documentWidth": 1425,
+    "fonts": [
+      true,
+      true
+    ],
+    "items": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "text": "Skip to content",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "mode",
+        "text": "Live testnet mode",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "text-link",
+        "text": "View demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button wallet-button",
+        "text": "Connect wallet",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Overview",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Credit agreements",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Liquidity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Collateral",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Reactive activity",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "text": "Guided demonstration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "H1",
+        "className": "",
+        "text": "Create agreement",
+        "family": "CovenantManrope, sans-serif",
+        "size": 64,
+        "weight": "400",
+        "lineHeight": "69.12px",
+        "scale": [
+          "display"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "P",
+        "className": "",
+        "text": "Prepare and validate unsigned agreement terms against t",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "STRONG",
+        "className": "",
+        "text": "Live testnet reads",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "cMOCK and the market are simulated contracts.",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "H2",
+        "className": "",
+        "text": "Prepare EIP-712 agreement terms",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "P",
+        "className": "",
+        "text": "Both borrower and lender must sign identical normalized",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "400",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Borrower address",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Lender address",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Collateral amount (wei)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Commitment (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Authorized repayment (cMOCK base units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Maximum health (1e18 units)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Borrower nonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Lender nonce",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Consent deadline (Unix seconds)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Draw deadline (Unix seconds)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Maturity (Unix seconds)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Grace period (seconds)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "LABEL",
+        "className": "",
+        "text": "Maximum LTV (basis points)",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "400",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button",
+        "text": "Validate and prepare typed data",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button",
+        "text": "Sign as borrower",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button",
+        "text": "Sign as lender",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "BUTTON",
+        "className": "button",
+        "text": "Submit registration",
+        "family": "CovenantManrope, sans-serif",
+        "size": 14,
+        "weight": "700",
+        "lineHeight": "20.3px",
+        "scale": [
+          "small"
+        ],
+        "bad": false
+      },
+      {
+        "tag": "SPAN",
+        "className": "",
+        "text": "Covenant",
+        "family": "CovenantManrope, sans-serif",
+        "size": 16,
+        "weight": "700",
+        "lineHeight": "24px",
+        "scale": [
+          "body"
+        ],
+        "bad": false
+      }
+    ]
+  }
+]

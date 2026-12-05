@@ -89,27 +89,27 @@ export function DesignFoundationPreview() {
                 Editorial voice, technical clarity.
               </EditorialHeading>
               <p className={styles.sectionBody}>
-                Display headings use Instrument Serif. Body text uses Geist. Technical labels use Geist Mono.
+                Manrope provides a consistent voice for headings, body text and technical labels.
               </p>
             </div>
             <div className={styles.typeStack}>
               <div className={styles.typeSample}>
-                <p className={styles.sampleLabel}>Display / Instrument Serif</p>
+                <p className={styles.sampleLabel}>Display / Manrope</p>
                 <p className={styles.displaySample}>Capital committed.</p>
               </div>
               <div className={styles.typeSample}>
-                <p className={styles.sampleLabel}>Heading / Instrument Serif</p>
+                <p className={styles.sampleLabel}>Heading / Manrope</p>
                 <p className={styles.headingSample}>Cross-chain financial infrastructure.</p>
               </div>
               <div className={styles.typeSample}>
-                <p className={styles.sampleLabel}>Body / Geist</p>
+                <p className={styles.sampleLabel}>Body / Manrope</p>
                 <p className={styles.bodySample}>
                   Covenant is presented as a precise, testnet-grounded protocol experience. Marketing language
                   should remain clear, measured, and free from fabricated production claims.
                 </p>
               </div>
               <div className={styles.typeSample}>
-                <p className={styles.sampleLabel}>Technical / Geist Mono</p>
+                <p className={styles.sampleLabel}>Technical / Manrope</p>
                 <p className={styles.monoSample}>CHAIN_ID: 84532 / BASE_SEPOLIA / READ_ONLY</p>
               </div>
             </div>
