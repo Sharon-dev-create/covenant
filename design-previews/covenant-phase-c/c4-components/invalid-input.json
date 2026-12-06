@@ -1,0 +1,51 @@
+[
+  {
+    "width": 320,
+    "valid": false,
+    "patternMismatch": true,
+    "message": "Please match the requested format.",
+    "receiptCalls": 0
+  },
+  {
+    "width": 375,
+    "valid": false,
+    "patternMismatch": true,
+    "message": "Please match the requested format.",
+    "receiptCalls": 0
+  },
+  {
+    "width": 425,
+    "valid": false,
+    "patternMismatch": true,
+    "message": "Please match the requested format.",
+    "receiptCalls": 0
+  },
+  {
+    "width": 768,
+    "valid": false,
+    "patternMismatch": true,
+    "message": "Please match the requested format.",
+    "receiptCalls": 0
+  },
+  {
+    "width": 1024,
+    "valid": false,
+    "patternMismatch": true,
+    "message": "Please match the requested format.",
+    "receiptCalls": 0
+  },
+  {
+    "width": 1440,
+    "valid": false,
+    "patternMismatch": true,
+    "message": "Please match the requested format.",
+    "receiptCalls": 0
+  },
+  {
+    "width": 1920,
+    "valid": false,
+    "patternMismatch": true,
+    "message": "Please match the requested format.",
+    "receiptCalls": 0
+  }
+]

@@ -1,0 +1,180 @@
+{
+  "fixture": {
+    "id": "0xabababababababababababababababababababababababababababababababab",
+    "account": "0x1111111111111111111111111111111111111111",
+    "lot": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "vault": "0x21AB80a429b48Cc4dFBE35308096930472f56954",
+    "manager": "0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81",
+    "lock": "0x01670ba9abababababababababababababababababababababababababababababababab",
+    "repay": "0xe4858494abababababababababababababababababababababababababababababababab00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "results": {
+    "collateralState": {
+      "body": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\n0x1111…1111\nChoose testnet\nBase Sepolia\nUnichain Sepolia\nDisconnect\nUnichain Sepolia\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nCollateral\n\nRead the lock-only vault on Unichain Sepolia.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nUnichain collateral custody\nUnichain Sepolia\nAgreement ID\nRead on-chain state\nTotal locked\n0.001 test ETH\nUnichain Sepolia block\n100\nLot ID\n0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\nCustody state\nNo lock recorded\nLocked amount\n0 test ETH\nAuthorized borrower\n0x1111111111111111111111111111111111111111\nBound amount\n0.001 test ETH\nPrepare unsigned lock\n\nThe deployed vault is lock-only. Collateral attestation and release are unavailable from this interface.\n\nCovenant",
+      "amountInput": false
+    },
+    "collateralAction": "clicked",
+    "collateralDraft": {
+      "text": "Inspect unsigned transaction draft\n{\n  \"chainId\": 1301,\n  \"blockNumber\": \"100\",\n  \"from\": \"0x1111111111111111111111111111111111111111\",\n  \"to\": \"0x21AB80a429b48Cc4dFBE35308096930472f56954\",\n  \"value\": \"1000000000000000\",\n  \"data\": \"0x01670ba9abababababababababababababababababababababababababababababababab\",\n  \"nativeBalance\": \"2000000000000000\",\n  \"estimatedGas\": \"100000\",\n  \"estimatedExecutionFee\": \"100000\",\n  \"blockers\": []\n}",
+      "calls": [
+        {
+          "query": "collateral",
+          "params": {
+            "query": "collateral"
+          }
+        },
+        {
+          "query": "collateral",
+          "params": {
+            "query": "collateral",
+            "id": "0xabababababababababababababababababababababababababababababababab"
+          }
+        },
+        {
+          "query": "prepareCollateral",
+          "params": {
+            "query": "prepareCollateral",
+            "id": "0xabababababababababababababababababababababababababababababababab",
+            "account": "0x1111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "repaymentState": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\n0x1111…1111\nChoose testnet\nBase Sepolia\nUnichain Sepolia\nDisconnect\nBase Sepolia\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nCredit agreements\n\nInspect registered terms and current Base Sepolia debt by agreement ID.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nBase agreement and debt preview\nPrepare agreement terms\nAgreement ID\nRead on-chain state\nAgreement\n0xabababababababababababababababababababababababababababababababab\nState\nDrawn\nBorrower\n0x1111111111111111111111111111111111111111\nLender\n0x1111111111111111111111111111111111111111\nCommitment\n300 cMOCK\nAuthorized repayment\n200 cMOCK\nSimulated market debt\n600 cMOCK\nSimulated market distress\nDistressed\nCollateral verifier\nAccepted by deployed verifier\nRisk signal generation\n1\nOutstanding risk signal\nNo\nOutstanding principal\n200 cMOCK\nAccrued interest\n0.0001 cMOCK\nTotal payable\n200.0001 cMOCK\nWallet allowance to CreditLiquidityVault\n200.0001 cMOCK\nConsent deadline (UTC)\n2026-09-21T14:13:20.000Z\nDraw deadline (UTC)\n2026-09-21T14:13:20.000Z\nMaturity (UTC)\n2026-09-21T14:13:20.000Z\nLender commitment consent\n300 cMOCK\nLender free liquidity\n800 cMOCK\nSimulated collateral valuation\n1 cMOCK\nOracle freshness\nFresh at observed block\nLifetime draw capacity remaining\n100 cMOCK\nBase Sepolia block\n100\nRepayment draft\nAmount (cMOCK base units)\nPayment nonce\nPrepare unsigned repayment\nSubmit repayment\n\nVerifier acceptance reflects the deployed attestor policy. It does not establish independent source finality.\n\nCovenant",
+    "repaymentAction": "clicked",
+    "repaymentDraft": {
+      "text": "Inspect unsigned transaction draft\n{\n  \"chainId\": 84532,\n  \"blockNumber\": \"100\",\n  \"from\": \"0x1111111111111111111111111111111111111111\",\n  \"to\": \"0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81\",\n  \"value\": \"0\",\n  \"data\": \"0xe4858494abababababababababababababababababababababababababababababababab00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000000000000001\",\n  \"nativeBalance\": \"1000000000000000\",\n  \"estimatedGas\": \"100000\",\n  \"estimatedExecutionFee\": \"100000\",\n  \"blockers\": []\n}",
+      "calls": [
+        {
+          "query": "agreement",
+          "params": {
+            "query": "agreement",
+            "id": "0xabababababababababababababababababababababababababababababababab",
+            "account": "0x1111111111111111111111111111111111111111"
+          }
+        },
+        {
+          "query": "prepareRepayment",
+          "params": {
+            "query": "prepareRepayment",
+            "amount": "1000000",
+            "nonce": "1",
+            "id": "0xabababababababababababababababababababababababababababababababab",
+            "account": "0x1111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "editedAfterDraft": {
+      "amount": "2000000",
+      "draft": "Inspect unsigned transaction draft\n{\n  \"chainId\": 84532,\n  \"blockNumber\": \"100\",\n  \"from\": \"0x1111111111111111111111111111111111111111\",\n  \"to\": \"0xF3EB9c4bDD0cB5B538c8B9ccb6b81A7898798E81\",\n  \"value\": \"0\",\n  \"data\": \"0xe4858494abababababababababababababababababababababababababababababababab00000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000000000000001\",\n  \"nativeBalance\": \"1000000000000000\",\n  \"estimatedGas\": \"100000\",\n  \"estimatedExecutionFee\": \"100000\",\n  \"blockers\": []\n}"
+    },
+    "unsupported": {
+      "text": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\n0x1111…1111\nChoose testnet\nBase Sepolia\nUnichain Sepolia\nDisconnect\nUnsupported wallet network\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nLiquidity\n\nRead vault totals and connected lender balances from Base Sepolia.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nBase vault accounting\nRefresh balances\n1,000 cMOCK\nManaged cash\nFree liquidity\n1,000 cMOCK\n100%\nReserved liquidity\n0 cMOCK\n0%\n\nBase Sepolia block 100\n\nConnected lender\nFree vault liquidity\n1,000 cMOCK\nReserved vault liquidity\n0 cMOCK\nWallet cMOCK balance\n300 cMOCK\n\nDeposits, withdrawals, and commitments are disabled pending operational approval.\n\nLender transaction preflight\n\nThe cMOCK spender for deposits and repayments is CreditLiquidityVault.\n\nAction\nApprove vault allowance\nDeposit liquidity\nWithdraw free liquidity\nAmount (cMOCK base units)\nCheck unsigned draft\n\nSwitch your wallet to Base Sepolia to prepare this draft.\n\nCovenant",
+      "disabled": true,
+      "options": [
+        "Choose testnet",
+        "Base Sepolia",
+        "Unichain Sepolia"
+      ],
+      "calls": [
+        {
+          "query": "cash",
+          "params": {
+            "query": "cash"
+          }
+        },
+        {
+          "query": "cash",
+          "params": {
+            "query": "cash",
+            "account": "0x1111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "recoveredNetwork": {
+      "value": "base",
+      "disabled": false,
+      "text": "Base Sepolia"
+    },
+    "readError": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\n0x1111…1111\nChoose testnet\nBase Sepolia\nUnichain Sepolia\nDisconnect\nUnichain Sepolia\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nCollateral\n\nRead the lock-only vault on Unichain Sepolia.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nUnichain collateral custody\nUnichain Sepolia\nAgreement ID\nRead on-chain state\n\nSimulated collateral failure\n\nRetry\n\nThe deployed vault is lock-only. Collateral attestation and release are unavailable from this interface.\n\nCovenant",
+    "readRecovery": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\n0x1111…1111\nChoose testnet\nBase Sepolia\nUnichain Sepolia\nDisconnect\nUnichain Sepolia\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nCollateral\n\nRead the lock-only vault on Unichain Sepolia.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nUnichain collateral custody\nUnichain Sepolia\nAgreement ID\nRead on-chain state\nTotal locked\n0.001 test ETH\nUnichain Sepolia block\n100\nLot ID\n0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\nCustody state\nNo lock recorded\nLocked amount\n0 test ETH\nAuthorized borrower\n0x1111111111111111111111111111111111111111\nBound amount\n0.001 test ETH\nPrepare unsigned lock\n\nThe deployed vault is lock-only. Collateral attestation and release are unavailable from this interface.\n\nCovenant",
+    "preparationError": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\n0x1111…1111\nChoose testnet\nBase Sepolia\nUnichain Sepolia\nDisconnect\nUnichain Sepolia\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nCollateral\n\nRead the lock-only vault on Unichain Sepolia.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nUnichain collateral custody\nUnichain Sepolia\nAgreement ID\nRead on-chain state\nTotal locked\n0.001 test ETH\nUnichain Sepolia block\n100\nLot ID\n0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\nCustody state\nNo lock recorded\nLocked amount\n0 test ETH\nAuthorized borrower\n0x1111111111111111111111111111111111111111\nBound amount\n0.001 test ETH\nPrepare unsigned lock\n\nSimulated prepareCollateral failure\n\nRetry\n\nThe deployed vault is lock-only. Collateral attestation and release are unavailable from this interface.\n\nCovenant",
+    "preparationRecovery": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\n0x1111…1111\nChoose testnet\nBase Sepolia\nUnichain Sepolia\nDisconnect\nUnichain Sepolia\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nCollateral\n\nRead the lock-only vault on Unichain Sepolia.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nUnichain collateral custody\nUnichain Sepolia\nAgreement ID\nRead on-chain state\nTotal locked\n0.001 test ETH\nUnichain Sepolia block\n100\nLot ID\n0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\nCustody state\nNo lock recorded\nLocked amount\n0 test ETH\nAuthorized borrower\n0x1111111111111111111111111111111111111111\nBound amount\n0.001 test ETH\nPrepare unsigned lock\n\nDraft checked at block 100. Refresh before relying on these checks.\n\nUnsigned gas estimate succeeded. It excludes any additional rollup fees.\n\nInspect unsigned transaction draft\n\nThe deployed vault is lock-only. Collateral attestation and release are unavailable from this interface.\n\nCovenant",
+    "invalidInput": {
+      "valid": false,
+      "message": "Please match the requested format."
+    },
+    "loading": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\n0x1111…1111\nChoose testnet\nBase Sepolia\nUnichain Sepolia\nDisconnect\nBase Sepolia\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nCredit agreements\n\nInspect registered terms and current Base Sepolia debt by agreement ID.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nBase agreement and debt preview\nPrepare agreement terms\nAgreement ID\nRead on-chain state\nAgreement\n0xabababababababababababababababababababababababababababababababab\nState\nDrawn\nBorrower\n0x1111111111111111111111111111111111111111\nLender\n0x1111111111111111111111111111111111111111\nCommitment\n300 cMOCK\nAuthorized repayment\n200 cMOCK\nSimulated market debt\n600 cMOCK\nSimulated market distress\nDistressed\nCollateral verifier\nAccepted by deployed verifier\nRisk signal generation\n1\nOutstanding risk signal\nNo\nOutstanding principal\n200 cMOCK\nAccrued interest\n0.0001 cMOCK\nTotal payable\n200.0001 cMOCK\nWallet allowance to CreditLiquidityVault\n200.0001 cMOCK\nConsent deadline (UTC)\n2026-09-21T14:13:20.000Z\nDraw deadline (UTC)\n2026-09-21T14:13:20.000Z\nMaturity (UTC)\n2026-09-21T14:13:20.000Z\nLender commitment consent\n300 cMOCK\nLender free liquidity\n800 cMOCK\nSimulated collateral valuation\n1 cMOCK\nOracle freshness\nFresh at observed block\nLifetime draw capacity remaining\n100 cMOCK\nBase Sepolia block\n100\nRepayment draft\nAmount (cMOCK base units)\nPayment nonce\nPrepare unsigned repayment\n\nReading testnet…\n\nSubmit repayment\n\nVerifier acceptance reflects the deployed attestor policy. It does not establish independent source finality.\n\nCovenant",
+    "disconnectDuring": {
+      "body": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\nConnect wallet\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nCredit agreements\n\nInspect registered terms and current Base Sepolia debt by agreement ID.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nBase agreement and debt preview\nPrepare agreement terms\nAgreement ID\nRead on-chain state\nAgreement\n0xabababababababababababababababababababababababababababababababab\nState\nDrawn\nBorrower\n0x1111111111111111111111111111111111111111\nLender\n0x1111111111111111111111111111111111111111\nCommitment\n300 cMOCK\nAuthorized repayment\n200 cMOCK\nSimulated market debt\n600 cMOCK\nSimulated market distress\nDistressed\nCollateral verifier\nAccepted by deployed verifier\nRisk signal generation\n1\nOutstanding risk signal\nNo\nOutstanding principal\n200 cMOCK\nAccrued interest\n0.0001 cMOCK\nTotal payable\n200.0001 cMOCK\nWallet allowance to CreditLiquidityVault\n200.0001 cMOCK\nConsent deadline (UTC)\n2026-09-21T14:13:20.000Z\nDraw deadline (UTC)\n2026-09-21T14:13:20.000Z\nMaturity (UTC)\n2026-09-21T14:13:20.000Z\nLender commitment consent\n300 cMOCK\nLender free liquidity\n800 cMOCK\nSimulated collateral valuation\n1 cMOCK\nOracle freshness\nFresh at observed block\nLifetime draw capacity remaining\n100 cMOCK\nBase Sepolia block\n100\nRepayment draft\nAmount (cMOCK base units)\nPayment nonce\nPrepare unsigned repayment\n\nConnect a wallet to prepare this draft.\n\nSubmit repayment\n\nVerifier acceptance reflects the deployed attestor policy. It does not establish independent source finality.\n\nCovenant",
+      "calls": [
+        {
+          "query": "agreement",
+          "params": {
+            "query": "agreement",
+            "id": "0xabababababababababababababababababababababababababababababababab",
+            "account": "0x1111111111111111111111111111111111111111"
+          }
+        },
+        {
+          "query": "prepareRepayment",
+          "params": {
+            "query": "prepareRepayment",
+            "amount": "1000000",
+            "nonce": "1",
+            "id": "0xabababababababababababababababababababababababababababababababab",
+            "account": "0x1111111111111111111111111111111111111111"
+          }
+        },
+        {
+          "query": "agreement",
+          "params": {
+            "query": "agreement",
+            "id": "0xabababababababababababababababababababababababababababababababab"
+          }
+        }
+      ]
+    },
+    "networkDuring": {
+      "body": "Skip to content\nCovenant\nLive testnet mode\nView demonstration\n0x1111…1111\nChoose testnet\nBase Sepolia\nUnichain Sepolia\nDisconnect\nUnichain Sepolia\nOverview\nCredit agreements\nLiquidity\nCollateral\nReactive activity\nGuided demonstration\nCredit agreements\n\nInspect registered terms and current Base Sepolia debt by agreement ID.\n\nLive testnet reads\ncMOCK and the market are simulated contracts. Financial submission and wallet signing are disabled. A historical testnet callback, draw and borrower repayment were verified; current state and provider readiness must be read separately.\nBase agreement and debt preview\nPrepare agreement terms\nAgreement ID\nRead on-chain state\nAgreement\n0xabababababababababababababababababababababababababababababababab\nState\nDrawn\nBorrower\n0x1111111111111111111111111111111111111111\nLender\n0x1111111111111111111111111111111111111111\nCommitment\n300 cMOCK\nAuthorized repayment\n200 cMOCK\nSimulated market debt\n600 cMOCK\nSimulated market distress\nDistressed\nCollateral verifier\nAccepted by deployed verifier\nRisk signal generation\n1\nOutstanding risk signal\nNo\nOutstanding principal\n200 cMOCK\nAccrued interest\n0.0001 cMOCK\nTotal payable\n200.0001 cMOCK\nWallet allowance to CreditLiquidityVault\n200.0001 cMOCK\nConsent deadline (UTC)\n2026-09-21T14:13:20.000Z\nDraw deadline (UTC)\n2026-09-21T14:13:20.000Z\nMaturity (UTC)\n2026-09-21T14:13:20.000Z\nLender commitment consent\n300 cMOCK\nLender free liquidity\n800 cMOCK\nSimulated collateral valuation\n1 cMOCK\nOracle freshness\nFresh at observed block\nLifetime draw capacity remaining\n100 cMOCK\nBase Sepolia block\n100\nRepayment draft\nAmount (cMOCK base units)\nPayment nonce\nPrepare unsigned repayment\n\nSwitch your wallet to Base Sepolia to prepare this draft.\n\nSubmit repayment\n\nVerifier acceptance reflects the deployed attestor policy. It does not establish independent source finality.\n\nCovenant",
+      "calls": [
+        {
+          "query": "agreement",
+          "params": {
+            "query": "agreement",
+            "id": "0xabababababababababababababababababababababababababababababababab",
+            "account": "0x1111111111111111111111111111111111111111"
+          }
+        },
+        {
+          "query": "prepareRepayment",
+          "params": {
+            "query": "prepareRepayment",
+            "amount": "1000000",
+            "nonce": "1",
+            "id": "0xabababababababababababababababababababababababababababababababab",
+            "account": "0x1111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    }
+  },
+  "decoded": {
+    "collateral": {
+      "functionName": "lock",
+      "args": [
+        "0xabababababababababababababababababababababababababababababababab"
+      ]
+    },
+    "repayment": {
+      "functionName": "repay",
+      "args": [
+        "0xabababababababababababababababababababababababababababababababab",
+        "1000000",
+        "1"
+      ]
+    }
+  }
+}

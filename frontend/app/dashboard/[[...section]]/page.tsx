@@ -61,7 +61,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
           <div><p className="overview-proof-kicker">Verified historical execution · Testnet</p>
             <h2 id="overview-proof-title">A complete financial lifecycle</h2>
             <p>Follow the authenticated Reactive callback, 200 cMOCK draw and borrower repayment across three networks.</p></div>
-          <Link className="overview-proof-link" href="/dashboard/demo">Explore execution evidence <span aria-hidden="true">↗</span></Link>
+          <Link className="button overview-proof-link" href="/dashboard/demo">Explore execution evidence <span aria-hidden="true">↗</span></Link>
         </section>}
         {!live && view !== 'demo' && !historicalOverview && <div className="demo-note"><strong>Simulated data</strong><span>Pre-execution snapshot</span></div>}
         {!live && view === 'create' && <Panel title="Agreement creation">

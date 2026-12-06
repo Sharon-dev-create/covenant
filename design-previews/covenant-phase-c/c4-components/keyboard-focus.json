@@ -1,0 +1,38 @@
+[
+  {
+    "tag": "A",
+    "label": "Skip to content",
+    "className": "skip-link",
+    "focusVisible": true,
+    "outline": "solid",
+    "width": "2px",
+    "color": "rgb(168, 85, 247)"
+  },
+  {
+    "tag": "A",
+    "label": "Covenant",
+    "className": "brand",
+    "focusVisible": true,
+    "outline": "solid",
+    "width": "2px",
+    "color": "rgb(168, 85, 247)"
+  },
+  {
+    "tag": "A",
+    "label": "View live testnet",
+    "className": "text-link",
+    "focusVisible": true,
+    "outline": "solid",
+    "width": "2px",
+    "color": "rgb(168, 85, 247)"
+  },
+  {
+    "tag": "BUTTON",
+    "label": "Light theme",
+    "className": "button theme-toggle",
+    "focusVisible": true,
+    "outline": "solid",
+    "width": "2px",
+    "color": "rgb(168, 85, 247)"
+  }
+]

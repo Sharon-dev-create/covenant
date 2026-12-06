@@ -1,0 +1,93 @@
+[
+  {
+    "category": "Primary, secondary, ghost and icon actions",
+    "implementations": [
+      "MarketingButton adapter",
+      "native dashboard buttons",
+      "historical and overview action links"
+    ],
+    "canonical": "Shared .button contract in app/design-system.css, with .primary and .button-ghost variants",
+    "decision": "Consolidated presentation; semantic Link/button elements retained"
+  },
+  {
+    "category": "Text and navigation links",
+    "implementations": [
+      "text-link",
+      "dashboard Navigation",
+      "marketing navigation links"
+    ],
+    "canonical": "Text and navigation classes using shared tokens",
+    "decision": "Retained distinct semantics and active navigation behavior"
+  },
+  {
+    "category": "Wallet and network selectors",
+    "implementations": [
+      "WalletControl",
+      "live-form select"
+    ],
+    "canonical": "Shared control dimensions, font, color and boundary rules",
+    "decision": "Retained provider behavior and native selects; presentation normalized"
+  },
+  {
+    "category": "Inputs, amounts and labels",
+    "implementations": [
+      "live-form label/input/select",
+      "TokenAmount"
+    ],
+    "canonical": "live-form and TokenAmount",
+    "decision": "Shared styling and existing financial formatting retained"
+  },
+  {
+    "category": "Financial metrics, positions and collateral",
+    "implementations": [
+      "Allocation",
+      "TokenAmount",
+      "Panel",
+      "live Ledger",
+      "historical evidence"
+    ],
+    "canonical": "Allocation/TokenAmount/Panel and shared typography",
+    "decision": "Workflow-specific data and historical evidence retained separately"
+  },
+  {
+    "category": "Financial tables",
+    "implementations": [
+      "ResponsiveTable"
+    ],
+    "canonical": "ResponsiveTable with focusable contained scrolling",
+    "decision": "Retained semantic table and keyboard scrolling"
+  },
+  {
+    "category": "Statuses and receipts",
+    "implementations": [
+      "AgreementStatus",
+      "TransactionStatus",
+      "read-only ReceiptLookup"
+    ],
+    "canonical": "StatusIndicator with shared badge styles",
+    "decision": "Consolidated renderer; existing receipt live region retained"
+  },
+  {
+    "category": "Unsigned drafts",
+    "implementations": [
+      "Envelope details/pre"
+    ],
+    "canonical": "live-envelope with focusable scrollable pre",
+    "decision": "Retained workflow-specific content and existing accessible region"
+  },
+  {
+    "category": "Loading, empty and error states",
+    "implementations": [
+      "DataNotice",
+      "ReadResult"
+    ],
+    "canonical": "DataNotice and shared error-notice surface",
+    "decision": "Shared error styling; separate fetch/retry behavior retained"
+  },
+  {
+    "category": "Dialogs and transaction submission",
+    "implementations": [],
+    "canonical": null,
+    "decision": "Not applicable: application prepares unsigned drafts; no signing or submission dialog"
+  }
+]

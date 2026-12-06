@@ -1,0 +1,17 @@
+{
+  "initial": {
+    "label": "Menu: open navigation",
+    "text": "Menu",
+    "expanded": "false"
+  },
+  "open": {
+    "label": "Close navigation",
+    "expanded": "true",
+    "nav": true
+  },
+  "closed": {
+    "expanded": "false",
+    "focus": true,
+    "outline": "solid"
+  }
+}

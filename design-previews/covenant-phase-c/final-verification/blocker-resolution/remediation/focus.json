@@ -1,0 +1,24 @@
+[
+  {
+    "width": 375,
+    "tag": "A",
+    "text": "Skip to content",
+    "outline": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgb(168, 85, 247)",
+    "font": "CovenantManrope, sans-serif",
+    "bodyBg": "rgb(11, 9, 13)",
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "tag": "A",
+    "text": "Skip to content",
+    "outline": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgb(168, 85, 247)",
+    "font": "CovenantManrope, sans-serif",
+    "bodyBg": "rgb(11, 9, 13)",
+    "overflow": false
+  }
+]

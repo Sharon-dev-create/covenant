@@ -1,0 +1,16 @@
+[
+  {
+    "width": 375,
+    "ready": true,
+    "draft": true,
+    "text": "Inspect unsigned transaction draft\n{\n  \"blockNumber\": \"123\",\n  \"blockers\": [],\n  \"transaction\": {\n    \"to\": \"0x1111111111111111111111111111111111111111\",\n    \"data\": \"0x1234\",\n    \"value\": \"0\"\n  }\n}",
+    "keyboard": "0"
+  },
+  {
+    "width": 1440,
+    "ready": true,
+    "draft": true,
+    "text": "Inspect unsigned transaction draft\n{\n  \"blockNumber\": \"123\",\n  \"blockers\": [],\n  \"transaction\": {\n    \"to\": \"0x1111111111111111111111111111111111111111\",\n    \"data\": \"0x1234\",\n    \"value\": \"0\"\n  }\n}",
+    "keyboard": "0"
+  }
+]

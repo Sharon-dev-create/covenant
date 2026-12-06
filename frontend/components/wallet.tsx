@@ -2,7 +2,8 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Wallet } from 'lucide-react';
-import { chains, walletNetwork } from '../lib/chains';
+import { chains } from '../lib/chains';
+import { walletChainStatus } from '../lib/wallet-status';
 import { financial } from '../lib/financial-deployment';
 
 type Provider = {
@@ -123,7 +124,6 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
 export function WalletControl() {
   const { account, chainId, pending, message, connect, disconnect, switchChain } = useWallet();
-  const network = walletNetwork(chainId);
   return <div className="wallet">
     {account ? <div className="wallet-actions">
       <span className="wallet-account" tabIndex={0} aria-label={`Wallet address ${account}`} title={account}><Wallet size={16} aria-hidden />{account.slice(0, 6)}…{account.slice(-4)}</span>
@@ -137,6 +137,6 @@ export function WalletControl() {
       </select></span>
       <button className="button" type="button" disabled={pending} onClick={disconnect}>Disconnect</button>
     </div> : <button className="button wallet-button" type="button" onClick={connect} disabled={pending}><Wallet size={16} aria-hidden />{pending ? 'Connecting…' : 'Connect wallet'}</button>}
-    <div role="status" className="wallet-status">{message || (pending && account ? 'Switching wallet network…' : account ? network?.name ?? 'Unsupported wallet network' : '')}</div>
+    <div role="status" className="wallet-status">{message || (pending && account ? 'Switching wallet network…' : account ? walletChainStatus(chainId) : '')}</div>
   </div>;
 }

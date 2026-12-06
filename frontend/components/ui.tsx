@@ -26,12 +26,16 @@ export function ModeIndicator({ live }: { live: boolean }) {
   return <span className="mode">{live ? 'Live testnet mode' : 'Demonstration mode'}</span>;
 }
 
-export function AgreementStatus({ status }: { status: Agreement['status'] }) {
+export function StatusIndicator({ status }: { status: string }) {
   return <span className="badge" data-status={status}>{status}</span>;
 }
 
+export function AgreementStatus({ status }: { status: Agreement['status'] }) {
+  return <StatusIndicator status={status} />;
+}
+
 export function TransactionStatus({ status }: { status: TransactionState }) {
-  return <span className="badge" data-status={status}>{status}</span>;
+  return <StatusIndicator status={status} />;
 }
 
 export function Panel({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
@@ -76,5 +80,5 @@ const stateText = {
 export function DataNotice({ kind }: { kind: Exclude<DataState<unknown>['kind'], 'ready'> }) {
   if (kind === 'loading') return <section className="panel skeleton" aria-busy="true"><span role="status">Loading dashboard data…</span><i /><i /><i /></section>;
   const [title, detail] = stateText[kind];
-  return <section className="panel" role={kind === 'failed' ? 'alert' : undefined}><h2>{title}</h2><p>{detail}</p></section>;
+  return <section className={kind === 'failed' ? 'panel error-notice' : 'panel'} role={kind === 'failed' ? 'alert' : undefined}><h2>{title}</h2><p>{detail}</p></section>;
 }

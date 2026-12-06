@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { callbackOutcome, describeFinancialEvent } from '../lib/financial-activity';
 import { formatUnits } from '../lib/finance';
 import { financial, financialWriteNotice } from '../lib/financial-deployment';
@@ -9,7 +9,7 @@ import { receiptRefreshEvent, useFinancialRead } from '../lib/use-financial-read
 import { chains } from '../lib/chains';
 import type { FinancialResponses } from '../lib/financial-reads';
 import { useWallet } from './wallet';
-import { Allocation, Network, Panel, TokenAmount } from './ui';
+import { Allocation, Network, Panel, StatusIndicator, TokenAmount } from './ui';
 
 type Fields = Record<string, string>;
 const amount = (value: string, asset?: 'test ETH') => <TokenAmount value={BigInt(value)} asset={asset} />;
@@ -27,7 +27,7 @@ function ReadResult<T>({ result, children }: {
   const { state, refresh } = result;
   if (state.kind === 'idle') return null;
   if (state.kind === 'loading') return <p role="status">Reading testnet…</p>;
-  if (state.kind === 'error') return <div className="live-error"><p role="alert">{state.message}</p><button className="button" onClick={refresh}>Retry</button></div>;
+  if (state.kind === 'error') return <div className="live-error error-notice"><p role="alert">{state.message}</p><button className="button" onClick={refresh}>Retry</button></div>;
   return state.kind === 'success' ? <>{children(state.data)}</> : null;
 }
 
@@ -41,7 +41,7 @@ function submitFields(event: FormEvent<HTMLFormElement>) {
 }
 
 function Cash() {
-  const { account } = useWallet();
+  const { account, chainId } = useWallet();
   const result = useFinancialRead('cash', account ? { account } : {});
   return <Panel title="Base vault accounting" action={<button className="button" onClick={result.refresh}>Refresh balances</button>}>
     <ReadResult result={result}>{data => <div className="overview-grid">
@@ -53,13 +53,13 @@ function Cash() {
       ]} /> : <p>Connect a wallet to read lender balances. Public vault totals are available without a wallet.</p>}
       <p>Deposits, withdrawals, and commitments are disabled pending operational approval.</p></div>
     </div>}</ReadResult>
-    <LiquidityPreparation />
+    <LiquidityPreparation key={`${account}:${chainId}`} />
   </Panel>;
 }
 
-function Lookup({ initial = '', onLookup }: { initial?: string; onLookup: (id: string) => void }) {
+function Lookup({ initial = '', onLookup, onEdit }: { initial?: string; onLookup: (id: string) => void; onEdit?: () => void }) {
   return <form className="live-form" onSubmit={event => onLookup(submitFields(event).id)}>
-    <label>Agreement ID<input name="id" required defaultValue={initial} pattern="0x[0-9a-fA-F]{64}" placeholder="0x…" maxLength={66} /></label>
+    <label>Agreement ID<input name="id" required onChange={onEdit} defaultValue={initial} pattern="0x[0-9a-fA-F]{64}" placeholder="0x…" maxLength={66} /></label>
     <button className="button" type="submit">Read on-chain state</button>
   </form>;
 }
@@ -85,7 +85,7 @@ function LiquidityPreparation() {
   return <div>
     <h3>Lender transaction preflight</h3>
     <p>The cMOCK spender for deposits and repayments is CreditLiquidityVault.</p>
-    <form className="live-form" onSubmit={event => { setParams(submitFields(event)); result.refresh(); }}>
+    <form className="live-form" onChange={() => setParams(undefined)} onSubmit={event => { setParams(submitFields(event)); result.refresh(); }}>
       <label>Action<select name="action"><option value="approve">Approve vault allowance</option><option value="deposit">Deposit liquidity</option><option value="withdraw">Withdraw free liquidity</option></select></label>
       <label>Amount (cMOCK base units)<input name="amount" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
       <button className="button" disabled={Boolean(requirement) || result.state.kind === 'loading'}>Check unsigned draft</button>
@@ -115,7 +115,7 @@ function Repayment({ id, eligible }: { id: string; eligible: boolean }) {
   const result = useFinancialRead('prepareRepayment', eligible && !requirement && account && draft ? { ...draft, id, account } : null);
   return <div>
     <h3>Repayment draft</h3>
-    {eligible ? <form className="live-form" onSubmit={event => { setDraft(submitFields(event)); result.refresh(); }}>
+    {eligible ? <form className="live-form" onChange={() => setDraft(undefined)} onSubmit={event => { setDraft(submitFields(event)); result.refresh(); }}>
       <label>Amount (cMOCK base units)<input name="amount" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
       <label>Payment nonce<input name="nonce" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
       <button className="button" type="submit" disabled={Boolean(requirement) || result.state.kind === 'loading'}>Prepare unsigned repayment</button>
@@ -127,11 +127,11 @@ function Repayment({ id, eligible }: { id: string; eligible: boolean }) {
 }
 
 function Agreements({ initial }: { initial?: string }) {
-  const { account } = useWallet();
+  const { account, chainId } = useWallet();
   const [id, setId] = useState(isAgreementId(initial) ? initial : undefined);
   const result = useFinancialRead('agreement', id ? { id, ...(account ? { account } : {}) } : null);
   return <Panel title="Base agreement and debt preview" action={<Link className="text-link" href="/dashboard/agreements/create?mode=live">Prepare agreement terms</Link>}>
-    <Lookup initial={id} onLookup={value => { setId(value); result.refresh(); }} />
+    <Lookup initial={id} onEdit={() => setId(undefined)} onLookup={value => { setId(value); result.refresh(); }} />
     {initial && !isAgreementId(initial) && <p>Live agreements use an on-chain bytes32 ID.</p>}
     <ReadResult result={result}>{data => data.exists ? <>
       <Ledger rows={[
@@ -154,8 +154,8 @@ function Agreements({ initial }: { initial?: string }) {
         ['Lifetime draw capacity remaining', amount(data.lifetimeCapacity)],
         ['Base Sepolia block', data.blockNumber],
       ]} />
-      {data.state === 1 && <Activation key={data.id} id={data.id} />}
-      <Repayment key={data.id} id={data.id} eligible={(data.state === 4 || data.state === 5) && BigInt(data.totalPayable) > 0n} />
+      {data.state === 1 && <Activation key={`${data.id}:${account}:${chainId}:${data.state}:${data.totalPayable}`} id={data.id} />}
+      <Repayment key={`${data.id}:${account}:${chainId}:${data.state}:${data.totalPayable}`} id={data.id} eligible={(data.state === 4 || data.state === 5) && BigInt(data.totalPayable) > 0n} />
       <p>Verifier acceptance reflects the deployed attestor policy. It does not establish independent source finality.</p>
     </> : <p>No agreement is registered for that ID.</p>}</ReadResult>
   </Panel>;
@@ -163,13 +163,18 @@ function Agreements({ initial }: { initial?: string }) {
 
 function Custody({ overview = false }: { overview?: boolean }) {
   const { account, chainId } = useWallet();
+  return <CustodyForWallet key={`${account}:${chainId}`} overview={overview} />;
+}
+
+function CustodyForWallet({ overview }: { overview: boolean }) {
+  const { account, chainId } = useWallet();
   const [id, setId] = useState('');
   const [prepare, setPrepare] = useState(false);
   const result = useFinancialRead('collateral', id ? { id } : {});
   const requirement = walletRequirement(account, chainId, 'unichain');
   const draft = useFinancialRead('prepareCollateral', id && account && prepare && !requirement ? { id, account } : null);
   return <Panel title="Unichain collateral custody" action={<Network network="unichain" />}>
-    {!overview && <Lookup onLookup={value => { setId(value); setPrepare(false); result.refresh(); }} />}
+    {!overview && <Lookup onEdit={() => { setId(''); setPrepare(false); }} onLookup={value => { setId(value); setPrepare(false); result.refresh(); }} />}
     <ReadResult result={result}>{data => <>
       <Ledger rows={[[ 'Total locked', amount(data.totalLocked, 'test ETH') ], ['Unichain Sepolia block', data.blockNumber]]} />
       {data.position && <>
@@ -202,8 +207,10 @@ const termsInputs = [
 function RegistrationPreparation({ draft }: { draft: FinancialResponses['signingDraft'] }) {
   const [pending, setPending] = useState(false);
   const [output, setOutput] = useState<{ data: string } | { error: string }>();
+  const requestVersion = useRef(0);
   async function prepare(event: FormEvent<HTMLFormElement>) {
     const fields = submitFields(event);
+    const request = ++requestVersion.current;
     setPending(true);
     setOutput(undefined);
     try {
@@ -219,22 +226,22 @@ function RegistrationPreparation({ draft }: { draft: FinancialResponses['signing
         throw new Error('Enter both complete hexadecimal signatures.');
       }
       const data = await registrationCalldata(terms, chains.base.id, financial.base.manager, fields.borrowerSignature as `0x${string}`, fields.lenderSignature as `0x${string}`);
-      setOutput({ data });
+      if (requestVersion.current === request) setOutput({ data });
     } catch (error) {
-      setOutput({ error: error instanceof Error ? error.message : 'Signature validation failed.' });
+      if (requestVersion.current === request) setOutput({ error: error instanceof Error ? error.message : 'Signature validation failed.' });
     } finally {
-      setPending(false);
+      if (requestVersion.current === request) setPending(false);
     }
   }
   return <details className="live-envelope">
     <summary>Validate existing consent and encode registration</summary>
     <p>Optional local check for previously authorized signatures. This interface will not prompt a wallet or submit the resulting calldata. Refresh the draft to recheck both nonces before use.</p>
-    <form className="live-form" onSubmit={prepare}>
+    <form className="live-form" onChange={() => { requestVersion.current += 1; setOutput(undefined); setPending(false); }} onSubmit={prepare}>
       <label>Borrower signature<input name="borrowerSignature" required maxLength={132} autoComplete="off" spellCheck={false} /></label>
       <label>Lender signature<input name="lenderSignature" required maxLength={132} autoComplete="off" spellCheck={false} /></label>
       <button className="button" disabled={pending}>Validate and encode locally</button>
     </form>
-    {output && ('error' in output ? <p role="alert">{output.error}</p> : <details><summary>Inspect registration calldata</summary><pre>{output.data}</pre></details>)}
+    {output && ('error' in output ? <p role="alert">{output.error}</p> : <details><summary>Inspect registration calldata</summary><pre tabIndex={0} aria-label="Registration calldata">{output.data}</pre></details>)}
   </details>;
 }
 
@@ -243,13 +250,13 @@ function AgreementDraft() {
   const result = useFinancialRead('signingDraft', params ?? null);
   return <Panel title="Prepare EIP-712 agreement terms">
     <p>Both borrower and lender must sign identical normalized terms. Six-decimal cMOCK amounts must be entered in base units. A draft does not reserve funds or activate an agreement.</p>
-    <form className="live-form" onSubmit={event => { setParams(submitFields(event)); result.refresh(); }}>
+    <form className="live-form" onChange={() => setParams(undefined)} onSubmit={event => { setParams(submitFields(event)); result.refresh(); }}>
       {termsInputs.map(([name, label], index) => <label key={name}>{label}<input name={name} required inputMode={index < 2 ? 'text' : 'numeric'} pattern={index < 2 ? '0x[0-9a-fA-F]{40}' : '[0-9]+'} maxLength={index < 2 ? 42 : 78} /></label>)}
       <button className="button" type="submit">Validate and prepare typed data</button>
     </form>
     <ReadResult result={result}>{data => <>
       <Ledger rows={[[ 'Derived agreement ID', data.id ], ['Signing digest', data.digest], ['Normalized terms hash', data.termsHash], ['Derived lot ID for registration', data.lotId]]} />
-      <details className="live-envelope"><summary>Inspect unsigned EIP-712 typed data</summary><pre>{JSON.stringify(data.typedData, null, 2)}</pre></details>
+      <details className="live-envelope"><summary>Inspect unsigned EIP-712 typed data</summary><pre tabIndex={0} aria-label="Unsigned EIP-712 typed data">{JSON.stringify(data.typedData, null, 2)}</pre></details>
       <RegistrationPreparation key={data.digest} draft={data} />
     </>}</ReadResult>
     <div className="wallet-actions"><button className="button" disabled>Sign as borrower</button><button className="button" disabled>Sign as lender</button><button className="button" disabled>Submit registration</button></div>
@@ -371,7 +378,7 @@ function ReceiptLookup() {
       <button className="button" disabled={result.state.kind === 'loading'}>Check receipt</button>
     </form>
     <ReadResult result={result}>{data => <>
-      <p role="status">{data.status}{data.block ? ` at block ${data.block}` : ''}</p>
+      <p role="status"><StatusIndicator status={data.status} />{data.block ? ` at block ${data.block}` : ''}</p>
       {'classification' in data && <p>{data.classification}</p>}
       {'events' in data && Boolean(data.events?.length) && <ul>{data.events?.map((event, index) => <li key={index}>{describeFinancialEvent(event.name, event.args)}</li>)}</ul>}
       {data.status === 'Reverted' && <p>Confirm the provider attempt and trigger correlation before treating a revert as temporary or eligible for retry.</p>}

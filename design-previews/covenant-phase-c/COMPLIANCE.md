@@ -31,3 +31,32 @@ See [C2 color audit](c2-color/COLOR-AUDIT.md), its source findings, computed-col
 ## Phase C3 simplification follow-up
 
 See [C3 simplification audit](c3-simplification/SIMPLIFICATION-AUDIT.md) and its before/after and computed evidence. C3 is not ready for approval: the immediate-C2 unsigned-draft baseline remains unavailable.
+
+
+## Phase C3 operator disposition
+
+The operator approved C3 with the documented historical-evidence exception. The earlier C1.1 draft screenshot and the updated C3 screenshot remain labeled by implementation stage; no C2 draft baseline was fabricated.
+
+## Phase C4 component follow-up
+
+See [C4 component audit](c4-components/COMPONENT-AUDIT.md), the isolated showcase and targeted browser evidence. C4 is ready for approval subject to the documented external-wallet and cross-browser limits.
+
+
+## Combined C5/C6 final verification
+
+The operator approved C1–C4 and accepted the documented C3 historical screenshot exception. See [final acceptance](final-verification/FINAL-ACCEPTANCE.md) and the [design-system reference](DESIGN-SYSTEM.md). Current production route, typography, color, focus, component and receipt checks passed within their stated sample scopes. The complete current-revision preparation workflow regression remains incomplete; the verdict is **PHASE C NOT READY FOR FINAL APPROVAL**. Earlier milestone evidence and historical findings remain preserved above.
+
+
+## Targeted functional blocker resolution
+
+See [blocker resolution](final-verification/blocker-resolution/BLOCKER-RESOLUTION.md): collateral preparation PASS; repayment preparation FAIL because edited inputs leave a stale draft; unsupported-network handling FAIL because the chain is not identified; error recovery FAIL on stale-draft handling. The historical C3 exception remains accepted. Real-wallet and live-chain checks remain separate. **PHASE C NOT READY FOR FINAL APPROVAL.**
+
+
+## Marketing creative-direction amendment
+
+The operator has approved a separate cinematic marketing direction and scoped artwork exceptions for Phase D. See [the authoritative design-system reference](DESIGN-SYSTEM.md#approved-marketing-creative-direction-for-phase-d). The dashboard foundation and existing Phase C functional blockers remain unchanged; no Phase D implementation has begun.
+
+
+## Final authorized functional remediation
+
+The historic failure findings above were remediated and retested with isolated mock providers. Collateral, repayment, unsupported-network handling and error recovery now pass their targeted journeys; see [current remediation evidence](final-verification/blocker-resolution/BLOCKER-RESOLUTION.md#authorized-remediation-and-current-results). The historical C3 exception remains accepted. The signed cinematic hero export remains a Phase D dependency, not a Phase C blocker. **PHASE C READY FOR FINAL APPROVAL.**

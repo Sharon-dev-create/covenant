@@ -1,0 +1,12 @@
+{
+  "before": {
+    "value": "base",
+    "line": "20.3px",
+    "outline": "none"
+  },
+  "after": {
+    "value": "unichain",
+    "line": "20.3px",
+    "outline": "solid"
+  }
+}

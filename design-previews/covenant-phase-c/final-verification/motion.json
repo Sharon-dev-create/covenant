@@ -1,0 +1,282 @@
+[
+  {
+    "url": "/",
+    "width": 320,
+    "items": []
+  },
+  {
+    "url": "/",
+    "width": 375,
+    "items": []
+  },
+  {
+    "url": "/",
+    "width": 425,
+    "items": []
+  },
+  {
+    "url": "/",
+    "width": 768,
+    "items": []
+  },
+  {
+    "url": "/",
+    "width": 1024,
+    "items": []
+  },
+  {
+    "url": "/",
+    "width": 1440,
+    "items": []
+  },
+  {
+    "url": "/",
+    "width": 1920,
+    "items": []
+  },
+  {
+    "url": "/dashboard",
+    "width": 320,
+    "items": []
+  },
+  {
+    "url": "/dashboard",
+    "width": 375,
+    "items": []
+  },
+  {
+    "url": "/dashboard",
+    "width": 425,
+    "items": []
+  },
+  {
+    "url": "/dashboard",
+    "width": 768,
+    "items": []
+  },
+  {
+    "url": "/dashboard",
+    "width": 1024,
+    "items": []
+  },
+  {
+    "url": "/dashboard",
+    "width": 1440,
+    "items": []
+  },
+  {
+    "url": "/dashboard",
+    "width": 1920,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 320,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 375,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 425,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 768,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 1024,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 1440,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements",
+    "width": 1920,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements/create",
+    "width": 320,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements/create",
+    "width": 375,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements/create",
+    "width": 425,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements/create",
+    "width": 768,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements/create",
+    "width": 1024,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements/create",
+    "width": 1440,
+    "items": []
+  },
+  {
+    "url": "/dashboard/agreements/create",
+    "width": 1920,
+    "items": []
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 320,
+    "items": []
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 375,
+    "items": []
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 425,
+    "items": []
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 768,
+    "items": []
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 1024,
+    "items": []
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 1440,
+    "items": []
+  },
+  {
+    "url": "/dashboard/liquidity",
+    "width": 1920,
+    "items": []
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 320,
+    "items": []
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 375,
+    "items": []
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 425,
+    "items": []
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 768,
+    "items": []
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 1024,
+    "items": []
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 1440,
+    "items": []
+  },
+  {
+    "url": "/dashboard/collateral",
+    "width": 1920,
+    "items": []
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 320,
+    "items": []
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 375,
+    "items": []
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 425,
+    "items": []
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 768,
+    "items": []
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 1024,
+    "items": []
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 1440,
+    "items": []
+  },
+  {
+    "url": "/dashboard/activity",
+    "width": 1920,
+    "items": []
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 320,
+    "items": []
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 375,
+    "items": []
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 425,
+    "items": []
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 768,
+    "items": []
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 1024,
+    "items": []
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 1440,
+    "items": []
+  },
+  {
+    "url": "/dashboard/demo",
+    "width": 1920,
+    "items": []
+  }
+]

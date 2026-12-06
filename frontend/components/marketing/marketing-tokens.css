@@ -15,6 +15,12 @@
 
   /* Marketing-scoped brand compatibility: preserves logo geometry, allows marketing color. */
   --brand-mark: var(--mkt-text);
+  --surface: var(--cv-surface);
+  --surface-raised: var(--cv-surface);
+  --text: var(--cv-text);
+  --muted: var(--cv-support);
+  --line: var(--cv-support);
+  --accent-text: var(--cv-accent);
 
   --mkt-font-sans: CovenantManrope, sans-serif;
   --mkt-font-serif: CovenantManrope, sans-serif;
@@ -58,11 +64,6 @@
   text-decoration: none;
 }
 
-.marketing-shell :where(button) {
-  font: inherit;
-  color: inherit;
-  background: none;
-}
 
 .marketing-shell :focus-visible {
   outline: 2px solid var(--mkt-focus);

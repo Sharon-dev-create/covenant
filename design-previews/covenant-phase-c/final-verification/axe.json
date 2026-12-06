@@ -1,0 +1,98 @@
+[
+  {
+    "path": "/",
+    "width": 375,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard",
+    "width": 375,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard",
+    "width": 1440,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/agreements",
+    "width": 375,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/agreements",
+    "width": 1440,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/agreements/create?mode=live",
+    "width": 375,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/agreements/create?mode=live",
+    "width": 1440,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/liquidity",
+    "width": 375,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/liquidity",
+    "width": 1440,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/collateral",
+    "width": 375,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/collateral",
+    "width": 1440,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/activity",
+    "width": 375,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/activity",
+    "width": 1440,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/demo",
+    "width": 375,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "path": "/dashboard/demo",
+    "width": 1440,
+    "violations": [],
+    "incomplete": []
+  }
+]

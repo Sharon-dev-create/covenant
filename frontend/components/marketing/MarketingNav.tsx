@@ -45,7 +45,7 @@ export function MarketingNav() {
         </nav>
 
         <div className={styles.actions}>
-          <MarketingButton href="/dashboard" size="small" className={styles.launch}>
+          <MarketingButton href="/dashboard" size="small">
             Launch app
           </MarketingButton>
           <button
@@ -54,7 +54,7 @@ export function MarketingNav() {
             className={styles.menuButton}
             aria-expanded={open}
             aria-controls="marketing-mobile-nav"
-            aria-label={open ? 'Close navigation' : 'Open navigation'}
+            aria-label={open ? 'Close navigation' : 'Menu: open navigation'}
             onClick={() => setOpen(value => !value)}
           >
             <span>{open ? 'Close' : 'Menu'}</span>

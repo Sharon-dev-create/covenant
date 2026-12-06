@@ -1,6 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import Link from 'next/link';
-import styles from './MarketingButton.module.css';
 
 type CommonProps = {
   children: ReactNode;
@@ -13,8 +12,9 @@ type ButtonProps = CommonProps & ButtonHTMLAttributes<HTMLButtonElement> & { hre
 type AnchorProps = CommonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
 export function MarketingButton(props: ButtonProps | AnchorProps) {
-  const { children, className = '', variant = 'primary', size = 'default', ...rest } = props;
-  const classes = `${styles.button} ${styles[variant]} ${size === 'small' ? styles.small : ''} ${className}`.trim();
+  const { children, className = '', variant = 'primary', size: _size = 'default', ...rest } = props;
+  const classes = ['button', variant === 'primary' ? 'primary' : '', variant === 'ghost' ? 'button-ghost' : '', className].filter(Boolean).join(' ');
+  void _size;
 
   if ('href' in rest && rest.href) {
     const { href, ...anchorProps } = rest;

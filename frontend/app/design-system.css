@@ -19,9 +19,7 @@ body { font-family: CovenantManrope, sans-serif; }
 body { font-size: var(--cv-body); line-height: 1.5; }
 body :where(.token, td, dd, input, .wallet-account) { font-variant-numeric: tabular-nums; }
 body :where(button, input, select, textarea) { font: inherit; }
-body :where(.button, input, select, textarea) { min-height: var(--cv-control-height); border-radius: var(--cv-radius); }
-body :where(.primary, .historical-primary) { background: var(--cv-accent); color: var(--cv-base); border-color: var(--cv-accent); }
-body :where(.primary, .historical-primary):hover { background: var(--cv-text); color: var(--cv-base); }
+body :where(input, select, textarea) { min-height: var(--cv-control-height); border-radius: var(--cv-radius); }
 body :where(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--cv-accent); outline-offset: 3px; }
 body :where(button:disabled, input:disabled, select:disabled) { opacity: 1; color: var(--muted); cursor: not-allowed; }
 body :where(.badge, .mode) { border-radius: var(--cv-radius); }
@@ -34,3 +32,14 @@ strong, b, th { font-weight: 700; }
 input, select, textarea, button { font-family: inherit; }
 /* User agents otherwise apply a monospace font to unsigned transaction drafts. */
 pre, code, kbd, samp { font-family: inherit; font-size: inherit; }
+
+/* Shared action contract for links and buttons across application and marketing. */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--cv-space-2); min-height: var(--cv-control-height); padding: var(--cv-space-2) var(--cv-space-4); border: 1px solid var(--line); border-radius: var(--cv-radius); background: var(--surface); color: var(--text); font-size: var(--cv-small); line-height: 1.45; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.button:hover:not(:disabled):not([aria-disabled="true"]) { border-color: var(--accent-text); background: var(--surface-raised); }
+.button.primary { background: var(--cv-accent); color: var(--cv-base); border-color: var(--cv-accent); }
+.button.primary:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--cv-text); color: var(--cv-base); border-color: var(--cv-text); }
+.button.button-ghost { background: transparent; border-color: transparent; }
+.button:disabled, .button[aria-disabled="true"], .button.primary:disabled, .button.primary[aria-disabled="true"] { background: var(--surface); color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+
+/* Shared error surface; individual components retain their own recovery actions. */
+.error-notice { padding: var(--cv-space-4); background: var(--surface-raised); }

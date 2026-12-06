@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+repo="$(CDPATH= cd -- "$here/../../.." && pwd)"
+staging="$(mktemp -d "${TMPDIR:-/tmp}/covenant-c4-showcase.XXXXXX")"
+mkdir -p "$staging/public" "$staging/app/component-showcase"
+cp -a "$repo/frontend/app/." "$staging/app/"
+cp -a "$repo/frontend/components" "$repo/frontend/lib" "$repo/frontend/package.json" "$repo/frontend/tsconfig.json" "$staging/"
+cp -a "$repo/frontend/public/fonts" "$staging/public/"
+ln -s "$repo/frontend/node_modules" "$staging/node_modules"
+cp "$here/showcase.page.tsx" "$staging/app/component-showcase/page.tsx"
+printf '%s\n' 'export default { devIndicators: false };' > "$staging/next.config.mjs"
+printf 'Isolated showcase: http://localhost:%s/component-showcase\nTemporary copy: %s\n' "${COVENANT_SHOWCASE_PORT:-3255}" "$staging"
+cd "$staging"
+exec npm run dev -- --webpack --port "${COVENANT_SHOWCASE_PORT:-3255}"

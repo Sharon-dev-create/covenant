@@ -13,7 +13,7 @@ export function HistoricalOverview() {
       <div className="historical-hero-copy"><span className="historical-eyebrow">Verified historical execution · Testnet</span>
         <h2 id="historical-title">Capital ready.<br /><em>When it mattered.</em></h2>
         <p>A precommitted backstop, an authenticated Reactive callback, and a completed borrower repayment, recorded across three testnets.</p>
-        <div className="historical-actions"><Link className="historical-primary" href="/dashboard/demo">Explore the execution <span aria-hidden="true">↗</span></Link><Link className="historical-secondary" href="/dashboard?mode=live">View current testnet state →</Link></div>
+        <div className="historical-actions"><Link className="button primary historical-primary" href="/dashboard/demo">Explore the execution <span aria-hidden="true">↗</span></Link><Link className="text-link historical-secondary" href="/dashboard?mode=live">View current testnet state →</Link></div>
       </div>
       <div className="historical-status"><span className="historical-status-label">Agreement outcome</span><strong>Closed</strong><span className="historical-status-line">Fully repaid</span><div><span>Outstanding debt</span><b>0 cMOCK</b></div><div><span>Reserved liquidity</span><b>0 cMOCK</b></div></div>
     </section>

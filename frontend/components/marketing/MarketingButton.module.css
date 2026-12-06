@@ -1,8 +1,0 @@
-.button { display:inline-flex; align-items:center; justify-content:center; gap:var(--cv-space-2); min-height:var(--cv-control-height); padding:var(--cv-space-3) var(--cv-space-4); border:1px solid transparent; border-radius:var(--cv-radius); font-size:var(--cv-body); line-height: 1.5; font-weight: 700; text-decoration:none; cursor:pointer; text-align:center; }
-.small { min-height:var(--cv-control-height); }
-.button.primary { background:var(--cv-accent); color:var(--cv-base); border-color:var(--cv-accent); }
-.button.primary:hover { background:var(--cv-text); color:var(--cv-base); border-color:var(--cv-text); }
-.button.secondary { background:transparent; color:var(--mkt-text); border-color:var(--mkt-text-muted); }
-.button.secondary:hover { border-color:var(--mkt-text); }
-.button.ghost { background:transparent; color:var(--mkt-text); }
-.button:disabled, .button[aria-disabled='true'] { color:var(--mkt-text-muted); background:var(--mkt-surface); border-color:var(--mkt-text-muted); cursor:not-allowed; }

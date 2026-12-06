@@ -1,0 +1,86 @@
+[
+  {
+    "width": 375,
+    "expected": "/dashboard",
+    "clicked": true,
+    "path": "/dashboard",
+    "current": "/dashboard"
+  },
+  {
+    "width": 375,
+    "expected": "/dashboard/agreements",
+    "clicked": true,
+    "path": "/dashboard/agreements",
+    "current": "/dashboard/agreements"
+  },
+  {
+    "width": 375,
+    "expected": "/dashboard/liquidity",
+    "clicked": true,
+    "path": "/dashboard/liquidity",
+    "current": "/dashboard/liquidity"
+  },
+  {
+    "width": 375,
+    "expected": "/dashboard/collateral",
+    "clicked": true,
+    "path": "/dashboard/collateral",
+    "current": "/dashboard/collateral"
+  },
+  {
+    "width": 375,
+    "expected": "/dashboard/activity",
+    "clicked": true,
+    "path": "/dashboard/activity",
+    "current": "/dashboard/activity"
+  },
+  {
+    "width": 375,
+    "expected": "/dashboard/demo",
+    "clicked": true,
+    "path": "/dashboard/demo",
+    "current": "/dashboard/demo"
+  },
+  {
+    "width": 1440,
+    "expected": "/dashboard",
+    "clicked": true,
+    "path": "/dashboard",
+    "current": "/dashboard"
+  },
+  {
+    "width": 1440,
+    "expected": "/dashboard/agreements",
+    "clicked": true,
+    "path": "/dashboard/agreements",
+    "current": "/dashboard/agreements"
+  },
+  {
+    "width": 1440,
+    "expected": "/dashboard/liquidity",
+    "clicked": true,
+    "path": "/dashboard/liquidity",
+    "current": "/dashboard/liquidity"
+  },
+  {
+    "width": 1440,
+    "expected": "/dashboard/collateral",
+    "clicked": true,
+    "path": "/dashboard/collateral",
+    "current": "/dashboard/collateral"
+  },
+  {
+    "width": 1440,
+    "expected": "/dashboard/activity",
+    "clicked": true,
+    "path": "/dashboard/activity",
+    "current": "/dashboard/activity"
+  },
+  {
+    "width": 1440,
+    "expected": "/dashboard/demo",
+    "clicked": true,
+    "path": "/dashboard/demo",
+    "current": "/dashboard/demo"
+  }
+]

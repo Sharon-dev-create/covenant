@@ -80,13 +80,6 @@
   gap: 12px;
 }
 
-.launch {
-  min-height: var(--cv-control-height);
-  padding-inline: 16px;
-  font-size: var(--cv-small); line-height: 1.45;
-
-}
-
 .menuButton {
   display: none;
   align-items: center;
@@ -164,10 +157,6 @@
 
 @media (max-width: 860px) {
   .desktopNav,
-  .launch {
-    display: none;
-  }
-
   .actions {
     margin-left: auto;
   }
