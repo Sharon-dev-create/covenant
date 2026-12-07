@@ -1,0 +1,50 @@
+[
+  {
+    "width": 320,
+    "headline": 17.97,
+    "lead": 16.13,
+    "secondary": 8.18
+  },
+  {
+    "width": 375,
+    "headline": 14.02,
+    "lead": 18.06,
+    "secondary": 15.94
+  },
+  {
+    "width": 390,
+    "headline": 12.64,
+    "lead": 18.06,
+    "secondary": 15.64
+  },
+  {
+    "width": 425,
+    "headline": 13.79,
+    "lead": 18.06,
+    "secondary": 16.51
+  },
+  {
+    "width": 768,
+    "headline": 16.91,
+    "lead": 16.72,
+    "secondary": 16.06
+  },
+  {
+    "width": 1024,
+    "headline": 16.42,
+    "lead": 16.55,
+    "secondary": 17.64
+  },
+  {
+    "width": 1440,
+    "headline": 16.21,
+    "lead": 16.87,
+    "secondary": 17.83
+  },
+  {
+    "width": 1920,
+    "headline": 16.55,
+    "lead": 16.83,
+    "secondary": 17.85
+  }
+]

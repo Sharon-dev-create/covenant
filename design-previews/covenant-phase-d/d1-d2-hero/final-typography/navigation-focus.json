@@ -1,0 +1,34 @@
+[
+  {
+    "width": 320,
+    "target": "/dashboard",
+    "path": "/dashboard",
+    "focus": true,
+    "outline": "solid",
+    "outlineWidth": "2px"
+  },
+  {
+    "width": 320,
+    "target": "/dashboard/demo",
+    "path": "/dashboard/demo",
+    "focus": true,
+    "outline": "solid",
+    "outlineWidth": "2px"
+  },
+  {
+    "width": 1440,
+    "target": "/dashboard",
+    "path": "/dashboard",
+    "focus": true,
+    "outline": "solid",
+    "outlineWidth": "2px"
+  },
+  {
+    "width": 1440,
+    "target": "/dashboard/demo",
+    "path": "/dashboard/demo",
+    "focus": true,
+    "outline": "solid",
+    "outlineWidth": "2px"
+  }
+]

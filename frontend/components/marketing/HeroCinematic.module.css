@@ -79,7 +79,7 @@
 @media (max-width: 640px) {
   .hero { min-height: 100svh; }
   .inner { align-items: flex-start; padding-block: 96px 80px; }
-  .hero .title { max-width: 12ch; font-size: clamp(40px, 11vw, 48px); line-height: 1.06; letter-spacing: -0.01em; }
+  .hero .title { max-width: 100%; font-size: clamp(40px, 11vw, 48px); line-height: 1.06; letter-spacing: -0.01em; }
   .copy .lead { max-width: 32ch; margin-top: 24px; }
   .actions { align-items: center; flex-direction: column; margin-top: 28px; }
   .actions :global(a) { width: min(100%, 280px); }

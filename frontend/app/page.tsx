@@ -1,4 +1,4 @@
-import { ArchitectureSection } from '../components/marketing/ArchitectureSection';
+import { HomepageStory } from '../components/marketing/HomepageStory';
 import { HeroCinematic } from '../components/marketing/HeroCinematic';
 import { MarketingFooter } from '../components/marketing/MarketingFooter';
 import { MarketingNav } from '../components/marketing/MarketingNav';
@@ -10,7 +10,7 @@ export default function Home() {
       <MarketingNav />
       <main id="main" tabIndex={-1}>
         <HeroCinematic />
-        <ArchitectureSection />
+        <HomepageStory />
       </main>
       <MarketingFooter />
     </MarketingShell>

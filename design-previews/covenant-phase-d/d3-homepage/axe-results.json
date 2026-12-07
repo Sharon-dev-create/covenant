@@ -1,0 +1,23 @@
+[
+  {
+    "width": 320,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "width": 375,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "width": 1440,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "path": "/",
+    "width": 320,
+    "heading": "CovenantCormorant, serif",
+    "headingWeight": "400",
+    "lead": "CovenantManrope, sans-serif",
+    "fonts": [
+      {
+        "family": "CovenantCormorant",
+        "weight": "400",
+        "status": "loaded"
+      }
+    ],
+    "resources": [
+      {
+        "name": "CormorantGaramond-400-latin.woff2",
+        "decodedBodySize": 22876,
+        "transferSize": 23176,
+        "duration": 8.200000000186265
+      }
+    ],
+    "cls": 0.0007187499999999999,
+    "layout": [
+      0.0007187499999999999
+    ]
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "heading": "CovenantCormorant, serif",
+    "headingWeight": "400",
+    "lead": "CovenantManrope, sans-serif",
+    "fonts": [
+      {
+        "family": "CovenantCormorant",
+        "weight": "400",
+        "status": "loaded"
+      }
+    ],
+    "resources": [
+      {
+        "name": "CormorantGaramond-400-latin.woff2",
+        "decodedBodySize": 22876,
+        "transferSize": 23176,
+        "duration": 6.400000000372529
+      }
+    ],
+    "cls": 0.0011615881809787626,
+    "layout": [
+      0.0011615881809787626
+    ]
+  },
+  {
+    "path": "/dashboard",
+    "width": 1440,
+    "heading": "CovenantManrope, sans-serif",
+    "headingWeight": "400",
+    "lead": null,
+    "fonts": [],
+    "resources": [],
+    "cls": 0.019332757386888274,
+    "layout": [
+      0.019332757386888274
+    ]
+  }
+]

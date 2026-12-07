@@ -1,0 +1,15 @@
+# Phase D1/D2 final typography
+
+**PHASE D1/D2 FINAL HERO READY FOR APPROVAL.** The production hero uses locally hosted Cormorant Garamond Regular 400 for its headline. Supporting text, navigation, controls and the dashboard remain Manrope. Major editorial marketing section headings may adopt Cormorant in subsequent approved phases; no other section was redesigned here.
+
+The Latin WOFF2 is a 22,876-byte static regular-weight file from Google Fonts, hosted as `frontend/public/fonts/CormorantGaramond-400-latin.woff2` with its SIL OFL license alongside it. The earlier typeface comparisons remain in `../visual-refinement/` and are not loaded into the production page. The existing marketing artwork, navigation and CTA composition remain in use. The mobile headline uses available container width for a deliberate three-line wrap; desktop retains the two-line heading. The `@font-face` is declared only in the marketing hero stylesheet. The eager Cormorant preload was removed after testing showed route prefetch caused it to download on the dashboard.
+
+## Browser verification
+
+Current Chromium production captures: `hero-320.png`, `hero-375.png`, `hero-390.png`, `hero-425.png`, `hero-768.png`, `hero-1024.png`, `hero-1440.png`, `hero-1920.png`, and `mobile-menu-375.png`. `static-reduced-motion-375.png` captures reduced motion with the static artwork. `measurements.json` records all eight viewports and no detected document overflow, unloaded artwork, or CTA outside the hero. The menu opened, Escape closed it and returned focus. `navigation-focus.json` records actual keyboard Tab focus and successful navigation of both hero links at mobile and desktop sizes.
+
+`font-audit.json` records the actual loaded Cormorant family and 400 weight, Manrope supporting copy, and Manrope dashboard heading. A cold direct dashboard load showed no Cormorant font resource. An unthrottled, local, cache-disabled Chromium observation recorded the 22,876-byte font transfer and CLS of approximately 0.00072 at 320px and 0.00116 at 1440px; these are local observations, not real-user or slow-network guarantees. `contrast-results.json` samples the rendered artwork under entire headline, supporting-copy and secondary-link rectangles with the text hidden; the minimum sampled ratio is 8.18:1. The axe scan found no violations at 320, 375 and 1440; its image contrast check was incomplete and was assessed separately. These checks are not comprehensive accessibility certification.
+
+Lint, typecheck, all 15 frontend tests, production build, the isolated mock-browser financial regression suite and `git diff --check` passed. The known multiple-lockfile workspace-root warning remains. No real wallet, signing or broadcast was used. The signed cinematic Rive export remains a separate Phase D4 dependency; static artwork is displayed. No Phase D3 work, commit, push or deployment occurred.
+
+Preview the current production build at `http://localhost:3265/`. To restart from the repository root: `cd /home/topg/covenant/frontend && npm run build && npm run start -- --port 3265`.

@@ -8,7 +8,6 @@ import styles from './HeroCinematic.module.css';
 export function HeroCinematic() {
   return (
     <section id="protocol" className={styles.hero} aria-labelledby="hero-title">
-      <link rel="preload" href="/fonts/CormorantGaramond-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <link rel="preload" href="/fonts/Manrope-400.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
       <link rel="preload" href="/fonts/Manrope-700.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
       <HeroArtwork />
