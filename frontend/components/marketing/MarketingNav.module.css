@@ -6,7 +6,8 @@
   background: transparent;
 }
 
-.inner {
+.header .inner {
+  width: min(calc(100% - 96px), 1440px);
   display: flex;
   align-items: center;
   gap: 40px;
@@ -20,19 +21,19 @@
 }
 
 .brand :global(.covenant-logo) {
-  font-size: var(--cv-body); line-height: 1.5;
+  font-size: 18px; line-height: 1.5;
 
 }
 
 .brand :global(.covenant-logo svg) {
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 40px;
   margin-left: auto;
 }
 
@@ -41,7 +42,7 @@
   padding-block: 8px;
   color: var(--mkt-text-muted);
   font-family: var(--mkt-font-mono);
-  font-size: var(--cv-small); line-height: 1.45;
+  font-size: var(--cv-body); line-height: 1.5;
   font-weight: 400;
 
 
@@ -157,9 +158,10 @@
 }
 
 @media (max-width: 860px) {
-  .inner { gap: 8px; }
+  .header .inner { gap: 8px; width: calc(100% - 40px); }
   .desktopNav { display: none; }
   .actions { margin-left: auto; }
+  .actions > a { display: none; }
 
   .menuButton {
     display: inline-flex;

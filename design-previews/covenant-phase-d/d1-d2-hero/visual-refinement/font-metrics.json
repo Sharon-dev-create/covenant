@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Manrope",
+    "font": "CovenantManrope, sans-serif",
+    "size": "88.56px",
+    "weight": "400",
+    "lineHeight": "92.1024px",
+    "headingRect": {
+      "x": 112.5,
+      "y": 311.296875,
+      "width": 1200,
+      "height": 184.1875,
+      "top": 311.296875,
+      "right": 1312.5,
+      "bottom": 495.484375,
+      "left": 112.5
+    },
+    "spans": [
+      {
+        "x": 112.5,
+        "y": 311.296875,
+        "width": 1200,
+        "height": 92.09375,
+        "top": 311.296875,
+        "right": 1312.5,
+        "bottom": 403.390625,
+        "left": 112.5
+      },
+      {
+        "x": 112.5,
+        "y": 403.390625,
+        "width": 1200,
+        "height": 92.09375,
+        "top": 403.390625,
+        "right": 1312.5,
+        "bottom": 495.484375,
+        "left": 112.5
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "name": "Bodoni Moda",
+    "font": "\"Bodoni Moda\"",
+    "size": "88.56px",
+    "weight": "400",
+    "lineHeight": "92.1024px",
+    "headingRect": {
+      "x": 112.5,
+      "y": 311.296875,
+      "width": 1200,
+      "height": 184.1875,
+      "top": 311.296875,
+      "right": 1312.5,
+      "bottom": 495.484375,
+      "left": 112.5
+    },
+    "spans": [
+      {
+        "x": 112.5,
+        "y": 311.296875,
+        "width": 1200,
+        "height": 92.09375,
+        "top": 311.296875,
+        "right": 1312.5,
+        "bottom": 403.390625,
+        "left": 112.5
+      },
+      {
+        "x": 112.5,
+        "y": 403.390625,
+        "width": 1200,
+        "height": 92.09375,
+        "top": 403.390625,
+        "right": 1312.5,
+        "bottom": 495.484375,
+        "left": 112.5
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "name": "Cormorant Garamond",
+    "font": "\"Cormorant Garamond\"",
+    "size": "88.56px",
+    "weight": "400",
+    "lineHeight": "92.1024px",
+    "headingRect": {
+      "x": 112.5,
+      "y": 311.296875,
+      "width": 1200,
+      "height": 184.1875,
+      "top": 311.296875,
+      "right": 1312.5,
+      "bottom": 495.484375,
+      "left": 112.5
+    },
+    "spans": [
+      {
+        "x": 112.5,
+        "y": 311.296875,
+        "width": 1200,
+        "height": 92.09375,
+        "top": 311.296875,
+        "right": 1312.5,
+        "bottom": 403.390625,
+        "left": 112.5
+      },
+      {
+        "x": 112.5,
+        "y": 403.390625,
+        "width": 1200,
+        "height": 92.09375,
+        "top": 403.390625,
+        "right": 1312.5,
+        "bottom": 495.484375,
+        "left": 112.5
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "name": "Libre Caslon Display",
+    "font": "\"Libre Caslon Display\"",
+    "size": "88.56px",
+    "weight": "400",
+    "lineHeight": "92.1024px",
+    "headingRect": {
+      "x": 112.5,
+      "y": 311.296875,
+      "width": 1200,
+      "height": 184.1875,
+      "top": 311.296875,
+      "right": 1312.5,
+      "bottom": 495.484375,
+      "left": 112.5
+    },
+    "spans": [
+      {
+        "x": 112.5,
+        "y": 311.296875,
+        "width": 1200,
+        "height": 92.09375,
+        "top": 311.296875,
+        "right": 1312.5,
+        "bottom": 403.390625,
+        "left": 112.5
+      },
+      {
+        "x": 112.5,
+        "y": 403.390625,
+        "width": 1200,
+        "height": 92.09375,
+        "top": 403.390625,
+        "right": 1312.5,
+        "bottom": 495.484375,
+        "left": 112.5
+      }
+    ],
+    "overflow": false
+  }
+]

@@ -41,3 +41,8 @@ The homepage story should progress through the immersive hero, the liquidity pro
 - The signed `frontend/public/animations/covenant-immersive-hero.riv` is absent; the existing artwork README records an export blocked at Rive CLI login. Do not claim live cinematic playback is available or assume the unrelated `covenant-capital-flow.riv` is the hero export. Evaluate the existing static fallback and export requirements when Phase D is authorized.
 
 This amendment records direction only. Phase D implementation remains gated on Phase C functional acceptance. The previously identified repayment-draft and unsupported-chain issues were remediated; historical and current evidence is in `final-verification/blocker-resolution/BLOCKER-RESOLUTION.md`. No financial workflow, contract, wallet, API or dashboard change is authorized by the marketing exception.
+
+
+## Approved marketing display typography
+
+Cormorant Garamond Regular 400 is approved for the marketing hero and major editorial marketing section headings in subsequent authorized phases. The hero uses the locally hosted Latin WOFF2 and its SIL Open Font License in `frontend/public/fonts/`. Manrope remains authoritative for supporting copy, navigation, buttons, forms, financial values, tables, dashboard headings and all application financial interfaces. This exception does not approve additional typefaces or a dashboard redesign. The alternate-typeface comparison remains preserved as historical review evidence.

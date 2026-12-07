@@ -1,3 +1,11 @@
+@font-face {
+  font-family: CovenantCormorant;
+  src: url('/fonts/CormorantGaramond-400-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .hero {
   position: relative;
   display: flex;
@@ -24,11 +32,13 @@
 }
 
 .hero .title {
-  max-width: 1120px;
+  max-width: 1200px;
   margin-inline: auto;
   color: var(--mkt-text);
-  font-size: var(--cv-display);
-  line-height: 1.08;
+  font-family: CovenantCormorant, serif;
+  font-size: clamp(40px, 6.15vw, 104px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   font-weight: 400;
   text-wrap: balance;
 }
@@ -36,11 +46,11 @@
 .title span { display: block; }
 
 .copy .lead {
-  max-width: 720px;
+  max-width: 920px;
   margin: 28px auto 0;
   color: var(--mkt-text);
-  font-size: var(--cv-body);
-  line-height: 1.5;
+  font-size: clamp(16px, 1.45vw, 22px);
+  line-height: 1.4;
   text-wrap: balance;
 }
 
@@ -52,16 +62,30 @@
   margin-top: 32px;
 }
 
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 16px;
+  color: var(--mkt-text);
+  font-size: var(--cv-small);
+  line-height: 1.45;
+  font-weight: 700;
+}
+.secondary:hover { text-decoration: underline; text-underline-offset: 4px; }
+
 @media (max-width: 640px) {
   .hero { min-height: 100svh; }
-  .inner { padding-block: 104px 120px; }
-  .hero .title { max-width: 11ch; }
+  .inner { align-items: flex-start; padding-block: 96px 80px; }
+  .hero .title { max-width: 12ch; font-size: clamp(40px, 11vw, 48px); line-height: 1.06; letter-spacing: -0.01em; }
   .copy .lead { max-width: 32ch; margin-top: 24px; }
   .actions { align-items: center; flex-direction: column; margin-top: 28px; }
   .actions :global(a) { width: min(100%, 280px); }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 425px) {
   .hero::after {
     content: "";
     position: absolute;
