@@ -1,56 +1,29 @@
 import { EditorialHeading } from './EditorialHeading';
+import { HeroArtwork } from './HeroArtwork';
 import { MarketingButton } from './MarketingButton';
 import { MarketingContainer } from './MarketingContainer';
 import styles from './HeroCinematic.module.css';
 
-const chains = ['Base Sepolia', 'Unichain Sepolia', 'Reactive Lasna'];
-
 export function HeroCinematic() {
   return (
     <section id="protocol" className={styles.hero} aria-labelledby="hero-title">
-
+      <link rel="preload" href="/fonts/Manrope-400.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/Manrope-700.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+      <HeroArtwork />
       <MarketingContainer className={styles.inner}>
         <div className={styles.copy}>
-          <div className={styles.eyebrowRow}>
-            <p className={styles.eyebrow}>
-              Covenant / Cross-Chain Liquidity Backstop Protocol
-            </p>
-            <p className={styles.testnet}>
-              Testnet demonstration · Writes disabled
-            </p>
-          </div>
-
           <EditorialHeading as="h1" size="display" id="hero-title" className={styles.title}>
-            <span className={styles.titleLine}>Capital committed.</span>
-            <span className={styles.titleLine}>Liquidity</span>
-            <span className={styles.titleLine}><em>when it matters.</em></span>
+            <span>Capital committed.</span>
+            <span>Liquidity when it matters.</span>
           </EditorialHeading>
-
           <p className={styles.lead}>
-            Covenant lets lenders reserve capital in advance so an eligible position can receive a bounded,
-            purpose-specific debt repayment across Base Sepolia, Unichain Sepolia and Reactive Lasna. A verified testnet callback repaid 200 cMOCK of simulated market debt; the borrower subsequently repaid Covenant.
+            Reserve capital in advance and coordinate liquidity across blockchain networks.
           </p>
-
           <div className={styles.actions}>
-            <MarketingButton href="/dashboard">Open dashboard</MarketingButton>
-            <MarketingButton href="/dashboard/demo" variant="secondary">Guided demonstration</MarketingButton>
+            <MarketingButton href="/dashboard">Launch app</MarketingButton>
+            <MarketingButton href="/dashboard/demo" variant="secondary">Explore the execution</MarketingButton>
           </div>
         </div>
-      </MarketingContainer>
-
-      <MarketingContainer className={styles.footer}>
-        <p className={styles.chainList}>
-          {chains.map((chain, index) => (
-            <span key={chain}>
-              <span className={styles.chainIndex}>{String(index + 1).padStart(2, '0')}</span>
-              {chain}
-            </span>
-          ))}
-        </p>
-        <a className={styles.scroll} href="#architecture">
-          <span className={styles.scrollMark} aria-hidden="true" />
-          <span>Scroll to architecture</span>
-        </a>
       </MarketingContainer>
     </section>
   );

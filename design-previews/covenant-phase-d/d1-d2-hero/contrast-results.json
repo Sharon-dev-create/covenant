@@ -1,0 +1,42 @@
+[
+  {
+    "width": 320,
+    "headline": 17.95,
+    "lead": 11.43
+  },
+  {
+    "width": 375,
+    "headline": 16.85,
+    "lead": 10.01
+  },
+  {
+    "width": 390,
+    "headline": 16.72,
+    "lead": 9.43
+  },
+  {
+    "width": 425,
+    "headline": 17.08,
+    "lead": 9.92
+  },
+  {
+    "width": 768,
+    "headline": 16.91,
+    "lead": 16.89
+  },
+  {
+    "width": 1024,
+    "headline": 16.59,
+    "lead": 16.74
+  },
+  {
+    "width": 1440,
+    "headline": 16.42,
+    "lead": 17.16
+  },
+  {
+    "width": 1920,
+    "headline": 16.55,
+    "lead": 17.2
+  }
+]

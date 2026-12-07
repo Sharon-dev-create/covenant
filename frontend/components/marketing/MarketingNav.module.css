@@ -87,6 +87,7 @@
   min-height: var(--cv-control-height);
   padding: 8px 4px;
   border: 0;
+  background: transparent;
   color: var(--mkt-text);
   font-family: var(--mkt-font-mono);
   font-size: var(--cv-small); line-height: 1.45;
@@ -156,10 +157,9 @@
 }
 
 @media (max-width: 860px) {
-  .desktopNav,
-  .actions {
-    margin-left: auto;
-  }
+  .inner { gap: 8px; }
+  .desktopNav { display: none; }
+  .actions { margin-left: auto; }
 
   .menuButton {
     display: inline-flex;
@@ -167,6 +167,7 @@
 }
 
 @media (max-width: 380px) {
+  .actions > a { display: none; }
   .brand :global(.covenant-logo) {
     font-size: var(--cv-small); line-height: 1.45;
   }
