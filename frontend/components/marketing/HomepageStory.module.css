@@ -73,3 +73,104 @@
   .closing { padding-block: 144px; }
 }
 @media (max-width: 360px) { .section .steps { grid-template-columns: 1fr; gap: 40px; } }
+
+/* Static visual layers are deliberately separated from content for future motion. */
+.problem { overflow: clip; }
+.fragment { position: relative; width: min(260px, 90%); aspect-ratio: 1; margin-top: 90px; }
+.fragment::before, .fragment::after, .fragment i { content: ''; position: absolute; border: 1px solid rgba(174,120,242,.25); border-radius: 50%; }
+.fragment::before { inset: 8% 17% 19% 0; transform: rotate(-22deg); }
+.fragment::after { inset: 26% 2% 0 28%; transform: rotate(28deg); }
+.fragment i:nth-child(1) { width: 9px; height: 9px; background: #b68cf1; left: 8%; top: 24%; }
+.fragment i:nth-child(2) { width: 6px; height: 6px; background: #b68cf1; right: 14%; top: 34%; }
+.fragment i:nth-child(3) { width: 7px; height: 7px; background: #b68cf1; left: 44%; bottom: 8%; }
+.fragment i:nth-child(4) { inset: 13% 3% 15% 13%; transform: rotate(45deg); opacity: .45; }
+.fragment i:nth-child(5) { inset: 2% 22% 29% 4%; opacity: .5; }
+.solution { background: radial-gradient(ellipse at 80% 80%, rgba(94,47,150,.16), transparent 48%), linear-gradient(to bottom, var(--cv-bg, #0b090d), var(--cv-surface) 24%, var(--cv-surface) 78%, var(--cv-bg, #0b090d)); }
+.commitment { position: relative; gap: 0; }
+.commitment > div { position: relative; padding: 34px 24px 0 0; }
+.commitment > div::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: rgba(174,120,242,.46); }
+.commitment > div:last-child::before { width: 12px; }
+.commitment > div::after { content: ''; position: absolute; left: 0; top: -5px; width: 11px; height: 11px; border: 1px solid #b68cf1; border-radius: 50%; background: #1a151f; }
+.section .steps { gap: 0; }
+.steps li { position: relative; padding: 38px 28px 0 0; }
+.steps li::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: rgba(174,120,242,.38); }
+.steps li:last-child::before { width: 12px; }
+.steps li::after { content: ''; position: absolute; top: -5px; left: 0; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #b68cf1; background: #0b090d; }
+.architecture { overflow: clip; background: radial-gradient(ellipse at 15% 48%, rgba(108,55,164,.19), transparent 45%), linear-gradient(to bottom, #0b090d, #1a151f 20%, #1a151f 80%, #0b090d); }
+.archDiagram { position: relative; display: grid; gap: 22px; margin-top: 90px; padding: 42px 0; }
+.archDiagram::before { content: ''; position: absolute; width: 340px; height: 340px; right: 8%; top: -80px; border: 1px solid rgba(174,120,242,.14); border-radius: 50%; pointer-events: none; }
+.archRoute { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(200px, 2fr) minmax(130px, 1fr); gap: 20px; align-items: center; position: relative; }
+.archRoute > span:first-child, .archRoute > span:last-child { color: var(--cv-text); font-size: 16px; font-weight: 700; }
+.archRoute > span:last-child { text-align: right; }
+.routeAction { color: var(--cv-support); font-size: 14px; text-align: center; padding: 10px 0; border-bottom: 1px solid rgba(174,120,242,.4); }
+.section .networks { margin-top: 54px; }
+.evidenceList { counter-reset: evidence; }
+.evidenceList li { counter-increment: evidence; position: relative; padding-left: 40px; }
+.evidenceList li::before { content: counter(evidence, decimal-leading-zero); position: absolute; left: 0; top: 13px; color: var(--cv-accent); font-size: 14px; }
+.evidenceList li:not(:last-child)::after { content: ''; position: absolute; left: 10px; top: 36px; height: calc(100% + 15px); width: 1px; background: rgba(174,120,242,.28); }
+.closing { padding-block: clamp(112px, 12vw, 180px); }
+.closing::before { opacity: .27; width: min(68%, 920px); height: 85%; }
+@media (max-width: 860px) {
+ .fragment { position: absolute; right: -70px; top: 20px; width: 190px; margin: 0; opacity: .35; pointer-events: none; }
+ .statement { position: relative; }
+ .section .steps { grid-template-columns: 1fr; gap: 0; }
+ .steps li { padding: 0 0 36px 32px; }
+ .steps li::before { left: 5px; top: 5px; width: 1px; height: 100%; }
+ .steps li:last-child::before { height: 0; }
+ .steps li::after { top: 5px; }
+ .steps h3 { margin-top: 8px; }
+ .archRoute { grid-template-columns: 1fr; gap: 4px; padding-left: 24px; border-left: 1px solid rgba(174,120,242,.4); }
+ .archRoute > span:last-child { text-align: left; }
+ .routeAction { text-align: left; border: 0; padding: 7px 0; }
+ .archDiagram { gap: 36px; margin-top: 48px; }
+}
+@media (max-width: 600px) {
+ .commitment { gap: 0; }
+ .commitment > div { padding: 0 0 32px 32px; }
+ .commitment > div::before { left: 5px; top: 0; width: 1px; height: 100%; }
+ .commitment > div:last-child::before { width: 1px; height: 10px; }
+ .commitment > div::after { top: 2px; }
+ .closing { padding-block: 108px; }
+}
+
+/* Finite, decorative enhancements: all text and paths remain available without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-story-visible='true'] .fragment { animation: story-atmosphere 1.5s ease-out both; }
+  .section[data-story-visible='true'] .commitment > div::before,
+  .section[data-story-visible='true'] .steps li::before { transform-origin: left center; animation: story-path .7s ease-out both; }
+  .section[data-story-visible='true'] .commitment > div::after,
+  .section[data-story-visible='true'] .steps li::after { animation: story-node .55s ease-out both; }
+  .section[data-story-visible='true'] .commitment > div:nth-child(2)::before,
+  .section[data-story-visible='true'] .commitment > div:nth-child(2)::after,
+  .section[data-story-visible='true'] .steps li:nth-child(2)::before,
+  .section[data-story-visible='true'] .steps li:nth-child(2)::after { animation-delay: .3s; }
+  .section[data-story-visible='true'] .commitment > div:nth-child(3)::before,
+  .section[data-story-visible='true'] .commitment > div:nth-child(3)::after,
+  .section[data-story-visible='true'] .steps li:nth-child(3)::before,
+  .section[data-story-visible='true'] .steps li:nth-child(3)::after { animation-delay: .6s; }
+  .section[data-story-visible='true'] .steps li:nth-child(4)::after { animation-delay: .9s; }
+  .section[data-story-visible='true'] .archRoute { animation: story-route .7s ease-out both; }
+  .section[data-story-visible='true'] .archRoute:nth-child(2) { animation-delay: .25s; }
+  .section[data-story-visible='true'] .archRoute:nth-child(3) { animation-delay: .5s; }
+  .section[data-story-visible='true'] .evidenceList li { animation: story-route .6s ease-out both; }
+  .section[data-story-visible='true'] .evidenceList li:nth-child(2) { animation-delay: .12s; }
+  .section[data-story-visible='true'] .evidenceList li:nth-child(3) { animation-delay: .24s; }
+  .section[data-story-visible='true'] .evidenceList li:nth-child(4) { animation-delay: .36s; }
+  .section[data-story-visible='true'] .evidenceList li:nth-child(5) { animation-delay: .48s; }
+  .closing[data-story-visible='true']::before { animation: story-atmosphere 1.5s ease-out both; }
+  .section[data-story-paused='true'] *, .section[data-story-paused='true'] *::before, .section[data-story-paused='true'] *::after, .section[data-story-paused='true']::before { animation-play-state: paused !important; }
+  @media (max-width: 860px) { .section[data-story-visible='true'] .steps li::before, .section[data-story-visible='true'] .commitment > div::before { transform-origin: top center; animation-name: story-path-vertical; } }
+}
+@keyframes story-atmosphere { from { transform: translateY(8px); } to { transform: translateY(0); } }
+@keyframes story-path { from { transform: scaleX(.05); } to { transform: scaleX(1); } }
+@keyframes story-path-vertical { from { transform: scaleY(.05); } to { transform: scaleY(1); } }
+@keyframes story-node { from { transform: scale(.65); } to { transform: scale(1); } }
+@keyframes story-route { from { transform: translateY(6px); } to { transform: translateY(0); } }
+.routeAction { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-story-visible='true'] .routeAction::after { content: ''; position: absolute; left: 0; bottom: -3px; width: 5px; height: 5px; border-radius: 50%; background: #d6b8ff; animation: story-signal 2s ease-in-out both; }
+  .section[data-story-visible='true'] .archRoute:nth-child(2) .routeAction::after { animation-delay: .25s; }
+  .section[data-story-visible='true'] .archRoute:nth-child(3) .routeAction::after { animation-delay: .5s; }
+  @media (max-width: 860px) { .section[data-story-visible='true'] .routeAction::after { display: none; } }
+}
+@keyframes story-signal { from { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { left: calc(100% - 5px); opacity: 0; } }

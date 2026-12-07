@@ -1,0 +1,754 @@
+{
+  "rows": [
+    {
+      "width": 320,
+      "documentWidth": 305,
+      "bodyHeight": 8891,
+      "unnamed": [],
+      "clipped": [],
+      "heads": [
+        {
+          "tag": "H1",
+          "text": "Capital committed.\nLiquidity when it matters.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Liquidity should not be a last-minute search.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A commitment, before a transfer.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "From a commitment to a response.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Agree",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Commit",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Respond",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Repay",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Three networks.\nA deliberate path.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Collateral custody",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Event orchestration",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Credit execution",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A complete financial lifecycle, on record.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Be ready before\nliquidity is needed.",
+          "font": "CovenantCormorant, serif"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "exists": true
+        }
+      ],
+      "metrics": {
+        "lcp": 172,
+        "cls": 0.0007187499999999999
+      }
+    },
+    {
+      "width": 375,
+      "documentWidth": 360,
+      "bodyHeight": 8461,
+      "unnamed": [],
+      "clipped": [],
+      "heads": [
+        {
+          "tag": "H1",
+          "text": "Capital committed.\nLiquidity when it matters.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Liquidity should not be a last-minute search.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A commitment, before a transfer.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "From a commitment to a response.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Agree",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Commit",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Respond",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Repay",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Three networks.\nA deliberate path.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Collateral custody",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Event orchestration",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Credit execution",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A complete financial lifecycle, on record.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Be ready before\nliquidity is needed.",
+          "font": "CovenantCormorant, serif"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "exists": true
+        }
+      ],
+      "metrics": {
+        "lcp": 88,
+        "cls": 0
+      }
+    },
+    {
+      "width": 390,
+      "documentWidth": 375,
+      "bodyHeight": 8384,
+      "unnamed": [],
+      "clipped": [],
+      "heads": [
+        {
+          "tag": "H1",
+          "text": "Capital committed.\nLiquidity when it matters.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Liquidity should not be a last-minute search.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A commitment, before a transfer.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "From a commitment to a response.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Agree",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Commit",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Respond",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Repay",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Three networks.\nA deliberate path.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Collateral custody",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Event orchestration",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Credit execution",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A complete financial lifecycle, on record.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Be ready before\nliquidity is needed.",
+          "font": "CovenantCormorant, serif"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "exists": true
+        }
+      ],
+      "metrics": {
+        "lcp": 56,
+        "cls": 0
+      }
+    },
+    {
+      "width": 425,
+      "documentWidth": 410,
+      "bodyHeight": 8246,
+      "unnamed": [],
+      "clipped": [],
+      "heads": [
+        {
+          "tag": "H1",
+          "text": "Capital committed.\nLiquidity when it matters.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Liquidity should not be a last-minute search.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A commitment, before a transfer.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "From a commitment to a response.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Agree",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Commit",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Respond",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Repay",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Three networks.\nA deliberate path.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Collateral custody",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Event orchestration",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Credit execution",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A complete financial lifecycle, on record.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Be ready before\nliquidity is needed.",
+          "font": "CovenantCormorant, serif"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "exists": true
+        }
+      ],
+      "metrics": {
+        "lcp": 64,
+        "cls": 0
+      }
+    },
+    {
+      "width": 768,
+      "documentWidth": 753,
+      "bodyHeight": 7200,
+      "unnamed": [],
+      "clipped": [],
+      "heads": [
+        {
+          "tag": "H1",
+          "text": "Capital committed.\nLiquidity when it matters.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Liquidity should not be a last-minute search.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A commitment, before a transfer.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "From a commitment to a response.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Agree",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Commit",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Respond",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Repay",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Three networks.\nA deliberate path.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Collateral custody",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Event orchestration",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Credit execution",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A complete financial lifecycle, on record.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Be ready before\nliquidity is needed.",
+          "font": "CovenantCormorant, serif"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "exists": true
+        }
+      ],
+      "metrics": {
+        "lcp": 80,
+        "cls": 0
+      }
+    },
+    {
+      "width": 1024,
+      "documentWidth": 1009,
+      "bodyHeight": 6062,
+      "unnamed": [],
+      "clipped": [],
+      "heads": [
+        {
+          "tag": "H1",
+          "text": "Capital committed.\nLiquidity when it matters.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Liquidity should not be a last-minute search.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A commitment, before a transfer.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "From a commitment to a response.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Agree",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Commit",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Respond",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Repay",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Three networks.\nA deliberate path.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Collateral custody",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Event orchestration",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Credit execution",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A complete financial lifecycle, on record.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Be ready before\nliquidity is needed.",
+          "font": "CovenantCormorant, serif"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "exists": true
+        },
+        {
+          "href": "#protocol",
+          "exists": true
+        },
+        {
+          "href": "#architecture",
+          "exists": true
+        }
+      ],
+      "metrics": {
+        "lcp": 64,
+        "cls": 0
+      }
+    },
+    {
+      "width": 1440,
+      "documentWidth": 1425,
+      "bodyHeight": 6913,
+      "unnamed": [],
+      "clipped": [],
+      "heads": [
+        {
+          "tag": "H1",
+          "text": "Capital committed.\nLiquidity when it matters.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Liquidity should not be a last-minute search.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A commitment, before a transfer.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "From a commitment to a response.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Agree",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Commit",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Respond",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Repay",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Three networks.\nA deliberate path.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Collateral custody",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Event orchestration",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Credit execution",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A complete financial lifecycle, on record.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Be ready before\nliquidity is needed.",
+          "font": "CovenantCormorant, serif"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "exists": true
+        },
+        {
+          "href": "#protocol",
+          "exists": true
+        },
+        {
+          "href": "#architecture",
+          "exists": true
+        }
+      ],
+      "metrics": {
+        "lcp": 72,
+        "cls": 0
+      }
+    },
+    {
+      "width": 1920,
+      "documentWidth": 1905,
+      "bodyHeight": 7508,
+      "unnamed": [],
+      "clipped": [],
+      "heads": [
+        {
+          "tag": "H1",
+          "text": "Capital committed.\nLiquidity when it matters.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Liquidity should not be a last-minute search.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A commitment, before a transfer.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "From a commitment to a response.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Agree",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Commit",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Respond",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Repay",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Three networks.\nA deliberate path.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Collateral custody",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Event orchestration",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H3",
+          "text": "Credit execution",
+          "font": "CovenantManrope, sans-serif"
+        },
+        {
+          "tag": "H2",
+          "text": "A complete financial lifecycle, on record.",
+          "font": "CovenantCormorant, serif"
+        },
+        {
+          "tag": "H2",
+          "text": "Be ready before\nliquidity is needed.",
+          "font": "CovenantCormorant, serif"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "exists": true
+        },
+        {
+          "href": "#protocol",
+          "exists": true
+        },
+        {
+          "href": "#architecture",
+          "exists": true
+        }
+      ],
+      "metrics": {
+        "lcp": 72,
+        "cls": 0
+      }
+    }
+  ],
+  "menu": {
+    "expanded": "true",
+    "links": [
+      "#protocol",
+      "#architecture",
+      "/dashboard/demo",
+      "/dashboard"
+    ]
+  },
+  "focus": {
+    "closed": true,
+    "focus": true,
+    "outline": "solid"
+  }
+}

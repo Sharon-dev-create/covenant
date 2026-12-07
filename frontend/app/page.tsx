@@ -1,3 +1,4 @@
+import { HomepageMotion } from '../components/marketing/HomepageMotion';
 import { HomepageStory } from '../components/marketing/HomepageStory';
 import { HeroCinematic } from '../components/marketing/HeroCinematic';
 import { MarketingFooter } from '../components/marketing/MarketingFooter';
@@ -10,6 +11,7 @@ export default function Home() {
       <MarketingNav />
       <main id="main" tabIndex={-1}>
         <HeroCinematic />
+        <HomepageMotion />
         <HomepageStory />
       </main>
       <MarketingFooter />

@@ -1,0 +1,22 @@
+[
+  {
+    "width": 390,
+    "evidenceFocus": {
+      "tag": "A",
+      "href": "https://sepolia.uniscan.xyz/tx/0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec",
+      "outline": "solid",
+      "width": "2px"
+    },
+    "evidencePath": "/dashboard/demo"
+  },
+  {
+    "width": 1440,
+    "evidenceFocus": {
+      "tag": "A",
+      "href": "https://sepolia.uniscan.xyz/tx/0x339304681bc6b71dd36d4cc3d7ffb1b340ce85705930e6f27f9670f22fb5dcec",
+      "outline": "solid",
+      "width": "2px"
+    },
+    "evidencePath": "/dashboard/demo"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "baselineChunkBytes": 1154436,
+  "motionChunkBytes": 1159187,
+  "baselineViewportMetrics": [
+    {
+      "width": 320,
+      "lcp": 172,
+      "cls": 0.0007187499999999999
+    },
+    {
+      "width": 375,
+      "lcp": 88,
+      "cls": 0
+    },
+    {
+      "width": 390,
+      "lcp": 56,
+      "cls": 0
+    },
+    {
+      "width": 425,
+      "lcp": 64,
+      "cls": 0
+    },
+    {
+      "width": 768,
+      "lcp": 80,
+      "cls": 0
+    },
+    {
+      "width": 1024,
+      "lcp": 64,
+      "cls": 0
+    },
+    {
+      "width": 1440,
+      "lcp": 72,
+      "cls": 0
+    },
+    {
+      "width": 1920,
+      "lcp": 72,
+      "cls": 0
+    }
+  ],
+  "motionViewportMetrics": [
+    {
+      "width": 320,
+      "lcp": 204,
+      "cls": 0.0007187499999999999
+    },
+    {
+      "width": 375,
+      "lcp": 72,
+      "cls": 0
+    },
+    {
+      "width": 390,
+      "lcp": 92,
+      "cls": 0
+    },
+    {
+      "width": 425,
+      "lcp": 68,
+      "cls": 0
+    },
+    {
+      "width": 768,
+      "lcp": 60,
+      "cls": 0
+    },
+    {
+      "width": 1024,
+      "lcp": 64,
+      "cls": 0
+    },
+    {
+      "width": 1440,
+      "lcp": 76,
+      "cls": 0
+    },
+    {
+      "width": 1920,
+      "lcp": 96,
+      "cls": 0
+    }
+  ]
+}

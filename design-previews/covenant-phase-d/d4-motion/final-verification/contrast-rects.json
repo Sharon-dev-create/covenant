@@ -1,0 +1,58 @@
+[
+  {
+    "selector": "#hero-title",
+    "color": "rgb(244, 240, 234)",
+    "x": 112.5,
+    "y": 311.296875,
+    "width": 1200,
+    "height": 184.1875
+  },
+  {
+    "selector": "#hero-title + p",
+    "color": "rgb(244, 240, 234)",
+    "x": 252.5,
+    "y": 523.484375,
+    "width": 920,
+    "height": 29.21875
+  },
+  {
+    "selector": "header a",
+    "color": "rgb(244, 240, 234)",
+    "x": 48,
+    "y": 22,
+    "width": 124.90625,
+    "height": 32
+  },
+  {
+    "selector": "#architecture-title",
+    "color": "rgb(244, 240, 234)",
+    "x": 112.5,
+    "y": 3598.484375,
+    "width": 780,
+    "height": 170.34375
+  },
+  {
+    "selector": "#how-title",
+    "color": "rgb(244, 240, 234)",
+    "x": 112.5,
+    "y": 2657.09375,
+    "width": 760,
+    "height": 170.34375
+  },
+  {
+    "selector": "#evidence-title",
+    "color": "rgb(244, 240, 234)",
+    "x": 112.5,
+    "y": 5047.078125,
+    "width": 681.59375,
+    "height": 170.34375
+  },
+  {
+    "selector": "#closing-title",
+    "color": "rgb(244, 240, 234)",
+    "x": 112.5,
+    "y": 6276.296875,
+    "width": 1200,
+    "height": 170.34375
+  }
+]

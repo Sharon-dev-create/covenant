@@ -26,10 +26,10 @@ const evidence = [
 
 export function HomepageStory() {
   return <>
-    <section className={`${styles.section} ${styles.problem}`} aria-labelledby="problem-title">
+    <section data-story-motion className={`${styles.section} ${styles.problem}`} aria-labelledby="problem-title">
       <MarketingContainer>
         <div className={styles.split}>
-          <p className={styles.eyebrow}>The problem</p>
+          <div><p className={styles.eyebrow}>The problem</p><div className={styles.fragment} aria-hidden="true"><i /><i /><i /><i /><i /></div></div>
           <div className={styles.statement}>
             <h2 id="problem-title">Liquidity should not be a last-minute search.</h2>
             <p>When a position comes under pressure, capital may be held by different participants on different networks. Finding and coordinating it only after a risk emerges can delay a response.</p>
@@ -39,7 +39,7 @@ export function HomepageStory() {
       </MarketingContainer>
     </section>
 
-    <section className={`${styles.section} ${styles.solution}`} aria-labelledby="solution-title">
+    <section data-story-motion className={`${styles.section} ${styles.solution}`} aria-labelledby="solution-title">
       <MarketingContainer>
         <div className={styles.solutionLayout}>
           <div>
@@ -59,7 +59,7 @@ export function HomepageStory() {
       </MarketingContainer>
     </section>
 
-    <section id="how-it-works" className={styles.section} aria-labelledby="how-title">
+    <section data-story-motion id="how-it-works" className={styles.section} aria-labelledby="how-title">
       <MarketingContainer>
         <div className={styles.sectionIntro}>
           <p className={styles.eyebrow}>How Covenant works</p>
@@ -74,12 +74,17 @@ export function HomepageStory() {
       </MarketingContainer>
     </section>
 
-    <section id="architecture" className={`${styles.section} ${styles.architecture}`} aria-labelledby="architecture-title">
+    <section data-story-motion id="architecture" className={`${styles.section} ${styles.architecture}`} aria-labelledby="architecture-title">
       <MarketingContainer>
         <div className={styles.archIntro}>
           <p className={styles.eyebrow}>Testnet architecture</p>
           <h2 id="architecture-title">Three networks.<br />A deliberate path.</h2>
           <p>The collateral evidence and the financial signal follow distinct paths. The destination contracts remain responsible for enforcing the agreement.</p>
+        </div>
+        <div className={styles.archDiagram} role="img" aria-label="Collateral lock on Unichain is attested by a trusted committee and verified on Base. A Base risk signal is observed on Reactive Lasna, which requests a callback to Base.">
+          <div className={styles.archRoute}><span>Unichain Sepolia</span><span className={styles.routeAction}>lock → committee attestation → verification</span><span>Base Sepolia</span></div>
+          <div className={styles.archRoute}><span>Base Sepolia</span><span className={styles.routeAction}>risk signal → observation</span><span>Reactive Lasna</span></div>
+          <div className={styles.archRoute}><span>Reactive Lasna</span><span className={styles.routeAction}>authenticated callback →</span><span>Base Sepolia</span></div>
         </div>
         <ol className={styles.networks}>
           {networks.map(([network, role, description, chainId, address, href]) => <li key={network}>
@@ -90,10 +95,10 @@ export function HomepageStory() {
       </MarketingContainer>
     </section>
 
-    <section id="evidence" className={`${styles.section} ${styles.evidence}`} aria-labelledby="evidence-title">
+    <section data-story-motion id="evidence" className={`${styles.section} ${styles.evidence}`} aria-labelledby="evidence-title">
       <MarketingContainer>
         <div className={styles.evidenceIntro}>
-          <div><p className={styles.eyebrow}>Verified testnet execution</p><h2 id="evidence-title">A complete financial lifecycle, on record.</h2></div>
+          <div><p className={styles.eyebrow}>Verified testnet execution</p><h2 id="evidence-title">A credit agreement, closed on record.</h2></div>
           <div className={styles.result}><strong>200 <span>cMOCK</span></strong><p>autonomously drawn in the recorded testnet execution</p></div>
         </div>
         <p className={styles.evidenceSummary}>The authenticated callback reduced simulated market debt from 800 to 600 cMOCK. The borrower subsequently repaid the full principal and interest; the agreement closed. These are historical testnet results, not current balances.</p>
@@ -112,7 +117,7 @@ export function HomepageStory() {
       </MarketingContainer>
     </section>
 
-    <section className={`${styles.section} ${styles.closing}`} aria-labelledby="closing-title">
+    <section data-story-motion className={`${styles.section} ${styles.closing}`} aria-labelledby="closing-title">
       <MarketingContainer className={styles.closingInner}>
         <p className={styles.eyebrow}>Covenant</p>
         <h2 id="closing-title">Be ready before<br />liquidity is needed.</h2>
