@@ -1,0 +1,24 @@
+[
+  {
+    "name": "desktop",
+    "durationMs": 26021,
+    "frames": 157,
+    "unique": 157
+  },
+  {
+    "name": "mobile",
+    "durationMs": 26067,
+    "frames": 196,
+    "unique": 196
+  },
+  {
+    "pauseFound": true,
+    "resumeFound": false,
+    "resumed": true
+  },
+  {
+    "reduced": true,
+    "ready": "false",
+    "control": false
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "initial": "true",
+  "paused": true,
+  "resumed": true,
+  "reduced": {
+    "ready": "false",
+    "control": false,
+    "poster": "visible"
+  },
+  "blocked": {
+    "ready": "false",
+    "poster": "visible",
+    "control": false
+  }
+}
