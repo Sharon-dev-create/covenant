@@ -9,6 +9,7 @@ export function RiveHeroArtwork({ src, portraitMedia }: { src: string; portraitM
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bindings = useRef<{ pause: ViewModelInstanceBoolean; pointer: ViewModelInstanceBoolean } | null>(null);
   const pointerInside = useRef(false);
+  const syncControl = useRef<(() => void) | null>(null);
   const paused = useRef(false);
   const [isPaused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
@@ -42,7 +43,7 @@ export function RiveHeroArtwork({ src, portraitMedia }: { src: string; portraitM
     }
 
     function resize() {
-      instance?.resizeDrawingSurfaceToCanvas(Math.min(devicePixelRatio, 1.5));
+      instance?.resizeDrawingSurfaceToCanvas(mobile.matches ? Math.min(devicePixelRatio, 0.75) : Math.min(devicePixelRatio, 1.5));
     }
 
     async function load() {
@@ -106,7 +107,7 @@ export function RiveHeroArtwork({ src, portraitMedia }: { src: string; portraitM
     }
 
     function syncVisibility() {
-      if (!visible || document.hidden) {
+      if (!visible || document.hidden || paused.current) {
         instance?.stopRendering();
       } else if (bindings.current && instance) {
         instance.startRendering();
@@ -122,6 +123,7 @@ export function RiveHeroArtwork({ src, portraitMedia }: { src: string; portraitM
       void load();
     }
 
+    syncControl.current = syncVisibility;
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       syncVisibility();
@@ -134,6 +136,7 @@ export function RiveHeroArtwork({ src, portraitMedia }: { src: string; portraitM
     mobile.addEventListener('change', reset);
 
     return () => {
+      syncControl.current = null;
       intersection.disconnect();
       dimensions.disconnect();
       document.removeEventListener('visibilitychange', syncVisibility);
@@ -154,6 +157,7 @@ export function RiveHeroArtwork({ src, portraitMedia }: { src: string; portraitM
     bindings.current.pause.value = paused.current;
     bindings.current.pointer.value = pointerInside.current && !paused.current;
     setPaused(paused.current);
+    syncControl.current?.();
   }
 
   return (
