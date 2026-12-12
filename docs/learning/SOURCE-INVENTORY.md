@@ -7,7 +7,7 @@ Inventory date: 2026-12-08. This guide separates **target design**, **implemente
 Repository paths below are relative to the repository root.
 
 | Topic | Authoritative source and relevant lines | What it establishes |
-|---|---|---|
+|---|---|---| 
 | Product and economic objective | [`docs/PRODUCT.md`](../PRODUCT.md#L1-L9); [`README.md`](../../README.md#L8-L35) | Prearranged, bounded, purpose-specific credit; intended users and MVP assumptions. Product text is conceptual, not a complete contract specification. |
 | System architecture | [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md#L1-L34) | Three-chain target roles, identifiers, trust boundary, and a crucial M1-A boundary: the preceding component table is target design; the described M1-A contracts are only local custody/cash accounting. |
 | Financial theory and accounting | [`docs/FINANCIAL_MODEL.md`](../FINANCIAL_MODEL.md#L1-L15); [`src/CreditManagerCore.sol`](../../src/CreditManagerCore.sol#L85-L110); [`src/LiquidityVault.sol`](../../src/LiquidityVault.sol#L42-L153) | Fixed simple interest, cash buckets, exact transfer accounting, LTV and draw bounds, payment allocation, and the difference between cash and receivables. `FINANCIAL_MODEL.md` also contains proposed future recovery separately. |

@@ -3,7 +3,13 @@ import { test } from 'node:test';
 import { decodeFunctionData, encodeFunctionResult } from 'viem';
 import { CreditLiquidityVault, DemoToken } from '../lib/abis/live.ts';
 import { financial } from '../lib/financial-deployment.ts';
-import { financialQueries, QueryInputError } from '../lib/financial-reads.ts';
+import { createFinancialQueries, QueryInputError } from '../lib/financial-reads.ts';
+
+import { loadFinancialConfiguration } from '../lib/financial-environment.ts';
+
+const configuration = loadFinancialConfiguration({});
+assert(configuration.environment === 'historical');
+const financialQueries = createFinancialQueries(configuration);
 
 test('verified cash reads use the deployed vault and token at one block', async context => {
   const account = '0x1111111111111111111111111111111111111111';

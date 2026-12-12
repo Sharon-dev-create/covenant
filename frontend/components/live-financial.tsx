@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { callbackOutcome, describeFinancialEvent } from '../lib/financial-activity';
 import { formatUnits } from '../lib/finance';
-import { financial, financialWriteNotice } from '../lib/financial-deployment';
+import { financialWriteNotice } from '../lib/financial-deployment';
 import { receiptRefreshEvent, useFinancialRead } from '../lib/use-financial-read';
 import { chains } from '../lib/chains';
 import type { FinancialResponses } from '../lib/financial-reads';
@@ -225,7 +225,7 @@ function RegistrationPreparation({ draft }: { draft: FinancialResponses['signing
       if (!/^0x[0-9a-fA-F]{130}$/.test(fields.borrowerSignature) || !/^0x[0-9a-fA-F]{130}$/.test(fields.lenderSignature)) {
         throw new Error('Enter both complete hexadecimal signatures.');
       }
-      const data = await registrationCalldata(terms, chains.base.id, financial.base.manager, fields.borrowerSignature as `0x${string}`, fields.lenderSignature as `0x${string}`);
+      const data = await registrationCalldata(terms, draft.typedData.domain.chainId, draft.typedData.domain.verifyingContract, fields.borrowerSignature as `0x${string}`, fields.lenderSignature as `0x${string}`);
       if (requestVersion.current === request) setOutput({ data });
     } catch (error) {
       if (requestVersion.current === request) setOutput({ error: error instanceof Error ? error.message : 'Signature validation failed.' });
@@ -386,9 +386,9 @@ function ReceiptLookup() {
   </Panel>;
 }
 
-export function LiveFinancial({ view, agreementId }: { view: string; agreementId?: string }) {
+export function LiveFinancial({ view, agreementId, historical }: { view: string; agreementId?: string; historical: boolean }) {
   return <>
-    <div className="demo-note"><strong>Live testnet reads</strong><span>cMOCK and the market are simulated contracts. {financialWriteNotice}</span></div>
+    <div className="demo-note"><strong>{historical ? 'Live testnet reads' : 'Isolated test reads'}</strong><span>cMOCK and the market are simulated contracts. {historical ? financialWriteNotice : 'Financial submission and wallet signing are disabled.'}</span></div>
     {view === 'overview' && <><Readiness /><Cash /><Custody overview /></>}
     {view === 'liquidity' && <Cash />}
     {(view === 'agreements' || view === 'detail') && <Agreements initial={agreementId} />}

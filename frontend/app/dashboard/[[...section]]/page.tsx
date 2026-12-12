@@ -9,6 +9,7 @@ import { WalletControl, WalletProvider } from '../../../components/wallet';
 import { DashboardContent, pageCopy, resolveView } from '../../../components/dashboard';
 import { demoProvider } from '../../../lib/demo';
 import { marketingFontVariables } from '../../../lib/marketing/fonts';
+import { loadFinancialConfiguration } from '../../../lib/financial-environment';
 import { HistoricalOverview } from '../../../components/HistoricalOverview';
 
 const guidance = {
@@ -53,7 +54,18 @@ export default async function Dashboard({ params, searchParams }: Props) {
     activity: 'Inspect source-chain logs, financial execution events and transaction receipts.',
   };
 
-  return <WalletProvider><div className={`shell ${marketingFontVariables}`}>
+  let configuration;
+  try {
+    configuration = loadFinancialConfiguration();
+  } catch {
+    // Keep existing evidence accessible while disabling wallet integration.
+  }
+  const environment = configuration?.environment ?? 'unavailable';
+  const testLabel = {
+    historical: null, mocked: 'Mocked fixtures', local: 'Local blockchain fixtures', unavailable: 'Financial configuration unavailable',
+  }[environment];
+
+  return <WalletProvider environment={environment} account={configuration?.environment === 'local' ? configuration.account : undefined}><div className={`shell ${marketingFontVariables}`}>
     <header className="console-header">
       <div className="console-masthead">
         <Brand />
@@ -67,6 +79,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
       <Navigation live={live} />
     <div className="workspace">
       <main id="main" className={view === 'overview' ? 'dashboard dashboard-overview' : 'dashboard'} tabIndex={-1}>
+        {testLabel && <div className="demo-note"><strong>{testLabel}</strong></div>}
         <PageHeader title={copy.title}>{live ? liveDescriptions[view] : copy.description}</PageHeader>
         {help && <Link className="text-link button button-ghost" href={'/how-to-use#' + help[0]}>{help[1]}</Link>}
         {view === 'overview' && !historicalOverview && <section className="overview-proof" aria-labelledby="overview-proof-title">
@@ -80,7 +93,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
           <p>Review sample terms in demonstration mode, or switch to the live testnet to prepare an unsigned agreement draft.</p>
           <Link className="text-link" href="/dashboard/agreements/create?mode=live">Prepare unsigned testnet terms</Link>
         </Panel>}
-        {historicalOverview ? <HistoricalOverview /> : demo ? <DashboardContent view={view} agreementId={section[1]} overview={demo} /> : <LiveFinancial view={view} agreementId={section[1]} />}
+        {historicalOverview ? <HistoricalOverview /> : demo ? <DashboardContent view={view} agreementId={section[1]} overview={demo} /> : <LiveFinancial view={view} agreementId={section[1]} historical={environment === 'historical'} />}
       </main>
       <footer className="brand-footer console-footer"><Brand size={24} /></footer>
     </div>

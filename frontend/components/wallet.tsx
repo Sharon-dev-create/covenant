@@ -12,7 +12,13 @@ type Provider = {
   removeListener?(event: string, listener: (value: unknown) => void): void;
 };
 
-const provider = () => (window as Window & { ethereum?: Provider }).ethereum;
+type TestWallet = { environment: 'historical' | 'mocked' | 'local' | 'unavailable'; account?: string };
+
+function provider(environment: TestWallet['environment']) {
+  const browser = window as Window & { ethereum?: Provider; covenantMockWallet?: Provider };
+  if (environment === 'historical') return browser.ethereum;
+  if (environment === 'mocked') return browser.covenantMockWallet;
+}
 const address = (value: unknown) => Array.isArray(value) && typeof value[0] === 'string' && /^0x[0-9a-f]{40}$/i.test(value[0]) ? value[0] : null;
 const chain = (value: unknown) => typeof value === 'string' && /^0x[0-9a-f]+$/i.test(value) ? Number(value) : null;
 
@@ -35,14 +41,14 @@ export function useWallet() {
   return session;
 }
 
-export function WalletProvider({ children }: { children: ReactNode }) {
+export function WalletProvider({ children, environment = 'historical', account: fixtureAccount }: TestWallet & { children: ReactNode }) {
   const [account, setAccount] = useState<string | null>(null);
   const [chainId, setChainId] = useState<number | null>(null);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
-    const wallet = provider();
+    const wallet = provider(environment);
     if (!wallet) return;
     let active = true;
     let accountChanged = false;
@@ -65,10 +71,16 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       wallet.removeListener?.('chainChanged', onChain);
       wallet.removeListener?.('disconnect', onDisconnect);
     };
-  }, []);
+  }, [environment]);
 
   async function connect() {
-    const wallet = provider();
+    if (environment === 'local' && fixtureAccount) {
+      setAccount(fixtureAccount);
+      setChainId(chains.base.id);
+      setMessage('Disposable local fixture account.');
+      return;
+    }
+    const wallet = provider(environment);
     if (!wallet) { setMessage('No browser wallet detected.'); return; }
     setMessage('');
     setPending(true);
@@ -91,7 +103,11 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }
 
   async function switchChain(key: ChainChoice) {
-    const wallet = provider();
+    if (environment === 'local' && account) {
+      setChainId(chains[key].id);
+      return;
+    }
+    const wallet = provider(environment);
     if (!wallet || !account || pending) return;
     const network = chains[key];
     const target = '0x' + network.id.toString(16);
@@ -104,7 +120,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       } catch (error) {
         if ((error as { code?: number } | null)?.code !== 4902) throw error;
         await wallet.request({ method: 'wallet_addEthereumChain', params: [{
-          chainId: target, chainName: network.name, rpcUrls: [financial[key].rpc],
+          chainId: target, chainName: network.name, rpcUrls: environment === 'historical' ? [financial[key].rpc] : [],
           nativeCurrency: { name: 'Sepolia Ether', symbol: 'ETH', decimals: 18 },
         }] });
         if (chain(await wallet.request({ method: 'eth_chainId' })) !== network.id) await wallet.request(switchRequest);
