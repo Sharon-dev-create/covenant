@@ -6,54 +6,189 @@
 }
 
 .guide {
+  --guide-anchor-offset: calc(var(--mkt-nav-height) + 24px);
+  --guide-rule: color-mix(in srgb, var(--mkt-text-muted) 30%, var(--mkt-bg));
   padding-block: calc(var(--mkt-nav-height) + 48px) 64px;
   overflow-wrap: break-word;
 }
 
-.intro { max-width: 760px; margin-bottom: 48px; }
+.intro { margin-bottom: 40px; }
 .intro h1 {
-  margin: 0 0 16px;
+  margin: 8px 0 16px;
   font: 400 clamp(48px, 7vw, 88px) / 1 CovenantCormorant, serif;
+  text-wrap: balance;
 }
-.guide p, .guide li, .guide dd { line-height: 1.65; }
-.intro p, .notice p, .section p, .section li, .section dd { color: var(--mkt-text-muted); }
-.intro p { max-width: 62ch; margin-bottom: 24px; }
-.notice {
-  max-width: 900px;
-  padding: clamp(16px, 3vw, 32px);
-  background: var(--cv-surface);
-  border-inline-start: 2px solid var(--mkt-purple-soft);
-}
-.guide h2 { margin: 0 0 16px; font-size: var(--cv-heading); line-height: 1.22; }
-.notice p + p, .section > p + p { margin-top: 12px; }
+.testnet { color: var(--mkt-purple-soft); font-size: var(--cv-small); font-weight: 700; }
+.intro .lead { max-width: 58ch; margin-bottom: 24px; font-size: clamp(16px, 2vw, 20px); }
+.guide :is(p, dd, li) { line-height: 1.6; }
+.lead, .guide dd, .section p, .notice details, .roles a { color: var(--mkt-text-muted); }
+
+.guide h2 { margin-bottom: 16px; font-size: var(--cv-heading); line-height: 1.22; }
+.guide h3 { font-size: 1.125rem; line-height: 1.35; }
 .guide strong { color: var(--mkt-text); }
-.contents, .links { display: flex; flex-wrap: wrap; column-gap: 24px; }
-.contents { margin-block: 24px 48px; }
-.contents a, .links a {
+
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.textLink, .journey a {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 48px;
   color: var(--mkt-purple-soft);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.section { max-width: 800px; margin-top: 56px; }
-.guide :is(section, li)[id] { scroll-margin-top: calc(var(--mkt-nav-height) + 24px); }
-.section h3 { margin: 24px 0 8px; font-size: 1.125rem; }
-.section ol { padding-inline-start: 24px; }
-.section ol li + li { margin-top: 12px; }
-.transitions { list-style: none; padding: 0; margin: 24px 0 0; border-inline-start: 2px solid var(--mkt-purple-soft); }
-.transitions li { padding: 8px 16px; }
-.transitions p { margin: 4px 0 0; }
+.textLink svg, .warning svg { flex: none; }
+
+.notice {
+  padding: clamp(16px, 3vw, 32px);
+  background: var(--cv-surface);
+  border-inline-start: 2px solid var(--mkt-purple-soft);
+}
+.capabilities { display: grid; grid-template-columns: 2fr 1fr; gap: 16px 32px; }
+.capabilities dt { margin-bottom: 4px; font-weight: 700; }
+.capabilities dd { max-width: 59ch; }
+.warning {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-block: 20px 4px;
+  padding-block: 16px 8px;
+  border-top: 1px solid var(--guide-rule);
+  color: var(--mkt-text-muted);
+}
+.warning svg { align-self: flex-start; margin-top: 2px; color: var(--mkt-purple-soft); }
+.warning p { max-width: 72ch; }
+.notice details ul { max-width: 76ch; padding: 0 0 8px 24px; }
+.notice details li + li { margin-top: 8px; }
+.notice summary { color: var(--mkt-text); }
+
+.roleSelection { margin-block: 48px; }
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+.roles a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 4px 16px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--guide-rule);
+  background: var(--cv-surface);
+}
+.roles a:hover { border-color: var(--mkt-purple-soft); }
+.roleIcon { grid-column: 1; margin-bottom: 8px; color: var(--mkt-purple-soft); }
+.roleTitle { grid-column: 1; color: var(--mkt-text); font-weight: 700; font-size: 1.125rem; }
+.roleTitle + span { grid-column: 1 / -1; }
+.roleArrow { grid-column: 2; grid-row: 2; align-self: center; color: var(--mkt-purple-soft); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 230px);
+  align-items: start;
+  column-gap: clamp(40px, 6vw, 88px);
+}
+.article { grid-column: 1; grid-row: 1; min-width: 0; max-width: 78ch; }
+.contents { grid-column: 2; grid-row: 1; position: sticky; top: var(--guide-anchor-offset); }
+.contents p { margin: 0 0 8px 12px; font-weight: 700; }
+.contents ul { padding: 0; list-style: none; }
+.contents a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 10px;
+  border-inline-start: 2px solid var(--guide-rule);
+  color: var(--mkt-text-muted);
+}
+.contents a:hover { text-decoration: underline; }
+.contents a[aria-current] {
+  color: var(--mkt-text);
+  border-color: var(--mkt-purple-soft);
+  font-weight: 700;
+}
+
+.section + .section { margin-top: 64px; }
+.guide :is(section, li)[id] { scroll-margin-top: var(--guide-anchor-offset); }
+.section > h3 { margin: 24px 0 8px; }
+.available {
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--mkt-purple-soft);
+}
+.available h3 { margin-bottom: 4px; }
+.section .journeyLabel { margin-top: 24px; color: var(--mkt-text); font-weight: 700; }
+.section .journey { margin-top: 16px; padding-inline-start: 28px; list-style: decimal; }
+.journey li { padding-inline-start: 8px; }
+.journey li::marker { color: var(--mkt-purple-soft); font-weight: 700; }
+.journey li + li { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--guide-rule); }
+.journey h3 { margin-bottom: 4px; }
+.journey details { margin-top: 4px; }
+.journey details p { padding-inline-start: 12px; border-inline-start: 1px solid var(--guide-rule); }
+
+.section .workflow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  list-style: none;
+  margin-block: 16px 32px;
+  padding: 0;
+}
+.workflow li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 12px;
+  border-top: 1px solid var(--guide-rule);
+}
+.workflowNumber {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border: 1px solid var(--mkt-purple-soft);
+  color: var(--mkt-purple-soft);
+  font-weight: 700;
+}
+.workflow p { margin-top: 2px; }
+
+.section .transitions { list-style: none; padding: 0; margin: 16px 0 0; }
+.transitions li { padding-block: 12px; border-top: 1px solid var(--guide-rule); }
+.transitions strong span[aria-hidden] { color: var(--mkt-purple-soft); }
+.transitions p { margin-top: 4px; }
 .networks dt { font-weight: 700; }
 .networks dd { margin: 4px 0 20px; }
-.section details { border-bottom: 1px solid var(--mkt-text-muted); }
-.section summary {
+.section > details { border-bottom: 1px solid var(--guide-rule); }
+.guide summary {
   min-height: 48px;
   align-content: center;
-  padding: 12px 4px;
+  padding: 12px 2px;
   cursor: pointer;
 }
-.section details p { margin: 4px 0 16px; }
+.guide summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.section details p { margin: 4px 0 12px; }
 .guide :is(a, summary):focus-visible { outline: 2px solid var(--mkt-purple-soft); outline-offset: 3px; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 960px), (max-height: 520px) {
+  .layout { display: block; }
+  .contents { position: static; margin-bottom: 32px; }
+  .contents p { margin-left: 0; }
+  .contents ul { display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .contents a { padding-inline: 4px; border-inline-start: 0; border-bottom: 2px solid transparent; }
+  .contents a[aria-current] { border-color: var(--mkt-purple-soft); }
+}
+
+@media (max-width: 650px) {
+  .guide { padding-top: calc(var(--mkt-nav-height) + 32px); }
+  .capabilities, .roles, .section .workflow { grid-template-columns: minmax(0, 1fr); }
+  .roles { gap: 8px; }
+  .roles a { grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-rows: auto auto; padding: 12px; }
+  .roleIcon { grid-row: 1; margin: 2px 0 0; }
+  .roleTitle { grid-column: 2; }
+  .roleTitle + span { grid-column: 2 / -1; }
+  .roleArrow { grid-column: 3; grid-row: 1; }
+  .section + .section { margin-top: 48px; }
+}
