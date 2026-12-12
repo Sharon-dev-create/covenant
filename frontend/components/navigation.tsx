@@ -21,5 +21,6 @@ export function Navigation({ live }: { live: boolean }) {
         {label}
       </Link>;
     })}
+    <Link href="/how-to-use">How to use</Link>
   </nav>;
 }

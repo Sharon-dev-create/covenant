@@ -4,10 +4,12 @@ import { MarketingContainer } from './MarketingContainer';
 import styles from './HomepageStory.module.css';
 
 const steps = [
-  ['01', 'Agree', 'A lender and borrower define a collateral-backed credit agreement and its limits.'],
-  ['02', 'Commit', 'The lender commits liquidity on Base. Collateral is locked on Unichain and attested by a trusted committee.'],
-  ['03', 'Respond', 'A risk signal on Base is observed by Reactive Lasna, which requests an authenticated callback.'],
-  ['04', 'Repay', 'If the agreement checks pass, a bounded draw repays simulated market debt. The borrower later repays Covenant.'],
+  ['01', 'Connect wallet', 'Use a testnet wallet to identify the borrower or lender. The guided demonstration is wallet-free.'],
+  ['02', 'Establish an agreement', 'The borrower and lender authorize the same credit terms, including the cap, risk threshold and deadlines.'],
+  ['03', 'Commit liquidity and lock collateral', 'The lender earmarks capital on Base Sepolia. The protocol design uses a separate collateral lock on Unichain Sepolia.'],
+  ['04', 'Verify and activate', 'The Base manager checks the lock attestation and collateral value, then reserves the lender’s capital at activation.'],
+  ['05', 'Respond to authorized distress', 'Reactive observes a qualifying risk signal and requests a callback. If the checks pass, the draw pays down simulated market debt.'],
+  ['06', 'Repay and close', 'Payments cover interest and then principal. Paying the full Covenant balance closes the agreement.'],
 ] as const;
 
 const networks = [
@@ -59,18 +61,19 @@ export function HomepageStory() {
       </MarketingContainer>
     </section>
 
-    <section data-story-motion id="how-it-works" className={styles.section} aria-labelledby="how-title">
+    <section id="how-it-works" className={styles.section} aria-labelledby="how-title">
       <MarketingContainer>
         <div className={styles.sectionIntro}>
           <p className={styles.eyebrow}>How Covenant works</p>
           <h2 id="how-title">From a commitment to a response.</h2>
-          <p>Four stages connect participants, collateral and a conditional financial action.</p>
+          <p>This is the intended protocol lifecycle. The current frontend supports inspection and eligible unsigned drafts. Financial signing and submission are disabled.</p>
         </div>
-        <ol className={styles.steps}>
+        <ol className={styles.steps} role="list">
           {steps.map(([number, title, description]) => <li key={number}>
             <span className={styles.number}>{number}</span><h3>{title}</h3><p>{description}</p>
           </li>)}
         </ol>
+        <Link href="/how-to-use" className={styles.textLink}>Read the role-based guide <span aria-hidden="true">↗</span></Link>
       </MarketingContainer>
     </section>
 

@@ -18,7 +18,7 @@
 .sectionIntro { max-width: 760px; }
 .sectionIntro h2 { margin-top: 24px; }
 .sectionIntro > p:last-child, .archIntro > p:last-child { margin-top: 32px; max-width: 580px; color: var(--cv-support); font-size: 18px; line-height: 1.6; }
-.section .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; list-style: none; padding: 0; margin: 96px 0 0; }
+.section .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; list-style: none; padding: 0; margin: 96px 0 0; }
 .steps h3, .networks h3 { margin: 24px 0 12px; font-size: 20px; line-height: 1.35; }
 .steps p, .networks li > p:not(.networkName) { color: var(--cv-support); font-size: 16px; line-height: 1.6; }
 .architecture { background: var(--cv-surface); }
@@ -91,10 +91,10 @@
 .commitment > div::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: rgba(174,120,242,.46); }
 .commitment > div:last-child::before { width: 12px; }
 .commitment > div::after { content: ''; position: absolute; left: 0; top: -5px; width: 11px; height: 11px; border: 1px solid #b68cf1; border-radius: 50%; background: #1a151f; }
-.section .steps { gap: 0; }
+.section .steps { gap: 40px 0; }
 .steps li { position: relative; padding: 38px 28px 0 0; }
 .steps li::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: rgba(174,120,242,.38); }
-.steps li:last-child::before { width: 12px; }
+.steps li:nth-child(3n)::before { width: 12px; }
 .steps li::after { content: ''; position: absolute; top: -5px; left: 0; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #b68cf1; background: #0b090d; }
 .architecture { overflow: clip; background: radial-gradient(ellipse at 15% 48%, rgba(108,55,164,.19), transparent 45%), linear-gradient(to bottom, #0b090d, #1a151f 20%, #1a151f 80%, #0b090d); }
 .archDiagram { position: relative; display: grid; gap: 22px; margin-top: 90px; padding: 42px 0; }
@@ -116,6 +116,7 @@
  .section .steps { grid-template-columns: 1fr; gap: 0; }
  .steps li { padding: 0 0 36px 32px; }
  .steps li::before { left: 5px; top: 5px; width: 1px; height: 100%; }
+ .steps li:nth-child(3n)::before { width: 1px; }
  .steps li:last-child::before { height: 0; }
  .steps li::after { top: 5px; }
  .steps h3 { margin-top: 8px; }
@@ -136,19 +137,12 @@
 /* Finite, decorative enhancements: all text and paths remain available without JS. */
 @media (prefers-reduced-motion: no-preference) {
   .section[data-story-visible='true'] .fragment { animation: story-atmosphere 1.5s ease-out both; }
-  .section[data-story-visible='true'] .commitment > div::before,
-  .section[data-story-visible='true'] .steps li::before { transform-origin: left center; animation: story-path .7s ease-out both; }
-  .section[data-story-visible='true'] .commitment > div::after,
-  .section[data-story-visible='true'] .steps li::after { animation: story-node .55s ease-out both; }
+  .section[data-story-visible='true'] .commitment > div::before { transform-origin: left center; animation: story-path .7s ease-out both; }
+  .section[data-story-visible='true'] .commitment > div::after { animation: story-node .55s ease-out both; }
   .section[data-story-visible='true'] .commitment > div:nth-child(2)::before,
-  .section[data-story-visible='true'] .commitment > div:nth-child(2)::after,
-  .section[data-story-visible='true'] .steps li:nth-child(2)::before,
-  .section[data-story-visible='true'] .steps li:nth-child(2)::after { animation-delay: .3s; }
+  .section[data-story-visible='true'] .commitment > div:nth-child(2)::after { animation-delay: .3s; }
   .section[data-story-visible='true'] .commitment > div:nth-child(3)::before,
-  .section[data-story-visible='true'] .commitment > div:nth-child(3)::after,
-  .section[data-story-visible='true'] .steps li:nth-child(3)::before,
-  .section[data-story-visible='true'] .steps li:nth-child(3)::after { animation-delay: .6s; }
-  .section[data-story-visible='true'] .steps li:nth-child(4)::after { animation-delay: .9s; }
+  .section[data-story-visible='true'] .commitment > div:nth-child(3)::after { animation-delay: .6s; }
   .section[data-story-visible='true'] .archRoute { animation: story-route .7s ease-out both; }
   .section[data-story-visible='true'] .archRoute:nth-child(2) { animation-delay: .25s; }
   .section[data-story-visible='true'] .archRoute:nth-child(3) { animation-delay: .5s; }
@@ -159,7 +153,7 @@
   .section[data-story-visible='true'] .evidenceList li:nth-child(5) { animation-delay: .48s; }
   .closing[data-story-visible='true']::before { animation: story-atmosphere 1.5s ease-out both; }
   .section[data-story-paused='true'] *, .section[data-story-paused='true'] *::before, .section[data-story-paused='true'] *::after, .section[data-story-paused='true']::before { animation-play-state: paused !important; }
-  @media (max-width: 860px) { .section[data-story-visible='true'] .steps li::before, .section[data-story-visible='true'] .commitment > div::before { transform-origin: top center; animation-name: story-path-vertical; } }
+  @media (max-width: 860px) { .section[data-story-visible='true'] .commitment > div::before { transform-origin: top center; animation-name: story-path-vertical; } }
 }
 @keyframes story-atmosphere { from { transform: translateY(8px); } to { transform: translateY(0); } }
 @keyframes story-path { from { transform: scaleX(.05); } to { transform: scaleX(1); } }

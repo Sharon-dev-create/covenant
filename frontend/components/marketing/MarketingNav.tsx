@@ -8,12 +8,13 @@ import { MarketingContainer } from './MarketingContainer';
 import styles from './MarketingNav.module.css';
 
 const links = [
-  { label: 'Protocol', href: '#protocol' },
-  { label: 'Architecture', href: '#architecture' },
+  { label: 'Protocol', href: '/#protocol' },
+  { label: 'Architecture', href: '/#architecture' },
+  { label: 'How to use', href: '/how-to-use' },
   { label: 'Execution evidence', href: '/dashboard/demo' },
 ] as const;
 
-export function MarketingNav() {
+export function MarketingNav({ guide = false }: { guide?: boolean }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -30,7 +31,7 @@ export function MarketingNav() {
   }, [open]);
 
   return (
-    <header className={styles.header}>
+    <header className={guide ? `${styles.header} ${styles.guideHeader}` : styles.header}>
       <MarketingContainer className={styles.inner}>
         <Link href="/" className={styles.brand} aria-label="Covenant home">
           <CovenantLogo variant="wordmark" size={28} />
@@ -38,7 +39,7 @@ export function MarketingNav() {
 
         <nav className={styles.desktopNav} aria-label="Marketing">
           {links.map(link => (
-            <Link key={link.href} href={link.href} className={styles.link}>
+            <Link key={link.href} href={link.href} aria-current={guide && link.href === '/how-to-use' ? 'page' : undefined} className={styles.link}>
               {link.label}
             </Link>
           ))}
@@ -68,7 +69,7 @@ export function MarketingNav() {
           <MarketingContainer>
             <nav className={styles.mobileNav} aria-label="Marketing mobile">
               {links.map(link => (
-                <Link key={link.href} href={link.href} className={styles.mobileLink} onClick={() => setOpen(false)}>
+                <Link key={link.href} href={link.href} aria-current={guide && link.href === '/how-to-use' ? 'page' : undefined} className={styles.mobileLink} onClick={() => setOpen(false)}>
                   {link.label}
                 </Link>
               ))}

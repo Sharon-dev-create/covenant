@@ -11,6 +11,16 @@ import { demoProvider } from '../../../lib/demo';
 import { marketingFontVariables } from '../../../lib/marketing/fonts';
 import { HistoricalOverview } from '../../../components/HistoricalOverview';
 
+const guidance = {
+  agreements: ['borrowers', 'Guide to credit agreements'],
+  detail: ['lifecycle', 'Guide to agreement states and repayment'],
+  create: ['borrowers', 'Guide to creating agreement terms'],
+  liquidity: ['lenders', 'Guide to lender liquidity'],
+  collateral: ['collateral-verification', 'Guide to collateral verification'],
+  activity: ['observers', 'Guide to reading callback evidence'],
+  demo: ['observers', 'Guide to the historical demonstration'],
+} as const;
+
 type Props = {
   params: Promise<{ section?: string[] }>;
   searchParams: Promise<{ mode?: string | string[] }>;
@@ -28,6 +38,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
   const live = mode === 'live' && view !== 'demo';
   const historicalOverview = view === 'overview' && mode !== 'live' && mode !== 'simulated';
   const copy = pageCopy[view];
+  const help = view === 'overview' ? null : guidance[view];
   const demo = live ? null : (await demoProvider.read()).data;
   if (view === 'detail' && demo && !demo.agreements.some(agreement => agreement.id === section[1])) notFound();
   const returnPath = view === 'detail' ? '/dashboard/agreements' : '/dashboard' + (section.length ? '/' + section.join('/') : '');
@@ -57,6 +68,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
     <div className="workspace">
       <main id="main" className={view === 'overview' ? 'dashboard dashboard-overview' : 'dashboard'} tabIndex={-1}>
         <PageHeader title={copy.title}>{live ? liveDescriptions[view] : copy.description}</PageHeader>
+        {help && <Link className="text-link button button-ghost" href={'/how-to-use#' + help[0]}>{help[1]}</Link>}
         {view === 'overview' && !historicalOverview && <section className="overview-proof" aria-labelledby="overview-proof-title">
           <div><p className="overview-proof-kicker">Verified historical execution · Testnet</p>
             <h2 id="overview-proof-title">A complete financial lifecycle</h2>

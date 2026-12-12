@@ -1,0 +1,59 @@
+@font-face {
+  font-family: CovenantCormorant;
+  src: url("/fonts/CormorantGaramond-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.guide {
+  padding-block: calc(var(--mkt-nav-height) + 48px) 64px;
+  overflow-wrap: break-word;
+}
+
+.intro { max-width: 760px; margin-bottom: 48px; }
+.intro h1 {
+  margin: 0 0 16px;
+  font: 400 clamp(48px, 7vw, 88px) / 1 CovenantCormorant, serif;
+}
+.guide p, .guide li, .guide dd { line-height: 1.65; }
+.intro p, .notice p, .section p, .section li, .section dd { color: var(--mkt-text-muted); }
+.intro p { max-width: 62ch; margin-bottom: 24px; }
+.notice {
+  max-width: 900px;
+  padding: clamp(16px, 3vw, 32px);
+  background: var(--cv-surface);
+  border-inline-start: 2px solid var(--mkt-purple-soft);
+}
+.guide h2 { margin: 0 0 16px; font-size: var(--cv-heading); line-height: 1.22; }
+.notice p + p, .section > p + p { margin-top: 12px; }
+.guide strong { color: var(--mkt-text); }
+.contents, .links { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.contents { margin-block: 24px 48px; }
+.contents a, .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--mkt-purple-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.section { max-width: 800px; margin-top: 56px; }
+.guide :is(section, li)[id] { scroll-margin-top: calc(var(--mkt-nav-height) + 24px); }
+.section h3 { margin: 24px 0 8px; font-size: 1.125rem; }
+.section ol { padding-inline-start: 24px; }
+.section ol li + li { margin-top: 12px; }
+.transitions { list-style: none; padding: 0; margin: 24px 0 0; border-inline-start: 2px solid var(--mkt-purple-soft); }
+.transitions li { padding: 8px 16px; }
+.transitions p { margin: 4px 0 0; }
+.networks dt { font-weight: 700; }
+.networks dd { margin: 4px 0 20px; }
+.section details { border-bottom: 1px solid var(--mkt-text-muted); }
+.section summary {
+  min-height: 48px;
+  align-content: center;
+  padding: 12px 4px;
+  cursor: pointer;
+}
+.section details p { margin: 4px 0 16px; }
+.guide :is(a, summary):focus-visible { outline: 2px solid var(--mkt-purple-soft); outline-offset: 3px; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
