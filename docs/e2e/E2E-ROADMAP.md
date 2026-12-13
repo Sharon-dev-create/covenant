@@ -34,4 +34,10 @@ E2E-4 is scoped to the bounded local cross-chain journey: bind and lock native c
 
 ## E2E-5 acceptance criteria
 
-Risk signaling, authenticated callback delivery, draw, repayment, release and liquidation are separate milestones. Each requires its own named actor, exact contract method and chain, independently checked preflight and receipt semantics, negative cases, historical/mocked isolation, and a reset proof. E2E-4 evidence is not authorization for any of those operations.
+Authorize only the bounded local autonomous execution path: a designated fixture reporter may submit the existing `RiskSignalRegistry.signal` operation for an activated agreement; an independent local transport must observe the real `RiskSignaled` event, pass it through the deployed Reactive contract, deliver the generated callback through the authenticated proxy, and reconcile the manager's exact emergency repayment. Acceptance requires healthy/nonqualifying rejection, exact source event evidence, callback destination/payload evidence, callback authentication, duplicate source/callback handling, no borrower execution button, browser-independent execution, historical zero-write behavior, mocked mobile/desktop journeys and a full reset.
+
+E2E-5 does not add on-chain reporter authentication: the existing registry is permissionless, so the local reporter binding is a documented trust assumption. Repayment, closure, release, liquidation, production reporter authorization, real Reactive Network delivery and public testnet execution remain outside scope.
+
+## E2E-6 acceptance criteria
+
+Risk signaling, authenticated callback delivery, draw, repayment, release and liquidation are separate milestones. E2E-6 must separately authorize repayment, closure, collateral release, liquidation or production Reactive delivery with a named actor, exact contract method and chain, independently checked preflight and receipt semantics, negative cases, historical/mocked isolation and a reset proof.

@@ -155,7 +155,7 @@ function Agreements({ initial }: { initial?: string }) {
         ['Base Sepolia block', data.blockNumber],
       ]} />
       {data.state === 1 && <CollateralActivation key={`${data.id}:${account}:${chainId}:${data.state}:${data.attested}:${data.activationReady}`} data={data} refresh={result.refresh} />}
-      {data.state === 2 && <ReactiveExecution key={`${data.id}:${account}:${chainId}:${data.state}:${data.generation}:${data.outstanding}`} data={data} />}
+      {(data.state === 2 || data.state === 4) && <ReactiveExecution key={`${data.id}:${account}:${chainId}:${data.state}:${data.generation}:${data.outstanding}`} data={data} />}
       <Repayment key={`${data.id}:${account}:${chainId}:${data.state}:${data.totalPayable}`} id={data.id} eligible={(data.state === 4 || data.state === 5) && BigInt(data.totalPayable) > 0n} />
       <p>Verifier acceptance reflects the deployed attestor policy. It does not establish independent source finality.</p>
     </> : <p>No agreement is registered for that ID.</p>}</ReadResult>

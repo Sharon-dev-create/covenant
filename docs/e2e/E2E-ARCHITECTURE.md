@@ -14,9 +14,9 @@ flowchart LR
     Mock[Browser fixture harness] --> UI
     Mock --> Wallet
     Wallet --> Account[Disposable account or fixture wallet in test modes]
-    Uni -. lock evidence in future tests .-> Base
-    Base -. risk event in future tests .-> Lasna
-    Lasna -. simulated callback in future tests .-> Base
+    Uni -. lock evidence .-> Base
+    Base -. RiskSignaled event .-> Lasna
+    Lasna -. authenticated simulated callback .-> Base
 ```
 
 | Mode | Financial data | Wallet |
@@ -97,3 +97,11 @@ The collateral vault is native-value, lock-only custody on chain 1301. The binde
 The Base verifier accepts `CollateralLockAttestationV1` evidence bound to source chain/vault/block/transaction/log, destination verifier/manager, agreement, lot, borrower, amount and manager terms hash. It requires three unique signatures from four configured attestors, current epoch/policy and an expiry within 30 minutes. The local operator script derives evidence only after checking the actual Unichain event and position, obtains signatures from unlocked Anvil accounts through `eth_signTypedData_v4`, and submits `acceptLock`; committee keys never enter the browser. This is trusted committee evidence, not source-chain consensus or production finality.
 
 Existing `activate(bytes32)` then requires Draft state, accepted evidence, fresh valuation within LTV, standing commitment and free lender liquidity. It reserves exactly the cap, consumes the standing commitment, changes state to Active and leaves principal zero. Lock and activation use local-only explicit wallet consent and original-chain receipt reconciliation. Run `node scripts/local-collateral.mjs bind <id>`, `attest <id>`, `node tests/collateral.browser.mjs <id> lock`, then `node tests/collateral.browser.mjs <id> activate`; `node tests/collateral.mock.browser.mjs` covers deterministic mocked behavior. Reset and independently verify absent agreement, zero lock, zero reservation and zero principal.
+
+## E2E-5 autonomous Reactive execution
+
+The local E2E-5 path keeps risk reporting, Reactive observation, callback delivery and manager execution as separate evidence. The designated relay account is the only reporter exposed by the local UI and CLI, but `RiskSignalRegistry.signal` is intentionally permissionless in the existing contract; this is recorded as a trusted-reporter assumption rather than changed in production code. The browser can submit only the exact local `signal(agreementId)` transaction after Active state, market distress, debt threshold, draw window and no-outstanding-signal checks. It cannot invoke the callback or manager execution directly.
+
+The actual Base `RiskSignaled` receipt is converted to the exact `IOmniReactive.LogRecord` envelope and passed to the deployed Lasna `FinancialReactive` contract from the disposable MockOmniSystem identity. The resulting callback configuration is read from that system, then delivered through the fixed Base proxy to `FinancialCallbackReceiver`. The receiver validates proxy sender, Reactive identity, registry, manager, destination, generation and trigger ID before calling the existing `observeRisk`/`executePending` path. Duplicate source observations and callback deliveries are recorded without a second callback or draw. This local transport models the deployed contracts and authentication, but not Reactive Network finality, provider funding or real delivery timing.
+
+The dashboard separates the reporter control from borrower and lender controls, labels the transport as a local simulation, and reconstructs callback and `DrawExecuted` evidence from read-only activity/trigger queries. Historical mode has no reporter authorization context and therefore no risk-reporting control; mocked mode uses only deterministic fixture wallet methods.

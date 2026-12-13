@@ -54,10 +54,12 @@ export function ReactiveExecution({ data }: { data: AgreementData }) {
 
   return <div className="live-envelope">
     <p>Autonomous emergency credit is event-driven. The borrower cannot trigger it from this interface. A qualifying report is sent by the designated local reporter, then the existing Reactive route and authenticated callback receiver decide whether the manager executes.</p>
-    <p>Reactive transport: {enabled ? 'local simulation of the deployed Lasna route' : 'historical read-only evidence'} · Agreement state: {data.state === 2 ? 'Active' : 'Not eligible'}</p>
+    <p>Reactive transport: {enabled ? 'local simulation of the deployed Lasna route' : 'historical read-only evidence'} · Agreement state: {data.state === 2 ? 'Active' : data.state === 4 ? 'Drawn' : 'Not eligible'}</p>
+    <p>Workflow: {data.state === 4 ? 'Credit execution confirmed and financially reconciled' : data.generation === '0' ? 'Awaiting qualifying risk signal' : data.outstanding ? 'Risk signal confirmed · Reactive observation and authenticated callback are independently observable' : 'Risk signal retired'}</p>
     <p>Risk condition: {data.distressed ? 'qualifying distress observed' : 'nonqualifying market state'} · Market debt: {data.simulatedDebt} · Authorized repayment: {data.terms.autonomousRepayment} · Signal: {data.outstanding ? `generation ${data.generation} outstanding` : data.generation === '0' ? 'none recorded' : `generation ${data.generation} recorded`}</p>
+    {data.state === 4 && <p>Verified draw: {data.principal} principal · market debt after execution: {data.simulatedDebt} · no borrower-initiated draw was used.</p>}
     {fixtureParties?.reporter && <div className="wallet-actions"><button className="button" disabled={pending || busy} onClick={() => void switchFixtureParty('reporter')}>Switch to authorized reporter</button></div>}
-    <button className="button" disabled={!enabled || busy || !account || chainId !== 84532 || data.state !== 2 || !context?.reporter || !sameAccount(account, context.reporter) || data.outstanding || !data.distressed} onClick={() => void signal()}>Report qualifying risk</button>
+    {data.state === 2 && <button className="button" disabled={!enabled || busy || !account || chainId !== 84532 || !context?.reporter || !sameAccount(account, context.reporter) || data.outstanding || !data.distressed} onClick={() => void signal()}>Report qualifying risk</button>}
     {draft && <details><summary>Inspect unsigned risk transaction</summary><pre>{JSON.stringify(draft, null, 2)}</pre></details>}
     {hash && <p>Risk signal transaction hash <code className="live-hash">{hash}</code></p>}
     {phase && <p role="status">{phase}</p>}
