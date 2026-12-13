@@ -3,11 +3,13 @@ import { mkdtemp, readFile, rename, rmdir, unlink, writeFile } from 'node:fs/pro
 import { createServer } from 'node:net';
 import { createInterface } from 'node:readline';
 import { setTimeout as delay } from 'node:timers/promises';
-import { encodeDeployData, encodeFunctionData, getContractAddress } from 'viem';
+import { encodeDeployData, encodeFunctionData, getContractAddress, keccak256, toHex } from 'viem';
+import { localApprovalOrigin } from '../lib/approval-policy.ts';
 import { chains } from '../lib/chains.ts';
 import { loadFinancialConfiguration, localEndpoints } from '../lib/financial-environment.ts';
 
 const mode = process.argv[2];
+const lenderFixture = process.argv[3] === 'lender';
 if (!['verify', 'start'].includes(mode)) throw new Error('Specify start or verify.');
 const manifestPath = '/tmp/covenant-e2e-0-local.json';
 const genesisTimestamp = 1780000000;
@@ -55,7 +57,7 @@ async function launch(key) {
   const endpoint = new URL(localEndpoints[key]);
   const child = spawn('anvil', [
     '--host', endpoint.hostname, '--port', endpoint.port, '--chain-id', String(chains[key].id),
-    '--accounts', '10', '--timestamp', String(genesisTimestamp), '--quiet',
+    '--allow-origin', localApprovalOrigin, '--accounts', '10', '--timestamp', String(genesisTimestamp), '--quiet',
   ], { env: { PATH: process.env.PATH }, stdio: ['ignore', 'ignore', 'inherit'] });
   children.push(child);
   let failure;
@@ -155,8 +157,18 @@ async function setup() {
   });
 
   const chain = key => ({ chainId: chains[key].id, rpc: localEndpoints[key] });
+  if (lenderFixture) {
+    const { abi } = await artifact('DemoToken');
+    await send('base', { from: operator, to: token.address,
+      data: encodeFunctionData({abi, functionName: 'mint', args: [lender, 10_000_000n]}) });
+  }
   const manifest = JSON.stringify({
-    environment: 'local', account: borrower,
+    environment: 'local', account: lenderFixture ? lender : borrower,
+    ...(lenderFixture ? { lenderFixture: true } : {}),
+    approvalAnchor: {
+      blockHash: (await rpc('base', 'eth_getBlockByNumber', [toHex(BigInt(receiver.block)), false])).hash,
+      vaultCodeHash: keccak256(await rpc('base', 'eth_getCode', [vault, 'latest'])),
+    },
     base: { ...chain('base'), token: token.address, market: market.address, oracle: oracle.address,
       manager, vault, verifier: verifier.address, registry: registry.address, receiver: receiver.address,
       deploymentBlock: factory.block, registryBlock: registry.block, receiverBlock: receiver.block },

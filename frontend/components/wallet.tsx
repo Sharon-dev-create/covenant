@@ -1,9 +1,10 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Wallet } from 'lucide-react';
 import { chains } from '../lib/chains';
 import { walletChainStatus } from '../lib/wallet-status';
+import { connectedLocalAccount } from '../lib/approval-wallet';
 import { financial } from '../lib/financial-deployment';
 
 type Provider = {
@@ -28,6 +29,8 @@ type WalletSession = {
   chainId: number | null;
   pending: boolean;
   message: string;
+  environment: TestWallet['environment'];
+  walletRevision: () => number;
   connect: () => Promise<void>;
   disconnect: () => void;
   switchChain: (key: ChainChoice) => Promise<void>;
@@ -46,6 +49,7 @@ export function WalletProvider({ children, environment = 'historical', account: 
   const [chainId, setChainId] = useState<number | null>(null);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
+  const revision = useRef(0);
 
   useEffect(() => {
     const wallet = provider(environment);
@@ -53,8 +57,8 @@ export function WalletProvider({ children, environment = 'historical', account: 
     let active = true;
     let accountChanged = false;
     let chainChanged = false;
-    const onAccount = (value: unknown) => { accountChanged = true; setAccount(address(value)); };
-    const onChain = (value: unknown) => { chainChanged = true; setChainId(chain(value)); };
+    const onAccount = (value: unknown) => { accountChanged = true; revision.current++; setAccount(address(value)); };
+    const onChain = (value: unknown) => { chainChanged = true; revision.current++; setChainId(chain(value)); };
     const onDisconnect = () => { onAccount([]); onChain(null); };
     wallet.on?.('accountsChanged', onAccount);
     wallet.on?.('chainChanged', onChain);
@@ -75,9 +79,19 @@ export function WalletProvider({ children, environment = 'historical', account: 
 
   async function connect() {
     if (environment === 'local' && fixtureAccount) {
-      setAccount(fixtureAccount);
-      setChainId(chains.base.id);
-      setMessage('Disposable local fixture account.');
+      const current = ++revision.current;
+      setPending(true);
+      try {
+        const connected = await connectedLocalAccount(fixtureAccount);
+        if (current !== revision.current) return;
+        setAccount(connected);
+        setChainId(chains.base.id);
+        setMessage('Disposable local fixture account.');
+      } catch (error) {
+        setMessage(error instanceof Error ? error.message : 'Local wallet connection failed.');
+      } finally {
+        setPending(false);
+      }
       return;
     }
     const wallet = provider(environment);
@@ -86,6 +100,7 @@ export function WalletProvider({ children, environment = 'historical', account: 
     setPending(true);
     try {
       const connected = address(await wallet.request({ method: 'eth_requestAccounts' }));
+      revision.current++;
       setAccount(connected);
       setChainId(chain(await wallet.request({ method: 'eth_chainId' })));
       if (!connected) setMessage('The wallet returned no accounts.');
@@ -97,6 +112,7 @@ export function WalletProvider({ children, environment = 'historical', account: 
   }
 
   function disconnect() {
+    revision.current++;
     setAccount(null);
     setChainId(null);
     setMessage('Disconnected from this app. Wallet permissions can be revoked in your wallet.');
@@ -104,11 +120,13 @@ export function WalletProvider({ children, environment = 'historical', account: 
 
   async function switchChain(key: ChainChoice) {
     if (environment === 'local' && account) {
+      revision.current++;
       setChainId(chains[key].id);
       return;
     }
     const wallet = provider(environment);
     if (!wallet || !account || pending) return;
+    revision.current++;
     const network = chains[key];
     const target = '0x' + network.id.toString(16);
     const switchRequest = { method: 'wallet_switchEthereumChain', params: [{ chainId: target }] };
@@ -135,7 +153,7 @@ export function WalletProvider({ children, environment = 'historical', account: 
     }
   }
 
-  return <WalletContext.Provider value={{ account, chainId, pending, message, connect, disconnect, switchChain }}>{children}</WalletContext.Provider>;
+  return <WalletContext.Provider value={{ account, chainId, pending, message, environment, walletRevision: () => revision.current, connect, disconnect, switchChain }}>{children}</WalletContext.Provider>;
 }
 
 export function WalletControl() {

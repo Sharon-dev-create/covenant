@@ -25,7 +25,7 @@ flowchart LR
 | Mocked | The browser harness intercepts financial API calls with deterministic fixture responses. The server refuses financial queries and never creates an RPC client in this mode. Receipt fixtures model pending, confirmed and unknown observations. | Fixture-only injected provider rejects methods outside its explicit test responses. |
 | Local | A complete explicit manifest points to deployed fixtures on loopback. The read and unsigned-preparation API reuses the normal contract adapters. | Connect selects the public address of a disposable account. Network changes select the local view and never contact an injected wallet or add a public network. |
 
-Financial signing and submission are disabled in all modes. RPC credentials remain server-side. No key material enters the frontend. Existing historical RPC errors are surfaced without returning fixtures.
+Historical mode keeps signing and submission disabled. E2E-1 supports one bounded cMOCK approval through the local fixture wallet. Mocked mode uses a synthetic wallet method, and the server continues to refuse mocked approval calls. RPC credentials remain server-side and key material stays with the disposable Anvil node. Existing historical RPC errors are surfaced without returning fixtures.
 
 ## Local topology and trust
 
@@ -60,8 +60,24 @@ node scripts/local-financial.mjs verify
 COVENANT_FINANCIAL_ENV=local COVENANT_LOCAL_MANIFEST="$(cat /tmp/covenant-e2e-0-local.json)" pnpm start --hostname 127.0.0.1 --port 3266
 ```
 
-After building Next.js, check `http://127.0.0.1:3266/api/financial?query=cash`, then `collateral` and `readiness`. The response header is `X-Covenant-Environment: local`. The dashboard marks local fixtures and can prepare unsigned drafts using the disposable account.
+After building Next.js, check `http://127.0.0.1:3266/api/financial?query=cash`, then `collateral` and `readiness`. The response header is `X-Covenant-Environment: local`. The dashboard marks local fixtures and can prepare unsigned drafts using the disposable account. Open the local app at exactly `http://127.0.0.1:3266` when exercising the wallet. The fixture runner sets that browser origin and anchors approval execution to the Base receiver deployment block and vault code hash in the generated manifest.
 
 Run `pnpm test` for the frontend unit suite. To verify mocked mode, start the built frontend with `COVENANT_FINANCIAL_ENV=mocked pnpm start --hostname 127.0.0.1 --port 3265`. Use a disposable Chromium profile with its loopback debugging endpoint on port 9290 and run `node tests/draft-lifecycle.browser.mjs`. Set `COVENANT_TEST_WIDTH=1440` for desktop. The harness probes the server mode before injecting a wallet or operating the browser. Chromium CDP covers the existing draft, stale input and wallet events directly. Playwright is deferred until fixture orchestration and test isolation justify migrating that coverage.
 
-The existing complete **contract-level simulated** path runs from the repository root with `forge test --offline --match-test testEndToEndAuthenticatedFinancialExecutionAndRepayment`. A complete browser-driven financial lifecycle command requires E2E-1 and specific authorization. See [roadmap](E2E-ROADMAP.md).
+The existing complete **contract-level simulated** path runs from the repository root with `forge test --offline --match-test testEndToEndAuthenticatedFinancialExecutionAndRepayment`. A complete browser-driven lifecycle requires separate authorization beyond the E2E-1 approval milestone. See [roadmap](E2E-ROADMAP.md).
+
+## E2E-1 wallet transaction boundary
+
+The existing wallet context continues handling account and chain events. A separate approval client has two routes. The mocked provider accepts only a synthetic approval method. The local browser wallet uses the fixed Base Anvil endpoint directly after native browser confirmation and never uses an injected public wallet. The Next.js approval API provides exclusively read, simulation and reconciliation operations. No application server signs or broadcasts.
+
+A draft is valid for one preparation request, wallet account, chain selection, deployment fingerprint and bounded amount. The original unsigned preflight, canonical ERC-20 encoding and simulated draft must agree. The simulation checks the anchored deployment, exact DemoToken runtime, code hashes, vault bindings, disposable account, gas balance and successful return value for a zero-value call. An approval replaces the previous allowance and does not require a positive token balance. A change to the displayed allowance invalidates the draft.
+
+After user consent, the local wallet rechecks its endpoint, chain, account, deployment block and token/vault code. Only the canonical approval is sent. The receipt observer continues using the original context after wallet changes. Confirmation requires a matching transaction, successful receipt, one matching Approval event and an independent latest allowance read. An interrupted submission is never retried automatically.
+
+Run `node tests/approval.browser.mjs mocked`, `node tests/approval.browser.mjs historical`, and `node tests/approval.browser.mjs local` against separate builds served in the appropriate modes on ports 3265, 3267 and 3266. The local test requires zero initial allowance and leaves a mined 1 cMOCK approval for inspection. Enter `reset` in the fixture runner and independently re-read the allowance to restore and verify the baseline. See [E2E-1 verification](E2E-1-VERIFICATION.md).
+
+## E2E-2 lender wallet
+
+Run `node scripts/local-financial.mjs start lender` to opt into the funded lender fixture. Serve the local frontend on the existing exact loopback origin and set its generated manifest as described above. The original `start` command still creates the approval-only E2E-1 fixture. In lender mode, the expiry-free standing consent test uses a fixed unregistered fixture ID. The deposit, commitment and withdrawal selectors share the existing submission lock, consent and original-hash watcher. Only the verified lender fixture can execute the additional calls.
+
+With a disposable Chromium profile listening at port 9290, run `node tests/approval.browser.mjs lender`. Reset from the fixture console and run `COVENANT_VERIFY_RESET=1 node tests/approval.browser.mjs lender` to confirm the original balances and removed receipts. Run `node tests/approval.browser.mjs lender-mocked` on the mocked server at the default 375 px and with `COVENANT_TEST_WIDTH=1440`. These fixtures exercise the mock-only wallet method. See [E2E-2 verification](E2E-2-VERIFICATION.md).

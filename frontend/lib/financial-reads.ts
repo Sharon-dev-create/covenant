@@ -1,12 +1,14 @@
 import {
   createPublicClient, defineChain, decodeEventLog, encodeFunctionData, encodeAbiParameters, getAbiItem, http,
-  isAddress, isHex, keccak256, padHex, parseAbi, TransactionReceiptNotFoundError, TransactionNotFoundError, zeroAddress, zeroHash, type Address, type Hex,
+  isAddress, isHex, keccak256, padHex, parseAbi, zeroAddress, zeroHash, type Address, type Hex,
 } from 'viem';
 import { baseSepolia, unichainSepolia } from 'viem/chains';
 import { CollateralAttestationVerifier, CollateralVault, CreditLiquidityVault, DemoMarket, DemoOracle, DemoToken, FinancialCallbackReceiver, FinancialReactive, IOmniDebtProvider, RiskSignalRegistry, TestnetCreditManager } from './abis/live.ts';
 import { loadFinancialConfiguration } from './financial-environment.ts';
 import { chains } from './chains.ts';
 import { classifyReceipt } from './financial-activity.ts';
+import { lenderFixtureId, lenderVaultAbi } from './approval-policy.ts';
+import { observeReceipt } from './receipt-observation.ts';
 import { deriveAgreement } from './financial-signing.ts';
 
 export class QueryInputError extends Error {}
@@ -249,31 +251,22 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
     if (key !== 'base' && key !== 'unichain' && key !== 'lasna') throw new QueryInputError('Choose a supported testnet.');
     const client = clients[key];
     await checkedBlock(client);
-    try {
-      const receipt = await client.getTransactionReceipt({ hash });
-      const events = receipt.logs.flatMap(log => {
-        const group = eventGroups[key].find(item => equalAddress(log.address, item.address));
-        if (!group) return [];
-        try {
-          const decoded = decodeEventLog({ abi: group.events, data: log.data, topics: log.topics });
-          return [{ name: decoded.eventName, args: decoded.args as Record<string, string | bigint | number> }];
-        } catch { return []; }
-      });
-      const count = (name: string) => events.filter(event => event.name === name).length;
-      const classification = classifyReceipt({
-        receipt: receipt.status, draws: count('DrawExecuted'), dispositions: count('Disposition'), duplicates: count('Duplicate'),
-      });
-      return { status: receipt.status === 'success' ? 'Confirmed' : 'Reverted', block: receipt.blockNumber, classification, events };
-    } catch (error) {
-      if (!(error instanceof TransactionReceiptNotFoundError)) throw error;
+    const observation = await observeReceipt(client, hash);
+    if (!('receipt' in observation) || !observation.receipt) return observation;
+    const { receipt } = observation;
+    const events = receipt.logs.flatMap(log => {
+      const group = eventGroups[key].find(item => equalAddress(log.address, item.address));
+      if (!group) return [];
       try {
-        const tx = await client.getTransaction({ hash });
-        return { status: tx.blockNumber === null ? 'Pending' : 'Receipt unavailable', block: null };
-      } catch (transactionError) {
-        if (transactionError instanceof TransactionNotFoundError) return { status: 'Unknown transaction', block: null };
-        throw transactionError;
-      }
-    }
+        const decoded = decodeEventLog({ abi: group.events, data: log.data, topics: log.topics });
+        return [{ name: decoded.eventName, args: decoded.args as Record<string, string | bigint | number> }];
+      } catch { return []; }
+    });
+    const count = (name: string) => events.filter(event => event.name === name).length;
+    const classification = classifyReceipt({
+      receipt: receipt.status, draws: count('DrawExecuted'), dispositions: count('Disposition'), duplicates: count('Duplicate'),
+    });
+    return { status: receipt.status === 'success' ? 'Confirmed' : 'Reverted', block: receipt.blockNumber, classification, events };
   }
 
 
@@ -342,6 +335,14 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
 
   async function prepareLiquidity(params: URLSearchParams) {
     const action = params.get('action');
+    if (action === 'setCommitment' && configuration.environment === 'local' && configuration.lenderFixture) {
+      const account = accountAddress(params.get('account'), 'wallet');
+      if (!equalAddress(account, configuration.account)) throw new QueryInputError('Fixture lender only.');
+      const amount = uint(params.get('amount'), 'Commitment');
+      const block = await checkedBlock(base);
+      const data = encodeFunctionData({ abi: lenderVaultAbi, functionName: 'setCommitment', args: [lenderFixtureId, amount] });
+      return preflight(base, block, account, vault.address, 0n, data);
+    }
     if (action !== 'approve' && action !== 'deposit' && action !== 'withdraw') throw new QueryInputError('Choose approval, deposit, or withdrawal.');
     const account = accountAddress(params.get('account'), 'wallet');
     const amount = uint(params.get('amount'), 'Amount');

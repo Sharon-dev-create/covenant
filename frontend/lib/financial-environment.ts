@@ -1,6 +1,8 @@
-import { isAddress, zeroAddress, type Address } from 'viem';
+import { isAddress, zeroAddress, type Address, type Hex } from 'viem';
 import { chains, type ChainKey } from './chains.ts';
 import { financial } from './financial-deployment.ts';
+
+import { validHash } from './approval-policy.ts';
 
 export const localEndpoints = {
   base: 'http://127.0.0.1:18545',
@@ -12,10 +14,12 @@ export type FinancialEnvironment = 'historical' | 'mocked' | 'local';
 type Deployment = {
   [K in ChainKey]: { [P in keyof typeof financial[K]]: P extends 'rpc' ? string : (typeof financial[K])[P] extends bigint ? bigint : Address }
 };
+type ApprovalAnchor = { blockHash: Hex; vaultCodeHash: Hex };
+export type LocalFinancialConfiguration = { environment: 'local'; deployment: Deployment; account: Address; approvalAnchor?: ApprovalAnchor; lenderFixture?: boolean };
 type Configuration =
   | { environment: 'mocked' }
   | { environment: 'historical'; deployment: Deployment }
-  | { environment: 'local'; deployment: Deployment; account: Address };
+  | LocalFinancialConfiguration;
 
 export class EnvironmentConfigurationError extends Error {}
 
@@ -109,5 +113,16 @@ export function loadFinancialConfiguration(env: Readonly<Record<string, string |
   }
   const root = record(manifest);
   if (root.environment !== 'local') throw new EnvironmentConfigurationError('Incorrect local manifest environment.');
-  return { environment, deployment: localDeployment(root), account: localAddress(root.account) };
+  let approvalAnchor: ApprovalAnchor | undefined;
+  if (root.approvalAnchor !== undefined) {
+    const { blockHash, vaultCodeHash } = record(root.approvalAnchor);
+    if (!validHash(blockHash) || !validHash(vaultCodeHash)) throw new EnvironmentConfigurationError('Invalid local approval anchor.');
+    approvalAnchor = { blockHash, vaultCodeHash };
+  }
+  const account = localAddress(root.account);
+  if (root.lenderFixture !== undefined && (root.lenderFixture !== true ||
+      localAddress(record(root.roles).lender).toLowerCase() !== account.toLowerCase())) {
+    throw new EnvironmentConfigurationError('Invalid lender fixture account.');
+  }
+  return { environment, deployment: localDeployment(root), account, approvalAnchor, lenderFixture: root.lenderFixture === true };
 }

@@ -9,6 +9,8 @@ import { receiptRefreshEvent, useFinancialRead } from '../lib/use-financial-read
 import { chains } from '../lib/chains';
 import type { FinancialResponses } from '../lib/financial-reads';
 import { useWallet } from './wallet';
+import { lenderOperations, type LenderOperation } from '../lib/approval-policy';
+import { ApprovalLifecycle, useApprovalLifecycle } from './approval-lifecycle';
 import { Allocation, Network, Panel, StatusIndicator, TokenAmount } from './ui';
 
 type Fields = Record<string, string>;
@@ -40,8 +42,8 @@ function submitFields(event: FormEvent<HTMLFormElement>) {
   return Object.fromEntries([...new FormData(event.currentTarget)].map(([key, value]) => [key, String(value).trim()]));
 }
 
-function Cash() {
-  const { account, chainId } = useWallet();
+function Cash({ historical }: { historical: boolean }) {
+  const { account } = useWallet();
   const result = useFinancialRead('cash', account ? { account } : {});
   return <Panel title="Base vault accounting" action={<button className="button" onClick={result.refresh}>Refresh balances</button>}>
     <ReadResult result={result}>{data => <div className="overview-grid">
@@ -51,9 +53,9 @@ function Cash() {
         ['Reserved vault liquidity', amount(data.lender.reserved)],
         ['Wallet cMOCK balance', amount(data.lender.balance)],
       ]} /> : <p>Connect a wallet to read lender balances. Public vault totals are available without a wallet.</p>}
-      <p>Deposits, withdrawals, and commitments are disabled pending operational approval.</p></div>
+      <p>{historical ? 'Deposits, withdrawals, and commitments are disabled pending operational approval.' : 'Fixture transactions require separate wallet consent.'}</p></div>
     </div>}</ReadResult>
-    <LiquidityPreparation key={`${account}:${chainId}`} />
+    <LiquidityPreparation />
   </Panel>;
 }
 
@@ -78,20 +80,28 @@ function walletRequirement(account: string | null, chainId: number | null, netwo
 }
 
 function LiquidityPreparation() {
-  const { account, chainId } = useWallet();
-  const [params, setParams] = useState<Fields>();
+  const { account, chainId, walletRevision } = useWallet();
+  const execution = useApprovalLifecycle();
+  const [params, setParams] = useState<{ fields: Fields; walletVersion: number }>();
   const requirement = walletRequirement(account, chainId, 'base');
-  const result = useFinancialRead('prepareLiquidity', !requirement && account && params ? { ...params, account } : null);
+  const result = useFinancialRead('prepareLiquidity', !requirement && account && params && params.walletVersion === walletRevision() ? { ...params.fields, account } : null);
   return <div>
     <h3>Lender transaction preflight</h3>
     <p>The cMOCK spender for deposits and repayments is CreditLiquidityVault.</p>
-    <form className="live-form" onChange={() => setParams(undefined)} onSubmit={event => { setParams(submitFields(event)); result.refresh(); }}>
-      <label>Action<select name="action"><option value="approve">Approve vault allowance</option><option value="deposit">Deposit liquidity</option><option value="withdraw">Withdraw free liquidity</option></select></label>
+    <form className="live-form" onChange={() => { setParams(undefined); execution.invalidate(); }} onSubmit={event => {
+      const fields = submitFields(event);
+      setParams({ fields, walletVersion: walletRevision() });
+      result.refresh();
+      execution.invalidate();
+      if (lenderOperations.includes(fields.action as LenderOperation)) void execution.prepare(fields.amount, fields.action as LenderOperation);
+    }}>
+      <label>Action<select name="action"><option value="approve">Approve vault allowance</option><option value="deposit">Deposit liquidity</option><option value="withdraw">Withdraw free liquidity</option>{execution.enabled && <option value="setCommitment">Set fixture commitment</option>}</select></label>
       <label>Amount (cMOCK base units)<input name="amount" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
       <button className="button" disabled={Boolean(requirement) || result.state.kind === 'loading'}>Check unsigned draft</button>
     </form>
     {requirement && <p>{requirement}</p>}
     <ReadResult result={result}>{value => <Envelope value={value} />}</ReadResult>
+    <ApprovalLifecycle execution={execution} envelope={result.state.kind === 'success' ? result.state.data : undefined} />
   </div>;
 }
 
@@ -388,9 +398,9 @@ function ReceiptLookup() {
 
 export function LiveFinancial({ view, agreementId, historical }: { view: string; agreementId?: string; historical: boolean }) {
   return <>
-    <div className="demo-note"><strong>{historical ? 'Live testnet reads' : 'Isolated test reads'}</strong><span>cMOCK and the market are simulated contracts. {historical ? financialWriteNotice : 'Financial submission and wallet signing are disabled.'}</span></div>
-    {view === 'overview' && <><Readiness /><Cash /><Custody overview /></>}
-    {view === 'liquidity' && <Cash />}
+    <div className="demo-note"><strong>{historical ? 'Live testnet reads' : 'Isolated test reads'}</strong><span>cMOCK and the market are simulated contracts. {historical ? financialWriteNotice : 'Lender execution is limited to verified isolated fixtures.'}</span></div>
+    {view === 'overview' && <><Readiness /><Cash historical={historical} /><Custody overview /></>}
+    {view === 'liquidity' && <Cash historical={historical} />}
     {(view === 'agreements' || view === 'detail') && <Agreements initial={agreementId} />}
     {view === 'create' && <AgreementDraft />}
     {view === 'collateral' && <Custody />}
