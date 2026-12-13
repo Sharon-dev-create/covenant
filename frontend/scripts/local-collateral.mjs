@@ -6,7 +6,7 @@ import { CollateralVault, TestnetCreditManager } from '../lib/abis/live.ts';
 
 const mode = process.argv[2];
 const id = process.argv[3];
-if (!['bind', 'attest', 'verify'].includes(mode) || !/^0x[0-9a-fA-F]{64}$/.test(id ?? '')) throw new Error('Usage: node scripts/local-collateral.mjs <bind|attest|verify> <agreementId>');
+if (!['bind', 'attest', 'verify', 'commit', 'oracle'].includes(mode) || !/^0x[0-9a-fA-F]{64}$/.test(id ?? '')) throw new Error('Usage: node scripts/local-collateral.mjs <bind|attest|verify|commit|oracle> <agreementId>');
 const manifest = JSON.parse(await readFile('/tmp/covenant-e2e-0-local.json', 'utf8'));
 if (manifest.environment !== 'local' || !manifest.roles?.binder || !manifest.roles?.operator || !manifest.roles?.attestors?.length) throw new Error('The local fixture manifest has no operator roles.');
 const base = createPublicClient({ chain: baseSepolia, transport: http(localEndpoints.base, { retryCount: 0 }) });
@@ -33,6 +33,16 @@ if (mode === 'bind') {
   const data = encodeFunctionData({ abi: custodyAbi, functionName: 'bind', args: [id, terms.borrower, terms.collateralAmount] });
   const result = await tx(unichain, manifest.roles.binder, manifest.unichain.vault, data);
   console.log(JSON.stringify({ mode, agreementId: id, borrower: terms.borrower, amount: terms.collateralAmount.toString(), hash: result.hash, block: result.receipt.blockNumber.toString() }, null, 2));
+} else if (mode === 'commit') {
+  const vaultAbi = JSON.parse(await readFile(new URL('../../out/CreditLiquidityVault.sol/CreditLiquidityVault.json', import.meta.url), 'utf8')).abi;
+  const data = encodeFunctionData({ abi: vaultAbi, functionName: 'setCommitment', args: [id, terms.cap] });
+  const result = await tx(base, manifest.roles.lender, manifest.base.vault, data);
+  console.log(JSON.stringify({ mode, agreementId: id, amount: terms.cap, hash: result.hash, block: result.receipt.blockNumber.toString() }, (_, value) => typeof value === 'bigint' ? value.toString() : value, 2));
+} else if (mode === 'oracle') {
+  const oracleAbi = JSON.parse(await readFile(new URL('../../out/DemoOracle.sol/DemoOracle.json', import.meta.url), 'utf8')).abi;
+  const data = encodeFunctionData({ abi: oracleAbi, functionName: 'update', args: [4_000_000_000n] });
+  const result = await tx(base, manifest.roles.operator, manifest.base.oracle, data);
+  console.log(JSON.stringify({ mode, agreementId: id, valuePerEther: '4000000000', hash: result.hash, block: result.receipt.blockNumber.toString() }, (_, value) => typeof value === 'bigint' ? value.toString() : value, 2));
 } else if (mode === 'verify') {
   const lot = await unichain.readContract({ ...custody, functionName: 'positionId', args: [id] });
   const position = await unichain.readContract({ ...custody, functionName: 'positions', args: [lot] });
