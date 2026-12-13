@@ -29,3 +29,9 @@ E2E-3 scope is local bilateral typed authorization and registration through Draf
 ## E2E-4 acceptance criteria
 
 Require explicit authorization for the exact collateral-side operation and actor. Verify that the registered Draft, borrower, Unichain custody binding, native amount and agreement-derived lot match before opening any wallet request. Validate a successful custody event against independent position and balance reads, and verify unauthorized actors, mismatched lots, stale drafts, duplicate attempts, rollback and snapshot reset. Preserve the historical read-only boundary and earlier lender and registration tests. Attestation submission, activation, risk signaling, credit execution and repayment each require separately identified scope and evidence.
+
+E2E-4 is scoped to the bounded local cross-chain journey: bind and lock native collateral on Unichain (1301), derive source event evidence, submit a three-of-four committee attestation to the Base verifier, and activate a Draft agreement only after the verifier, oracle, LTV and lender-commitment gates pass. Activation may reserve the exact cap and consume the standing commitment; it must not draw principal. Evidence includes the original lock and activation hashes, source block/log identity, recovered committee signers, invalid pre-attestation activation rejection, valid Active-state reconciliation, and reset to Absent/zero accounting. No release, risk callback, draw, repayment, liquidation or public testnet execution is included.
+
+## E2E-5 acceptance criteria
+
+Risk signaling, authenticated callback delivery, draw, repayment, release and liquidation are separate milestones. Each requires its own named actor, exact contract method and chain, independently checked preflight and receipt semantics, negative cases, historical/mocked isolation, and a reset proof. E2E-4 evidence is not authorization for any of those operations.
