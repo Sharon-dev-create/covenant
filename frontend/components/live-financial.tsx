@@ -11,6 +11,7 @@ import type { FinancialResponses } from '../lib/financial-reads';
 import { useWallet } from './wallet';
 import { lenderOperations, type LenderOperation } from '../lib/approval-policy';
 import { AgreementAuthorization } from './agreement-authorization';
+import { CollateralActivation } from './collateral-activation';
 import { ApprovalLifecycle, useApprovalLifecycle } from './approval-lifecycle';
 import { Allocation, Network, Panel, StatusIndicator, TokenAmount } from './ui';
 
@@ -106,19 +107,6 @@ function LiquidityPreparation() {
   </div>;
 }
 
-function Activation({ id }: { id: string }) {
-  const { account, chainId } = useWallet();
-  const [prepare, setPrepare] = useState(false);
-  const requirement = walletRequirement(account, chainId, 'base');
-  const result = useFinancialRead('prepareActivation', prepare && account && !requirement ? { id, account } : null);
-  return <div>
-    <h3>Activation preflight</h3>
-    <button className="button" disabled={Boolean(requirement) || result.state.kind === 'loading'} onClick={() => { setPrepare(true); result.refresh(); }}>Check unsigned activation</button>
-    {requirement && <p>{requirement}</p>}
-    <ReadResult result={result}>{value => <Envelope value={value} />}</ReadResult>
-  </div>;
-}
-
 function Repayment({ id, eligible }: { id: string; eligible: boolean }) {
   const { account, chainId } = useWallet();
   const [draft, setDraft] = useState<Fields>();
@@ -165,7 +153,7 @@ function Agreements({ initial }: { initial?: string }) {
         ['Lifetime draw capacity remaining', amount(data.lifetimeCapacity)],
         ['Base Sepolia block', data.blockNumber],
       ]} />
-      {data.state === 1 && <Activation key={`${data.id}:${account}:${chainId}:${data.state}:${data.totalPayable}`} id={data.id} />}
+      {data.state === 1 && <CollateralActivation key={`${data.id}:${account}:${chainId}:${data.state}:${data.attested}:${data.activationReady}`} data={data} refresh={result.refresh} />}
       <Repayment key={`${data.id}:${account}:${chainId}:${data.state}:${data.totalPayable}`} id={data.id} eligible={(data.state === 4 || data.state === 5) && BigInt(data.totalPayable) > 0n} />
       <p>Verifier acceptance reflects the deployed attestor policy. It does not establish independent source finality.</p>
     </> : <p>No agreement is registered for that ID.</p>}</ReadResult>

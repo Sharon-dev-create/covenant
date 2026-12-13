@@ -15,7 +15,7 @@ type Deployment = {
   [K in ChainKey]: { [P in keyof typeof financial[K]]: P extends 'rpc' ? string : (typeof financial[K])[P] extends bigint ? bigint : Address }
 };
 type ApprovalAnchor = { blockHash: Hex; vaultCodeHash: Hex };
-type CollateralAnchor = { blockHash: Hex; vaultCodeHash: Hex };
+type CollateralAnchor = { block: Hex; hash: Hex; vaultCodeHash: Hex };
 export type LocalFinancialConfiguration = { environment: 'local'; deployment: Deployment; account: Address; approvalAnchor?: ApprovalAnchor; collateralAnchor?: CollateralAnchor; lenderFixture?: boolean; agreementFixture?: { borrower: Address; lender: Address; managerCodeHash: Hex } };
 type Configuration =
   | { environment: 'mocked' }
@@ -122,9 +122,9 @@ export function loadFinancialConfiguration(env: Readonly<Record<string, string |
   }
   let collateralAnchor: CollateralAnchor | undefined;
   if (root.collateralAnchor !== undefined) {
-    const { blockHash, vaultCodeHash } = record(root.collateralAnchor);
-    if (!validHash(blockHash) || !validHash(vaultCodeHash)) throw new EnvironmentConfigurationError('Invalid local collateral anchor.');
-    collateralAnchor = { blockHash, vaultCodeHash };
+    const { block, hash, vaultCodeHash } = record(root.collateralAnchor);
+    if (typeof block !== 'string' || !/^0x[1-9a-f][0-9a-f]*$/i.test(block) || !validHash(hash) || !validHash(vaultCodeHash)) throw new EnvironmentConfigurationError('Invalid local collateral anchor.');
+    collateralAnchor = { block: block as Hex, hash, vaultCodeHash };
   }
   const account = localAddress(root.account);
   if (root.lenderFixture !== undefined && (root.lenderFixture !== true ||

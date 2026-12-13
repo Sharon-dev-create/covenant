@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { createPublicClient, decodeEventLog, encodeFunctionData, hashTypedData, http, recoverAddress, zeroHash } from 'viem';
+import { createPublicClient, encodeFunctionData, hashTypedData, http, recoverAddress } from 'viem';
 import { baseSepolia, unichainSepolia } from 'viem/chains';
 import { localEndpoints } from '../lib/financial-environment.ts';
 import { CollateralVault, TestnetCreditManager } from '../lib/abis/live.ts';
@@ -14,6 +14,7 @@ const unichain = createPublicClient({ chain: unichainSepolia, transport: http(lo
 const manager = { address: manifest.base.manager, abi: TestnetCreditManager };
 const custody = { address: manifest.unichain.vault, abi: CollateralVault };
 const verifierAbi = JSON.parse(await readFile(new URL('../../out/CollateralAttestationVerifier.sol/CollateralAttestationVerifier.json', import.meta.url), 'utf8')).abi;
+const custodyAbi = JSON.parse(await readFile(new URL('../../out/CollateralVault.sol/CollateralVault.json', import.meta.url), 'utf8')).abi;
 const verifier = { address: manifest.base.verifier, abi: verifierAbi };
 const tx = async (client, from, to, data, value = 0n) => {
   const hash = await client.request({ method: 'eth_sendTransaction', params: [{ from, to, data, value: `0x${value.toString(16)}` }] });
@@ -29,7 +30,7 @@ if (state !== 1 && state !== 2) throw new Error('Agreement must be Draft or Acti
 
 if (mode === 'bind') {
   if (terms.collateralVault.toLowerCase() !== manifest.unichain.vault.toLowerCase()) throw new Error('Agreement collateral vault differs from the local custody deployment.');
-  const data = encodeFunctionData({ abi: CollateralVault, functionName: 'bind', args: [id, terms.borrower, terms.collateralAmount] });
+  const data = encodeFunctionData({ abi: custodyAbi, functionName: 'bind', args: [id, terms.borrower, terms.collateralAmount] });
   const result = await tx(unichain, manifest.roles.binder, manifest.unichain.vault, data);
   console.log(JSON.stringify({ mode, agreementId: id, borrower: terms.borrower, amount: terms.collateralAmount.toString(), hash: result.hash, block: result.receipt.blockNumber.toString() }, null, 2));
 } else if (mode === 'verify') {

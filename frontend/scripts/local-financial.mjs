@@ -178,7 +178,8 @@ async function setup() {
       vaultCodeHash: keccak256(await rpc('base', 'eth_getCode', [vault, 'latest'])),
     },
     collateralAnchor: {
-      blockHash: (await rpc('unichain', 'eth_getBlockByNumber', [toHex(BigInt(custody.block)), false])).hash,
+      block: toHex(BigInt(custody.block)),
+      hash: (await rpc('unichain', 'eth_getBlockByNumber', [toHex(BigInt(custody.block)), false])).hash,
       vaultCodeHash: keccak256(await rpc('unichain', 'eth_getCode', [custody.address, 'latest'])),
     },
     base: { ...chain('base'), token: token.address, market: market.address, oracle: oracle.address,

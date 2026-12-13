@@ -1,5 +1,5 @@
 import {
-  createPublicClient, decodeEventLog, decodeFunctionData, encodeFunctionData, http, keccak256, zeroHash,
+  createPublicClient, decodeEventLog, decodeFunctionData, http, keccak256, zeroHash,
   type Address, type Hex,
 } from 'viem';
 import { baseSepolia, unichainSepolia } from 'viem/chains';
@@ -41,7 +41,7 @@ async function contextCheck(context: AgreementContext, chain: 'base' | 'unichain
   if (chainId !== expected || typeof version !== 'string' || !version.startsWith('anvil/')) throw new Error('The local workflow is not on the verified Anvil chain.');
   if (chain === 'unichain') {
     const anchor = context.collateralAnchor;
-    if (!anchor || !validHash(anchor.hash) || !validHash(anchor.vaultCodeHash)) throw new Error('The local collateral deployment anchor is missing.');
+    if (!anchor || !/^0x[1-9a-f][0-9a-f]*$/i.test(anchor.block) || !validHash(anchor.hash) || !validHash(anchor.vaultCodeHash)) throw new Error('The local collateral deployment anchor is missing.');
     const [block, code] = await Promise.all([localRpc(endpoint, 'eth_getBlockByNumber', [anchor.block, false]), localRpc(endpoint, 'eth_getCode', [context.collateralVault, 'latest'])]);
     if (!block?.hash || !sameHex(block.hash, anchor.hash) || typeof code !== 'string' || !sameHex(keccak256(code as Hex), anchor.vaultCodeHash)) throw new Error('The local collateral deployment identity changed.');
   } else {
@@ -119,8 +119,9 @@ export async function collateralReceipt(draft: Draft, context: AgreementContext,
   const tx = await client.getTransaction({ hash });
   const block = String(observed.blockNumber);
   if (!sameHex(tx.from, transaction.from) || !sameHex(tx.to ?? zeroHash, transaction.to) || tx.input !== transaction.data || tx.value !== BigInt(transaction.value) || observed.status === 'reverted') return { status: observed.status === 'reverted' ? 'reverted' : 'unexpected', block, hash };
-  const decoded = observed.logs.flatMap(log => { try { return [decodeEventLog({ abi: CollateralVault, eventName: 'CollateralLocked', data: log.data, topics: log.topics })]; } catch { return []; } })[0];
-  if (!decoded || !sameHex(decoded.address, context.collateralVault) || !sameHex(decoded.args.agreementId, draft.agreementId) || !sameHex(decoded.args.borrower, transaction.from)) return { status: 'unexpected', block, hash };
+  const log = observed.logs.find(item => sameHex(item.address, context.collateralVault));
+  const decoded = log ? (() => { try { return decodeEventLog({ abi: CollateralVault, eventName: 'CollateralLocked', data: log.data, topics: log.topics }); } catch { return undefined; } })() : undefined;
+  if (!decoded || !sameHex(decoded.args.agreementId, draft.agreementId) || !sameHex(decoded.args.borrower, transaction.from)) return { status: 'unexpected', block, hash };
   const lot = await client.readContract({ address: context.collateralVault, abi: CollateralVault, functionName: 'positionId', args: [draft.agreementId] });
   const [owner, agreementId, amount, state] = await client.readContract({ address: context.collateralVault, abi: CollateralVault, functionName: 'positions', args: [lot] });
   return state === 1 && sameHex(owner, transaction.from) && sameHex(agreementId, draft.agreementId) && amount === BigInt(decoded.args.amount) ? { status: 'locked', block, hash } : { status: 'unexpected', block, hash };
@@ -135,8 +136,9 @@ export async function activationReceipt(draft: Draft, context: AgreementContext,
   const tx = await client.getTransaction({ hash });
   const block = String(observed.blockNumber);
   if (!sameHex(tx.from, transaction.from) || !sameHex(tx.to ?? zeroHash, transaction.to) || tx.input !== transaction.data || tx.value !== 0n || observed.status === 'reverted') return { status: observed.status === 'reverted' ? 'reverted' : 'unexpected', block, hash };
-  const decoded = observed.logs.flatMap(log => { try { return [decodeEventLog({ abi: TestnetCreditManager, eventName: 'AgreementActivated', data: log.data, topics: log.topics })]; } catch { return []; } })[0];
-  if (!decoded || !sameHex(decoded.address, context.manager) || !sameHex(decoded.args.agreementId, draft.agreementId) || decoded.args.reservationId === zeroHash) return { status: 'unexpected', block, hash };
+  const log = observed.logs.find(item => sameHex(item.address, context.manager));
+  const decoded = log ? (() => { try { return decodeEventLog({ abi: TestnetCreditManager, eventName: 'AgreementActivated', data: log.data, topics: log.topics }); } catch { return undefined; } })() : undefined;
+  if (!decoded || !sameHex(decoded.args.agreementId, draft.agreementId) || decoded.args.reservationId === zeroHash) return { status: 'unexpected', block, hash };
   const [, state, reservation] = await client.readContract({ address: context.manager, abi: TestnetCreditManager, functionName: 'agreement', args: [draft.agreementId] });
   return state === 2 && sameHex(reservation, decoded.args.reservationId) ? { status: 'activated', block, hash } : { status: 'unexpected', block, hash };
 }

@@ -117,9 +117,19 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
     const priceFresh = valuation > 0n && updatedAt > 0n && timestamp >= updatedAt && timestamp - updatedAt <= maxAge;
     const activationReady = state === 1 && attested && timestamp < terms.drawDeadline && priceFresh &&
       terms.cap <= valuation * BigInt(terms.ltvBps) / 10000n && commitment >= terms.cap && lenderFree >= terms.cap;
+    let authorization;
+    if (configuration.environment === 'local' && configuration.agreementFixture &&
+        sameHex(terms.borrower, configuration.agreementFixture.borrower) && sameHex(terms.lender, configuration.agreementFixture.lender)) {
+      const approved = await localApproval(configuration);
+      const code = await base.getCode({ address: manager.address, blockNumber });
+      if (!code || !sameHex(keccak256(code), configuration.agreementFixture.managerCodeHash)) throw new Error('Local manager code does not match the fixture.');
+      authorization = { ...approved.context, manager: manager.address, managerCodeHash: configuration.agreementFixture.managerCodeHash,
+        borrower: configuration.agreementFixture.borrower, lender: configuration.agreementFixture.lender, market: market.address,
+        collateralVault: collateralVault.address, ...(configuration.collateralAnchor ? { collateralAnchor: configuration.collateralAnchor } : {}) };
+    }
     return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance, simulatedDebt,
       distressed, attested, generation, outstanding, timestamp, valuation, updatedAt, priceFresh, activationReady,
-      commitment, lenderFree, lifetimeCapacity: limit - created } as const;
+      commitment, lenderFree, lifetimeCapacity: limit - created, authorization } as const;
   }
 
   async function collateral(params: URLSearchParams) {
@@ -322,7 +332,7 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       if (!code || !sameHex(keccak256(code), fixture.managerCodeHash)) throw new Error('Local manager code does not match the fixture.');
       authorization = { ...approved.context, manager: manager.address, managerCodeHash: fixture.managerCodeHash,
         borrower: fixture.borrower, lender: fixture.lender, market: market.address, collateralVault: collateralVault.address,
-        collateralAnchor: configuration.collateralAnchor };
+        ...(configuration.collateralAnchor ? { collateralAnchor: configuration.collateralAnchor } : {}) };
     }
     return { ...derived, blockNumber, authorization };
   }
