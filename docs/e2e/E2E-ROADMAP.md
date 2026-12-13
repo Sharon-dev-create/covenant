@@ -23,3 +23,9 @@ E2E-2 authorization covers the four lender operations only. Verification uses a 
 ## E2E-3 acceptance criteria
 
 A separately authorized increment should identify the exact borrower-side operation and actor before expanding the allowlist. Verify agreement identity and role binding against the actual deployed manager. If typed-data authorization is included, pin the domain, message, nonce and deadlines, and test mismatch, replay and stale-state rejection. Reconcile the resulting registered state independently. Preserve historical read-only behavior, the E2E-2 lender path and snapshot reset. Collateral, activation, risk generation, callback execution and repayment need individually approved scope and their own state proofs.
+
+E2E-3 scope is local bilateral typed authorization and registration through Draft state. [E2E-3 verification](E2E-3-VERIFICATION.md).
+
+## E2E-4 acceptance criteria
+
+Require explicit authorization for the exact collateral-side operation and actor. Verify that the registered Draft, borrower, Unichain custody binding, native amount and agreement-derived lot match before opening any wallet request. Validate a successful custody event against independent position and balance reads, and verify unauthorized actors, mismatched lots, stale drafts, duplicate attempts, rollback and snapshot reset. Preserve the historical read-only boundary and earlier lender and registration tests. Attestation submission, activation, risk signaling, credit execution and repayment each require separately identified scope and evidence.

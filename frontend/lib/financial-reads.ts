@@ -9,6 +9,8 @@ import { chains } from './chains.ts';
 import { classifyReceipt } from './financial-activity.ts';
 import { lenderFixtureId, lenderVaultAbi } from './approval-policy.ts';
 import { observeReceipt } from './receipt-observation.ts';
+import { localApproval } from './local-approval.ts';
+import { sameHex } from './approval-policy.ts';
 import { deriveAgreement } from './financial-signing.ts';
 
 export class QueryInputError extends Error {}
@@ -293,7 +295,7 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
     const { timestamp } = await base.getBlock({ blockNumber });
     if (message.cap === 0n || message.cap > 300_000_000n || message.autonomousRepayment === 0n ||
         message.autonomousRepayment > message.cap || message.collateralAmount === 0n || message.maxHealth === 0n ||
-        !ltv || ltv > 5000n || message.consentDeadline <= timestamp || message.drawDeadline <= timestamp ||
+        !ltv || ltv > 5000n || message.consentDeadline < timestamp || message.drawDeadline <= timestamp ||
         message.maturity <= message.drawDeadline || message.maturity - message.drawDeadline > 31_536_000n) {
       throw new QueryInputError('Terms are outside the deployed limits or deadlines. Check the commitment, LTV and dates.');
     }
@@ -309,7 +311,19 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
     if (derived.digest !== digest || derived.id !== id || derived.termsHash !== termsHash) {
       throw new Error('Signing payload differs from the deployed manager');
     }
-    return { ...derived, blockNumber };
+    let authorization;
+    if (configuration.environment === 'local' && configuration.agreementFixture) {
+      const fixture = configuration.agreementFixture;
+      if (!sameHex(borrower, fixture.borrower) || !sameHex(lender, fixture.lender)) {
+        throw new QueryInputError('Select the designated local borrower and lender.');
+      }
+      const approved = await localApproval(configuration);
+      const code = await base.getCode({ address: manager.address, blockNumber });
+      if (!code || !sameHex(keccak256(code), fixture.managerCodeHash)) throw new Error('Local manager code does not match the fixture.');
+      authorization = { ...approved.context, manager: manager.address, managerCodeHash: fixture.managerCodeHash,
+        borrower: fixture.borrower, lender: fixture.lender, market: market.address, collateralVault: collateralVault.address };
+    }
+    return { ...derived, blockNumber, authorization };
   }
 
   async function preflight(client: typeof base | typeof unichain, blockNumber: bigint, from: Address, to: Address, value: bigint, data: Hex, blockers: string[] = []) {

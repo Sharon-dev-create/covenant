@@ -1,4 +1,4 @@
-import { decodeFunctionData, encodeFunctionData, isAddress, parseAbi, zeroAddress, type Address, type Hex } from 'viem';
+import { decodeFunctionData, encodeFunctionData, isAddress, parseAbi, zeroAddress, type AbiFunction, type Address, type Hex } from 'viem';
 import { DemoToken } from './abis/live.ts';
 import { financial } from './financial-deployment.ts';
 import { chains } from './chains.ts';
@@ -130,7 +130,7 @@ export function validateApprovalDraft(draft: ApprovalDraft, context: ApprovalCon
       tx.data.slice(0, 10) !== expected.data.slice(0, 10)) throw new Error('Approval sender, destination, value or selector is invalid.');
   const operation = intent.operation ?? 'approve';
   if (operation !== 'approve') {
-    const decoded = decodeFunctionData({ abi: lenderVaultAbi, data: tx.data });
+    const decoded = decodeFunctionData({ abi: lenderVaultAbi.filter(item => item.type === 'function') as AbiFunction[], data: tx.data });
     if (decoded.functionName !== operation || !sameHex(tx.data, expected.data)) {
       throw new Error('Modified lender calldata.');
     }

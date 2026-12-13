@@ -10,6 +10,7 @@ import { chains } from '../lib/chains';
 import type { FinancialResponses } from '../lib/financial-reads';
 import { useWallet } from './wallet';
 import { lenderOperations, type LenderOperation } from '../lib/approval-policy';
+import { AgreementAuthorization } from './agreement-authorization';
 import { ApprovalLifecycle, useApprovalLifecycle } from './approval-lifecycle';
 import { Allocation, Network, Panel, StatusIndicator, TokenAmount } from './ui';
 
@@ -256,11 +257,14 @@ function RegistrationPreparation({ draft }: { draft: FinancialResponses['signing
 }
 
 function AgreementDraft() {
+  const revision = useRef(0);
+  const [draftRevision, setDraftRevision] = useState(0);
+  const advance = () => setDraftRevision(++revision.current);
   const [params, setParams] = useState<Fields>();
   const result = useFinancialRead('signingDraft', params ?? null);
   return <Panel title="Prepare EIP-712 agreement terms">
     <p>Both borrower and lender must sign identical normalized terms. Six-decimal cMOCK amounts must be entered in base units. A draft does not reserve funds or activate an agreement.</p>
-    <form className="live-form" onChange={() => setParams(undefined)} onSubmit={event => { setParams(submitFields(event)); result.refresh(); }}>
+    <form className="live-form" onChange={() => { advance(); setParams(undefined); }} onSubmit={event => { advance(); setParams(submitFields(event)); result.refresh(); }}>
       {termsInputs.map(([name, label], index) => <label key={name}>{label}<input name={name} required inputMode={index < 2 ? 'text' : 'numeric'} pattern={index < 2 ? '0x[0-9a-fA-F]{40}' : '[0-9]+'} maxLength={index < 2 ? 42 : 78} /></label>)}
       <button className="button" type="submit">Validate and prepare typed data</button>
     </form>
@@ -269,7 +273,8 @@ function AgreementDraft() {
       <details className="live-envelope"><summary>Inspect unsigned EIP-712 typed data</summary><pre tabIndex={0} aria-label="Unsigned EIP-712 typed data">{JSON.stringify(data.typedData, null, 2)}</pre></details>
       <RegistrationPreparation key={data.digest} draft={data} />
     </>}</ReadResult>
-    <div className="wallet-actions"><button className="button" disabled>Sign as borrower</button><button className="button" disabled>Sign as lender</button><button className="button" disabled>Submit registration</button></div>
+    <AgreementAuthorization draft={result.state.kind === 'success' ? result.state.data : undefined}
+      revision={draftRevision} getRevision={() => revision.current} fields={params} />
   </Panel>;
 }
 

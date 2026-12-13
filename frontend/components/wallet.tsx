@@ -13,7 +13,7 @@ type Provider = {
   removeListener?(event: string, listener: (value: unknown) => void): void;
 };
 
-type TestWallet = { environment: 'historical' | 'mocked' | 'local' | 'unavailable'; account?: string };
+type TestWallet = { environment: 'historical' | 'mocked' | 'local' | 'unavailable'; account?: string; fixtureParties?: { borrower: string; lender: string } };
 
 function provider(environment: TestWallet['environment']) {
   const browser = window as Window & { ethereum?: Provider; covenantMockWallet?: Provider };
@@ -32,6 +32,8 @@ type WalletSession = {
   environment: TestWallet['environment'];
   walletRevision: () => number;
   connect: () => Promise<void>;
+  fixtureParties?: TestWallet['fixtureParties'];
+  switchFixtureParty: (role: 'borrower' | 'lender') => Promise<void>;
   disconnect: () => void;
   switchChain: (key: ChainChoice) => Promise<void>;
 };
@@ -44,7 +46,7 @@ export function useWallet() {
   return session;
 }
 
-export function WalletProvider({ children, environment = 'historical', account: fixtureAccount }: TestWallet & { children: ReactNode }) {
+export function WalletProvider({ children, environment = 'historical', account: fixtureAccount, fixtureParties }: TestWallet & { children: ReactNode }) {
   const [account, setAccount] = useState<string | null>(null);
   const [chainId, setChainId] = useState<number | null>(null);
   const [pending, setPending] = useState(false);
@@ -77,21 +79,29 @@ export function WalletProvider({ children, environment = 'historical', account: 
     };
   }, [environment]);
 
+  async function connectFixture(account: string) {
+    const current = ++revision.current;
+    setPending(true);
+    try {
+      const connected = await connectedLocalAccount(account);
+      if (current !== revision.current) return;
+      setAccount(connected);
+      setChainId(chains.base.id);
+      setMessage('Disposable local fixture account.');
+    } catch (error) {
+      if (current === revision.current) setMessage(error instanceof Error ? error.message : 'Local wallet connection failed.');
+    } finally {
+      if (current === revision.current) setPending(false);
+    }
+  }
+
+  async function switchFixtureParty(role: 'borrower' | 'lender') {
+    if (environment === 'local' && fixtureParties) await connectFixture(fixtureParties[role]);
+  }
+
   async function connect() {
     if (environment === 'local' && fixtureAccount) {
-      const current = ++revision.current;
-      setPending(true);
-      try {
-        const connected = await connectedLocalAccount(fixtureAccount);
-        if (current !== revision.current) return;
-        setAccount(connected);
-        setChainId(chains.base.id);
-        setMessage('Disposable local fixture account.');
-      } catch (error) {
-        setMessage(error instanceof Error ? error.message : 'Local wallet connection failed.');
-      } finally {
-        setPending(false);
-      }
+      await connectFixture(fixtureAccount);
       return;
     }
     const wallet = provider(environment);
@@ -113,6 +123,7 @@ export function WalletProvider({ children, environment = 'historical', account: 
 
   function disconnect() {
     revision.current++;
+    setPending(false);
     setAccount(null);
     setChainId(null);
     setMessage('Disconnected from this app. Wallet permissions can be revoked in your wallet.');
@@ -153,7 +164,7 @@ export function WalletProvider({ children, environment = 'historical', account: 
     }
   }
 
-  return <WalletContext.Provider value={{ account, chainId, pending, message, environment, walletRevision: () => revision.current, connect, disconnect, switchChain }}>{children}</WalletContext.Provider>;
+  return <WalletContext.Provider value={{ account, chainId, pending, message, environment, fixtureParties, switchFixtureParty, walletRevision: () => revision.current, connect, disconnect, switchChain }}>{children}</WalletContext.Provider>;
 }
 
 export function WalletControl() {

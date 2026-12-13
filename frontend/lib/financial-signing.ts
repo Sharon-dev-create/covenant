@@ -1,4 +1,4 @@
-import { encodeAbiParameters, encodeFunctionData, getAbiItem, hashTypedData, hashStruct, keccak256, recoverAddress, zeroHash, type AbiParameterToPrimitiveType, type Address, type Hex } from 'viem';
+import { encodeAbiParameters, encodeFunctionData, getAbiItem, serializeTypedData, hashTypedData, hashStruct, keccak256, recoverAddress, zeroHash, type AbiParameterToPrimitiveType, type Address, type Hex } from 'viem';
 import { TestnetCreditManager } from './abis/live.ts';
 
 const registration = getAbiItem({ abi: TestnetCreditManager, name: 'register' });
@@ -34,20 +34,30 @@ export function deriveAgreement(terms: Terms, chainId: number, manager: Address)
   return { typedData, id, lotId, termsHash, digest: hashTypedData(typedData) };
 }
 
-export async function registrationCalldata(terms: Terms, chainId: number, manager: Address, borrowerSignature: Hex, lenderSignature: Hex) {
-  for (const signature of [borrowerSignature, lenderSignature]) {
-    if (!/^0x[0-9a-fA-F]{130}$/.test(signature) || !['1b', '1c'].includes(signature.slice(-2).toLowerCase()) ||
+export function walletAgreementPayload(typedData: ReturnType<typeof deriveAgreement>['typedData']) {
+  const domain = [
+    { name: 'name', type: 'string' }, { name: 'version', type: 'string' },
+    { name: 'chainId', type: 'uint256' }, { name: 'verifyingContract', type: 'address' },
+  ] as const;
+  const payload = { ...typedData, domain: { ...typedData.domain, chainId: BigInt(typedData.domain.chainId) }, types: { EIP712Domain: domain, ...typedData.types } };
+  return serializeTypedData(payload as unknown as Parameters<typeof serializeTypedData>[0]);
+}
+
+export async function verifyAgreementSignature(digest: Hex, signature: Hex, expected: Address) {
+  if (!/^0x[0-9a-fA-F]{130}$/.test(signature) || !['1b', '1c'].includes(signature.slice(-2).toLowerCase()) ||
         BigInt('0x' + signature.slice(66, 130)) > 0x7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a0n) {
       throw new Error('Use a 65-byte, canonical ECDSA signature with v = 27 or 28.');
     }
-  }
+  const signer = await recoverAddress({ hash: digest, signature });
+  if (signer.toLowerCase() !== expected.toLowerCase()) throw new Error('Signatures must match the borrower and lender roles.');
+  return signer;
+}
+
+export async function registrationCalldata(terms: Terms, chainId: number, manager: Address, borrowerSignature: Hex, lenderSignature: Hex) {
   const { digest, lotId } = deriveAgreement(terms, chainId, manager);
-  const [borrower, lender] = await Promise.all([
-    recoverAddress({ hash: digest, signature: borrowerSignature }),
-    recoverAddress({ hash: digest, signature: lenderSignature }),
+  await Promise.all([
+    verifyAgreementSignature(digest, borrowerSignature, terms.borrower),
+    verifyAgreementSignature(digest, lenderSignature, terms.lender),
   ]);
-  if (borrower.toLowerCase() !== terms.borrower.toLowerCase() || lender.toLowerCase() !== terms.lender.toLowerCase()) {
-    throw new Error('Signatures must match the borrower and lender roles.');
-  }
   return encodeFunctionData({ abi: TestnetCreditManager, functionName: 'register', args: [{ ...terms, lotId }, borrowerSignature, lenderSignature] });
 }

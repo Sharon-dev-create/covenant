@@ -9,7 +9,8 @@ import { chains } from '../lib/chains.ts';
 import { loadFinancialConfiguration, localEndpoints } from '../lib/financial-environment.ts';
 
 const mode = process.argv[2];
-const lenderFixture = process.argv[3] === 'lender';
+const agreementFixture = process.argv[3] === 'agreement';
+const lenderFixture = process.argv[3] === 'lender' || agreementFixture;
 if (!['verify', 'start'].includes(mode)) throw new Error('Specify start or verify.');
 const manifestPath = '/tmp/covenant-e2e-0-local.json';
 const genesisTimestamp = 1780000000;
@@ -162,9 +163,16 @@ async function setup() {
     await send('base', { from: operator, to: token.address,
       data: encodeFunctionData({abi, functionName: 'mint', args: [lender, 10_000_000n]}) });
   }
+  if (agreementFixture) {
+    const tokenAbi = (await artifact('DemoToken')).abi;
+    const vaultAbi = (await artifact('CreditLiquidityVault')).abi;
+    await send('base', { from: lender, to: token.address, data: encodeFunctionData({ abi: tokenAbi, functionName: 'approve', args: [vault, 3_000_000n] }) });
+    await send('base', { from: lender, to: vault, data: encodeFunctionData({ abi: vaultAbi, functionName: 'deposit', args: [3_000_000n] }) });
+  }
   const manifest = JSON.stringify({
     environment: 'local', account: lenderFixture ? lender : borrower,
     ...(lenderFixture ? { lenderFixture: true } : {}),
+    ...(agreementFixture ? { agreementFixture: { managerCodeHash: keccak256(await rpc('base', 'eth_getCode', [manager, 'latest'])) } } : {}),
     approvalAnchor: {
       blockHash: (await rpc('base', 'eth_getBlockByNumber', [toHex(BigInt(receiver.block)), false])).hash,
       vaultCodeHash: keccak256(await rpc('base', 'eth_getCode', [vault, 'latest'])),

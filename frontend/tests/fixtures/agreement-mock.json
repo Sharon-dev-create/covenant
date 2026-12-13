@@ -1,0 +1,156 @@
+{
+  "draft": {
+    "typedData": {
+      "domain": {
+        "name": "Covenant",
+        "version": "3",
+        "chainId": 84532,
+        "verifyingContract": "0x5555555555555555555555555555555555555555"
+      },
+      "types": {
+        "Terms": [
+          {
+            "name": "borrower",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "lender",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "collateralVault",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "collateralChainId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "lotId",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "collateralAmount",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "market",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "debtor",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "policy",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "cap",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "autonomousRepayment",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "maxHealth",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "borrowerNonce",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "lenderNonce",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "consentDeadline",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "drawDeadline",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maturity",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "grace",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "ltvBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          }
+        ]
+      },
+      "primaryType": "Terms",
+      "message": {
+        "borrower": "0x16227BaB7b687A25557625a8b55DAab93D65B401",
+        "lender": "0xCe55028f353F79FfEA300EAf23Ce58A93f43Cc66",
+        "collateralVault": "0x3333333333333333333333333333333333333333",
+        "collateralChainId": "1301",
+        "lotId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "collateralAmount": "1000000000000000",
+        "market": "0x4444444444444444444444444444444444444444",
+        "debtor": "0x16227BaB7b687A25557625a8b55DAab93D65B401",
+        "policy": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "cap": "2000000",
+        "autonomousRepayment": "1000000",
+        "maxHealth": "1100000000000000000",
+        "borrowerNonce": "17",
+        "lenderNonce": "29",
+        "consentDeadline": "2000000000",
+        "drawDeadline": "2000003600",
+        "maturity": "2000007200",
+        "grace": "3600",
+        "ltvBps": 5000
+      }
+    },
+    "id": "0x38742739773173a1ac9f699110beace18d72d268beff3e7f405971e1c55db4e7",
+    "lotId": "0xafa401829b46dced2d5f645fdda9417304d685116c9d21b04f83e8c51ca56c6d",
+    "termsHash": "0xdc4080b733a6e10e6a4cb18370dbaea1a13a6c419ee58b3abcf7470d34b296f9",
+    "digest": "0x8c1645339e3f4e8a8a8334d47b236ab75e4163fe90e20ad44ab155c6e842b8e3",
+    "authorization": {
+      "environment": "mocked",
+      "chainId": 84532,
+      "account": "0xCe55028f353F79FfEA300EAf23Ce58A93f43Cc66",
+      "borrower": "0x16227BaB7b687A25557625a8b55DAab93D65B401",
+      "lender": "0xCe55028f353F79FfEA300EAf23Ce58A93f43Cc66",
+      "manager": "0x5555555555555555555555555555555555555555",
+      "managerCodeHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "deployment": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "collateralVault": "0x3333333333333333333333333333333333333333",
+      "market": "0x4444444444444444444444444444444444444444",
+      "token": "0x6666666666666666666666666666666666666666",
+      "spender": "0x7777777777777777777777777777777777777777"
+    },
+    "blockNumber": "1"
+  },
+  "signatures": {
+    "borrower": "0x7d5f576b9d5743b9082352ce4c530d921eae73978ca8b02e873abeafa61fa5c22a7dcde3cdebfd31b48ac15ad7e0c0d823d2676dfdeb20efd97dbd93987648c31b",
+    "lender": "0xfef8251050deaf67128962edf382a35e0043fd5849d1c966b7b31ab1d8daa0ae41c51e13cf50f7e86c3626da974918031ded068334656fcb8c8b6fcaf60338231b"
+  }
+}
