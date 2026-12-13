@@ -60,6 +60,18 @@ test('local configuration rejects zero, malformed, duplicate and any historical 
   }
 });
 
+test('local collateral anchors are optional for reads but validated when supplied', () => {
+  const value = { ...manifest(), collateralAnchor: { block: '0x1', hash: '0x' + 'a'.repeat(64), vaultCodeHash: '0x' + 'b'.repeat(64) } };
+  const loaded = local(value);
+  assert.equal(loaded.environment, 'local');
+  assert.equal(loaded.collateralAnchor?.block, '0x1');
+  for (const anchor of [
+    { ...value, collateralAnchor: { ...value.collateralAnchor, block: '0x0' } },
+    { ...value, collateralAnchor: { ...value.collateralAnchor, hash: '0x1234' } },
+    { ...value, collateralAnchor: { ...value.collateralAnchor, vaultCodeHash: '0x1234' } },
+  ]) assert.throws(() => local(anchor), /collateral anchor/);
+});
+
 test('mocked API and missing local configuration fail closed without RPC calls', async context => {
   const rpc = context.mock.method(globalThis, 'fetch', async () => { throw new Error('Unexpected RPC request'); });
   const env = { ...process.env };
