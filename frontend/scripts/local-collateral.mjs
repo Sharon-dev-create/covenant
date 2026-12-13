@@ -80,5 +80,5 @@ if (mode === 'bind') {
   const result = await tx(base, manifest.roles.operator, manifest.base.verifier, data);
   const accepted = await base.readContract({ ...verifier, functionName: 'verify', args: [id, terms.lotId, terms.borrower, terms.collateralAmount] });
   if (!accepted) throw new Error('Attestation receipt did not produce accepted verifier state.');
-  console.log(JSON.stringify({ mode, agreementId: id, digest, sourceBlock: event.blockNumber, sourceBlockHash: sourceBlock.hash, sourceTxHash: event.transactionHash, sourceLogIndex: event.logIndex, attestationTxHash: result.hash, attestationBlock: result.receipt.blockNumber, signers: manifest.roles.attestors.slice(0, 3), accepted }, null, 2));
+  console.log(JSON.stringify({ mode, agreementId: id, digest, sourceBlock: event.blockNumber, sourceBlockHash: sourceBlock.hash, sourceTxHash: event.transactionHash, sourceLogIndex: event.logIndex, attestationTxHash: result.hash, attestationBlock: result.receipt.blockNumber, signers: manifest.roles.attestors.slice(0, 3), accepted }, (_, value) => typeof value === 'bigint' ? value.toString() : value, 2));
 }

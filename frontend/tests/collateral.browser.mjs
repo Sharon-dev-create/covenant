@@ -35,13 +35,22 @@ async function selectId() { await evaluate(`(() => { const i=document.querySelec
 await cdp('Page.enable');
 await cdp('Emulation.setDeviceMetricsOverride', { width: Number(process.env.COVENANT_TEST_WIDTH || 375), height: 900, deviceScaleFactor: 1, mobile: false });
 const url = origin + '/dashboard/agreements?mode=live&run=' + Date.now();
+const liquidityUrl = origin + '/dashboard/liquidity?mode=live&run=' + Date.now();
 await cdp('Page.navigate', { url });
 await wait(`location.href === ${JSON.stringify(url)} && document.readyState === 'complete' && !!${button('Connect wallet')}`);
 await click('Connect wallet');
 await wait('document.body.innerText.includes("Disposable local fixture account.")');
+if (phase === 'commitment') {
+  await cdp('Page.navigate', { url: liquidityUrl });
+  await wait(`location.href === ${JSON.stringify(liquidityUrl)} && document.readyState === 'complete' && !!${button('Check unsigned draft')}`);
+  await click('Connect wallet'); await wait('document.body.innerText.includes("Disposable local fixture account.")');
+  await evaluate(`(() => { const s=document.querySelector('select[name="action"]'); s.value='setCommitment'; s.dispatchEvent(new Event('change',{bubbles:true})); const i=document.querySelector('input[name="amount"]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'2000000'); i.dispatchEvent(new Event('input',{bubbles:true})); })()`);
+  await click('Check unsigned draft'); await wait(`![...document.querySelectorAll('button')].find(b=>b.textContent.trim()==="Request wallet approval")?.disabled`); await click('Request wallet approval'); await wait('document.body.innerText.includes("Confirmed. Financial outcome verified")');
+  console.log(JSON.stringify({ phase, id, prompts }, null, 2)); ws.close();
+} else {
 await selectId();
 if (phase === 'lock') {
-  await click('Switch to fixture borrower'); await wait('document.body.innerText.includes("Wallet address 0x90f79bf6eb2c4f870365e785982e1f101e93b906")');
+  await click('Switch to fixture borrower'); await wait('document.querySelector(".wallet-account")?.title.toLowerCase() === "0x90f79bf6eb2c4f870365e785982e1f101e93b906"');
   await selectNetwork('unichain'); await wait('document.querySelector("select[aria-label=\\"Wallet network\\"]").value === "unichain"');
   await wait(`![...document.querySelectorAll('button')].find(b=>b.textContent.trim()==="Lock collateral")?.disabled`);
   await click('Lock collateral'); await wait('document.body.innerText.includes("Collateral lock confirmed and independently reconciled.")');
@@ -49,12 +58,13 @@ if (phase === 'lock') {
   await writeFile('/tmp/covenant-e2e4-lock.json', JSON.stringify({ id, hash, prompts }, null, 2) + '\n');
   console.log(JSON.stringify({ phase, id, hash, prompts }, null, 2));
 } else {
-  await click('Switch to fixture lender'); await wait('document.body.innerText.includes("Wallet address 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65")');
+  await click('Switch to fixture lender'); await wait('document.querySelector(".wallet-account")?.title.toLowerCase() === "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65"');
   await selectNetwork('base'); await wait('document.querySelector("select[aria-label=\\"Wallet network\\"]").value === "base"');
   await wait(`![...document.querySelectorAll('button')].find(b=>b.textContent.trim()==="Activate agreement")?.disabled`);
   await click('Activate agreement'); await wait('document.body.innerText.includes("Agreement activated and lender reservation reconciled.")');
   const hash = await evaluate("[...document.querySelectorAll('.live-envelope code')].at(-1).textContent");
   await writeFile('/tmp/covenant-e2e4-activation.json', JSON.stringify({ id, hash, prompts }, null, 2) + '\n');
   console.log(JSON.stringify({ phase, id, hash, prompts }, null, 2));
+}
 }
 ws.close();

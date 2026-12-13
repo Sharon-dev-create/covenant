@@ -5,7 +5,6 @@ import type { Address, Hex } from 'viem';
 import type { FinancialResponses } from '../lib/financial-reads';
 import type { AgreementContext } from '../lib/agreement-authorization';
 import { collateralReceipt, prepareActivation, prepareCollateralLock, submitActivation, submitCollateralLock, type WorkflowDraft } from '../lib/collateral-workflow';
-import { receiptRefreshEvent } from '../lib/use-financial-read';
 import { useWallet } from './wallet';
 
 type AgreementData = Extract<FinancialResponses['agreement'], { exists: true }>;
@@ -33,7 +32,7 @@ export function CollateralActivation({ data, refresh }: { data: AgreementData; r
         if (cancelled) return;
         if (result.status === 'locked' || result.status === 'activated' || result.status === 'reverted' || result.status === 'unexpected') {
           setPhase(result.status === 'locked' ? 'Collateral lock confirmed and independently reconciled.' : result.status === 'activated' ? 'Agreement activated and lender reservation reconciled.' : result.status === 'reverted' ? 'Transaction reverted on-chain.' : 'Transaction mined with an unexpected reconciliation result.');
-          setTracking(undefined); setBusy(false); setDraft(undefined); refresh(); window.dispatchEvent(new Event(receiptRefreshEvent)); return;
+          setTracking(undefined); setBusy(false); setDraft(undefined); return;
         }
         setPhase(result.status === 'reconciling' ? 'Transaction mined. Source state reconciliation pending.' : 'Transaction pending confirmation.');
       } catch { if (!cancelled) setPhase('Receipt observation is temporarily unavailable.'); }
