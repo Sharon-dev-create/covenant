@@ -15,7 +15,8 @@ type Deployment = {
   [K in ChainKey]: { [P in keyof typeof financial[K]]: P extends 'rpc' ? string : (typeof financial[K])[P] extends bigint ? bigint : Address }
 };
 type ApprovalAnchor = { blockHash: Hex; vaultCodeHash: Hex };
-export type LocalFinancialConfiguration = { environment: 'local'; deployment: Deployment; account: Address; approvalAnchor?: ApprovalAnchor; lenderFixture?: boolean; agreementFixture?: { borrower: Address; lender: Address; managerCodeHash: Hex } };
+type CollateralAnchor = { blockHash: Hex; vaultCodeHash: Hex };
+export type LocalFinancialConfiguration = { environment: 'local'; deployment: Deployment; account: Address; approvalAnchor?: ApprovalAnchor; collateralAnchor?: CollateralAnchor; lenderFixture?: boolean; agreementFixture?: { borrower: Address; lender: Address; managerCodeHash: Hex } };
 type Configuration =
   | { environment: 'mocked' }
   | { environment: 'historical'; deployment: Deployment }
@@ -119,6 +120,12 @@ export function loadFinancialConfiguration(env: Readonly<Record<string, string |
     if (!validHash(blockHash) || !validHash(vaultCodeHash)) throw new EnvironmentConfigurationError('Invalid local approval anchor.');
     approvalAnchor = { blockHash, vaultCodeHash };
   }
+  let collateralAnchor: CollateralAnchor | undefined;
+  if (root.collateralAnchor !== undefined) {
+    const { blockHash, vaultCodeHash } = record(root.collateralAnchor);
+    if (!validHash(blockHash) || !validHash(vaultCodeHash)) throw new EnvironmentConfigurationError('Invalid local collateral anchor.');
+    collateralAnchor = { blockHash, vaultCodeHash };
+  }
   const account = localAddress(root.account);
   if (root.lenderFixture !== undefined && (root.lenderFixture !== true ||
       localAddress(record(root.roles).lender).toLowerCase() !== account.toLowerCase())) {
@@ -134,5 +141,5 @@ export function loadFinancialConfiguration(env: Readonly<Record<string, string |
         !validHash(managerCodeHash)) throw new EnvironmentConfigurationError('Invalid bilateral fixture.');
     agreementFixture = { borrower, lender, managerCodeHash };
   }
-  return { environment, deployment: localDeployment(root), account, approvalAnchor, lenderFixture: root.lenderFixture === true, agreementFixture };
+  return { environment, deployment: localDeployment(root), account, approvalAnchor, collateralAnchor, lenderFixture: root.lenderFixture === true, agreementFixture };
 }

@@ -321,7 +321,8 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       const code = await base.getCode({ address: manager.address, blockNumber });
       if (!code || !sameHex(keccak256(code), fixture.managerCodeHash)) throw new Error('Local manager code does not match the fixture.');
       authorization = { ...approved.context, manager: manager.address, managerCodeHash: fixture.managerCodeHash,
-        borrower: fixture.borrower, lender: fixture.lender, market: market.address, collateralVault: collateralVault.address };
+        borrower: fixture.borrower, lender: fixture.lender, market: market.address, collateralVault: collateralVault.address,
+        collateralAnchor: configuration.collateralAnchor };
     }
     return { ...derived, blockNumber, authorization };
   }

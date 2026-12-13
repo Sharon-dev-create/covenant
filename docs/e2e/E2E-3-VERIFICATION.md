@@ -36,3 +36,22 @@ The opt-in command `node scripts/local-financial.mjs start agreement` uses dispo
 - `frontend/components/agreement-authorization.tsx`, `live-financial.tsx`, `wallet.tsx` and `frontend/app/dashboard/[[...section]]/page.tsx` integrate party switching, independent signature status and registration in the existing agreement view.
 - `frontend/tests/agreement-authorization.test.ts`, `agreement.browser.mjs` and the static synthetic signing vector in `frontend/tests/fixtures/agreement-mock.json` cover policy and browser verification. The vector targets a fictional manager and contains no signing keys.
 - `docs/e2e/E2E-ARCHITECTURE.md`, `E2E-ROADMAP.md` and this report record architecture, evidence and the next milestone's criteria.
+
+## Verification evidence
+
+The local Base fixture was started with `node scripts/local-financial.mjs start agreement`, and the built frontend was served on `127.0.0.1:3266` with the generated manifest. The independent browser journey completed at fixture block 11 and registration block 12:
+
+```text
+agreementId  0xe076da31b45d07d25ec8899f2e0cb194ab8e3f7361af8e8c289ef9f45493484f
+digest       0xab77534370bc84f099c9425931ed02df4f3ee222c232ce2b2e6d2d759285f001
+lotId        0x90ad6acd98ab87dbaae4b0a53808653e9ab525837cd10026dbea4b09a2f585a9
+txHash       0x0f2c6cc2bd77f7debdaed857a78232df2ea2757f11dfdb909fd85c9c10454c5d
+state        Draft (1), reservationId zero
+borrower     0x90F79bf6EB2c4f870365E785982E1f101E93b906
+lender       0x15d34AAf54267DB7D7c367839AAf71A00a2c6a65
+lender cash  free 3000000, reserved 0, commitment 0 (unchanged)
+```
+
+The receipt decoder recovered both signatures to the declared borrower and lender, matched the `AgreementRegistered` event and stored terms, observed both role nonces change from unused to used, confirmed one transaction in the mined block, and rejected an immediate replay. The fixture runner reset was then verified independently: agreement absent, both nonces unused, original lender accounting restored and the registration receipt absent.
+
+The deterministic mocked journey passed at viewport widths 375 and 1440, covering wrong party and chain, wallet rejection, malformed signature, expired authorization, slow-response invalidation, simulation failure, rejected transaction, transient reconciliation, revert, unexpected outcome and duplicate-submit protection. Historical mode passed with zero signing or broadcast requests. Frontend unit tests: 35 passed. Foundry suite: all tests passed, including CreditManager (19), M3BEngine (8), CreditLiquidityVault (8), Vaults (13), and the integrated invariant suite (38). `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, and `git diff --check` completed successfully; the build uses the project `next.config.mjs` setting to use Next's TypeScript API checker, while the standalone typecheck remains enabled.

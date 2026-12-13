@@ -16,7 +16,7 @@ export function validateAgreement(draft: AgreementDraft, environment: ApprovalCo
       !validHash(context.deployment) || !validHash(context.managerCodeHash) ||
       !isAddress(context.manager, { strict: false }) || sameHex(context.manager, financial.base.manager) ||
       sameHex(context.borrower, context.lender) ||
-      (environment === 'local' && (!context.anchor || !validHash(context.anchor.hash)))) {
+      (environment === 'local' && (!context.anchor || !validHash(context.anchor.hash) || !context.collateralAnchor || !validHash(context.collateralAnchor.hash)))) {
     throw new Error('Unverified agreement deployment.');
   }
   const terms = restoreTerms(draft.typedData.message);
