@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Address, Hex } from 'viem';
 import type { FinancialResponses } from '../lib/financial-reads';
 import type { AgreementContext } from '../lib/agreement-authorization';
@@ -17,8 +17,9 @@ export function CollateralActivation({ data, refresh }: { data: AgreementData; r
   const [draft, setDraft] = useState<WorkflowDraft>();
   const [tracking, setTracking] = useState<{ kind: 'collateral' | 'activation'; draft: WorkflowDraft; hash: Hex; transaction: { from: Address; to: Address; data: Hex; value: Hex } }>();
   const [phase, setPhase] = useState('');
+  const [hash, setHash] = useState<Hex>();
   const [busy, setBusy] = useState(false);
-  const [attempt, setAttempt] = useState(0);
+  const attempts = useRef(0);
 
   useEffect(() => {
     if (!tracking || !context) return;
@@ -36,12 +37,12 @@ export function CollateralActivation({ data, refresh }: { data: AgreementData; r
         }
         setPhase(result.status === 'reconciling' ? 'Transaction mined. Source state reconciliation pending.' : 'Transaction pending confirmation.');
       } catch { if (!cancelled) setPhase('Receipt observation is temporarily unavailable.'); }
-      if (!cancelled && attempt < 30) { setAttempt(value => value + 1); timer = setTimeout(poll, 1000); }
+      if (!cancelled && attempts.current < 30) { attempts.current++; timer = setTimeout(poll, 1000); }
       else if (!cancelled) { setPhase('Receipt verification interrupted. Inspect the original transaction hash.'); setTracking(undefined); setBusy(false); }
     };
     timer = setTimeout(poll, 300);
     return () => { cancelled = true; clearTimeout(timer); };
-  }, [tracking, context, attempt, refresh]);
+  }, [tracking, context, refresh]);
 
   async function lock() {
     if (!enabled || !context || !account || chainId !== 1301 || data.state !== 1 || data.attested) return;
@@ -50,7 +51,7 @@ export function CollateralActivation({ data, refresh }: { data: AgreementData; r
       const prepared = await prepareCollateralLock(data.id as Hex, account as Address, environment as 'local' | 'mocked');
       setDraft(prepared); setPhase('Collateral lock ready for explicit wallet approval.');
       const sent = await submitCollateralLock(prepared, context, () => true, () => setPhase('Awaiting collateral lock wallet approval'));
-      setPhase('Collateral lock submitted.'); setTracking({ kind: 'collateral', draft: prepared, hash: sent.hash, transaction: sent.transaction }); setAttempt(0);
+      setPhase('Collateral lock submitted.'); setHash(sent.hash); attempts.current = 0; setTracking({ kind: 'collateral', draft: prepared, hash: sent.hash, transaction: sent.transaction });
     } catch (error) { setPhase(error instanceof Error ? error.message : 'Collateral lock failed.'); setBusy(false); }
   }
 
@@ -61,7 +62,7 @@ export function CollateralActivation({ data, refresh }: { data: AgreementData; r
       const prepared = await prepareActivation(data.id as Hex, account as Address, environment as 'local' | 'mocked');
       setDraft(prepared); setPhase('Activation ready for explicit wallet approval.');
       const sent = await submitActivation(prepared, context, () => true, () => setPhase('Awaiting activation wallet approval'));
-      setPhase('Activation submitted.'); setTracking({ kind: 'activation', draft: prepared, hash: sent.hash, transaction: sent.transaction }); setAttempt(0);
+      setPhase('Activation submitted.'); setHash(sent.hash); attempts.current = 0; setTracking({ kind: 'activation', draft: prepared, hash: sent.hash, transaction: sent.transaction });
     } catch (error) { setPhase(error instanceof Error ? error.message : 'Activation failed.'); setBusy(false); }
   }
 
@@ -75,6 +76,7 @@ export function CollateralActivation({ data, refresh }: { data: AgreementData; r
       <button className="button" disabled={!enabled || busy || !account || chainId !== 84532 || data.state !== 1 || !data.attested || !data.activationReady || !sameAccount(account, context?.lender)} onClick={() => void activate()}>Activate agreement</button>
     </div>
     {draft && <details><summary>Inspect unsigned {draft.kind} transaction</summary><pre>{JSON.stringify(draft, null, 2)}</pre></details>}
+    {hash && <p>Original transaction hash <code className="live-hash">{hash}</code></p>}
     {phase && <p role="status">{phase}</p>}
   </div>;
 }
