@@ -6,12 +6,18 @@ import { sameHex, validHash, type ApprovalContext } from './approval-policy.ts';
 import type { FinancialResponses } from './financial-reads.ts';
 
 export type AgreementDraft = FinancialResponses['signingDraft'];
-export type AgreementContext = NonNullable<AgreementDraft['authorization']>;
+type BaseAgreementContext = NonNullable<AgreementDraft['authorization']>;
+export type AgreementContext = Omit<BaseAgreementContext, 'registry' | 'reactive' | 'receiver' | 'reporter'> & {
+  registry?: Address;
+  reactive?: Address;
+  receiver?: Address;
+  reporter?: Address;
+};
 export type Party = 'borrower' | 'lender';
 export type Signatures = Partial<Record<Party, Hex>>;
 
 export function validateAgreement(draft: AgreementDraft, environment: ApprovalContext['environment']) {
-  const context = draft.authorization;
+  const context = draft.authorization as AgreementContext | undefined;
   if ((environment !== 'local' && environment !== 'mocked') || !context || context.environment !== environment || context.chainId !== 84532 ||
       !validHash(context.deployment) || !validHash(context.managerCodeHash) ||
       !isAddress(context.manager, { strict: false }) || sameHex(context.manager, financial.base.manager) ||

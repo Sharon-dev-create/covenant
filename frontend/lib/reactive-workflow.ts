@@ -1,4 +1,4 @@
-import { createPublicClient, decodeEventLog, decodeFunctionData, encodeFunctionData, http, keccak256, type Address, type Hex } from 'viem';
+import { createPublicClient, decodeEventLog, decodeFunctionData, http, keccak256, type Address, type Hex } from 'viem';
 import { baseSepolia } from 'viem/chains';
 import { localEndpoints } from './financial-environment.ts';
 import { sameHex, validHash } from './approval-policy.ts';

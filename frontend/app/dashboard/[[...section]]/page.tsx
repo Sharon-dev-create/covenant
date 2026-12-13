@@ -65,7 +65,12 @@ export default async function Dashboard({ params, searchParams }: Props) {
     historical: null, mocked: 'Mocked fixtures', local: 'Local blockchain fixtures', unavailable: 'Financial configuration unavailable',
   }[environment];
 
-  return <WalletProvider fixtureParties={configuration?.environment === 'local' ? { ...configuration.agreementFixture, ...(configuration.reporterFixture ? { reporter: configuration.reporterFixture } : {}) } : undefined} environment={environment} account={configuration?.environment === 'local' ? configuration.account : undefined}><div className={`shell ${marketingFontVariables}`}>
+  const fixtureParties = configuration?.environment === 'local' && configuration.agreementFixture ? {
+    borrower: configuration.agreementFixture.borrower,
+    lender: configuration.agreementFixture.lender,
+    ...(configuration.reporterFixture ? { reporter: configuration.reporterFixture } : {}),
+  } : undefined;
+  return <WalletProvider fixtureParties={fixtureParties} environment={environment} account={configuration?.environment === 'local' ? configuration.account : undefined}><div className={`shell ${marketingFontVariables}`}>
     <header className="console-header">
       <div className="console-masthead">
         <Brand />

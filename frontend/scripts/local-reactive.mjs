@@ -25,8 +25,6 @@ const systemAbi = [{ type: 'function', name: 'lastRequest', stateMutability: 'vi
 const proxyAbi = [{ type: 'function', name: 'deliver', stateMutability: 'nonpayable', inputs: [{ name: 'target', type: 'address' }, { name: 'reactive', type: 'address' }, { name: 'payload', type: 'bytes' }], outputs: [] }];
 const manager = { address: manifest.base.manager, abi: managerArtifact.abi };
 const registry = { address: manifest.base.registry, abi: registryArtifact.abi };
-const reactive = { address: manifest.lasna.reactive, abi: reactiveArtifact.abi };
-const receiver = { address: manifest.base.receiver, abi: receiverArtifact.abi };
 const tx = async (endpoint, from, to, data, value = '0x0') => {
   const hash = await rpc(endpoint, 'eth_sendTransaction', [{ from, to, data, value }]);
   for (let i = 0; i < 50; i++) { const receipt = await rpc(endpoint, 'eth_getTransactionReceipt', [hash]); if (receipt) { if (receipt.status !== '0x1') throw new Error('Fixture transaction reverted.'); return { hash, receipt }; } await new Promise(resolve => setTimeout(resolve, 100)); }
@@ -50,7 +48,7 @@ if (mode === 'market') {
   const log = result.receipt.logs.find(item => item.address.toLowerCase() === manifest.base.registry.toLowerCase());
   if (!log) throw new Error('RiskSignaled event not found.');
   const decoded = decodeEventLog({ abi: registryArtifact.abi, eventName: 'RiskSignaled', data: log.data, topics: log.topics });
-  const generation = await base.readContract({ ...registry, functionName: 'latestGeneration', args: [id] });
+  await base.readContract({ ...registry, functionName: 'latestGeneration', args: [id] });
   const outstanding = await base.readContract({ ...registry, functionName: 'outstanding', args: [id] });
   const evidence = { mode, agreementId: id, reporter: manifest.roles.relay, hash: result.hash, block: result.receipt.blockNumber, blockHash: result.receipt.blockHash, logIndex: log.logIndex, generation: String(decoded.args.generation), previousGeneration: String(before), outstanding, source: 'RiskSignalRegistry.RiskSignaled' };
   await writeFile('/tmp/covenant-e2e5-signal.json', json(evidence) + '\n');

@@ -125,7 +125,8 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       if (!code || !sameHex(keccak256(code), configuration.agreementFixture.managerCodeHash)) throw new Error('Local manager code does not match the fixture.');
       authorization = { ...approved.context, manager: manager.address, managerCodeHash: configuration.agreementFixture.managerCodeHash,
         borrower: configuration.agreementFixture.borrower, lender: configuration.agreementFixture.lender, market: market.address,
-        collateralVault: collateralVault.address, registry: registry.address, reactive: reactive.address, receiver: receiver.address,
+        collateralVault: collateralVault.address,
+        ...(configuration.environment === 'local' ? { registry: registry.address, reactive: reactive.address, receiver: receiver.address } : {}),
         ...(configuration.reporterFixture ? { reporter: configuration.reporterFixture } : {}),
         ...(configuration.collateralAnchor ? { collateralAnchor: configuration.collateralAnchor } : {}) };
     }
@@ -334,7 +335,7 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       if (!code || !sameHex(keccak256(code), fixture.managerCodeHash)) throw new Error('Local manager code does not match the fixture.');
       authorization = { ...approved.context, manager: manager.address, managerCodeHash: fixture.managerCodeHash,
         borrower: fixture.borrower, lender: fixture.lender, market: market.address, collateralVault: collateralVault.address,
-        registry: registry.address, reactive: reactive.address, receiver: receiver.address,
+        ...(configuration.environment === 'local' ? { registry: registry.address, reactive: reactive.address, receiver: receiver.address } : {}),
         ...(configuration.reporterFixture ? { reporter: configuration.reporterFixture } : {}),
         ...(configuration.collateralAnchor ? { collateralAnchor: configuration.collateralAnchor } : {}) };
     }
