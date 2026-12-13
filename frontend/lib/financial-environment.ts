@@ -16,7 +16,7 @@ type Deployment = {
 };
 type ApprovalAnchor = { blockHash: Hex; vaultCodeHash: Hex };
 type CollateralAnchor = { block: Hex; hash: Hex; vaultCodeHash: Hex };
-export type LocalFinancialConfiguration = { environment: 'local'; deployment: Deployment; account: Address; approvalAnchor?: ApprovalAnchor; collateralAnchor?: CollateralAnchor; lenderFixture?: boolean; agreementFixture?: { borrower: Address; lender: Address; managerCodeHash: Hex } };
+export type LocalFinancialConfiguration = { environment: 'local'; deployment: Deployment; account: Address; approvalAnchor?: ApprovalAnchor; collateralAnchor?: CollateralAnchor; lenderFixture?: boolean; reporterFixture?: Address; agreementFixture?: { borrower: Address; lender: Address; managerCodeHash: Hex } };
 type Configuration =
   | { environment: 'mocked' }
   | { environment: 'historical'; deployment: Deployment }
@@ -127,6 +127,8 @@ export function loadFinancialConfiguration(env: Readonly<Record<string, string |
     collateralAnchor = { block: block as Hex, hash, vaultCodeHash };
   }
   const account = localAddress(root.account);
+  const roles = record(root.roles);
+  const reporterFixture = root.reporterFixture === true ? localAddress(roles.relay) : undefined;
   if (root.lenderFixture !== undefined && (root.lenderFixture !== true ||
       localAddress(record(root.roles).lender).toLowerCase() !== account.toLowerCase())) {
     throw new EnvironmentConfigurationError('Invalid lender fixture account.');
@@ -134,12 +136,11 @@ export function loadFinancialConfiguration(env: Readonly<Record<string, string |
   let agreementFixture: LocalFinancialConfiguration['agreementFixture'];
   if (root.agreementFixture !== undefined) {
     const { managerCodeHash } = record(root.agreementFixture);
-    const roles = record(root.roles);
     const borrower = localAddress(roles.borrower);
     const lender = localAddress(roles.lender);
     if (!approvalAnchor || root.lenderFixture !== true || borrower.toLowerCase() === lender.toLowerCase() ||
         !validHash(managerCodeHash)) throw new EnvironmentConfigurationError('Invalid bilateral fixture.');
     agreementFixture = { borrower, lender, managerCodeHash };
   }
-  return { environment, deployment: localDeployment(root), account, approvalAnchor, collateralAnchor, lenderFixture: root.lenderFixture === true, agreementFixture };
+  return { environment, deployment: localDeployment(root), account, approvalAnchor, collateralAnchor, lenderFixture: root.lenderFixture === true, reporterFixture, agreementFixture };
 }

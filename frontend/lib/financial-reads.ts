@@ -125,7 +125,9 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       if (!code || !sameHex(keccak256(code), configuration.agreementFixture.managerCodeHash)) throw new Error('Local manager code does not match the fixture.');
       authorization = { ...approved.context, manager: manager.address, managerCodeHash: configuration.agreementFixture.managerCodeHash,
         borrower: configuration.agreementFixture.borrower, lender: configuration.agreementFixture.lender, market: market.address,
-        collateralVault: collateralVault.address, ...(configuration.collateralAnchor ? { collateralAnchor: configuration.collateralAnchor } : {}) };
+        collateralVault: collateralVault.address, registry: registry.address, reactive: reactive.address, receiver: receiver.address,
+        ...(configuration.reporterFixture ? { reporter: configuration.reporterFixture } : {}),
+        ...(configuration.collateralAnchor ? { collateralAnchor: configuration.collateralAnchor } : {}) };
     }
     return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance, simulatedDebt,
       distressed, attested, generation, outstanding, timestamp, valuation, updatedAt, priceFresh, activationReady,
@@ -332,6 +334,8 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       if (!code || !sameHex(keccak256(code), fixture.managerCodeHash)) throw new Error('Local manager code does not match the fixture.');
       authorization = { ...approved.context, manager: manager.address, managerCodeHash: fixture.managerCodeHash,
         borrower: fixture.borrower, lender: fixture.lender, market: market.address, collateralVault: collateralVault.address,
+        registry: registry.address, reactive: reactive.address, receiver: receiver.address,
+        ...(configuration.reporterFixture ? { reporter: configuration.reporterFixture } : {}),
         ...(configuration.collateralAnchor ? { collateralAnchor: configuration.collateralAnchor } : {}) };
     }
     return { ...derived, blockNumber, authorization };
@@ -398,6 +402,24 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
     return preflight(base, data.blockNumber, account, manager.address, 0n, encodeFunctionData({ ...manager, functionName: 'activate', args: [id] }), blockers);
   }
 
+  async function prepareRiskSignal(params: URLSearchParams) {
+    if (configuration.environment !== 'local' || !configuration.reporterFixture) {
+      throw new QueryInputError('Risk reporting is enabled only for the authorized local reporter fixture.');
+    }
+    const id = exactHash(params.get('id'), 'agreement ID');
+    const account = accountAddress(params.get('account'), 'risk reporter');
+    if (!equalAddress(account, configuration.reporterFixture)) throw new QueryInputError('Select the designated local risk reporter.');
+    const data = await agreement(params);
+    const blockers: string[] = [];
+    if (!data.exists || data.state !== 2) blockers.push('Risk reporting requires an activated agreement.');
+    if (data.exists && !data.distressed) blockers.push('The simulated market is not in a qualifying distressed state.');
+    if (data.exists && BigInt(data.simulatedDebt) < BigInt(data.terms.autonomousRepayment)) blockers.push('Market debt is below the authorized emergency repayment amount.');
+    if (data.exists && data.outstanding) blockers.push('An outstanding risk signal already exists.');
+    if (data.exists && BigInt(data.timestamp) >= BigInt(data.terms.drawDeadline)) blockers.push('The draw window has expired.');
+    return preflight(base, data.exists ? data.blockNumber : await checkedBlock(base), account, registry.address,
+      0n, encodeFunctionData({ abi: [{ type: 'function', name: 'signal', stateMutability: 'nonpayable', inputs: [{ name: 'agreementId', type: 'bytes32' }], outputs: [{ name: 'generation', type: 'uint64' }] }] as const, functionName: 'signal', args: [id] }), blockers);
+  }
+
   async function prepareCollateral(params: URLSearchParams) {
     const id = exactHash(params.get('id'), 'agreement ID');
     const account = accountAddress(params.get('account'), 'borrower');
@@ -433,7 +455,7 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
     return preflight(base, blockNumber, account, manager.address, 0n, encodeFunctionData({ ...manager, functionName: 'repay', args: [id, amount, nonce] }), blockers);
   }
 
-  return { cash, agreement, collateral, activity, readiness, trigger, receipt, signingDraft, prepareLiquidity, prepareActivation, prepareCollateral, prepareRepayment };
+  return { cash, agreement, collateral, activity, readiness, trigger, receipt, signingDraft, prepareLiquidity, prepareActivation, prepareRiskSignal, prepareCollateral, prepareRepayment };
 }
 
 export type FinancialQueries = ReturnType<typeof createFinancialQueries>;

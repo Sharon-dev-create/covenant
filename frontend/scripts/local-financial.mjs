@@ -172,6 +172,7 @@ async function setup() {
   const manifest = JSON.stringify({
     environment: 'local', account: lenderFixture ? lender : borrower,
     ...(lenderFixture ? { lenderFixture: true } : {}),
+    ...(agreementFixture ? { reporterFixture: true } : {}),
     ...(agreementFixture ? { agreementFixture: { managerCodeHash: keccak256(await rpc('base', 'eth_getCode', [manager, 'latest'])) } } : {}),
     approvalAnchor: {
       blockHash: (await rpc('base', 'eth_getBlockByNumber', [toHex(BigInt(receiver.block)), false])).hash,

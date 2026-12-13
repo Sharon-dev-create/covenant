@@ -13,7 +13,7 @@ type Provider = {
   removeListener?(event: string, listener: (value: unknown) => void): void;
 };
 
-type TestWallet = { environment: 'historical' | 'mocked' | 'local' | 'unavailable'; account?: string; fixtureParties?: { borrower: string; lender: string } };
+type TestWallet = { environment: 'historical' | 'mocked' | 'local' | 'unavailable'; account?: string; fixtureParties?: { borrower: string; lender: string; reporter?: string } };
 
 function provider(environment: TestWallet['environment']) {
   const browser = window as Window & { ethereum?: Provider; covenantMockWallet?: Provider };
@@ -33,7 +33,7 @@ type WalletSession = {
   walletRevision: () => number;
   connect: () => Promise<void>;
   fixtureParties?: TestWallet['fixtureParties'];
-  switchFixtureParty: (role: 'borrower' | 'lender') => Promise<void>;
+  switchFixtureParty: (role: 'borrower' | 'lender' | 'reporter') => Promise<void>;
   disconnect: () => void;
   switchChain: (key: ChainChoice) => Promise<void>;
 };
@@ -95,8 +95,8 @@ export function WalletProvider({ children, environment = 'historical', account: 
     }
   }
 
-  async function switchFixtureParty(role: 'borrower' | 'lender') {
-    if (environment === 'local' && fixtureParties) await connectFixture(fixtureParties[role]);
+  async function switchFixtureParty(role: 'borrower' | 'lender' | 'reporter') {
+    if (environment === 'local' && fixtureParties?.[role]) await connectFixture(fixtureParties[role]);
   }
 
   async function connect() {

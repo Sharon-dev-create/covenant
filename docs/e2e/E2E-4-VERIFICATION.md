@@ -97,7 +97,7 @@ This proves the agreement returned to Absent, reservation and principal are zero
 
 - Mocked browser: `node tests/collateral.mock.browser.mjs` passed with deterministic lock, pre-attestation block, attestation transition and activation.
 - Historical: execution gates reject collateral lock and activation in historical mode; the existing historical browser regression completed with zero signing/broadcast requests. Historical API responses contain no local execution context.
-- Frontend: `pnpm typecheck`, `pnpm lint`, `pnpm test` (35 tests), `pnpm build`, and `git diff --check` passed.
-- Foundry: the complete offline suite passed, including CreditManager (19), M3BEngine (8), CreditLiquidityVault (8), Vaults (13), and the integrated invariant suite (38).
+- Frontend: `pnpm typecheck`, `pnpm lint`, `pnpm test` (36 tests), `pnpm build`, and `git diff --check` passed.
+- Foundry: the complete offline suite passed: 208 tests, including CreditManager (19), M3BEngine (8), CreditLiquidityVault (8), Vaults (13), and the integrated invariant suite (38).
 
 The changed surface is limited to local financial environment anchoring, collateral workflow/preflight and receipt reconciliation, the agreement detail UI, local fixture/attestation scripts and browser harnesses, tests, and E2E documentation. Production contract source and checked-in ABI files are unchanged. E2E-5 must separately authorize risk signaling, callbacks, draw, repayment, release and liquidation.
