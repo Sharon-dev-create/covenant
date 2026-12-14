@@ -52,4 +52,10 @@ See [E2E-6 verification](E2E-6-VERIFICATION.md).
 
 ## E2E-7 acceptance criteria
 
-Any next financial operation must be authorized separately with a named actor, exact contract method and chain. It must preserve the E2E-6 borrower boundary, add independent preflight/receipt/state proofs and negative/duplicate cases, retain historical and mocked isolation, and prove deterministic reset. Collateral release/recovery, liquidation, production reporter authentication, real Reactive delivery and public testnet actions must not be inferred from E2E-6.
+E2E-7 is verified as the complete supported local lifecycle on one fresh fixture session: lender liquidity and agreement-specific commitment, browser bilateral authorization and registration, collateral bind/lock/attestation/activation, authorized risk signal, independent Reactive observation, authenticated callback, emergency external debt repayment, browser borrower approval and repayment, principal/interest settlement, automatic closure, locked-collateral verification and complete reset. Acceptance requires one continuous same-agreement evidence timeline, actual browser-driven local transactions for supported wallet operations, independent receipt/event/accounting reads, browser-independent transport execution, mocked mobile/desktop coverage, historical zero-write behavior, negative/replay checks, full Foundry/frontend verification and post-reset reads.
+
+E2E-7 retains the existing boundaries: local Reactive transport is simulated, `RiskSignalRegistry.signal` remains permissionless under SEC-RISK-01, collateral remains lock-only, and no public testnet, production Reactive delivery, collateral release/recovery or liquidation is enabled. See [E2E-7 verification](E2E-7-VERIFICATION.md).
+
+## E2E-8 acceptance criteria
+
+Authorize one separately named production-facing capability only after its actor, chain, contract method, deployment identity, preflight, receipt/state proof, negative/replay tests, environment isolation and reset behavior are specified. E2E-8 must not infer authorization for real Reactive Network delivery, production reporter authentication, public testnet execution or any collateral exit operation from E2E-7.

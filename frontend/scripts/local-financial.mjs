@@ -9,7 +9,8 @@ import { chains } from '../lib/chains.ts';
 import { loadFinancialConfiguration, localEndpoints } from '../lib/financial-environment.ts';
 
 const mode = process.argv[2];
-const agreementFixture = process.argv[3] === 'agreement';
+const fullFixture = process.argv[3] === 'full';
+const agreementFixture = process.argv[3] === 'agreement' || fullFixture;
 const lenderFixture = process.argv[3] === 'lender' || agreementFixture;
 if (!['verify', 'start'].includes(mode)) throw new Error('Specify start or verify.');
 const manifestPath = '/tmp/covenant-e2e-0-local.json';
@@ -165,11 +166,13 @@ async function setup() {
   }
   if (agreementFixture) {
     const tokenAbi = (await artifact('DemoToken')).abi;
-    const vaultAbi = (await artifact('CreditLiquidityVault')).abi;
     await send('base', { from: operator, to: token.address,
       data: encodeFunctionData({abi: tokenAbi, functionName: 'mint', args: [borrower, 5_000_000n]}) });
-    await send('base', { from: lender, to: token.address, data: encodeFunctionData({ abi: tokenAbi, functionName: 'approve', args: [vault, 3_000_000n] }) });
-    await send('base', { from: lender, to: vault, data: encodeFunctionData({ abi: vaultAbi, functionName: 'deposit', args: [3_000_000n] }) });
+    if (!fullFixture) {
+      const vaultAbi = (await artifact('CreditLiquidityVault')).abi;
+      await send('base', { from: lender, to: token.address, data: encodeFunctionData({ abi: tokenAbi, functionName: 'approve', args: [vault, 3_000_000n] }) });
+      await send('base', { from: lender, to: vault, data: encodeFunctionData({ abi: vaultAbi, functionName: 'deposit', args: [3_000_000n] }) });
+    }
   }
   const manifest = JSON.stringify({
     environment: 'local', account: lenderFixture ? lender : borrower,

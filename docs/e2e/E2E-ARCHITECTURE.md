@@ -131,3 +131,27 @@ The payment ID binds chain, manager, agreement, payer and nonce. The manager acc
 Historical mode keeps this workflow as an unsigned read-only draft. Mocked mode supplies deterministic approval, repayment and receipt fixtures and rejects external transaction methods. Local mode requires the exact Base Anvil manifest, borrower fixture identity, deployment/code fingerprints, simulation and explicit wallet consent. The fixture runner's borrower mint is isolated test setup. Reset must restore Absent agreement state, zero debt/reservation and the original borrower/vault/lender balances.
 
 E2E-6 does not broaden the existing E2E-5 reporter policy: `RiskSignalRegistry.signal` remains permissionless and SEC-RISK-01 remains a documented local trust assumption. Collateral release/recovery/liquidation and public Reactive execution remain future, separately authorized work.
+
+## E2E-7 complete local lifecycle
+
+E2E-7 composes the existing bounded workflows on one fresh fixture session rather than adding a new protocol operation. Browser-controlled transactions register the agreement, lock collateral, activate the agreement, approve repayment and repay the debt. The existing operator scripts provide the previously authorized committee attestation, agreement-specific commitment/oracle setup and isolated Reactive transport. Risk observation and callback delivery remain browser-independent.
+
+```mermaid
+flowchart LR
+    F[Fresh three-chain fixture] --> L[Lender deposit and commitment]
+    L --> A[Browser bilateral authorization and registration]
+    A --> C[Bind, browser lock, committee attestation]
+    C --> V[Oracle and browser activation]
+    V --> R[Local risk signal]
+    R --> O[Reactive event observation]
+    O --> K[Authenticated callback]
+    K --> D[Drawn agreement and external debt repayment]
+    D --> Q[Contract-derived borrower quote]
+    Q --> P[Browser exact approval and repayment]
+    P --> X[Independent closure/accounting/custody reconciliation]
+    X --> Z[Reset all chains and transport state]
+```
+
+The continuous evidence timeline ties each transition to its chain, contract, transaction hash, block and independent state read. The draw is never borrower-initiated; the Reactive transport consumes the actual `RiskSignaled` event and delivers the authenticated callback through the existing proxy. The final borrower repayment transfers cMOCK to the vault, credits lender free liquidity and closes the agreement only after principal and interest are zero. Collateral remains locked after closure.
+
+Environment boundaries remain centralized: historical mode has no signing, broadcasting, risk submission, callback or repayment; mocked mode uses deterministic synthetic journeys and no external broadcast; local mode requires the exact Anvil topology, manifest/code identity, fixture account and explicit consent. E2E-7 does not model Reactive Network finality or provider delivery, and it does not authorize collateral exit operations. E2E-8 must be separately authorized.
