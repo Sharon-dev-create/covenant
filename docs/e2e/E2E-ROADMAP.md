@@ -69,3 +69,9 @@ E2E-8C completed the read-only operator preflight. The private fresh-actor check
 The milestone is not ready for approval. The Unichain archive source has not been independently qualified in this environment, Lasna still has only one observed read source pending an explicit operator decision, and fresh actor-dependent calldata, simulations, L1/operator/provider fees, exact per-transaction ceilings and the total budget cannot be certified without generating private keystores and recording only their public addresses. `SEC-RISK-01` remains unresolved, collateral remains lock-only, and public reset is unavailable.
 
 See [E2E-8C operator preflight](E2E-8C-OPERATOR-PREFLIGHT.md). **E2E-8C PREFLIGHT NOT READY — SPECIFIC GATES UNRESOLVED**. Do not execute the live lifecycle or start E2E-9 until the listed gates are separately resolved and the operator gives explicit approval.
+
+## E2E-8D Lasna RPC qualification
+
+The independent Lasna RPC discovery searched Reactive's official documentation, the Omni migration announcement, commercial provider support catalogs and public/community infrastructure references. The only documented Lasna endpoints are Reactive/RNK-controlled (`lasna-rpc.rnk.dev` and the migration hostname `lasna-omni-rpc.rnk.dev`); no independently operated provider with confirmed chain `5318007`, required JSON-RPC methods and archive capability was identified. The migration hostname is therefore not a second source, and the current DNS failure prevented a fresh same-block probe.
+
+See [E2E-8D Lasna RPC qualification](E2E-8D-LASNA-RPC-QUALIFICATION.md). **NOT AVAILABLE — NO SUITABLE PROVIDER FOUND**. The E2E-8 single-source limitation remains unresolved, the existing E2E-8C no-go status is unchanged, and E2E-9/live execution must not begin.
