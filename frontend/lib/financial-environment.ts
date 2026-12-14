@@ -127,15 +127,16 @@ export function loadFinancialConfiguration(env: Readonly<Record<string, string |
     collateralAnchor = { block: block as Hex, hash, vaultCodeHash };
   }
   const account = localAddress(root.account);
-  const roles = record(root.roles);
-  const reporterFixture = root.reporterFixture === true ? localAddress(roles.relay) : undefined;
+  const roles = root.roles === undefined ? undefined : record(root.roles);
+  const reporterFixture = root.reporterFixture === true ? localAddress(roles?.relay) : undefined;
   if (root.lenderFixture !== undefined && (root.lenderFixture !== true ||
-      localAddress(record(root.roles).lender).toLowerCase() !== account.toLowerCase())) {
+      !roles || localAddress(roles.lender).toLowerCase() !== account.toLowerCase())) {
     throw new EnvironmentConfigurationError('Invalid lender fixture account.');
   }
   let agreementFixture: LocalFinancialConfiguration['agreementFixture'];
   if (root.agreementFixture !== undefined) {
     const { managerCodeHash } = record(root.agreementFixture);
+    if (!roles) throw new EnvironmentConfigurationError('Invalid bilateral fixture.');
     const borrower = localAddress(roles.borrower);
     const lender = localAddress(roles.lender);
     if (!approvalAnchor || root.lenderFixture !== true || borrower.toLowerCase() === lender.toLowerCase() ||

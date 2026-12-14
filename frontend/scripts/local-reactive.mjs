@@ -20,7 +20,6 @@ const artifact = async name => JSON.parse(await readFile(new URL(`../../out/${na
 const managerArtifact = await artifact('TestnetCreditManager');
 const registryArtifact = await artifact('RiskSignalRegistry');
 const reactiveArtifact = await artifact('FinancialReactive');
-const receiverArtifact = await artifact('FinancialCallbackReceiver');
 const systemAbi = [{ type: 'function', name: 'lastRequest', stateMutability: 'view', inputs: [], outputs: [{ name: 'config', type: 'tuple', components: [{ name: 'chainId', type: 'uint256' }, { name: 'recipient', type: 'address' }, { name: 'gasLimit', type: 'uint64' }, { name: 'payload', type: 'bytes' }] }] }];
 const proxyAbi = [{ type: 'function', name: 'deliver', stateMutability: 'nonpayable', inputs: [{ name: 'target', type: 'address' }, { name: 'reactive', type: 'address' }, { name: 'payload', type: 'bytes' }], outputs: [] }];
 const manager = { address: manifest.base.manager, abi: managerArtifact.abi };
