@@ -463,7 +463,7 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
     ]);
     const blockers: string[] = [];
     if (balance < amount) blockers.push('Insufficient wallet cMOCK balance.');
-    if ((debt.allowance ?? 0n) < amount) blockers.push('Missing cMOCK allowance to CreditLiquidityVault.');
+    if ((debt.allowance ?? 0n) < amount) blockers.push('Exact borrower approval required before repayment simulation.');
     if (used) blockers.push('This payer has already used the payment nonce for this agreement.');
     return { ...await preflight(base, blockNumber, account, manager.address, 0n, encodeFunctionData({ ...manager, functionName: 'repay', args: [id, amount, nonce] }), blockers),
       id, state: debt.state, principal: debt.principal, interest: debt.interest, totalPayable: debt.totalPayable,

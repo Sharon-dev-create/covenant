@@ -144,7 +144,8 @@ export async function fetchRepaymentDraft(id: Hex, account: Address, amountText:
   const body = await response.json();
   if (!response.ok) throw new Error(body.error ?? 'Repayment preflight failed.');
   const value = body.data as { from: Address; to: Address; data: Hex; value: string; blockers: string[]; blockNumber: string; principal: string; interest: string; totalPayable: string; borrowerBalance: string; allowance: string; lenderFree: string; lenderReserved: string; vaultBalance: string; reservationId: Hex; state: number; timestamp: string };
-  if (value.blockers.length) throw new Error(value.blockers.join(' '));
+  const blockers = value.blockers.filter(blocker => blocker !== 'Exact borrower approval required before repayment simulation.');
+  if (blockers.some(blocker => !blocker.includes('simulation failed') && !blocker.includes('repayment simulation'))) throw new Error(blockers.join(' '));
   const quote: RepaymentQuote = { blockNumber: value.blockNumber, principal: value.principal, interest: value.interest, totalPayable: value.totalPayable, borrowerBalance: value.borrowerBalance, allowance: value.allowance, lenderFree: value.lenderFree, lenderReserved: value.lenderReserved, vaultBalance: value.vaultBalance, reservationId: value.reservationId, state: value.state, timestamp: value.timestamp };
   return buildRepaymentDraft(context, quote, id, amountText, nonceText);
 }

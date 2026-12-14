@@ -31,7 +31,7 @@ function baseQuote(data: Agreement): Parameters<typeof buildRepaymentDraft>[1] {
 }
 
 export function RepaymentWorkflow({ data }: { data: Agreement }) {
-  const { account, chainId, environment, walletRevision } = useWallet();
+  const { account, chainId, environment, walletRevision, fixtureParties, switchFixtureParty } = useWallet();
   const context = useMemo(() => contextFor(data, account), [data, account]);
   const [amountText, setAmountText] = useState(String(data.totalPayable));
   const [nonceText, setNonceText] = useState('1');
@@ -200,6 +200,7 @@ export function RepaymentWorkflow({ data }: { data: Agreement }) {
       <div><dt>Collateral custody</dt><dd>Locked; repayment does not release or recover collateral.</dd></div>
     </dl>
     {!context && <p role="alert">Connect the designated borrower fixture on Base Sepolia to prepare repayment.</p>}
+    {!context && environment === 'local' && fixtureParties?.borrower && <button className="button" onClick={() => void switchFixtureParty('borrower')}>Switch to fixture borrower</button>}
     {wrongChain && <p role="alert">Switch the connected wallet to Base Sepolia before preparing repayment.</p>}
     <form className="live-form" onChange={invalidate} onSubmit={event => { event.preventDefault(); void prepare(); }}>
       <label>Repayment amount (cMOCK base units)<input name="repaymentAmount" value={amountText} onChange={event => setAmountText(event.target.value)} required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
