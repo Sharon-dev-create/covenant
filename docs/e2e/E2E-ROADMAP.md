@@ -61,3 +61,11 @@ E2E-7 retains the existing boundaries: local Reactive transport is simulated, `R
 The blocker-resolution investigation found the prior timeout to be an IPv6/transient-DNS transport-path issue, verified current deployment/runtime/bindings across responsive public RPCs, confirmed one active financial subscription and zero provider debt, and established that a fresh agreement with fresh participant actors is sufficient without redeploying the contracts. The live lifecycle is still not approved: independent archive/finality qualification, safe actor/funding approval, exact fee ceilings and the single-source Lasna limitation require remediation and operator sign-off. See [E2E-8 verification](E2E-8-VERIFICATION.md) and [E2E-8 blocker resolution](E2E-8-BLOCKER-RESOLUTION.md).
 
 **E2E-8 BLOCKERS UNRESOLVED — SPECIFIC REMEDIATION REQUIRED**. Do not start the live lifecycle or E2E-9 from this planning milestone.
+
+## E2E-8C operator preflight
+
+E2E-8C completed the read-only operator preflight. The private fresh-actor checklist, exact testnet-only funding quantities, lifecycle order, one-signal/no-manual-retry policy, negative-check boundary and evidence/reconciliation plan are documented. The current deployment remains suitable for a fresh agreement in principle; a redeploy is not required by the observed code, bindings or route facts.
+
+The milestone is not ready for approval. The Unichain archive source has not been independently qualified in this environment, Lasna still has only one observed read source pending an explicit operator decision, and fresh actor-dependent calldata, simulations, L1/operator/provider fees, exact per-transaction ceilings and the total budget cannot be certified without generating private keystores and recording only their public addresses. `SEC-RISK-01` remains unresolved, collateral remains lock-only, and public reset is unavailable.
+
+See [E2E-8C operator preflight](E2E-8C-OPERATOR-PREFLIGHT.md). **E2E-8C PREFLIGHT NOT READY — SPECIFIC GATES UNRESOLVED**. Do not execute the live lifecycle or start E2E-9 until the listed gates are separately resolved and the operator gives explicit approval.
