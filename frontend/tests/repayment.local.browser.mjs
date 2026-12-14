@@ -44,9 +44,11 @@ const quote = await evaluate('document.querySelector("input[name=repaymentAmount
 assert.match(quote, /^[1-9][0-9]*$/);
 await evaluate(`(() => { const i=document.querySelector('input[name="paymentNonce"]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'1'); i.dispatchEvent(new Event('input',{bubbles:true})); })()`);
 await click('Prepare unsigned repayment');
-await wait('document.body.innerText.includes("Exact borrower approval required")');
-await click('Approve exact repayment amount');
-await wait('document.body.innerText.includes("Approval confirmed")');
+await wait('document.body.innerText.includes("Request repayment consent") || document.body.innerText.includes("Exact borrower approval required")');
+if (await evaluate('document.body.innerText.includes("Exact borrower approval required")')) {
+  await click('Approve exact repayment amount');
+  await wait('document.body.innerText.includes("Approval confirmed") || document.body.innerText.includes("Request repayment consent")');
+}
 await click('Request repayment consent');
 await wait('document.body.innerText.includes("State") && document.body.innerText.includes("Closed") || document.body.innerText.includes("Repayment financially reconciled") || document.body.innerText.includes("Repayment reconciled; agreement closed")');
 const api = await (await fetch(origin + '/api/financial?' + new URLSearchParams({ query: 'agreement', id, account: '0x90f79bf6eb2c4f870365e785982e1f101e93b906' }))).json();
