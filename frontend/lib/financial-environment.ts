@@ -16,7 +16,7 @@ type Deployment = {
 };
 type ApprovalAnchor = { blockHash: Hex; vaultCodeHash: Hex };
 type CollateralAnchor = { block: Hex; hash: Hex; vaultCodeHash: Hex };
-export type LocalFinancialConfiguration = { environment: 'local'; deployment: Deployment; account: Address; approvalAnchor?: ApprovalAnchor; collateralAnchor?: CollateralAnchor; lenderFixture?: boolean; reporterFixture?: Address; agreementFixture?: { borrower: Address; lender: Address; managerCodeHash: Hex } };
+export type LocalFinancialConfiguration = { environment: 'local'; deployment: Deployment; account: Address; approvalAnchor?: ApprovalAnchor; collateralAnchor?: CollateralAnchor; lenderFixture?: boolean; borrowerFixture?: boolean; reporterFixture?: Address; agreementFixture?: { borrower: Address; lender: Address; managerCodeHash: Hex } };
 type Configuration =
   | { environment: 'mocked' }
   | { environment: 'historical'; deployment: Deployment }
@@ -129,6 +129,7 @@ export function loadFinancialConfiguration(env: Readonly<Record<string, string |
   const account = localAddress(root.account);
   const roles = root.roles === undefined ? undefined : record(root.roles);
   const reporterFixture = root.reporterFixture === true ? localAddress(roles?.relay) : undefined;
+  const borrowerFixture = root.borrowerFixture === true ? localAddress(roles?.borrower) : undefined;
   if (root.lenderFixture !== undefined && (root.lenderFixture !== true ||
       !roles || localAddress(roles.lender).toLowerCase() !== account.toLowerCase())) {
     throw new EnvironmentConfigurationError('Invalid lender fixture account.');
@@ -143,5 +144,5 @@ export function loadFinancialConfiguration(env: Readonly<Record<string, string |
         !validHash(managerCodeHash)) throw new EnvironmentConfigurationError('Invalid bilateral fixture.');
     agreementFixture = { borrower, lender, managerCodeHash };
   }
-  return { environment, deployment: localDeployment(root), account, approvalAnchor, collateralAnchor, lenderFixture: root.lenderFixture === true, reporterFixture, agreementFixture };
+  return { environment, deployment: localDeployment(root), account, approvalAnchor, collateralAnchor, lenderFixture: root.lenderFixture === true, borrowerFixture: borrowerFixture !== undefined, reporterFixture, agreementFixture };
 }

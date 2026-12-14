@@ -13,6 +13,7 @@ import { lenderOperations, type LenderOperation } from '../lib/approval-policy';
 import { AgreementAuthorization } from './agreement-authorization';
 import { CollateralActivation } from './collateral-activation';
 import { ReactiveExecution } from './reactive-execution';
+import { RepaymentWorkflow } from './repayment-workflow';
 import { ApprovalLifecycle, useApprovalLifecycle } from './approval-lifecycle';
 import { Allocation, Network, Panel, StatusIndicator, TokenAmount } from './ui';
 
@@ -69,6 +70,24 @@ function Lookup({ initial = '', onLookup, onEdit }: { initial?: string; onLookup
   </form>;
 }
 
+function UnsignedRepaymentDraft({ id, eligible }: { id: string; eligible: boolean }) {
+  const { account, chainId } = useWallet();
+  const [draft, setDraft] = useState<Fields>();
+  const requirement = walletRequirement(account, chainId, 'base');
+  const result = useFinancialRead('prepareRepayment', eligible && !requirement && account && draft ? { ...draft, id, account } : null);
+  return <div>
+    <h3>Repayment draft</h3>
+    {eligible ? <form className="live-form" onChange={() => setDraft(undefined)} onSubmit={event => { setDraft(submitFields(event)); result.refresh(); }}>
+      <label>Amount (cMOCK base units)<input name="amount" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
+      <label>Payment nonce<input name="nonce" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
+      <button className="button" type="submit" disabled={Boolean(requirement) || result.state.kind === 'loading'}>Prepare unsigned repayment</button>
+      {requirement && <p>{requirement}</p>}
+    </form> : <p>A repayment draft requires an agreement with outstanding drawn or defaulted debt.</p>}
+    <ReadResult result={result}>{value => <Envelope value={value} />}</ReadResult>
+    <button className="button" disabled>Submit repayment</button>
+  </div>;
+}
+
 function Envelope({ value }: { value: FinancialResponses['prepareLiquidity'] }) {
   return <div className="live-envelope">
     <p>Draft checked at block {value.blockNumber}. Refresh before relying on these checks.</p>
@@ -108,24 +127,6 @@ function LiquidityPreparation() {
   </div>;
 }
 
-function Repayment({ id, eligible }: { id: string; eligible: boolean }) {
-  const { account, chainId } = useWallet();
-  const [draft, setDraft] = useState<Fields>();
-  const requirement = walletRequirement(account, chainId, 'base');
-  const result = useFinancialRead('prepareRepayment', eligible && !requirement && account && draft ? { ...draft, id, account } : null);
-  return <div>
-    <h3>Repayment draft</h3>
-    {eligible ? <form className="live-form" onChange={() => setDraft(undefined)} onSubmit={event => { setDraft(submitFields(event)); result.refresh(); }}>
-      <label>Amount (cMOCK base units)<input name="amount" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
-      <label>Payment nonce<input name="nonce" required inputMode="numeric" pattern="[0-9]+" maxLength={78} /></label>
-      <button className="button" type="submit" disabled={Boolean(requirement) || result.state.kind === 'loading'}>Prepare unsigned repayment</button>
-      {requirement && <p>{requirement}</p>}
-    </form> : <p>A repayment draft requires an agreement with outstanding drawn or defaulted debt.</p>}
-    <ReadResult result={result}>{value => <Envelope value={value} />}</ReadResult>
-    <button className="button" disabled>Submit repayment</button>
-  </div>;
-}
-
 function Agreements({ initial }: { initial?: string }) {
   const { account, chainId } = useWallet();
   const [id, setId] = useState(isAgreementId(initial) ? initial : undefined);
@@ -156,7 +157,7 @@ function Agreements({ initial }: { initial?: string }) {
       ]} />
       {data.state === 1 && <CollateralActivation key={`${data.id}:${account}:${chainId}:${data.state}:${data.attested}:${data.activationReady}`} data={data} refresh={result.refresh} />}
       {(data.state === 2 || data.state === 4) && <ReactiveExecution key={`${data.id}:${account}:${chainId}:${data.state}:${data.generation}:${data.outstanding}`} data={data} />}
-      <Repayment key={`${data.id}:${account}:${chainId}:${data.state}:${data.totalPayable}`} id={data.id} eligible={(data.state === 4 || data.state === 5) && BigInt(data.totalPayable) > 0n} />
+      {data.authorization ? <RepaymentWorkflow key={`${data.id}:${account}:${chainId}:${data.state}:${data.totalPayable}:${data.allowance}:${data.walletBalance}`} data={data} /> : <UnsignedRepaymentDraft id={data.id} eligible={(data.state === 4 || data.state === 5) && BigInt(data.totalPayable) > 0n} />}
       <p>Verifier acceptance reflects the deployed attestor policy. It does not establish independent source finality.</p>
     </> : <p>No agreement is registered for that ID.</p>}</ReadResult>
   </Panel>;

@@ -166,13 +166,15 @@ async function setup() {
   if (agreementFixture) {
     const tokenAbi = (await artifact('DemoToken')).abi;
     const vaultAbi = (await artifact('CreditLiquidityVault')).abi;
+    await send('base', { from: operator, to: token.address,
+      data: encodeFunctionData({abi: tokenAbi, functionName: 'mint', args: [borrower, 5_000_000n]}) });
     await send('base', { from: lender, to: token.address, data: encodeFunctionData({ abi: tokenAbi, functionName: 'approve', args: [vault, 3_000_000n] }) });
     await send('base', { from: lender, to: vault, data: encodeFunctionData({ abi: vaultAbi, functionName: 'deposit', args: [3_000_000n] }) });
   }
   const manifest = JSON.stringify({
     environment: 'local', account: lenderFixture ? lender : borrower,
     ...(lenderFixture ? { lenderFixture: true } : {}),
-    ...(agreementFixture ? { reporterFixture: true } : {}),
+    ...(agreementFixture ? { reporterFixture: true, borrowerFixture: true } : {}),
     ...(agreementFixture ? { agreementFixture: { managerCodeHash: keccak256(await rpc('base', 'eth_getCode', [manager, 'latest'])) } } : {}),
     approvalAnchor: {
       blockHash: (await rpc('base', 'eth_getBlockByNumber', [toHex(BigInt(receiver.block)), false])).hash,

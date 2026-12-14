@@ -4,11 +4,7 @@ import { encodeFunctionData } from 'viem';
 
 const origin = 'http://localhost:3265';
 const id = '0x' + '12'.repeat(32);
-const borrower = '0x1111111111111111111111111111111111111111';
 const reporter = '0x2222222222222222222222222222222222222222';
-const registry = '0x3333333333333333333333333333333333333333';
-const manager = '0x4444444444444444444444444444444444444444';
-const terms = { borrower, lender: '0x5555555555555555555555555555555555555555', collateralVault: '0x6666666666666666666666666666666666666666', collateralChainId: '1301', lotId: '0x' + '77'.repeat(32), collateralAmount: '1000000000000000', market: '0x8888888888888888888888888888888888888888', debtor: borrower, policy: '0x' + '00'.repeat(31) + '01', cap: '2000000', autonomousRepayment: '1000000', maxHealth: '1100000000000000000', borrowerNonce: '17', lenderNonce: '29', consentDeadline: '1780003611', drawDeadline: '1780007211', maturity: '1780010811', grace: '3600', ltvBps: 5000 };
 const signalAbi = [{ type: 'function', name: 'signal', stateMutability: 'nonpayable', inputs: [{ name: 'agreementId', type: 'bytes32' }], outputs: [{ name: 'generation', type: 'uint64' }] }];
 const signalData = encodeFunctionData({ abi: signalAbi, functionName: 'signal', args: [id] });
 

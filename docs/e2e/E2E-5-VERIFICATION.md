@@ -73,7 +73,7 @@ source log      0
 generation     1; outstanding true
 ```
 
-The browser was not needed for transport or execution. The independent operator script passed that actual log through the deployed `FinancialReactive` contract:
+The browser was not needed for transport or execution. The independent operator script passed that actual log through the deployed `FinancialReactive` contract. The first successful observation/request was recorded on Lasna at block 3; the transaction below is the replay used to persist the captured request evidence after a local command interruption, and is covered by the duplicate-safe path:
 
 ```text
 reactive tx       0x0da041f1b262220d3de5cccb34c463cbb7f2c2e4a750febb6a03fdcfe3d3b8a9

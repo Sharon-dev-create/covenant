@@ -104,8 +104,11 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       base.readContract({ ...registry, blockNumber, functionName: 'outstanding', args: [id] }),
     ]);
     const account = params.has('account') ? accountAddress(params.get('account'), 'payer') : null;
-    const allowance = account ? await base.readContract({ ...token, blockNumber, functionName: 'allowance', args: [account, vault.address] }) : null;
-    const [{ timestamp }, [valuation, updatedAt], maxAge, limit, created, commitment, lenderFree] = await Promise.all([
+    const [allowance, walletBalance] = account ? await Promise.all([
+      base.readContract({ ...token, blockNumber, functionName: 'allowance', args: [account, vault.address] }),
+      base.readContract({ ...token, blockNumber, functionName: 'balanceOf', args: [account] }),
+    ]) : [null, null];
+    const [{ timestamp }, [valuation, updatedAt], maxAge, limit, created, commitment, lenderFree, lenderReserved] = await Promise.all([
       base.getBlock({ blockNumber }),
       base.readContract({ ...oracle, blockNumber, functionName: 'valueUSDC', args: [terms.collateralAmount] }),
       base.readContract({ ...manager, blockNumber, functionName: 'MAX_PRICE_AGE' }),
@@ -113,6 +116,7 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       base.readContract({ ...manager, blockNumber, functionName: 'lifetimePrincipalCreated' }),
       base.readContract({ ...vault, blockNumber, functionName: 'commitments', args: [terms.lender, id] }),
       base.readContract({ ...vault, blockNumber, functionName: 'free', args: [terms.lender] }),
+      base.readContract({ ...vault, blockNumber, functionName: 'reserved', args: [terms.lender] }),
     ]);
     const priceFresh = valuation > 0n && updatedAt > 0n && timestamp >= updatedAt && timestamp - updatedAt <= maxAge;
     const activationReady = state === 1 && attested && timestamp < terms.drawDeadline && priceFresh &&
@@ -126,13 +130,14 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       authorization = { ...approved.context, manager: manager.address, managerCodeHash: configuration.agreementFixture.managerCodeHash,
         borrower: configuration.agreementFixture.borrower, lender: configuration.agreementFixture.lender, market: market.address,
         collateralVault: collateralVault.address,
+        borrowerFixture: configuration.borrowerFixture === true,
         ...(configuration.environment === 'local' ? { registry: registry.address, reactive: reactive.address, receiver: receiver.address } : {}),
         ...(configuration.reporterFixture ? { reporter: configuration.reporterFixture } : {}),
         ...(configuration.collateralAnchor ? { collateralAnchor: configuration.collateralAnchor } : {}) };
     }
-    return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance, simulatedDebt,
+    return { exists: true, id, terms, state, reservationId, blockNumber, principal, interest, totalPayable, allowance, walletBalance, simulatedDebt,
       distressed, attested, generation, outstanding, timestamp, valuation, updatedAt, priceFresh, activationReady,
-      commitment, lenderFree, lifetimeCapacity: limit - created, authorization } as const;
+      commitment, lenderFree, lenderReserved, lifetimeCapacity: limit - created, authorization } as const;
   }
 
   async function collateral(params: URLSearchParams) {
@@ -156,10 +161,13 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
         getAbiItem({ abi: TestnetCreditManager, name: 'AgreementActivated' }),
         getAbiItem({ abi: TestnetCreditManager, name: 'DrawExecuted' }),
         getAbiItem({ abi: TestnetCreditManager, name: 'DebtRepaid' }),
+        { type: 'event', name: 'AgreementClosed', inputs: [{ name: 'agreementId', type: 'bytes32', indexed: true }] } as const,
+        { type: 'event', name: 'InterestAccrued', inputs: [{ name: 'agreementId', type: 'bytes32', indexed: true }, { name: 'amount', type: 'uint256', indexed: false }, { name: 'remainder', type: 'uint256', indexed: false }] } as const,
       ] },
       { address: vault.address, floor: financial.base.deploymentBlock, events: [
         getAbiItem({ abi: CreditLiquidityVault, name: 'LiquidityDeposited' }),
         getAbiItem({ abi: CreditLiquidityVault, name: 'LiquidityWithdrawn' }),
+        { type: 'event', name: 'RepaymentCredited', inputs: [{ name: 'reservationId', type: 'bytes32', indexed: true }, { name: 'paymentId', type: 'bytes32', indexed: true }, { name: 'lender', type: 'address', indexed: true }, { name: 'payer', type: 'address', indexed: false }, { name: 'amount', type: 'uint256', indexed: false }] } as const,
       ] },
       { address: registry.address, floor: financial.base.registryBlock, events: [
         getAbiItem({ abi: RiskSignalRegistry, name: 'RiskSignaled' }),
@@ -445,15 +453,22 @@ export function createFinancialQueries(configuration: Exclude<ReturnType<typeof 
       [{ type: 'string' }, { type: 'uint256' }, { type: 'address' }, { type: 'bytes32' }, { type: 'address' }, { type: 'uint256' }],
       ['REPAYMENT_V1', BigInt(baseSepolia.id), manager.address, id, account, nonce],
     ));
-    const [balance, used] = await Promise.all([
+    const [balance, used, lenderFree, lenderReserved, vaultBalance, timestamp] = await Promise.all([
       base.readContract({ ...token, blockNumber, functionName: 'balanceOf', args: [account] }),
       base.readContract({ ...vault, blockNumber, functionName: 'repaymentUsed', args: [paymentId] }),
+      base.readContract({ ...vault, blockNumber, functionName: 'free', args: [debt.terms.lender] }),
+      base.readContract({ ...vault, blockNumber, functionName: 'reserved', args: [debt.terms.lender] }),
+      base.readContract({ ...token, blockNumber, functionName: 'balanceOf', args: [vault.address] }),
+      base.getBlock({ blockNumber }).then(block => block.timestamp),
     ]);
     const blockers: string[] = [];
     if (balance < amount) blockers.push('Insufficient wallet cMOCK balance.');
     if ((debt.allowance ?? 0n) < amount) blockers.push('Missing cMOCK allowance to CreditLiquidityVault.');
     if (used) blockers.push('This payer has already used the payment nonce for this agreement.');
-    return preflight(base, blockNumber, account, manager.address, 0n, encodeFunctionData({ ...manager, functionName: 'repay', args: [id, amount, nonce] }), blockers);
+    return { ...await preflight(base, blockNumber, account, manager.address, 0n, encodeFunctionData({ ...manager, functionName: 'repay', args: [id, amount, nonce] }), blockers),
+      id, state: debt.state, principal: debt.principal, interest: debt.interest, totalPayable: debt.totalPayable,
+      borrowerBalance: balance, allowance: debt.allowance ?? 0n, lenderFree, lenderReserved, vaultBalance,
+      reservationId: debt.reservationId, paymentId, timestamp };
   }
 
   return { cash, agreement, collateral, activity, readiness, trigger, receipt, signingDraft, prepareLiquidity, prepareActivation, prepareRiskSignal, prepareCollateral, prepareRepayment };
