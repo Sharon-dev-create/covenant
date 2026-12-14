@@ -42,10 +42,10 @@ await click('Connect wallet');
 await wait('document.body.innerText.includes("Disposable local fixture account.")');
 if (phase === 'commitment') {
   await cdp('Page.navigate', { url: liquidityUrl });
-  await wait(`location.href === ${JSON.stringify(liquidityUrl)} && document.readyState === 'complete' && !!${button('Check unsigned draft')}`);
+  await wait(`location.href === ${JSON.stringify(liquidityUrl)} && document.readyState === 'complete' && !!${button('Check unsigned draft')} && Object.keys(document.querySelector('button') || {}).some(key => key.includes('reactProps'))`);
   await click('Connect wallet'); await wait('document.body.innerText.includes("Disposable local fixture account.")');
   await evaluate(`(() => { const s=document.querySelector('select[name="action"]'); s.value='setCommitment'; s.dispatchEvent(new Event('change',{bubbles:true})); const i=document.querySelector('input[name="amount"]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'2000000'); i.dispatchEvent(new Event('input',{bubbles:true})); })()`);
-  await click('Check unsigned draft'); await wait(`![...document.querySelectorAll('button')].find(b=>b.textContent.trim()==="Request wallet approval")?.disabled`); await click('Request wallet approval'); await wait('document.body.innerText.includes("Confirmed. Financial outcome verified")');
+  await click('Check unsigned draft'); await wait(`![...document.querySelectorAll('button')].find(b=>b.textContent.trim()==="Request wallet approval")?.disabled`); await delay(250); await click('Request wallet approval'); await wait('document.body.innerText.includes("Confirmed. Financial outcome verified")');
   console.log(JSON.stringify({ phase, id, prompts }, null, 2)); ws.close();
 } else {
 await selectId();

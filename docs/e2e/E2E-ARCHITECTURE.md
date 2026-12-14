@@ -105,3 +105,29 @@ The local E2E-5 path keeps risk reporting, Reactive observation, callback delive
 The actual Base `RiskSignaled` receipt is converted to the exact `IOmniReactive.LogRecord` envelope and passed to the deployed Lasna `FinancialReactive` contract from the disposable MockOmniSystem identity. The resulting callback configuration is read from that system, then delivered through the fixed Base proxy to `FinancialCallbackReceiver`. The receiver validates proxy sender, Reactive identity, registry, manager, destination, generation and trigger ID before calling the existing `observeRisk`/`executePending` path. Duplicate source observations and callback deliveries are recorded without a second callback or draw. This local transport models the deployed contracts and authentication, but not Reactive Network finality, provider funding or real delivery timing.
 
 The dashboard separates the reporter control from borrower and lender controls, labels the transport as a local simulation, and reconstructs callback and `DrawExecuted` evidence from read-only activity/trigger queries. Historical mode has no reporter authorization context and therefore no risk-reporting control; mocked mode uses only deterministic fixture wallet methods.
+
+## E2E-6 borrower repayment and closure
+
+Repayment is a separate borrower workflow after the E2E-5 draw. The UI reads `debtPreview`, borrower token balance, exact vault allowance, reservation/lender accounting and the lock-only collateral position. It prepares the canonical `repay(agreementId, amount, paymentNonce)` call and, when necessary, a separate exact `DemoToken.approve(vault, amount)` call. A full-payoff quote is refreshed immediately before simulation so inclusion-time interest cannot be silently underpaid.
+
+```mermaid
+sequenceDiagram
+  participant B as Borrower fixture wallet
+  participant T as DemoToken
+  participant M as CreditManagerCore
+  participant V as CreditLiquidityVault
+  B->>T: approve(vault, exact repayment amount), explicit consent
+  T-->>B: Approval receipt and independent allowance read
+  B->>M: repay(agreementId, amount, paymentNonce), explicit consent
+  M->>M: accrue interest; apply interest first, then principal
+  M->>V: creditRepayment(reservationId, paymentId, payer, amount)
+  V->>T: transferFrom(payer, vault, amount)
+  V-->>M: RepaymentCredited; lender free liquidity increases
+  M-->>B: DebtRepaid; AgreementClosed when principal and interest are zero
+```
+
+The payment ID binds chain, manager, agreement, payer and nonce. The manager accepts Drawn or Defaulted debt, supports partial payment, rejects zero/overpayment and duplicate IDs, and closes only after both principal and accrued interest reach zero. Receipt verification checks calldata, payer, payment ID, events, exact token balance deltas, allowance consumption, lender free/reserved balances and final state. The vault reservation remains consumed; repayment credits the lender's free balance and does not release collateral.
+
+Historical mode keeps this workflow as an unsigned read-only draft. Mocked mode supplies deterministic approval, repayment and receipt fixtures and rejects external transaction methods. Local mode requires the exact Base Anvil manifest, borrower fixture identity, deployment/code fingerprints, simulation and explicit wallet consent. The fixture runner's borrower mint is isolated test setup. Reset must restore Absent agreement state, zero debt/reservation and the original borrower/vault/lender balances.
+
+E2E-6 does not broaden the existing E2E-5 reporter policy: `RiskSignalRegistry.signal` remains permissionless and SEC-RISK-01 remains a documented local trust assumption. Collateral release/recovery/liquidation and public Reactive execution remain future, separately authorized work.

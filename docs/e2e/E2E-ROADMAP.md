@@ -40,4 +40,16 @@ E2E-5 does not add on-chain reporter authentication: the existing registry is pe
 
 ## E2E-6 acceptance criteria
 
-Risk signaling, authenticated callback delivery, draw, repayment, release and liquidation are separate milestones. E2E-6 must separately authorize repayment, closure, collateral release, liquidation or production Reactive delivery with a named actor, exact contract method and chain, independently checked preflight and receipt semantics, negative cases, historical/mocked isolation and a reset proof.
+E2E-6 is the bounded local borrower repayment milestone. The authorized operation is `CreditManagerCore.repay(bytes32,uint256,uint256)` on Base Anvil (84532), executed by the disposable borrower fixture against a Drawn agreement with an existing consumed lender reservation. Acceptance requires:
+
+- an exact `DemoToken.approve(CreditLiquidityVault, amount)` preflight when allowance is insufficient, followed by an exact manager repayment draft, canonical payment ID and explicit borrower consent;
+- independent simulation, receipt/event checks (`InterestAccrued`, `DebtRepaid`, `RepaymentCredited`, and automatic `AgreementClosed`) and state reconciliation for principal, interest, allowance, borrower/vault balances and lender free/reserved liquidity;
+- partial-payment support plus rejection of unsupported state, zero/overpayment, duplicate payment IDs, stale full-payoff quotes and insufficient balance;
+- real local browser evidence, deterministic mocked approval/repayment evidence with zero external broadcasts, historical unsigned read-only behavior, and a fixture reset proof;
+- an explicit lock-only boundary: repayment does not release, recover or liquidate collateral. Production Reactive delivery, reporter authentication and public testnet execution remain out of scope.
+
+See [E2E-6 verification](E2E-6-VERIFICATION.md).
+
+## E2E-7 acceptance criteria
+
+Any next financial operation must be authorized separately with a named actor, exact contract method and chain. It must preserve the E2E-6 borrower boundary, add independent preflight/receipt/state proofs and negative/duplicate cases, retain historical and mocked isolation, and prove deterministic reset. Collateral release/recovery, liquidation, production reporter authentication, real Reactive delivery and public testnet actions must not be inferred from E2E-6.
