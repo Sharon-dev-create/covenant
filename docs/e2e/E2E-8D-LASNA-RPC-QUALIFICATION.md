@@ -95,7 +95,30 @@ Neither official RNK documentation nor the provider materials reviewed promise a
 
 The required Covenant archive checks—historical block/hash, receipt, event topics/data, `positions`, `borrowers`, `lockAmounts`, `positionId`, system state and provider accounting—therefore cannot be independently qualified. `rnk_getFilters` is a proprietary RNK method; no equivalent method was found in any independent service. Contract state and event history could partially establish filter behavior, but cannot prove the service's current subscription registry without an independent RPC or authenticated provider export.
 
-## 6. Unresolved differences and limitations
+## 6. Officially supported node-software investigation
+
+The question was whether an independently operated node can be run from officially supported Reactive software, rather than whether a generic EVM RPC can be pointed at chain ID `5318007`.
+
+### What the official material establishes
+
+- Current Reactive documentation says Omni runs as a standard EVM chain on CometBFT, that ordinary `cast`/EVM tooling works, and that the public RNK RPC and RNK-specific RPC methods are the supported connection path. It does not publish a Lasna node-operator installation guide, binary, genesis package, peer list, state-sync instructions, validator onboarding procedure or archive-node profile. See [Getting Started](https://dev.reactive.network/) and [Reactive Mainnet / Lasna Testnet](https://dev.reactive.network/reactive-mainnet).
+- The official roadmap states an intention to open the full stack and add independent validator teams. It describes a planned 7–15 genesis-validator launch and a phased timeline, but it is a roadmap statement, not a currently reproducible node distribution or an authorization to join Lasna. See [Reactive Network roadmap](https://blog.reactive.network/reactive-network-roadmap/).
+- The official GitHub organization currently exposes public application/tooling repositories, including `system-smart-contracts`, `reactive-lib-omni`, `reactive-conformance`, `reactive-test-lib`, `backrest-operator` and `geth-rnk2-genesis`. The [organization repository index](https://github.com/Reactive-Network) does not identify a complete current Omni validator/full-node distribution. `backrest-operator` is a Kubernetes backup operator, and `geth-rnk2-genesis` is a Geth/genesis repository; neither is a documented Lasna CometBFT application plus network deployment package. The latter repository's own description identifies it as a Geth genesis loader, not an Omni node.
+- CometBFT's generic documentation explains how to run a node only after an application, exact genesis, validator set and peer configuration are supplied. A stock `cometbft node` or stock `geth` process would create/join a different or incomplete network; it is not evidence of a canonical Lasna replica. See [CometBFT node usage](https://github.com/cometbft/cometbft/blob/main/docs/core/using-cometbft.md).
+
+### Missing artifacts required for a genuine independent replica
+
+An operator would need, at minimum, the exact Reactive Omni application/execution binary and version, chain genesis and application state, validator-set and upgrade information, peer/seed or state-sync configuration, RPC/ABCI wiring, system-contract and event-ingestion behavior, and an explicit admission path for a non-validator archive/full node. Archive service operation would additionally require a retention policy, snapshot/checkpoint process and proof that historical state is served locally rather than proxied to RNK.
+
+None of those artifacts or procedures were found in the public official materials reviewed. The existence of public CometBFT source, a Geth fork, Solidity system contracts or a generic local testnet recipe is insufficient. Building a private fork, replaying a public snapshot, or running a generic EVM node would not be an officially supported canonical Lasna node and would not satisfy E2E-8D independence.
+
+### Conditional path if Reactive publishes the package
+
+If Reactive later publishes a complete, version-pinned Omni node package and permits independent read-only peers, an operator could run it on separately controlled infrastructure without touching Covenant keys. Qualification would then require: local chain ID and genesis/app-hash verification; peer identity and sync evidence; same pinned block/header hash and receipts as RNK; bytecode/system/provider state comparison; historical `eth_call` and log/receipt checks; latency/error/rate-limit measurements; and an explicit finding on whether `rnk_getFilters` is implemented or replaced by independently verifiable contract/event state. Only after those checks could the endpoint be considered for E2E-8D.
+
+**Node-software result:** an independently operated canonical Lasna node is not currently reproducible from officially published Reactive node software and deployment artifacts. This preserves the discovery verdict below.
+
+## 7. Unresolved differences and limitations
 
 - Official materials currently expose both `lasna-rpc.rnk.dev` and `lasna-omni-rpc.rnk.dev` across the migration timeline. Their ownership is the same, and their infrastructure relationship is undisclosed.
 - The current sandbox experienced DNS failures for both hostnames at the probe timestamp; no fresh latency or rate-limit distribution can be reported.
@@ -103,7 +126,7 @@ The required Covenant archive checks—historical block/hash, receipt, event top
 - A hosted custom-network endpoint, if offered privately by a commercial provider, would require operator confirmation, credential handling outside this repository, and a new read-only qualification run. It is not inferred from generic EVM support.
 - `SEC-RISK-01` and every E2E-8 lifecycle gate remain unchanged.
 
-## 7. Qualification decision
+## 8. Qualification decision
 
 The discovery found only Reactive/RNK-controlled endpoints and community references to those endpoints. No independent operator with documented chain `5318007` support, required JSON-RPC methods, historical access and comparable provider state was identified or reachable. The RNK Omni hostname is not an independent second source.
 
