@@ -483,10 +483,10 @@ abstract contract CreditManagerCore {
     }
 
     function activate(bytes32 id) external nonReentrant {
-        Agreement storage agreement = agreements[id];
-        Terms storage terms = agreement.terms;
+        Agreement storage a = agreements[id];
+        Terms storage terms = a.terms;
         uint64 now_ = checkedTimestamp(block.timestamp);
-        if (agreement.state != State.Draft || now_ >= terms.drawDeadline) revert InvalidState();
+        if (a.state != State.Draft || now_ >= terms.drawDeadline) revert InvalidState();
         if (!ILocalCollateralVerifier(localCollateralVerifier)
                 .verify(id, terms.lotId, terms.borrower, terms.collateralAmount)) revert InvalidCollateral();
         (uint256 value, uint256 updatedAt) = ILocalCollateralOracle(localOracle).valueUSDC(terms.collateralAmount);
@@ -494,21 +494,21 @@ abstract contract CreditManagerCore {
             revert InvalidPrice();
         }
         if (terms.cap > value / 10000 * terms.ltvBps + (value % 10000) * terms.ltvBps / 10000) revert InvalidPrice();
-        agreement.state = State.Active;
-        agreement.reservationId = CreditLiquidityVault(vault).reserve(id, terms.lender, terms.cap);
-        emit AgreementActivated(id, agreement.reservationId);
+        a.state = State.Active;
+        a.reservationId = CreditLiquidityVault(vault).reserve(id, terms.lender, terms.cap);
+        emit AgreementActivated(id, a.reservationId);
     }
 
     function cancelUnused(bytes32 id) external nonReentrant {
-        Agreement storage agreement = agreements[id];
-        if (msg.sender != agreement.terms.borrower) revert InvalidAuthorization();
-        _close(id, agreement);
+        Agreement storage a = agreements[id];
+        if (msg.sender != a.terms.borrower) revert InvalidAuthorization();
+        _close(id, a);
     }
 
     function expireUnused(bytes32 id) external nonReentrant {
-        Agreement storage agreement = agreements[id];
-        if (checkedTimestamp(block.timestamp) < agreement.terms.drawDeadline) revert InvalidState();
-        _close(id, agreement);
+        Agreement storage a = agreements[id];
+        if (checkedTimestamp(block.timestamp) < a.terms.drawDeadline) revert InvalidState();
+        _close(id, a);
     }
 
     function agreement(bytes32 id) external view returns (Terms memory terms, State state, bytes32 reservationId) {
@@ -516,12 +516,12 @@ abstract contract CreditManagerCore {
         return (a.terms, a.state, a.reservationId);
     }
 
-    function _close(bytes32 id, Agreement storage agreement) private {
-        State previous = agreement.state;
+    function _close(bytes32 id, Agreement storage a) private {
+        State previous = a.state;
         if (previous != State.Draft && previous != State.Active) revert InvalidState();
-        agreement.state = State.Closed;
+        a.state = State.Closed;
         delete pendingDraw[id];
-        if (previous == State.Active) CreditLiquidityVault(vault).cancel(agreement.reservationId);
+        if (previous == State.Active) CreditLiquidityVault(vault).cancel(a.reservationId);
         emit AgreementClosed(id);
     }
 
